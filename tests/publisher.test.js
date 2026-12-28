@@ -1,49 +1,57 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {connect} from '../publisher.js'
+import {handle} from '../supabase/functions/tinycorner/index.js'
 
-const user={id:20562923}
-const repo={id:1515779035,owner:user,permissions:{push:true}}
-const initial={edits:[],removed:[]}
-const file={sha:'one',content:btoa(JSON.stringify(initial))}
-function stub(t,...queue){
-  const writes=[]
-  t.mock.method(globalThis,'fetch',async(url,options)=>{
-    assert.equal(new URL(url).origin,'https://api.github.com')
-    assert.equal(options.headers.Authorization,'Bearer mock')
-    assert.equal(options.redirect,'error')
-    if(options.method==='PUT'){
+const owner={id:20562923}, repo={id:1515779035,owner,permissions:{push:true}}
+const site='https://sirtinythumbs.github.io'
+const file={sha:'a'.repeat(40),content:btoa(JSON.stringify({edits:[],removed:[]}))}
+const state={edits:[],removed:[],reviews:[],sources:[{name:'🎮 日本'}]}
+function setup(t,...queue){
+  const writes=[],sessions=new Map()
+  t.mock.method(globalThis,'fetch',async(url,opts)=>{
+    if(opts.method==='PUT'){
       assert.equal(url,'https://api.github.com/repos/SirTinythumbs/TinyCorner/contents/data/overrides.json')
-      writes.push(JSON.parse(options.body))
+      writes.push(JSON.parse(opts.body))
     }
-    const r=queue.shift()
-    assert.ok(r)
-    return r instanceof Response?r:Response.json(r)
+    const response=queue.shift()
+    return response instanceof Response?response:Response.json(response)
   })
-  return writes
+  const store=async(op,id,value)=>{
+    if(op==='config')return JSON.stringify({client_id:'test',client_secret:'mock-secret'})
+    if(op==='start')sessions.set(id,value)
+    if(op==='read')return sessions.get(id)
+    if(op==='end')sessions.delete(id)
+  }
+  const call=(data,origin=site)=>handle(new Request('https://example.org',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)}),store)
+  return {call,writes,sessions}
 }
-test('visitors and non-owner GitHub users cannot log in',async t=>{
-  const writes=stub(t,new Response(null,{status:401}),{id:123},user,{...repo,permissions:{push:false}})
-  await assert.rejects(connect('mock'),/sign-in/)
-  await assert.rejects(connect('mock'),/owner/)
-  await assert.rejects(connect('mock'),/write access/)
+const auth={action:'login',code:'abcdefghij',verifier:'2'.repeat(64)}
+test('visitors, invalid sessions, bad origins and other GitHub users cannot publish',async t=>{
+  const {call,writes,sessions}=setup(t,{access_token:'mock'},{id:7})
+  assert.equal((await call({action:'save'})).status,401)
+  assert.equal((await call({action:'save',ticket:'a'.repeat(64)})).status,401)
+  assert.equal((await call(auth,'https://example.org')).status,403)
+  assert.equal((await call(auth)).status,403)
+  assert.equal(sessions.size,0)
   assert.equal(writes.length,0)
 })
-test('saves target one data file, preserve Unicode and use the last accepted SHA',async t=>{
-  const writes=stub(t,user,repo,file,user,{content:{sha:'two'}},user,new Response(null,{status:409}),user,{content:{sha:'three'}})
-  const session=await connect('mock')
-  assert.deepEqual(session.state,initial)
-  const data={...initial,sources:[{name:'🎮 日本'}]}
-  await session.publish(data,'Sources')
-  await assert.rejects(session.publish(data,'Concurrent change'),/changed/)
-  await session.publish(data,'Update')
-  assert.deepEqual(writes.map(w=>w.sha),['one','two','two'])
+test('owner sessions support publishing, conflicts and logout without exposing GitHub credentials',async t=>{
+  const {call,writes}=setup(t,{access_token:'mock-token'},owner,repo,file,owner,repo,{content:{sha:'b'.repeat(40)}},owner,repo,new Response(null,{status:409}))
+  const logged=await (await call(auth)).json()
+  assert.ok(logged.ticket)
+  assert.ok(!JSON.stringify(logged).includes('mock-'))
+  const data={action:'save',sha:file.sha,ticket:logged.ticket,state}
+  assert.equal((await call(data)).status,200)
   assert.equal(writes[0].branch,'main')
-  assert.deepEqual(JSON.parse(Buffer.from(writes[0].content,'base64')),data)
+  assert.equal(writes[0].sha,file.sha)
+  assert.deepEqual(JSON.parse(Buffer.from(writes[0].content,'base64')),state)
+  assert.equal((await call(data)).status,409)
+  assert.equal((await call({action:'logout',ticket:logged.ticket})).status,200)
+  assert.equal((await call(data)).status,401)
 })
-test('a revoked or changed identity cannot save',async t=>{
-  const writes=stub(t,user,repo,file,{id:1})
-  const session=await connect('mock')
-  await assert.rejects(session.publish(initial,'change'),/owner/)
+test('the owner is checked again on save',async t=>{
+  const {call,writes}=setup(t,{access_token:'mock-token'},owner,repo,file,{id:9})
+  const logged=await (await call(auth)).json()
+  assert.equal((await call({action:'save',ticket:logged.ticket,state,sha:file.sha})).status,403)
   assert.equal(writes.length,0)
 })

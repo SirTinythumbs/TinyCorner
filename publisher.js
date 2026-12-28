@@ -1,41 +1,76 @@
-// GitHub enforces repository access. The site has no built-in write credentials.
-const owner=20562923, repo='/repos/SirTinythumbs/TinyCorner', file=repo+'/contents/data/overrides.json'
-async function request(token,path,body){
-  const response=await fetch('https://api.github.com'+path,{
-    method:body?'PUT':'GET',cache:'no-store',redirect:'error',credentials:'omit',
-    signal:AbortSignal.timeout(25000),referrerPolicy:'no-referrer',
-    headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},
-    ...(body?{body:JSON.stringify(body)}:{})
-  }).catch(()=>{throw Error('GitHub did not respond. Check your connection and reload before retrying.')})
-  if(response.status===409||response.status===422)throw Error('The shared file changed or GitHub rejected this update. Reload and check the latest version before editing.')
-  if(response.status===401)throw Error('GitHub sign-in expired or was rejected. Sign in again.')
-  if(!response.ok)throw Error('GitHub refused access. Check TinyCorner contents permissions and branch rules.')
-  return response.json()
+const service='https://oarsrcmxwwdxeawkiidq.supabase.co/functions/v1/tinycorner'
+const site='https://sirtinythumbs.github.io/TinyCorner/'
+const key='tinycorner.session', flowKey='tinycorner.oauth'
+const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')
+async function request(action,body={}){
+  const response=await fetch(service,{
+    method:'POST',cache:'no-store',redirect:'error',credentials:'omit',
+    signal:AbortSignal.timeout(35000),referrerPolicy:'no-referrer',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...body})
+  }).catch(()=>{throw Error('Cannot reach the sign-in service. Check your connection and try again.')})
+  const data=await response.json()
+  if(response.status===401||response.status===403)sessionStorage.removeItem(key)
+  if(!response.ok)throw Error(data.error||'Please sign in again.')
+  return data
 }
-function encode(data){
-  const bytes=new TextEncoder().encode(JSON.stringify(data,null,2)+'\n')
-  if(bytes.length>950000)throw Error('The shared file is too large. Reduce the import size.')
-  let raw=''
-  for(const byte of bytes)raw+=String.fromCharCode(byte)
-  return btoa(raw)
+export async function startLogin(register=false){
+  if(window.top!==window.self)throw Error('Open TinyCorner directly to sign in.')
+  if(location.origin!==new URL(site).origin){location.assign(site+'?login=1');return}
+  const {clientId,slug}=await request('client')
+  const state=random(),verifier=random()
+  if(register&&slug)return install(slug)
+  if(!register&&!clientId)throw Error('The owner must finish registering the GitHub App.')
+  sessionStorage.setItem(flowKey,JSON.stringify({state,verifier,register,hash:location.hash,created:Date.now()}))
+  if(register){
+    const form=document.createElement('form'),input=document.createElement('input')
+    form.method='POST'
+    form.action='https://github.com/settings/apps/new?state='+state
+    input.type='hidden';input.name='manifest'
+    input.value=JSON.stringify({name:'TinyCorner by SirTinythumbs',url:site,redirect_url:site,
+      callback_urls:[site],public:false,hook_attributes:{active:false},
+      default_permissions:{contents:'write'},default_events:[]})
+    form.append(input);document.body.append(form);form.submit()
+    return
+  }
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))
+  const challenge=btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+  location.assign('https://github.com/login/oauth/authorize?'+new URLSearchParams({
+    client_id:clientId,redirect_uri:site,state,code_challenge:challenge,code_challenge_method:'S256'
+  }))
 }
-export async function connect(token){
-  const identity=await request(token,'/user')
-  if(identity.id!==owner)throw Error('Only the TinyCorner owner can publish changes.')
-  const repository=await request(token,repo)
-  if(repository.id!==1515779035||repository.owner?.id!==owner||!repository.permissions?.push)
-    throw Error('The owner needs write access to TinyCorner.')
-  const remote=await request(token,file+'?ref=main')
-  const state=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(remote.content),c=>c.charCodeAt(0))))
-  let sha=remote.sha,busy=false
-  return {state,async publish(next,message){
-    if(busy)throw Error('Another save is in progress.')
-    busy=true
-    try{
-      const user=await request(token,'/user')
-      if(user.id!==owner)throw Error('Please sign in as the TinyCorner owner.')
-      const result=await request(token,file,{content:encode(next),message,sha,branch:'main'})
-      sha=result.content.sha
-    }finally{busy=false}
+function install(slug){
+  location.replace('https://github.com/apps/'+encodeURIComponent(slug)+'/installations/new')
+}
+export async function connect(){
+  const params=new URLSearchParams(location.search)
+  let result,ticket=sessionStorage.getItem(key)
+  if(params.has('code')||params.has('error')){
+    const flow=JSON.parse(sessionStorage.getItem(flowKey)||'null')
+    sessionStorage.removeItem(flowKey)
+    history.replaceState(null,'',location.pathname+(flow?.hash||''))
+    if(!flow||flow.state!==params.get('state')||Date.now()-flow.created>600000)
+      throw Error('Sign-in could not be verified. Start again from TinyCorner.')
+    if(params.has('error'))throw Error('GitHub sign-in was cancelled.')
+    const code=params.get('code')
+    if(flow.register){
+      const data=await request('register',{code})
+      return install(data.slug)
+    }
+    result=await request('login',{code,verifier:flow.verifier})
+    ticket=result.ticket
+    sessionStorage.setItem(key,ticket)
+  }else if(params.has('login')||params.has('register')){
+    history.replaceState(null,'',location.pathname)
+    return startLogin(params.has('register'))
+  }else if(ticket){
+    result=await request('resume',{ticket})
+  }else return
+  let sha=result.sha
+  return {state:result.state,async publish(state){
+    const saved=await request('save',{ticket,state,sha})
+    sha=saved.sha
+  },async logout(){
+    sessionStorage.removeItem(key)
+    await request('logout',{ticket})
   }}
 }

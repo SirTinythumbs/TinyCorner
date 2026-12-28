@@ -1,4 +1,4 @@
-import {connect} from './publisher.js'
+import {connect,startLogin} from './publisher.js?v=oauth'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
@@ -67,36 +67,30 @@ async function publish(message){
   toast('Saved to GitHub. The public site will update shortly.')
   return true
 }
-function signIn(){
-  if(window.top!==window.self)return toast('Open TinyCorner directly to sign in.')
-  dialog(`<form class="pad" id="signin" method="post" autocomplete="off">
-    <h2 id="dialogTitle">Sign in with GitHub</h2>
-    <p class="hint">Only SirTinythumbs can publish. Use a fine-grained GitHub token for this session.</p>
-    <p>${link('https://github.com/settings/personal-access-tokens/new?name=TinyCorner+editor&target_name=SirTinythumbs&expires_in=7&contents=write','Create a token on GitHub '+icon('ArrowUpRight',16),'text')}</p>
-    <p class="hint">Choose <b>Only select repositories</b>, select TinyCorner and set Contents to Read and write. Keep everything else at its default.</p>
-    <label>GitHub token<input type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
-    <p class="hint">Sent only to GitHub. Reload or sign out to clear this session.</p>
-    <div class="row end">${button('close','Cancel','btn')}<button class="btn primary">Sign in</button></div>
-  </form>`)
-}
-async function login(form){
+async function signIn(resume=false){
   if(pending||window.top!==window.self)return
-  const input=form.querySelector('input')
-  const token=input.value.trim()
-  input.value=''
-  if(!token.startsWith('github_pat_'))return toast('Use a fine-grained GitHub token.')
   busy(true)
   try{
-    const editor=await connect(token)
-    if(!modal.open||!form.isConnected)return
+    if(!resume){await startLogin();return}
+    const editor=await connect()
+    if(!editor)return
     applyShared(editor.state)
     committed=structuredClone(sharedState())
     session=editor
     newsSource=''
-    modal.close();rebuild();render();refresh()
+    modal.close();rebuild();route();refresh()
     toast('Signed in as SirTinythumbs. Saves publish to everyone.')
-  }catch(e){toast(e.message)}
-  finally{busy(false)}
+  }catch(error){
+    dialog(`<div class="pad"><h2 id="dialogTitle">GitHub sign-in</h2><p>${esc(error.message)}</p>
+      <div class="row end">${button('close','Close','btn')}${button('login','Try again','btn primary')}</div></div>`)
+  }finally{busy(false)}
+}
+async function signOut(){
+  const editor=session
+  session=null;modal.close();rebuild();render()
+  if(!editor)return
+  try{await editor.logout();toast('Signed out of TinyCorner.')}
+  catch{toast('Signed out locally. The server session expires within four hours.')}
 }
 function rebuildDevices(){
   const published=combine(base,[],changes.edits,[])
@@ -554,7 +548,6 @@ function manage(){
 let importing
 document.addEventListener('submit',async e=>{
   e.preventDefault()
-  if(e.target.id==='signin')return login(e.target)
   if(!session||pending)return
   const form=e.target, fields=new FormData(form),url=safeUrl(fields.get('url'))
   if(!url)return toast('Enter a public HTTPS address.')
@@ -637,8 +630,8 @@ document.addEventListener('click',async e=>{
   if(pending)return
   if(!session&&['new-device','catalog-changes','edit-device','remove-device','hide','recover','export-devices','add-review','delete-review','toggle','add','edit','remove','delete','import','do-import','restore','defaults'].includes(act))return
   switch(act){
-    case 'login':if(!session)signIn();break
-    case 'logout':session=null;modal.close();rebuild();render();toast('Signed out of TinyCorner.');break
+    case 'login':if(!session){modal.close();await signIn()}break
+    case 'logout':await signOut();break
     case 'new-device':deviceForm();break
     case 'catalog-changes':manage();break
     case 'edit-device':deviceForm(id);break
@@ -736,6 +729,7 @@ function route(){
 }
 window.addEventListener('hashchange',route)
 rebuild();route()
+if(!local)signIn(true)
 $('#fresh').textContent='Prices in USD · Inventory checked '+date(initial)
 refresh();stock()
 setInterval(()=>{if(!document.hidden){refresh();stock()}},900000)
@@ -750,6 +744,7 @@ setInterval(async()=>{
     applyShared(next);newsSource='';rebuild();render();refresh()
   }catch{ /* Keep the last published catalog when offline. */ }
 },120000)
+window.addEventListener('pageshow',e=>{if(e.persisted&&!local&&!session)signIn(true)})
 window.addEventListener('pagehide',()=>{if(session){session=null;modal.close();render()}})
 
 
