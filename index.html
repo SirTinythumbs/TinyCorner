@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self' https: data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101019">
   <title>TinyThumbs · Handheld Explorer</title>
@@ -17,10 +19,11 @@
 <header><div class="wrap top">
   <a class="logo" href="#handhelds"><img alt="" src="assets/tiny.svg" width="41" height="41"><span>Tiny<b>Thumbs</b></span></a>
   <nav></nav>
-  <div class="tools"></div>
+  <div class="account-tools"><div class="tools"></div><div id="account"></div></div>
 </div></header>
+<div class="publish-status" role="status"><span>SirTinythumbs · Editing the public catalog</span><b>Contacting GitHub…</b></div>
 <main id="main"><div class="wrap loading" role="status">Loading handhelds…</div></main>
-<footer><div class="wrap"><span>TinyThumbs</span> <span id="fresh"></span><a href="#sources">Manage sources</a></div></footer>
+<footer><div class="wrap"><span>TinyThumbs</span> <span id="fresh"></span><a href="#sources">Sources</a></div></footer>
 <div id="tray"></div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status"></div>

@@ -417,3 +417,15 @@ thead th{text-align:center;vertical-align:bottom}
 @media(max-width:470px){.results .bar{gap:6px}.results .right{gap:4px}.add-device,.manage-btn{width:32px;padding:0}.sort select{min-width:84px;max-width:99px}.modes button{width:27px}.results .bar .mobile{font-size:12px;padding-inline:7px}}
 @media(max-width:368px){.results .bar .right{margin:0}.results .bar h2{width:auto;margin-right:auto}}
 
+.account-tools{display:flex;align-items:center;gap:18px}
+#account .text{font-size:13px;white-space:nowrap;padding:7px 10px;border-radius:9px;border:1px solid var(--border)}
+.publish-status{display:none;text-align:center;background:var(--violet);color:#151426;font-weight:700;font-size:13px;padding:7px 12px}
+.owner .publish-status,.publishing .publish-status{display:block}
+.publish-status b,.publishing .publish-status span{display:none}
+.publishing .publish-status b{display:inline}
+.publishing dialog[open] .pad:before{content:"Contacting GitHub…";display:block;margin-bottom:12px;color:var(--violet)}
+.publishing button{pointer-events:none;opacity:.6}
+.source .status{margin-left:auto}
+@media(max-width:1120px){.account-tools{gap:12px}.tools .saved span{display:none}#account .text{padding:6px;font-size:12px}}
+@media(max-width:500px){.account-tools{gap:7px}.tools{gap:6px}.tools i{display:none}.top .logo{font-size:18px;gap:5px}.logo img{width:31px;height:31px}#account .text{font-size:11px;padding:5px}}
+@media(max-width:370px){.tools .saved b{display:none}.top .logo{font-size:16px}.tools .square{width:28px}}

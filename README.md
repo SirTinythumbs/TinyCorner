@@ -4,11 +4,16 @@ A little corner of the web to see things about handhelds.
 
 [Open TinyThumbs](https://sirtinythumbs.github.io/TinyCorner/) on GitHub Pages. The site publishes from the root of `main`.
 
-## Editing handhelds
+## Publishing from the website
 
-Use **Add handheld** above the catalog. Select any handheld to edit or remove it. The pencil next to Add opens **Catalog changes**, where you can restore hidden devices or export changes. Your edits take priority over automatic updates, including price and availability.
+Visitors can browse, filter, compare and bookmark. Only the repository owner's GitHub account can enter the site editor. GitHub enforces repository write permissions on each API request. People separately granted GitHub write access can still modify the repository outside this site.
 
-Edits and source preferences are personal to a browser on one site. To publish handheld changes for all visitors, export changes and replace [data/overrides.json](data/overrides.json) with the exported JSON in GitHub. Check the diff for any unrelated edits before committing to main. The export includes the shared edits present when the page loaded. Review links added personally and source settings are separate.
+1. Open **GitHub login** on [TinyCorner](https://sirtinythumbs.github.io/TinyCorner/). Follow the link to GitHub to create a [fine-grained personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+2. Choose **Only select repositories**, select **TinyCorner** and grant **Contents — Read and write**. Use a short expiration. Treat this as a password. GitHub grants access to repository contents, even though the editor only writes one JSON file.
+3. Paste the token into the TinyCorner login form. It travels directly to GitHub, stays in memory for this tab and is cleared on sign-out or reload. Revoke the token on GitHub to invalidate it.
+4. Use **Add handheld**, open a device to edit or remove it, or open **Sources** to manage publishers. The pencil above the catalog opens the restore and export controls.
+
+Each successful save commits [data/overrides.json](data/overrides.json) to main and triggers Pages and the refresh job. The site checks the GitHub account ID, repository ID and access before opening the editor. Saves include the current file SHA to prevent stale edits. Reload and sign in again if GitHub reports a conflict. Allow time for the public deployment and cache refresh. Previous browser-only edits are never automatically uploaded.
 
 ## Running locally
 
@@ -22,22 +27,22 @@ On Windows, double-click `Start TinyThumbs.cmd` to start the local server. Keep 
 - **Dual Screen** lists the seven dual-screen devices in the catalog and links to nine GitHub projects. Consult each project’s documentation for model and firmware compatibility.
 - **Community** highlights announcements and features and lists the latest dated feed items. Select an outlet or topic to narrow the feed.
 - **Sources** controls both the feed and the review links used for scoring. Add a public HTTPS website, RSS or Atom feed, or YouTube channel. A publisher without a detectable feed can still be used for reviews. Open a device and choose **Add review** to enter a direct URL and optional published score.
-- **Disable** a source to hide its stories and links without losing attached reviews. **Remove** also deletes locally attached reviews from that source. **Restore defaults** brings back the original sources and their bundled links while keeping custom sources.
-- **Export** downloads the source list and enabled settings as JSON. Importing replaces the list in that browser. Bookmarks, custom reviews and cached responses are stored separately and are excluded from that file.
+- **Disable** a source to hide its stories and links without losing attached reviews. **Remove** also deletes manually attached reviews from that source. **Restore defaults** brings back the original sources and their bundled links while keeping custom sources.
+- **Export** downloads the source list and enabled settings as JSON. Importing replaces the public source list. Bookmarks, custom reviews and cached responses are stored separately and are excluded from that file.
 
 ## Coverage and updates
 
 The bundled data was assembled on December 28, 2026. It covers selected retro handheld product families from Anbernic, AYN, AYANEO, KONKR, MagicX, MANGMI, Miyoo, Powkiddy, Retroid and TrimUI. A listing can cover several configurations. Chipsets, displays and availability can vary across variants. The device page links directly to the seller. Some prices come from third-party retailers.
 
-While the site is open, the browser checks enabled feeds every 15 minutes. The server caches feeds for ten minutes. It reads public RSS and Atom entries and follows feed links in HTML. Video channels use YouTube’s published feeds. The browser keeps up to 90 recent entries per source. Jobs run when the page is open. A blocked or unavailable source falls back to the latest saved data.
+While the site is open, the browser checks enabled feeds every 15 minutes. The server caches feeds for ten minutes. It reads public RSS and Atom entries and follows feed links in HTML. Video channels use YouTube’s published feeds. The browser keeps up to 90 recent entries per source. The scheduled refresh also runs when the page is closed. A blocked or unavailable source falls back to the latest saved data.
 
-The site checks store catalogs in sequence, with 12 seconds between requests. It matches existing product handles to public Shopify listings and checks successful responses again after an hour. It uses the lowest listed available variant price, or the lowest listed price if sold out. Preorders, backorders and regional inventory may differ from the shop’s API. No cart, shipping or checkout checks are made. A device page shows the date of its last store check. Retailers may rate-limit or block updates.
+The local server checks store catalogs in sequence, with 12 seconds between requests. It matches existing product handles to public Shopify listings and checks successful responses again after an hour. It uses the lowest listed available variant price, or the lowest listed price if sold out. Preorders, backorders and regional inventory may differ from the shop’s API. No cart, shipping or checkout checks are made. A device page shows the date of its last store check. Retailers may rate-limit or block updates.
 
-The original catalog is in `data/devices.json`. The **Refresh handhelds and community news** GitHub Action checks the bundled sources and supported stores every three hours, on relevant pushes and on manual runs. It publishes a snapshot as `latest.json` on the `updates` branch, keeping the last successful responses for unavailable sources. Run `node scripts/refresh.js` locally to inspect a snapshot.
+The original catalog is in `data/devices.json`. The **Refresh handhelds and community news** GitHub Action checks enabled sources and supported stores every three hours, on relevant pushes and on manual runs. It publishes a snapshot as `latest.json` on the `updates` branch, keeping the last successful responses for unavailable sources. Run `node scripts/refresh.js` locally to inspect a snapshot.
 
 Sort by **New arrivals** or filter for **Announced**. Recognized product names in launch headlines appear with a link and unknown specifications. Matching store listings can add an image, price and availability. The detector uses the product families in `lib.js`. It can miss new names and make mistakes. The catalog is not a complete record of every regional seller, variant, clone, or discontinued model.
 
-GitHub Pages reads the shared snapshot. Custom feeds and direct article checks there depend on the publisher allowing cross-origin requests. The local server supports additional sites. Store and feed rate limits may leave older data visible.
+GitHub Pages reads the shared snapshot. New sources are checked by the refresh job. Direct article checks in the browser depend on the publisher allowing cross-origin requests. The local server supports additional sites. Store and feed rate limits may leave older data visible.
 
 ## Scores and sources
 

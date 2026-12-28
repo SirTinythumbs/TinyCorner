@@ -9,6 +9,7 @@ on:
       - 'scripts/**'
       - 'lib.js'
       - 'data/devices.json'
+      - 'data/overrides.json'
       - '.github/workflows/refresh.yml'
 permissions:
   contents: write
@@ -19,6 +20,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,7 +34,10 @@ jobs:
           fi
       - run: node scripts/refresh.js
       - name: Publish data to the updates branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh auth setup-git
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/feed-index"

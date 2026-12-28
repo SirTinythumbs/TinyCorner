@@ -1,3 +1,4 @@
+import {connect} from './publisher.js'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
@@ -31,17 +32,78 @@ const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
 const snapshotUrl='https://raw.githubusercontent.com/SirTinythumbs/TinyCorner/updates/latest.json'
 let current=read('latest',{})
 let devices=[],byId={},hiddenDevices=[]
-const changes=read('catalog',{edits:[],removed:[]})
-function mergedChanges(){
-  const overrides=new Map([...shared.edits,...changes.edits].map(d=>[d.id,d]))
-  return {edits:[...overrides.values()],removed:unique([...shared.removed,...changes.removed])}
+let session=null, pending=false
+let changes, sources, personal
+function applyShared(data){
+  changes={edits:data.edits,removed:data.removed}
+  sources=sourceList(data.sources??defaults)
+  personal=data.reviews??[]
+}
+applyShared(shared)
+function sharedState(){
+  return {...changes,sources,reviews:personal}
+}
+let committed=structuredClone(sharedState())
+function busy(value){
+  pending=value
+  document.body.classList.toggle('publishing',value)
+  modal.setAttribute('aria-busy',String(value))
+}
+async function publish(message){
+  if(!session||pending)return false
+  const next=structuredClone(sharedState())
+  busy(true)
+  try{
+    await session.publish(next,message)
+    committed=next
+  }catch(error){
+    applyShared(structuredClone(committed))
+    rebuild();render()
+    toast(error.message)
+    return false
+  }finally{busy(false)}
+  modal.close()
+  rebuild();render()
+  toast('Saved to GitHub. The public site will update shortly.')
+  return true
+}
+function signIn(){
+  if(window.top!==window.self)return toast('Open TinyCorner directly to sign in.')
+  dialog(`<form class="pad" id="signin" method="post" autocomplete="off">
+    <h2 id="dialogTitle">Sign in with GitHub</h2>
+    <p class="hint">Only SirTinythumbs can publish. Use a fine-grained GitHub token for this session.</p>
+    <p>${link('https://github.com/settings/personal-access-tokens/new?name=TinyCorner+editor&target_name=SirTinythumbs&expires_in=7&contents=write','Create a token on GitHub '+icon('ArrowUpRight',16),'text')}</p>
+    <p class="hint">Choose <b>Only select repositories</b>, select TinyCorner and set Contents to Read and write. Keep everything else at its default.</p>
+    <label>GitHub token<input type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <p class="hint">Sent only to GitHub. Reload or sign out to clear this session.</p>
+    <div class="row end">${button('close','Cancel','btn')}<button class="btn primary">Sign in</button></div>
+  </form>`)
+}
+async function login(form){
+  if(pending||window.top!==window.self)return
+  const input=form.querySelector('input')
+  const token=input.value.trim()
+  input.value=''
+  if(!token.startsWith('github_pat_'))return toast('Use a fine-grained GitHub token.')
+  busy(true)
+  try{
+    const editor=await connect(token)
+    if(!modal.open||!form.isConnected)return
+    applyShared(editor.state)
+    committed=structuredClone(sharedState())
+    session=editor
+    newsSource=''
+    modal.close();rebuild();render();refresh()
+    toast('Signed in as SirTinythumbs. Saves publish to everyone.')
+  }catch(e){toast(e.message)}
+  finally{busy(false)}
 }
 function rebuildDevices(){
-  const published=combine(base,[],shared.edits,[])
+  const published=combine(base,[],changes.edits,[])
   const enabled=new Set(active().map(s=>s.id))
   const automatic=(current.extra||[]).filter(d=>isNewListing(d,base)&&(!d.source||enabled.has(d.source)))
   automatic.push(...discoverDevices(articles(),[...published,...automatic]))
-  const all=combine(base,automatic,[...shared.edits,...changes.edits],shared.removed)
+  const all=combine(base,automatic,changes.edits,[])
   hiddenDevices=all.filter(d=>changes.removed.includes(d.id))
   devices=all.filter(d=>!changes.removed.includes(d.id))
   devices.sort((a,b)=>Number(b.id.startsWith('custom-'))-Number(a.id.startsWith('custom-')))
@@ -66,8 +128,8 @@ async function loadSnapshot(){
   }catch{return false}
 }
 const sourcesById=id=>sources.find(s=>s.id===id)
-let sources=read('sources',structuredClone(defaults)),personal=read('reviews',[])
-let feeds=read('feeds',{}),offers=read('stock',{}),ratings=read('ratings',{})
+
+let feeds=read('publishedFeeds',{}),offers=read('stock',{}),ratings=read('ratings',{})
 let saved=new Set(read('saved',[])),compare=[],theme=read('theme','dark')
 let query='',sort='Featured',view=read('view','grid'),filters={},range=[0,600],expanded=false
 let topic='All',newsSource='',appType='All',page,openId,refreshing=false
@@ -80,7 +142,7 @@ const info=d=>({checked:initial,...d,...(d.manual?{}:offers[d.id])})
 const active=()=>sources.filter(s=>s.active)
 function articles(){
   return active().flatMap(s=>{
-    const data=feeds[s.id]?.items??(defaults.find(def=>def.id===s.id)?.feed===s.feed?seed[s.id]:null)??[]
+    const data=(feeds[s.id]?.address===(s.feed||s.url)?feeds[s.id]?.items:null)??(defaults.find(def=>def.id===s.id)?.feed===s.feed?seed[s.id]:null)??[]
     return data.map(a=>({...a,source:s.id,category:category(a.title)}))
   }).sort((a,b)=>b.date.localeCompare(a.date))
 }
@@ -95,7 +157,7 @@ function rebuild(){
   catalog=devices.map(d=>{
     const links=new Map()
     for(const r of [...(found[d.id]||[]),...d.reviews,...personal.filter(p=>p.device===d.id)]){
-      if(ids.has(r.source))links.set(r.url,{...r,score:r.manual?r.score:ratings[r.url]?.score??r.score})
+      if(ids.has(r.source))links.set(r.url,{...r,score:r.score??ratings[r.url]?.score})
     }
     const reviews=[...links.values()]
     return {...info(d),reviews,...aggregate(reviews)}
@@ -104,6 +166,7 @@ function rebuild(){
 const get=id=>catalog.find(d=>d.id===id)
 const navItems=[['handhelds','Gamepad2','Handhelds'],['dual','Rows2','Dual Screen'],['community','Radio','Community'],['sources','Library','Sources']]
 function header(){
+  $('#account').innerHTML=button(session?'logout':'login',session?'Sign out':'GitHub login','text')
   document.documentElement.dataset.theme=theme
   $('nav').innerHTML=navItems.map(([id,g,label])=>`<a href="#${id}" ${id===page?'aria-current="page"':''}>${icon(g,19)}${label}</a>`).join('')
   $('.tools').innerHTML=`<a class="saved ${page==='saved'?'selected':''}" href="#saved">${icon('Bookmark',19)}<span>Saved</span><b>${saved.size}</b></a><i></i>${button('theme',icon(theme==='dark'?'Sun':'Moon',20),'square','Use '+(theme==='dark'?'light':'dark')+' theme')}`
@@ -198,7 +261,7 @@ function renderCatalog(){
   main.innerHTML=hero(favorites?'Saved Handhelds':'Handheld Explorer',favorites?'Your shortlist, saved on this browser.':'Discover, compare, and track retro gaming handhelds.',true)+`
   <div class="wrap layout"><div class="shade" data-action="close-filter"></div><aside aria-label="Filters">${filterPanel()}</aside>
   <section class="results"><div class="bar"><h2 aria-live="polite" id="count"></h2>${button('filters',icon('SlidersHorizontal')+'Filters','mobile btn')}
-  <div class="right">${favorites?'':button('catalog-changes',icon('Pencil',16),'square manage-btn','Catalog changes')+button('new-device',icon('Plus',17)+'<span>Add handheld</span>','btn primary add-device','Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select id="sort" aria-label="Sort handhelds">${['Featured','New arrivals','Top rated','Most reviewed','Price low to high','Price high to low','Name A–Z'].map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>
+  <div class="right">${favorites||!session?'':button('catalog-changes',icon('Pencil',16),'square manage-btn','Catalog changes')+button('new-device',icon('Plus',17)+'<span>Add handheld</span>','btn primary add-device','Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select id="sort" aria-label="Sort handhelds">${['Featured','New arrivals','Top rated','Most reviewed','Price low to high','Price high to low','Name A–Z'].map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>
   <div class="modes">${button('grid',icon('LayoutGrid',18),'square','Grid view')}${button('list',icon('List',19),'square','List view')}</div></div></div>
   <div id="chips"></div><div id="grid"></div></section></div>`
   rangeDisplay()
@@ -241,18 +304,18 @@ function comparison(){
 function detail(id){
   openId=id
   const d=get(id)
-  const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
+  const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="art big ${tint(d)}">${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
   <div class="row">${stars(d)}<span class="muted">${d.count?d.count+' scored review'+(d.count===1?'':'s')+' · ':''}${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span></div>
   <dl>${[['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <div class="row buy">${link(d.url,(d.price?'From '+price(d.price)+' · ':'')+storeName(d)+icon('ArrowUpRight',16),'btn primary')}${compareBtn(id)}</div>
-  <p class="hint">${d.manual?'Personal listing · Saved':d.announcement?'Announcement · Published':offers[id]?'Store updated':'Store snapshot from'} ${date(d.checked)}. ${d.announcement?'Specifications are pending confirmation.':'USD prices and availability vary by configuration and region.'}</p>
-  <div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+'Edit handheld','text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>
-  <div class="heading"><h3>Reviews &amp; guides</h3>${button('add-review:'+id,icon('Plus',15)+'Add review','text')}</div>
+  <p class="hint">${d.manual?'Catalog update · Saved':d.announcement?'Announcement · Published':offers[id]?'Store updated':'Store snapshot from'} ${date(d.checked)}. ${d.announcement?'Specifications are pending confirmation.':'USD prices and availability vary by configuration and region.'}</p>
+  ${session?`<div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+'Edit handheld','text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>`:''}
+  <div class="heading"><h3>Reviews &amp; guides</h3>${session?button('add-review:'+id,icon('Plus',15)+'Add review','text'):''}</div>
   <p class="hint">${d.count?'Average of numeric ratings on a 10-point scale. Each scored link counts once.':'No numeric ratings from your enabled sources.'} ${button('rating:'+id,'Refresh scores','text')}</p>
   <div class="reviews">${d.reviews.map(item).join('')}</div>
-  <div class="row end"><a href="#sources" class="text">Manage sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div>`)
+  <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div>`)
 }
 function reviewForm(id){
   if(!active().length){toast('Enable a source before adding a review.');return}
@@ -283,26 +346,26 @@ function community(){
   ${highlights.length?`<div class="highlights">${highlights.map((item,i)=>link(item.url,`
     <div class="heading"><span>${icon(i?'Cpu':'Radio',17)} ${item.category}</span>${icon('ArrowUpRight')}</div>
     <h3>${esc(item.title)}</h3><small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small>`,'panel highlight')).join('')}</div>`:''}
-  <div class="bar"><h2>Latest stories</h2><div class="right"><a href="#sources" class="text">Manage sources</a>${button('refresh',icon('RefreshCw',16)+(refreshing?'Checking…':'Refresh'),'btn','',refreshing?'disabled':'')}</div></div>
+  <div class="bar"><h2>Latest stories</h2><div class="right"><a href="#sources" class="text">Sources</a>${button('refresh',icon('RefreshCw',16)+(refreshing?'Checking…':'Refresh'),'btn','',refreshing?'disabled':'')}</div></div>
   <div class="news-filters">${panels(['All','Announcements','Features','Reviews','Guides','Community'],topic,'topic')}<select id="publisher" aria-label="Filter by source"><option value="">All sources</option>${active().map(s=>option(s.id,s.name,newsSource)).join('')}</select></div>
   <div class="news">${a.map(item=>link(item.url,`<div class="story-icon">${icon(({Announcements:'Radio',Features:'Cpu',Reviews:'Star',Guides:'BookOpen'})[item.category]||'Newspaper',22)}</div>
-  <div><small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small><h3>${esc(item.title)}</h3></div><span class="tag">${item.category}</span>${icon('ArrowUpRight',18)}`,'story')).join('')||empty('No stories here','Try another topic or enable a source with a feed.','<a class="text" href="#sources">Manage sources</a>')}</div></div>`
+  <div><small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small><h3>${esc(item.title)}</h3></div><span class="tag">${item.category}</span>${icon('ArrowUpRight',18)}`,'story')).join('')||empty('No stories here','Try another topic or enable a source with a feed.','<a class="text" href="#sources">Sources</a>')}</div></div>`
 }
 function sourcePage(){
-  main.innerHTML=hero('Your Sources','Choose which publishers and channels contribute to reviews, scores, and community news.')+`<div class="wrap section source-wrap">
-  <div class="bar"><h2>${active().length} of ${sources.length} enabled</h2><div class="right">${button('refresh',icon('RefreshCw',16)+(refreshing?'Checking…':'Refresh'),'btn','',refreshing?'disabled':'')}${button('add',icon('Plus')+'Add source','btn primary')}</div></div>
+  main.innerHTML=hero('Sources',session?'Manage the publishers that contribute to reviews, scores, and community news.':'Publishers and channels that contribute to reviews, scores, and community news.')+`<div class="wrap section source-wrap">
+  <div class="bar"><h2>${active().length} of ${sources.length} enabled</h2><div class="right">${button('refresh',icon('RefreshCw',16)+(refreshing?'Checking…':'Refresh'),'btn','',refreshing?'disabled':'')}${session?button('add',icon('Plus')+'Add source','btn primary'):''}</div></div>
   <div class="news">${sources.map(s=>{
     const n=devices.flatMap(d=>d.reviews).concat(personal).filter(r=>r.source===s.id).length
     const status=feeds[s.id]?.status
-    const note=!s.active?'Disabled':status==='error'?'Feed unavailable · saved links only':status==='ok'?'Updated '+date(feeds[s.id].checked):s.feed?'Feed included':'Links only'
+    const note=!s.active?'Disabled':status==='pending'?'Waiting for refresh':status==='error'?'Feed unavailable · saved links only':status==='ok'?'Updated '+date(feeds[s.id].checked):s.feed?'Feed included':'Links only'
     return `<div class="source"><div class="story-icon">${icon(s.url.includes('youtube.com')?'Monitor':'Globe',21)}</div>
     <div class="source-name">${link(s.url,esc(s.name)+icon('ArrowUpRight',14))}<small>${esc(new URL(s.url).hostname)} · ${n} catalog link${n===1?'':'s'}</small></div>
-    <small class="status">${note}</small><div class="row">
+    <small class="status">${note}</small>${session?`<div class="row">
     ${button('toggle:'+s.id,'','switch','Enable '+s.name,`role="switch" aria-checked="${s.active}"`)}
-    ${button('edit:'+s.id,icon('Pencil',17),'square','Edit '+s.name)}${button('remove:'+s.id,icon('Trash2',17),'square','Remove '+s.name)}</div></div>`
-  }).join('')||empty('No sources','Add a website, blog, or YouTube channel to get started.',button('add','Add source','btn primary'))}</div>
-  <div class="source-foot"><p>Saved in this browser. Disabling a source hides its links and removes its ratings from every average. Store availability is tracked separately.</p>
-  <div class="row">${button('export',icon('Download',16)+'Export','btn')}${button('import',icon('Upload',16)+'Import','btn')}<input type="file" id="file" accept=".json" hidden>${button('restore','Restore defaults','text')}</div></div></div>`
+    ${button('edit:'+s.id,icon('Pencil',17),'square','Edit '+s.name)}${button('remove:'+s.id,icon('Trash2',17),'square','Remove '+s.name)}</div>`:''}</div>`
+  }).join('')||empty('No sources','There are no publishers listed yet.')}</div>
+  <div class="source-foot"><p>Disabling a source hides its links and removes its ratings from every average. Store availability is tracked separately.</p>
+  ${session?`<div class="row">${button('export',icon('Download',16)+'Export','btn')}${button('import',icon('Upload',16)+'Import','btn')}<input type="file" id="file" accept=".json" hidden>${button('restore','Restore defaults','text')}</div>`:''}</div></div>`
 }
 function sourceForm(id){
   const s=sourcesById(id)
@@ -318,23 +381,23 @@ function sourceForm(id){
 function confirmChange(heading,note,action,label){
   dialog(`<div class="pad"><h2 id="dialogTitle">${esc(heading)}</h2><p>${note}</p><div class="row end">${button('close','Cancel','btn')}${button(action,label,'btn primary')}</div></div>`)
 }
-function saveSources(){
-  save('sources',sources);save('feeds',feeds);save('reviews',personal)
+async function saveSources(){
   newsSource=''
-  modal.close()
-  rebuild(); render()
+  if(await publish('Update TinyCorner sources'))refresh()
 }
-
 
 async function api(type,value){
   if(!local){
     const {readScore,parseFeed,discover}=await import('./scripts/parse.js')
     if(type==='feed'){
-      const def=defaults.find(d=>d.feed===value)
+      const def=sources.find(s=>(s.feed||s.url)===value)
       if(def){
+        const original=defaults.find(d=>d.id===def.id)
+        const address=current.addresses?.[def.id]??original?.feed
         const items=current.news?.[def.id]
-        if(!items||!current.checks?.[def.id])throw Error('No update yet')
-        return {feed:value,items,checked:current.checks[def.id]}
+        if(address===value&&items&&current.checks?.[def.id])return {feed:value,items,checked:current.checks[def.id]}
+        if(!address||address!==value)throw Error('Waiting for scheduled feed discovery')
+        throw Error('Feed unavailable')
       }
     }
     // Public static hosting can only request sources that permit cross-origin reads.
@@ -367,22 +430,22 @@ async function syncSource(s){
   try{
     const {items,feed,checked}=await api('feed',address)
     if(sourcesById(s.id)!==s || address!==(s.feed||s.url))return
-    s.feed=feed
+    // Keep the configured address stable across automatic discoveries.
     const seen=new Map()
     const bundled=defaults.find(def=>def.id===s.id)?.feed===s.feed?seed[s.id]:[]
-    for(const a of [...items,...(feeds[s.id]?.items||bundled||[])]){
+    for(const a of [...items,...((feeds[s.id]?.address===address?feeds[s.id].items:null)||bundled||[])]){
       if(!seen.has(a.url))seen.set(a.url,a)
     }
-    feeds[s.id]={checked:checked||new Date().toISOString(),status:'ok',items:[...seen.values()].slice(0,90)}
-    save('sources',sources)
-    const scores=(!local&&defaults.some(d=>d.feed===feed)?[]:items).filter(a=>reviewMatch(a.title,devices)&&a.score==null&&!ratings[a.url]&&new URL(a.url).hostname===new URL(s.url).hostname).slice(0,4)
+    feeds[s.id]={address,checked:checked||new Date().toISOString(),status:'ok',items:[...seen.values()].slice(0,90)}
+
+    const scores=(!local?[]:items).filter(a=>reviewMatch(a.title,devices)&&a.score==null&&!ratings[a.url]&&new URL(a.url).hostname===new URL(s.url).hostname).slice(0,4)
     await Promise.all(scores.map(a=>rate(a.url)))
     return true
   }catch{
-    if(sourcesById(s.id)===s)feeds[s.id]={...feeds[s.id],status:'error'}
+    if(sourcesById(s.id)===s)feeds[s.id]={...feeds[s.id],status:!local&&current.addresses?.[s.id]!==address&&!defaults.some(d=>d.feed===address)?'pending':'error'}
     return false
   }finally{
-    save('feeds',feeds)
+    save('publishedFeeds',feeds)
   }
 }
 function updatePage(){
@@ -447,7 +510,7 @@ function deviceForm(id){
   const inches='type="number" step="0.01" min="0.1" max="30"'
   dialog(`<form class="pad device-form" id="device-form" data-id="${id||''}">
     <h2 id="dialogTitle">${id?'Edit':'Add'} handheld</h2>
-    <p class="hint">Your changes are saved in this browser. Export them to update the shared catalog.</p>
+    <p class="hint">Saving publishes this handheld to everyone through GitHub.</p>
     <div class="pair">${field('brand','Brand',d.brand,'required maxlength="32" list="brands" placeholder="Retroid"')}${field('name','Model',d.name,'required maxlength="60" placeholder="Pocket Duo"')}</div>
     <datalist id="brands">${groupOptions.Brand.map(v=>option(v,v)).join('')}</datalist>
     ${field('url','Store or announcement URL',d.url,'type="url" required placeholder="https://…"')}
@@ -459,13 +522,7 @@ function deviceForm(id){
     <div class="row end">${button(id?'open:'+id:'close','Cancel','btn')}<button class="btn primary">${id?'Save changes':'Add handheld'}</button></div>
     </form>`)
 }
-function storeEdits(){
-  save('catalog',changes)
-  modal.close()
-  rebuild()
-  render()
-}
-function submitDevice(form,url){
+async function submitDevice(form,url){
   const fields=new FormData(form),value=k=>fields.get(k).trim()
   const old=get(form.dataset.id)
   const name=value('name'),brand=value('brand'),chip=value('chip')||'Unknown'
@@ -481,19 +538,15 @@ function submitDevice(form,url){
     reviews:byId[id]?.reviews||[]}
   changes.edits=changes.edits.filter(item=>item.id!==id).concat(d)
   if(!old){clear();sort='Featured'}
-  storeEdits()
-  toast(old?'Handheld updated.':'Handheld added.')
+  await publish(old?'Edit a handheld':'Add a handheld')
 }
 function manage(){
   const changed=changes.edits.filter(d=>!changes.removed.includes(d.id))
   const rows=(items,action,label)=>items.map(d=>`<div class="change-row"><span>${esc(title(d))}</span>${button(action+':'+d.id,label,'text')}</div>`).join('')
   dialog(`<div class="pad"><h2 id="dialogTitle">Catalog changes</h2>
-    <p class="hint">Edits apply to this browser. Automatic listings keep updating until you edit or remove them.</p>
+    <p class="hint">Your changes publish to the shared catalog. Restore a removed handheld to make it visible to everyone again.</p>
     <h3>Removed handhelds</h3>${rows(hiddenDevices,'recover','Restore')||'<p class="hint">None removed.</p>'}
     <h3>Added or edited</h3>${rows(changed,'edit-device','Edit')||'<p class="hint">No personal edits yet.</p>'}
-    <h3>Publish to GitHub</h3>
-    <p class="hint">Repository editors can copy the catalog changes, open <a class="text" href="https://github.com/SirTinythumbs/TinyCorner/edit/main/data/overrides.json" target="_blank" rel="noopener">data/overrides.json</a> and replace its contents. Review the changes before committing to main.</p>
-    ${button('copy-changes','Copy catalog changes','text')}
     <div class="row end">${button('export-devices',icon('Download',16)+'Export changes','btn')}${button('new-device','Add handheld','primary btn')}</div>
   </div>`)
 }
@@ -501,6 +554,8 @@ function manage(){
 let importing
 document.addEventListener('submit',async e=>{
   e.preventDefault()
+  if(e.target.id==='signin')return login(e.target)
+  if(!session||pending)return
   const form=e.target, fields=new FormData(form),url=safeUrl(fields.get('url'))
   if(!url)return toast('Enter a public HTTPS address.')
   if(form.id==='device-form')return submitDevice(form,url)
@@ -522,14 +577,7 @@ document.addEventListener('submit',async e=>{
       if(old.url!==url||old.feed!==feed)delete feeds[old.id]
       sources.splice(sources.indexOf(old),1,s)
     }else sources.push(s)
-    saveSources()
-    toast('Source saved. Checking for a feed…')
-    if(s.active){
-      const ok=await syncSource(s)
-      if(sourcesById(s.id)!==s)return
-      toast(ok?'Feed connected.':'Saved for review links. No feed was available.')
-      updatePage()
-    }
+    await saveSources()
   }else if(form.id==='review'){
     const device=form.dataset.device,source=fields.get('source'),raw=fields.get('score'),total=+fields.get('total')
     if(+raw>total)return toast('Score must fit the rating scale.')
@@ -537,10 +585,9 @@ document.addEventListener('submit',async e=>{
     const score=raw===''?null:Math.round(1000*Number(raw)/total)/100
     const r={device,source,url,manual:true,score}
     personal.push(r)
-    save('reviews',personal);rebuild();render();detail(device)
-    if(score==null&&await rate(url)){
-      r.score=ratings[url].score
-      save('reviews',personal);updatePage()
+    if(await publish('Add a handheld review')){
+      detail(device)
+      if(score==null&&await rate(url))updatePage()
     }
   }
 })
@@ -567,7 +614,7 @@ document.addEventListener('change',async e=>{
       const file=el.files[0]
       if(file.size>500000)throw Error()
       importing=sourceList(JSON.parse(await file.text()))
-      confirmChange('Import sources?','Replace this browser’s source list with '+importing.length+' saved sources?','do-import','Import')
+      confirmChange('Import sources?','Replace the public source list with '+importing.length+' saved sources?','do-import','Import')
     }catch{toast('Choose a valid TinyThumbs source list (.json).')}
     el.value=''
   }
@@ -587,23 +634,23 @@ document.addEventListener('click',async e=>{
     return
   }
   const [act,id,val]=el.dataset.action.split(':'),s=sourcesById(id)
+  if(pending)return
+  if(!session&&['new-device','catalog-changes','edit-device','remove-device','hide','recover','export-devices','add-review','delete-review','toggle','add','edit','remove','delete','import','do-import','restore','defaults'].includes(act))return
   switch(act){
+    case 'login':if(!session)signIn();break
+    case 'logout':session=null;modal.close();rebuild();render();toast('Signed out of TinyCorner.');break
     case 'new-device':deviceForm();break
     case 'catalog-changes':manage();break
     case 'edit-device':deviceForm(id);break
-    case 'remove-device':confirmChange('Remove '+title(get(id))+'?', 'This hides the handheld in this browser, including after automatic updates. Restore it anytime from Catalog changes.','hide:'+id,'Remove handheld');break
+    case 'remove-device':confirmChange('Remove '+title(get(id))+'?', 'This removes the handheld for all visitors, including after automatic updates. You can restore it in Catalog changes.','hide:'+id,'Remove handheld');break
     case 'hide':
-      changes.removed.push(id);saved.delete(id);save('saved',[...saved])
-      storeEdits();toast('Handheld removed.');break
+      changes.removed.push(id)
+      if(await publish('Remove a handheld')){saved.delete(id);save('saved',[...saved]);header()}
+      break
     case 'recover':
       changes.removed=changes.removed.filter(k=>k!==id)
-      clear();storeEdits();toast('Handheld restored.');break
-    case 'export-devices':exportSources(mergedChanges(),'overrides.json');break
-    case 'copy-changes':
-      navigator.clipboard.writeText(JSON.stringify(mergedChanges(),null,2)+'\n')
-        .then(()=>toast('Copied. Paste into the GitHub editor to share.'))
-        .catch(()=>toast('Clipboard unavailable. Use Export changes instead.'))
-      break
+      clear();await publish('Restore a handheld');break
+    case 'export-devices':exportSources(sharedState(),'overrides.json');break
     case 'theme':theme=theme==='dark'?'light':'dark';save('theme',theme);header();break
     case 'grid':case 'list':view=act;save('view',view);results();break
     case 'filters':document.body.classList.add('filter-open');$('.mobile.done').focus({preventScroll:true});break
@@ -639,25 +686,25 @@ document.addEventListener('click',async e=>{
     case 'add-review':reviewForm(id);break
     case 'delete-review':{
       const [removed]=personal.splice(+id,1)
-      save('reviews',personal);rebuild();render();detail(removed.device);break
+      if(await publish('Remove a review'))detail(removed.device);break
     }
     case 'topic':topic=id;community();break
     case 'app-type':appType=id;dual();break
-    case 'toggle':s.active=!s.active;saveSources();if(s.active)refresh();break
+    case 'toggle':s.active=!s.active;await saveSources();break
     case 'add':sourceForm();break
     case 'edit':sourceForm(id);break
-    case 'remove':confirmChange('Remove '+s.name+'?','This removes its stories and review links from your list, including any reviews you attached to this source.','delete:'+id,'Remove source');break
+    case 'remove':confirmChange('Remove '+s.name+'?','This removes its stories and linked reviews for everyone. This also deletes manually attached reviews from this source.','delete:'+id,'Remove source');break
     case 'delete':
       sources=sources.filter(x=>x!==s);delete feeds[id]
-      personal=personal.filter(r=>r.source!==id);saveSources();toast('Source removed.');break
+      personal=personal.filter(r=>r.source!==id);await saveSources();break
     case 'export':exportSources();break
     case 'import':$('#file').click();break
-    case 'do-import':sources=importing;feeds={};saveSources();refresh();break
+    case 'do-import':sources=importing;feeds={};await saveSources();break
     case 'restore':confirmChange('Restore default sources?','Bring back the original sources and enable them. Your custom sources will stay on the list.','defaults','Restore');break
     case 'defaults':
       sources=[...structuredClone(defaults),...sources.filter(a=>!defaults.some(s=>a.id===s.id||a.url===s.url))]
       for(const d of defaults)delete feeds[d.id]
-      saveSources();refresh();break
+      await saveSources();break
     case 'refresh':refresh(true);break
   }
 })
@@ -674,6 +721,7 @@ document.addEventListener('keydown',e=>{
   }
 })
 function render(){
+  document.body.classList.toggle('owner',Boolean(session))
   header();tray()
   if(page==='dual')dual()
   else if(page==='community')community()
@@ -691,6 +739,18 @@ rebuild();route()
 $('#fresh').textContent='Prices in USD · Inventory checked '+date(initial)
 refresh();stock()
 setInterval(()=>{if(!document.hidden){refresh();stock()}},900000)
+setInterval(async()=>{
+  if(session||document.hidden||pending||modal.open||local)return
+  try{
+    const r=await fetch('data/overrides.json',{cache:'no-store'})
+    if(!r.ok)return
+    const next=await r.json()
+    if(session||pending||modal.open||JSON.stringify(shared)===JSON.stringify(next))return
+    Object.assign(shared,next)
+    applyShared(next);newsSource='';rebuild();render();refresh()
+  }catch{ /* Keep the last published catalog when offline. */ }
+},120000)
+window.addEventListener('pagehide',()=>{if(session){session=null;modal.close();render()}})
 
 
 
