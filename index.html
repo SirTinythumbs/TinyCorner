@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101019">
+  <title>TinyThumbs · Handheld Explorer</title>
+  <meta name="description" content="Compare retro handhelds, track availability and reviews, and discover dual-screen apps and community news.">
+  <link rel="icon" href="assets/tiny.svg">
+  <link rel="preload" href="assets/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/dusk.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/icons.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#handhelds"><img alt="" src="assets/tiny.svg" width="41" height="41"><span>Tiny<b>Thumbs</b></span></a>
+  <nav></nav>
+  <div class="tools"></div>
+</div></header>
+<main id="main"><div class="wrap loading" role="status">Loading handhelds…</div></main>
+<footer><div class="wrap"><span>TinyThumbs</span> <span id="fresh"></span><a href="#sources">Manage sources</a></div></footer>
+<div id="tray"></div>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

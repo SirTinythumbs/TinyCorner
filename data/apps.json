@@ -1,0 +1,11 @@
+[
+  ["Better Dual Screen Assistant","System","stormpanda/better-dual-screen-assistant","Switch screens, customize quick settings, and capture both displays on Thor and Pocket Duo."],
+  ["DuoLauncher","Launcher","GenKnot/DuoLauncher","Browse your game library and launch games across the two screens of a Thor, Pocket Duo, or RG DS."],
+  ["Twin Launcher","Launcher","K1M5AN/Twin-Launcher","Set up a two-screen Android home with a themed top display and a browsable library below."],
+  ["EmuLnk","Companion","EmuLnk/emulnk","Use the lower screen as an emulator dashboard with game information and shortcuts."],
+  ["Eden Duo Companions","Companion","igawa6/eden-duo-companions","Browse individual second-screen add-ons for supported games running in Eden Duo."],
+  ["ES-DE AutoHook Companion","Companion","Ship-of-Agony/ES-DE-AutoHook-Companion","Connect ES-DE to companion apps that follow the game you launch."],
+  ["Mjolnir","System","blacksheepmvp/mjolnir","Explore Android utilities designed around the AYN Thor. Check the repository for support on other devices."],
+  ["PPSSPP Duo","Emulator","mkaflowski/PPSSPP-Duo","A dual-display version of PPSSPP for Android handhelds."],
+  ["Eden Duo","Emulator","igawa6/eden-duo","A dual-screen emulator fork that works with optional game-specific companions."]
+]

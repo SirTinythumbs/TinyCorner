@@ -1,0 +1,2718 @@
+[
+  {
+    "id": "retroid-pocket-6",
+    "brand": "Retroid",
+    "name": "Pocket 6",
+    "price": 244,
+    "stock": "In stock",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 8 Gen 2",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.goretroid.com/products/retroid-pocket-6-handheld",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/retroid-pocket-6-review/",
+        "score": 8.4
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=4ByeyqlasHY"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=zItjo8F8vcc"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/retroid-pocket-6-review/",
+        "score": 9.2
+      }
+    ]
+  },
+  {
+    "id": "ayn-thor",
+    "brand": "AYN",
+    "name": "Thor",
+    "price": 259,
+    "stock": "Backorder",
+    "screen": [
+      6,
+      3.92
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 865 / 8 Gen 2",
+    "form": "Clamshell",
+    "panel": "OLED",
+    "url": "https://www.ayntec.com/products/ayn-thor",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/ayn-thor-review/",
+        "score": 9.4
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayn-thor-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=9b9kuFcFblg"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=-DMys9oRJ5k"
+      },
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=1CnhhfeA7Ac"
+      },
+      {
+        "source": "blog",
+        "kind": "Setup guide",
+        "url": "https://retrogamecorps.com/2025/10/27/dual-screen-android-handheld-guide/"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/ayn-thor-handheld-review/",
+        "score": 9.2
+      }
+    ]
+  },
+  {
+    "id": "trimui-brick-pro",
+    "brand": "TrimUI",
+    "name": "Brick Pro",
+    "price": 94.99,
+    "stock": "In stock",
+    "screen": [
+      3.95
+    ],
+    "os": "Linux",
+    "chip": "Allwinner A133P",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.trimuistore.com/products/trimui-brick-pro-handheld-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/trimui-brick-pro-review/",
+        "score": 9.1
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/trimui-brick-pro-same-power-in-a-larger-frame-and-dual-analogue-too",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/trimui-brick-pro-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=y9FDU_IWnTw"
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-duo",
+    "brand": "Retroid",
+    "name": "Pocket Duo",
+    "price": 269,
+    "stock": "In stock",
+    "screen": [
+      5.5,
+      4.5
+    ],
+    "os": "Android",
+    "chip": "Dragonwing Q-7790",
+    "form": "Clamshell",
+    "panel": "OLED",
+    "url": "https://www.goretroid.com/products/retroid-pocket-duo-handheld",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/retroid-pocket-duo-review/",
+        "score": 8.7
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/retroid-pocket-duo-setup-guide/",
+        "kind": "Guide"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=MNgp2582dWA"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=lF5whZi9eiw"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=N6Blf6W0xAw",
+        "kind": "Setup video"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/retroid-pocket-duo-review/",
+        "score": 9.4
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg34xx-sp",
+    "brand": "Anbernic",
+    "name": "RG34XX SP",
+    "price": 64.99,
+    "stock": "In stock",
+    "screen": [
+      3.4
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg34xxsp",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg34xx-sp-another-gba-sp-clone-but-one-thats-worth-a-look",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg34xxsp-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "miyoo-mini-plus",
+    "brand": "Miyoo",
+    "name": "Mini Plus",
+    "price": 63.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "SigmaStar SSD202D",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.keepretro.com/products/miyoo-mini-plus",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/news/2023/03/review-miyoo-mini-plus-a-game-boy-style-emulation-powerhouse-for-usd70",
+        "score": 9
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=SSF4Yr9gj4k"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/miyoo-mini-plus-review-with-video/",
+        "score": 8.6
+      }
+    ]
+  },
+  {
+    "id": "ayn-odin-3",
+    "brand": "AYN",
+    "name": "Odin 3",
+    "price": 369,
+    "stock": "Backorder",
+    "screen": [
+      6
+    ],
+    "os": "Android",
+    "chip": "Dragonwing Q8",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.ayntec.com/products/ayn-odin-3",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayn-odin-3-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=A3_r3tnbztA"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/ayn-odin3-review/",
+        "score": null
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-dds",
+    "brand": "Anbernic",
+    "name": "RG DDS",
+    "price": 299.99,
+    "stock": "In stock",
+    "screen": [
+      4.7,
+      4
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G2 Gen 2",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-dds",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=6BQ1l9X5ZW8"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=56RVG_wkbmw"
+      },
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=F9bJjwyUD4U"
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-nova",
+    "brand": "Retroid",
+    "name": "Pocket Nova",
+    "price": 239,
+    "stock": "In stock",
+    "screen": [
+      4.5
+    ],
+    "os": "Android",
+    "chip": "QCS8550",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.goretroid.com/products/retroid-pocket-nova-handheld",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/retroid-pocket-nova-review/",
+        "score": 9.7
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/retroid-pocket-nova-the-new-retro-emulation-handheld-to-beat",
+        "score": 9
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/retroid-pocket-nova-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=fAHVi56nA70"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=ct9d1oI-TYE"
+      }
+    ]
+  },
+  {
+    "id": "mangmi-air-x",
+    "brand": "MANGMI",
+    "name": "Air X",
+    "price": 104.99,
+    "stock": "In stock",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 662",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://mangmi.com/products/mangmi-air-x",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/mangmi-air-x-review-ps2-gamecube-emulation-that-works-for-under-100/",
+        "score": 8.5
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/mangmi-air-x-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-ds",
+    "brand": "AYANEO",
+    "name": "Pocket DS",
+    "price": 579,
+    "stock": "In stock",
+    "screen": [
+      7,
+      5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G3x Gen 2",
+    "form": "Clamshell",
+    "panel": "OLED",
+    "url": "https://shop.ayaneo.com/products/ayaneo-pocket-ds-g3x-gen2",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/ayaneo-pocket-ds-review/",
+        "score": 8.6
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/ayaneo-pocket-ds-dual-screen-gaming-comes-to-android",
+        "score": 7
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/ayaneo-pocket-ds-review/",
+        "score": 9.4
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-v90s",
+    "brand": "Powkiddy",
+    "name": "V90S",
+    "price": 49.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/pre-sale-powkiddy-v90s-handheld-game-console",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/powkiddy-v90s-a-gba-sp-lookalike-that-wont-break-the-bank",
+        "score": 7
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-flip-3",
+    "brand": "Retroid",
+    "name": "Pocket Flip 3",
+    "price": 289,
+    "stock": "Pre-order",
+    "screen": [
+      6
+    ],
+    "os": "Android",
+    "chip": "QCS8550",
+    "form": "Clamshell",
+    "panel": "OLED",
+    "url": "https://www.goretroid.com/products/retroid-pocket-flip-3-handheld",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=qwgOmRhml0M"
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-duo-lite",
+    "brand": "Retroid",
+    "name": "Pocket Duo Lite",
+    "price": 149,
+    "stock": "In stock",
+    "screen": [
+      5.5,
+      4.2
+    ],
+    "os": "Android",
+    "chip": "Dragonwing QCS6125",
+    "form": "Clamshell",
+    "panel": "TFT",
+    "url": "https://www.goretroid.com/products/retroid-pocket-duo-lite-handheld",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/retroid-pocket-duo-lite-a-nintendo-ds-clone-that-doesnt-play-ds-games-very-well",
+        "score": 4
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/retroid-pocket-duo-lite-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=kwWHEGWDK94"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=ZiWjtdtlzZk"
+      },
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=pZvcj45zN8s"
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-flip-2",
+    "brand": "Retroid",
+    "name": "Pocket Flip 2",
+    "price": 189,
+    "stock": "In stock",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 865",
+    "form": "Clamshell",
+    "panel": "OLED",
+    "url": "https://www.goretroid.com/products/retroid-pocket-flip-2",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/retroid-pocket-flip-2-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/retroid-pocket-flip-2-review/",
+        "score": 8.8
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-classic",
+    "brand": "Retroid",
+    "name": "Pocket Classic",
+    "price": 99,
+    "stock": "Sold out",
+    "screen": [
+      3.92
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G1 Gen 2",
+    "form": "Vertical",
+    "panel": "OLED",
+    "url": "https://www.goretroid.com/products/retroid-pocket-classic",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/retroid-pocket-classic-review-the-greatest-vertical-android-handheld/",
+        "score": 8.7
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/retroid-pocket-classic-6-the-portable-sega-saturn-ive-always-wanted",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-5",
+    "brand": "Retroid",
+    "name": "Pocket 5",
+    "price": 179,
+    "stock": "In stock",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 865",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.goretroid.com/products/retroid-pocket-5-handheld",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/retroid-pocket-5-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=lAttOmAM2oU"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/retroid-pocket-5-review/",
+        "score": 9.6
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-4-4-pro",
+    "brand": "Retroid",
+    "name": "Pocket 4 / 4 Pro",
+    "price": 139,
+    "stock": "Sold out",
+    "screen": [
+      4.7
+    ],
+    "os": "Android",
+    "chip": "Dimensity 900 / 1100",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.goretroid.com/products/retroid-pocket-4-handheld",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/retroid-pocket-4-pro-review/",
+        "score": 9.1
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/retroid-pocket-4-pro-an-unhinged-untethered-but-pleasant-smelling-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "ayn-odin-3-portal",
+    "brand": "AYN",
+    "name": "Odin 3 Portal",
+    "price": 399,
+    "stock": "Backorder",
+    "screen": [
+      7
+    ],
+    "os": "Android",
+    "chip": "Dragonwing Q8",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.ayntec.com/products/odin3-portal",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=Js_SCkw9vzc"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=kt13oWRcaAM"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/ayn-odin-3-portal-review/",
+        "score": 9.4
+      }
+    ]
+  },
+  {
+    "id": "ayn-odin-2-portal",
+    "brand": "AYN",
+    "name": "Odin 2 Portal",
+    "price": 259,
+    "stock": "Backorder",
+    "screen": [
+      7
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 8 Gen 2",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.ayntec.com/products/odin2-portal",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=L7l2D2T-njU"
+      }
+    ]
+  },
+  {
+    "id": "ayn-odin-2",
+    "brand": "AYN",
+    "name": "Odin 2",
+    "price": 535.99,
+    "stock": "Sold out",
+    "screen": [
+      6
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 8 Gen 2",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.whatgeek.com/products/ayn-odin-2-handheld-game-console",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/ayn-odin-2-one-of-2023s-best-emulation-handhelds",
+        "score": 9
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-ayn-odin-2/",
+        "kind": "Review"
+      },
+      {
+        "source": "blog",
+        "kind": "Setup guide",
+        "url": "https://retrogamecorps.com/2025/03/03/linux-on-the-odin-2-rocknix-guide/"
+      }
+    ]
+  },
+  {
+    "id": "ayn-odin-2-mini",
+    "brand": "AYN",
+    "name": "Odin 2 Mini",
+    "price": 505.99,
+    "stock": "Sold out",
+    "screen": [
+      5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 8 Gen 2",
+    "form": "Horizontal",
+    "panel": "Mini LED",
+    "url": "https://www.whatgeek.com/products/ayn-odin2-mini-handheld-game-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayn-odin-2-mini-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg47g1",
+    "brand": "Anbernic",
+    "name": "RG47G1",
+    "price": 149.99,
+    "stock": "In stock",
+    "screen": [
+      4.7
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G1 Gen 2",
+    "form": "Vertical",
+    "panel": "LTPS",
+    "url": "https://anbernic.com/products/rg-47g1",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg-47g1-first-impressions/",
+        "kind": "Preview"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=eTWQoZb-5RU"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-ds-plus",
+    "brand": "Anbernic",
+    "name": "RG DS Plus",
+    "price": 94.99,
+    "stock": "In stock",
+    "screen": [
+      4.3,
+      4.3
+    ],
+    "os": "Android",
+    "chip": "Rockchip RK3568",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-ds-plus",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg-ds-plus-my-new-favourite-way-to-play-nintendo-ds-games",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg-ds-plus-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=Fx4pWNG3bhw"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=iIJwoj87qnE"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-35",
+    "brand": "Anbernic",
+    "name": "RG 35",
+    "price": 37.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-35",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg-35-review/",
+        "score": 8.8
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=19G99NtJRLI"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=ZN37MB1soHw"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg55g1",
+    "brand": "Anbernic",
+    "name": "RG55G1",
+    "price": 149.99,
+    "stock": "In stock",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G1 Gen 2",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-55g1",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg55g1-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-sp",
+    "brand": "Anbernic",
+    "name": "RG SP",
+    "price": 64.99,
+    "stock": "In stock",
+    "screen": [
+      3.4
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-sp",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg-sp-review/",
+        "score": 7.9
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg-sp-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=Ac2GW3BJSjE"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=-1NsWcbE6sQ"
+      },
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=VxJPao2lVbc"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-rotate",
+    "brand": "Anbernic",
+    "name": "RG Rotate",
+    "price": 79.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "Unisoc T618",
+    "form": "Rotating",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-rotate",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg-rotate-review/",
+        "score": 8.3
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg-rotate-the-most-charming-handheld-ive-seen-in-years",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg-rotate-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=3fnO0DLXNVs"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=j0Jp6w4_T1E"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-vita-vita-pro",
+    "brand": "Anbernic",
+    "name": "RG Vita / Vita Pro",
+    "price": 99.99,
+    "stock": "In stock",
+    "screen": [
+      5.46
+    ],
+    "os": "Android",
+    "chip": "Unisoc T618 / RK3576",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rgvita-rgvita-pro",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg-vita-review-nostalgic-design-with-performance-that-fails-to-excite/",
+        "score": 7
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg-vita-pro-a-vita-in-name-only-and-thats-okay",
+        "score": 7
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg-vita-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=pFT2LDWu0P8"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg477v",
+    "brand": "Anbernic",
+    "name": "RG477V",
+    "price": 259.99,
+    "stock": "In stock",
+    "screen": [
+      4.7
+    ],
+    "os": "Android",
+    "chip": "Dimensity 8300",
+    "form": "Vertical",
+    "panel": "LTPS",
+    "url": "https://anbernic.com/products/rg477v",
+    "reviews": [
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=x9gW9To_saQ"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-ds",
+    "brand": "Anbernic",
+    "name": "RG DS",
+    "price": 94.99,
+    "stock": "In stock",
+    "screen": [
+      4,
+      4
+    ],
+    "os": "Android",
+    "chip": "Rockchip RK3568",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rgds",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=6ie-XteMeIw"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg476h",
+    "brand": "Anbernic",
+    "name": "RG476H",
+    "price": 159.99,
+    "stock": "In stock",
+    "screen": [
+      4.7
+    ],
+    "os": "Android",
+    "chip": "Unisoc T820",
+    "form": "Horizontal",
+    "panel": "LTPS",
+    "url": "https://anbernic.com/products/rg476h",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg476h-review/",
+        "score": 7.1
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg476h-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=cCx4BpIrTRY"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg477m",
+    "brand": "Anbernic",
+    "name": "RG477M",
+    "price": 264.99,
+    "stock": "In stock",
+    "screen": [
+      4.7
+    ],
+    "os": "Android",
+    "chip": "Dimensity 8300",
+    "form": "Horizontal",
+    "panel": "LTPS",
+    "url": "https://anbernic.com/products/rg477m",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg477m-review/",
+        "score": 7.3
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg477m-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-slide",
+    "brand": "Anbernic",
+    "name": "RG Slide",
+    "price": 139.99,
+    "stock": "In stock",
+    "screen": [
+      4.7
+    ],
+    "os": "Android",
+    "chip": "Unisoc T820",
+    "form": "Slider",
+    "panel": "LTPS",
+    "url": "https://anbernic.com/products/rgslide",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg-slide-review-in-progress-a-psp-go-like-android-handheld/",
+        "score": 7.3
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg-slide-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg35xx-pro",
+    "brand": "Anbernic",
+    "name": "RG35XX Pro",
+    "price": 51.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg35xxpro",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg35xx-pro-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg557",
+    "brand": "Anbernic",
+    "name": "RG557",
+    "price": 274.99,
+    "stock": "In stock",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Dimensity 8300",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://anbernic.com/products/rg557",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg557-a-powerful-emulation-handheld-with-one-too-many-issues",
+        "score": 6
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg557-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg34xx",
+    "brand": "Anbernic",
+    "name": "RG34XX",
+    "price": 56.99,
+    "stock": "In stock",
+    "screen": [
+      3.4
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg34xx",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg34xx-review/",
+        "score": 8.8
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg34xx-a-gba-clone-thats-so-good-nintendos-name-should-be-on-it",
+        "score": 9
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg34xx-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-cubexx",
+    "brand": "Anbernic",
+    "name": "RG CubeXX",
+    "price": 61.99,
+    "stock": "In stock",
+    "screen": [
+      4
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-cubexx",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg-cubexx-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg406v",
+    "brand": "Anbernic",
+    "name": "RG406V",
+    "price": 164.99,
+    "stock": "In stock",
+    "screen": [
+      4
+    ],
+    "os": "Android",
+    "chip": "Unisoc T820",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-406v",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg406v-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg40xx-v",
+    "brand": "Anbernic",
+    "name": "RG40XX V",
+    "price": 64.99,
+    "stock": "In stock",
+    "screen": [
+      4
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-40xxv",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg40xx-v-review/",
+        "score": 7.3
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg40xxv-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg40xx-h",
+    "brand": "Anbernic",
+    "name": "RG40XX H",
+    "price": 64.99,
+    "stock": "In stock",
+    "screen": [
+      4
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg40xx-h",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg40xx-h-review/",
+        "score": 8
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg40xx-h-a-great-budget-emulation-device",
+        "score": 7
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg40xx-h-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-cube",
+    "brand": "Anbernic",
+    "name": "RG Cube",
+    "price": 122.99,
+    "stock": "In stock",
+    "screen": [
+      3.95
+    ],
+    "os": "Android",
+    "chip": "Unisoc T820",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-cube",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg-cube-review/",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg-cube-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg35xx-sp",
+    "brand": "Anbernic",
+    "name": "RG35XX SP",
+    "price": 54.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg35xxsp",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg35xxsp-review/",
+        "score": 9
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg35xx-sp-superb-gba-sp-clone-thats-worth-every-penny-at-usd70",
+        "score": 9
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg35xx-sp-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg28xx",
+    "brand": "Anbernic",
+    "name": "RG28XX",
+    "price": 36.99,
+    "stock": "In stock",
+    "screen": [
+      2.8
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg28xx",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg28xx-review/",
+        "score": 7.5
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg28xx-a-delightfully-dinky-emulation-handheld",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg28xx-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg35xx",
+    "brand": "Anbernic",
+    "name": "RG35XX",
+    "price": 44.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg35xx-2024-new",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=xpi0PHgD8cw"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg556",
+    "brand": "Anbernic",
+    "name": "RG556",
+    "price": 179.99,
+    "stock": "In stock",
+    "screen": [
+      5.48
+    ],
+    "os": "Android",
+    "chip": "Unisoc T820",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://anbernic.com/products/rg556",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg556-review/",
+        "score": 8.2
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg35xx-h",
+    "brand": "Anbernic",
+    "name": "RG35XX H",
+    "price": 54.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg35xx-h",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg35xx-h-review/",
+        "score": 8
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg35xx-h-third-times-a-charm",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg405v",
+    "brand": "Anbernic",
+    "name": "RG405V",
+    "price": 109.99,
+    "stock": "In stock",
+    "screen": [
+      4
+    ],
+    "os": "Android",
+    "chip": "Unisoc T618",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg405v",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg405v-review/",
+        "score": null
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg405v/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg353ps",
+    "brand": "Anbernic",
+    "name": "RG353PS",
+    "price": 69.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg353ps",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg353ps-review/",
+        "score": null
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/news/2023/06/review-anbernic-rg353ps-decent-emulation-for-under-usd100",
+        "score": 7
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg353ps/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg405m",
+    "brand": "Anbernic",
+    "name": "RG405M",
+    "price": 119.99,
+    "stock": "In stock",
+    "screen": [
+      4
+    ],
+    "os": "Android",
+    "chip": "Unisoc T618",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg405m",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg405m-ps2-and-gamecube-emulation-that-fits-in-your-pocket",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg405m/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg35xx-2024",
+    "brand": "Anbernic",
+    "name": "RG35XX 2024",
+    "price": 44.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg35xx",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg35xx-2024-review/",
+        "score": 6.8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg35xx-2024-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg505",
+    "brand": "Anbernic",
+    "name": "RG505",
+    "price": 109.99,
+    "stock": "Sold out",
+    "screen": [
+      4.95
+    ],
+    "os": "Android",
+    "chip": "Unisoc T618",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://anbernic.com/products/rg505",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg505/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg353v-rg353vs",
+    "brand": "Anbernic",
+    "name": "RG353V / RG353VS",
+    "price": 77.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg353v-rg353vs",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg353v/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-win600",
+    "brand": "Anbernic",
+    "name": "Win600",
+    "price": 299.99,
+    "stock": "In stock",
+    "screen": [
+      5.94
+    ],
+    "os": "Windows",
+    "chip": "AMD Athlon Silver",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/new-anbernic-win600",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-win600/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg552",
+    "brand": "Anbernic",
+    "name": "RG552",
+    "price": 111.99,
+    "stock": "In stock",
+    "screen": [
+      5.36
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3399",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/anbernic-rg552",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg552-a-big-screen-upgrade-to-the-popular-rg351",
+        "score": null
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg552/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg351v",
+    "brand": "Anbernic",
+    "name": "RG351V",
+    "price": 79.99,
+    "stock": "Sold out",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/anbernic-new-rg351v",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/the-anbernic-r351v-offers-a-real-game-boy-vibe",
+        "score": null
+      }
+    ]
+  },
+  {
+    "id": "trimui-smart-pro",
+    "brand": "TrimUI",
+    "name": "Smart Pro",
+    "price": 84.99,
+    "stock": "In stock",
+    "screen": [
+      4.96
+    ],
+    "os": "Linux",
+    "chip": "Allwinner A133P",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.trimuistore.com/products/trimui-smart-pro-handheld-game-console",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/trimui-smart-pro-great-design-shame-about-the-d-pad",
+        "score": 6
+      }
+    ]
+  },
+  {
+    "id": "trimui-smart",
+    "brand": "TrimUI",
+    "name": "Smart",
+    "price": 39.99,
+    "stock": "In stock",
+    "screen": [
+      2.4
+    ],
+    "os": "Linux",
+    "chip": "Allwinner S3",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.trimuistore.com/products/trimui-smart-retro-game-handheld-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-trimui-smart/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "trimui-model-s",
+    "brand": "TrimUI",
+    "name": "Model S",
+    "price": 49.99,
+    "stock": "In stock",
+    "screen": [
+      2
+    ],
+    "os": "Linux",
+    "chip": "Allwinner F1C200S",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.trimuistore.com/products/trimui-model-s",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=sifOcAqpQg8"
+      }
+    ]
+  },
+  {
+    "id": "trimui-brick",
+    "brand": "TrimUI",
+    "name": "Brick",
+    "price": 85.99,
+    "stock": "In stock",
+    "screen": [
+      3.2
+    ],
+    "os": "Linux",
+    "chip": "Allwinner A133P",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.trimuistore.com/products/trimui-brick-retro-handheld-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/trimui-brick-review-a-superb-edc-retro-handheld/",
+        "score": 8.5
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/trimui-brick-a-perfectly-pocket-friendly-emulation-option",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/trimui-brick-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=81dNYl1XXak"
+      },
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=TRn1gJTvKAg",
+        "kind": "Setup video"
+      },
+      {
+        "source": "blog",
+        "kind": "Setup guide",
+        "url": "https://retrogamecorps.com/2024/12/09/my-simple-trimui-brick-setup/"
+      }
+    ]
+  },
+  {
+    "id": "trimui-brick-hammer",
+    "brand": "TrimUI",
+    "name": "Brick Hammer",
+    "price": 92.99,
+    "stock": "In stock",
+    "screen": [
+      3.2
+    ],
+    "os": "Linux",
+    "chip": "Allwinner A133P",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.trimuistore.com/products/trimui-brick-hammer-handheld-game-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/trimui-brick-hammer-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=GdhAu1Lqhco"
+      }
+    ]
+  },
+  {
+    "id": "trimui-smart-pro-s",
+    "brand": "TrimUI",
+    "name": "Smart Pro S",
+    "price": 99.99,
+    "stock": "In stock",
+    "screen": [
+      4.96
+    ],
+    "os": "Linux",
+    "chip": "Allwinner A523",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.trimuistore.com/products/trimui-smart-pro-s-handheld-game-console",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/trimui-smart-pro-s-a-massive-improvement-over-the-original",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/trimui-smart-pro-s-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "trimui-brick-hammer-pro-u",
+    "brand": "TrimUI",
+    "name": "Brick Hammer Pro U",
+    "price": 249.99,
+    "stock": "In stock",
+    "screen": [
+      3.95
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G2 Gen 1",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.trimuistore.com/products/trimui-brick-hammer-pro-u-handheld-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "kind": "Preview",
+        "url": "https://retrohandhelds.gg/trimui-drops-another-teaser-for-its-upcoming-brick-pro-and-hammer-pro-u-handhelds/"
+      }
+    ]
+  },
+  {
+    "id": "miyoo-mini-plus-v2",
+    "brand": "Miyoo",
+    "name": "Mini Plus V2",
+    "price": 55.99,
+    "stock": "Pre-order",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3562",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-miyoo-mini-plus-portable-game-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "kind": "Announcement",
+        "url": "https://retrohandhelds.gg/miyoo-mini-plus-v2-with-its-rk3562-processor-now-available-from-gogamegeek/"
+      }
+    ]
+  },
+  {
+    "id": "miyoo-a30",
+    "brand": "Miyoo",
+    "name": "A30",
+    "price": 19.99,
+    "stock": "In stock",
+    "screen": [
+      2.8
+    ],
+    "os": "Linux",
+    "chip": "Allwinner A33",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/miyoo-a30-spruce-os-retro-game-console",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/miyoo-a30-a-game-boy-micro-like-device-with-some-rough-edges",
+        "score": 6
+      }
+    ]
+  },
+  {
+    "id": "miyoo-mini-v4",
+    "brand": "Miyoo",
+    "name": "Mini V4",
+    "price": 55.99,
+    "stock": "In stock",
+    "screen": [
+      2.8
+    ],
+    "os": "Linux",
+    "chip": "SigmaStar SSD202D",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/miyoo-mini-v4-portable-handheld-game-console",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=WdQNszCOejw"
+      }
+    ]
+  },
+  {
+    "id": "miyoo-flip-v2",
+    "brand": "Miyoo",
+    "name": "Flip V2",
+    "price": 55.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-miyoo-flip-v2-surwish-os-retro-handheld-game-console",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/miyoo-flip-v2-another-great-imitation-of-nintendos-iconic-gba-sp",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/miyoo-flip-v2-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "miyoo-mini-flip",
+    "brand": "Miyoo",
+    "name": "Mini Flip",
+    "price": 55.99,
+    "stock": "In stock",
+    "screen": [
+      2.8
+    ],
+    "os": "Linux",
+    "chip": "SigmaStar SSD202D",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-miyoo-mini-flip-retro-handheld-game-console-surwish-onion-os",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/miyoo-mini-flip-review/",
+        "score": 6.4
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/miyoo-mini-flip-seriously-pocket-friendly",
+        "score": 8
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=WYeC5WJv_zg"
+      }
+    ],
+    "checked": "2026-12-28T22:37:47.983Z"
+  },
+  {
+    "id": "mangmi-pocket-max",
+    "brand": "MANGMI",
+    "name": "Pocket Max",
+    "price": 249.99,
+    "stock": "In stock",
+    "screen": [
+      7
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 865",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://mangmi.com/products/mangmi-pocket-max",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/mangmi-pocket-max-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=frk3LtdUSH0"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/mangmi-pocket-max-review/",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "id": "mangmi-air-y-air-y-pro",
+    "brand": "MANGMI",
+    "name": "Air Y / Air Y Pro",
+    "price": 94.99,
+    "stock": "In stock",
+    "screen": [
+      4.2
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 662 / 865",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://mangmi.com/products/mangmi-air-y-air-y-pro",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/mangmi-air-y-pro-review-a-powerful-vertical-with-no-magic/",
+        "score": 7.3
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/mangmi-air-y-pro-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=Jg7wzfQ-RfU"
+      }
+    ]
+  },
+  {
+    "id": "mangmi-air-x-pro",
+    "brand": "MANGMI",
+    "name": "Air X Pro",
+    "price": 178.99,
+    "stock": "In stock",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 865",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://mangmi.com/products/mangmi-air-x-pro",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=0tYo_DnmjNk"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rgb20s",
+    "brand": "Powkiddy",
+    "name": "RGB20S",
+    "price": 49.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/powkiddy-rgb10s-3-5-inch-4-3-ips-oga-screen-open-source-handheld-game-console-special-back-button-childrens-gifts",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/powkiddy-rgb20s-cheap-design-impressive-performance",
+        "score": 7
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-x28",
+    "brand": "Powkiddy",
+    "name": "X28",
+    "price": 129.99,
+    "stock": "Sold out",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Unisoc T618",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/powkiddy-x28-handheld-game-console-android-11-t618",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=RMXnFKesOmY"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=F3ekmUNNKHk"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-x55",
+    "brand": "Powkiddy",
+    "name": "X55",
+    "price": 79.99,
+    "stock": "Sold out",
+    "screen": [
+      5.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/powkiddy-x55-5-5-inch-1280-720-ips-screen-rk3566-handheld-game-console-jelos-system-open-source-retro-console-childrens-gifts",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/powkiddy-x55-preview/",
+        "kind": "Preview"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rgb10-max-3-pro",
+    "brand": "Powkiddy",
+    "name": "RGB10 Max 3 Pro",
+    "price": 114.99,
+    "stock": "Sold out",
+    "screen": [
+      5
+    ],
+    "os": "Linux",
+    "chip": "Amlogic A311D",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/pre-sale-powkiddy-rgb10max3-pro-pocket-handheld-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/powkiddy-rgb10max3-pro-review/",
+        "score": null
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rgb30",
+    "brand": "Powkiddy",
+    "name": "RGB30",
+    "price": 69.99,
+    "stock": "Sold out",
+    "screen": [
+      4
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/pre-sale-powkiddy-rgb30-rk3566-handheld-game-console-built-in-wifi",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/powkiddy-rgb30-review/",
+        "score": null
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/powkiddy-rgb30-a-usd90-analogue-pocket-rival-youd-better-believe-it",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/the-powkiddy-rgb30-a-preview/",
+        "kind": "Preview"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rgb20sx",
+    "brand": "Powkiddy",
+    "name": "RGB20SX",
+    "price": 69.99,
+    "stock": "In stock",
+    "screen": [
+      4
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/pre-sale-powkiddy-rgb20sx-handheld-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/powkiddy-rgb20sx-review/",
+        "score": 5.8
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-v10",
+    "brand": "Powkiddy",
+    "name": "V10",
+    "price": 39.99,
+    "stock": "Sold out",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/powkiddy-v10-handheld-game-console",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/powkiddy-v10-excellent-gba-emulation-and-more-for-usd45",
+        "score": 7
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/powkiddy-v10-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rgb10x",
+    "brand": "Powkiddy",
+    "name": "RGB10X",
+    "price": 44.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/pre-sale-powkiddy-rgb10x-handheld-game-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/powkiddy-rgb10x-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rgb20-pro",
+    "brand": "Powkiddy",
+    "name": "RGB20 Pro",
+    "price": 69.99,
+    "stock": "In stock",
+    "screen": [
+      3.2
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/pre-sale-of-powkiddy-rgb20-pro-handheld-game-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=lZ2JDIhw3sQ"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-v20",
+    "brand": "Powkiddy",
+    "name": "V20",
+    "price": 49.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Allwinner A133P",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/pre-sale-powkiddy-v20-handheld-game-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/powkiddy-v20-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-x70",
+    "brand": "Powkiddy",
+    "name": "X70",
+    "price": 59.99,
+    "stock": "In stock",
+    "screen": [
+      7
+    ],
+    "os": "Linux",
+    "chip": "Actions ATM7051",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://powkiddy.com/products/new-powkiddy-x70-handheld-video-game-console-7-inch-hd-screen-retro-cheap-childrens-gifts-support-two-player-game-ps1",
+    "reviews": [
+      {
+        "source": "c4g",
+        "url": "https://www.youtube.com/watch?v=RlxuN7kDrVY"
+      }
+    ]
+  },
+  {
+    "id": "magicx-zero-40",
+    "brand": "MagicX",
+    "name": "Zero 40",
+    "price": 51,
+    "stock": "In stock",
+    "screen": [
+      4
+    ],
+    "os": "Android",
+    "chip": "Allwinner A133P",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://shop.magicx.team/products/magicx-zero-40",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/magicx-zero-40-review-a-single-screen-nintendo-ds/",
+        "score": 6.8
+      }
+    ]
+  },
+  {
+    "id": "magicx-one-35",
+    "brand": "MagicX",
+    "name": "One 35",
+    "price": 85,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "Helio G85",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://shop.magicx.team/products/magicx-touch-one",
+    "reviews": [
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=qY0i01zr_BE"
+      }
+    ]
+  },
+  {
+    "id": "magicx-xu20",
+    "brand": "MagicX",
+    "name": "XU20",
+    "price": 43,
+    "stock": "In stock",
+    "screen": [
+      3.2
+    ],
+    "os": "Android",
+    "chip": "Allwinner A133P",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://shop.magicx.team/products/xu20",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=FWJcOyiVaFA"
+      }
+    ]
+  },
+  {
+    "id": "magicx-xu-mini-m",
+    "brand": "MagicX",
+    "name": "XU Mini M",
+    "price": 23,
+    "stock": "In stock",
+    "screen": [
+      2.8
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://shop.magicx.team/products/xu-mini-m",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=8p3OhX9wK50"
+      }
+    ]
+  },
+  {
+    "id": "magicx-xu10",
+    "brand": "MagicX",
+    "name": "XU10",
+    "price": 21,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://shop.magicx.team/products/xu10",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=_icNOHFu7Bc"
+      },
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=JpFBWeKRW_M"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-micro",
+    "brand": "AYANEO",
+    "name": "Pocket Micro",
+    "price": 229.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "Helio G99",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-ayaneo-pocket-micro-retro-handheld-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/ayaneo-pocket-micro-review/",
+        "score": 9
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/ayaneo-pocket-micro-a-truly-portable-android-emulation-handheld",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayaneo-pocket-micro-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-micro-classic",
+    "brand": "AYANEO",
+    "name": "Pocket Micro Classic",
+    "price": 215.99,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "Helio G99",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-ayaneo-pocket-micro-classic-retro-handheld-game-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayaneo-pocket-micro-classic-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-dmg",
+    "brand": "AYANEO",
+    "name": "Pocket DMG",
+    "price": 599.99,
+    "stock": "Pre-order",
+    "screen": [
+      3.92
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G3x Gen 2",
+    "form": "Vertical",
+    "panel": "OLED",
+    "url": "https://www.litnxt.com/products/litnxt-ayaneo-pocket-dmg-3-92-inch-retro-handheld-android-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/ayaneo-pocket-dmg-review/",
+        "score": 7
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/ayaneo-pocket-dmg-this-pricey-emulation-monster-thinks-its-a-game-boy",
+        "score": 8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayaneo-pocket-dmg-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-ace",
+    "brand": "AYANEO",
+    "name": "Pocket ACE",
+    "price": 499.99,
+    "stock": "In stock",
+    "screen": [
+      4.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G3x Gen 2",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-ayaneo-pocket-ace-retro-handheld-android-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/ayaneo-pocket-ace-review-the-one-done-retro-handheld/",
+        "score": 9.1
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayaneo-pocket-ace-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-s",
+    "brand": "AYANEO",
+    "name": "Pocket S",
+    "price": 569.99,
+    "stock": "In stock",
+    "screen": [
+      6
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G3x Gen 2",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-ayaneo-pocket-s-g3xg2-6-inch-1080p-retro-handheld-android-game-console",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/ayaneo-pocket-s-premium-android-power-thats-perfect-for-emulation",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-evo",
+    "brand": "AYANEO",
+    "name": "Pocket EVO",
+    "price": 499.99,
+    "stock": "In stock",
+    "screen": [
+      7
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G3x Gen 2",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.litnxt.com/products/litnxt-ayaneo-pocket-evo-g3xg2-7-inch-retro-handheld-android-game-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=vs43eW9Krnc"
+      },
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=WHiHmNlelpo"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-air-mini",
+    "brand": "AYANEO",
+    "name": "Pocket Air Mini",
+    "price": 149.99,
+    "stock": "Sold out",
+    "screen": [
+      4.2
+    ],
+    "os": "Android",
+    "chip": "Helio G90T",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-ayaneo-pocket-air-mini-retro-handheld-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/ayaneo-pocket-air-mini-review/",
+        "score": 9.4
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/ayaneo-pocket-air-mini-the-best-emulation-handheld-for-under-usd100",
+        "score": 9
+      }
+    ],
+    "checked": "2026-12-28T22:37:47.983Z"
+  },
+  {
+    "id": "ayaneo-pocket-vert",
+    "brand": "AYANEO",
+    "name": "Pocket Vert",
+    "price": 419,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 8+ Gen 1",
+    "form": "Vertical",
+    "panel": "LCD",
+    "url": "https://shop.ayaneo.com/products/ayaneo-pocket-vert",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/ayaneo-pocket-vert-review/",
+        "score": 8.8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayaneo-pocket-vert-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=j141Yk-I7cY"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-s-mini",
+    "brand": "AYANEO",
+    "name": "Pocket S Mini",
+    "price": 319,
+    "stock": "Sold out",
+    "screen": [
+      4.2
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G3x Gen 2",
+    "form": "Horizontal",
+    "panel": "LCD",
+    "url": "https://shop.ayaneo.com/products/ayaneo-pocket-s-mini",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayaneo-pocket-s-mini-review/",
+        "kind": "Review"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=jD2FlY_aHV0"
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-micro-2",
+    "brand": "AYANEO",
+    "name": "Pocket Micro 2",
+    "price": 309,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 865",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://shop.ayaneo.com/products/ayaneo-pocket-micro-2",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayaneo-pocket-micro-2-review/",
+        "kind": "Review"
+      }
+    ]
+  },
+  {
+    "id": "konkr-pocket-block",
+    "brand": "KONKR",
+    "name": "Pocket Block",
+    "price": 99,
+    "stock": "In stock",
+    "screen": [
+      3.3
+    ],
+    "os": "Android",
+    "chip": "Helio G85",
+    "form": "Vertical",
+    "panel": "LCD",
+    "url": "https://shop.ayaneo.com/products/konkr-pocket-block",
+    "reviews": [
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=bQJS4JYZd18"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/konkr-pocket-block-review/",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "id": "konkr-pocket-advance",
+    "brand": "KONKR",
+    "name": "Pocket Advance",
+    "price": 109,
+    "stock": "In stock",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "Helio G90T",
+    "form": "Horizontal",
+    "panel": "LCD",
+    "url": "https://shop.ayaneo.com/products/konkr-pocket-advance",
+    "reviews": [
+      {
+        "source": "rgc",
+        "url": "https://www.youtube.com/watch?v=SEoiD8NVvVw"
+      },
+      {
+        "source": "td",
+        "url": "https://www.youtube.com/watch?v=SJy7QQ6yfeE"
+      }
+    ]
+  },
+  {
+    "id": "konkr-pocket-fit",
+    "brand": "KONKR",
+    "name": "Pocket Fit",
+    "price": 369,
+    "stock": "In stock",
+    "screen": [
+      6
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G3 Gen 3",
+    "form": "Horizontal",
+    "panel": "LCD",
+    "url": "https://shop.ayaneo.com/products/konkr-pocket-fit-g3-gen3",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://www.youtube.com/watch?v=pHo85yEMcFE"
+      }
+    ]
+  }
+]

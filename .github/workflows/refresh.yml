@@ -1,0 +1,46 @@
+name: Refresh handhelds and community news
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'lib.js'
+      - 'data/devices.json'
+      - '.github/workflows/refresh.yml'
+permissions:
+  contents: write
+concurrency: tinythumbs-feed
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check catalog and restore the previous snapshot
+        run: |
+          node --test
+          if git ls-remote --exit-code origin refs/heads/updates; then
+            git fetch --depth=1 origin refs/heads/updates
+            git show FETCH_HEAD:latest.json > latest.json
+          fi
+      - run: node scripts/refresh.js
+      - name: Publish data to the updates branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/feed-index"
+          git read-tree --empty
+          git add -f latest.json
+          tree=$(git write-tree)
+          parent=()
+          if git rev-parse --verify -q FETCH_HEAD && git ls-remote --exit-code origin refs/heads/updates; then
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh catalog and publisher feeds')
+          git push origin "$commit:refs/heads/updates"

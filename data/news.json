@@ -1,0 +1,708 @@
+{
+  "rh": [
+    {
+      "title": "muOS Goes Supernova With Over 350 Changes",
+      "url": "https://retrohandhelds.gg/muos-goes-supernova-with-over-350-changes/",
+      "date": "2026-12-27T18:28:48.000Z",
+      "score": null
+    },
+    {
+      "title": "ARMSX2 3.1 Brings Custom HUDs to Dual-Screen Android Handhelds",
+      "url": "https://retrohandhelds.gg/armsx2-3-1-brings-custom-huds-to-dual-screen-android-handhelds/",
+      "date": "2026-12-27T17:59:52.000Z",
+      "score": null
+    },
+    {
+      "title": "Retro Handhelds Weekly: Retroid, GammaOS, and WatermelonU Deliver Some Holiday Cheer",
+      "url": "https://retrohandhelds.gg/retro-handhelds-weekly-retroid-gammaos-and-watermelonu-deliver-some-holiday-cheer/",
+      "date": "2026-12-26T16:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Pocket Flip 3 Pre-orders Open on December 28, Starting at $279",
+      "url": "https://retrohandhelds.gg/retroid-pocket-flip-3-pre-orders-open-on-december-28-starting-at-279/",
+      "date": "2026-12-25T20:22:15.000Z",
+      "score": null
+    },
+    {
+      "title": "WatermelonU Gives Wii U Emulation on Android a Much-Needed Boost",
+      "url": "https://retrohandhelds.gg/watermelonu-gives-wii-u-emulation-on-android-a-much-needed-boost/",
+      "date": "2026-12-24T16:10:53.000Z",
+      "score": null
+    },
+    {
+      "title": "GammaOS Comes to Four New Handhelds, Including the Retroid Pocket Duo and Anbernic RG DDS",
+      "url": "https://retrohandhelds.gg/gammaos-comes-to-four-new-handhelds-including-the-retroid-pocket-duo-and-anbernic-rg-dds/",
+      "date": "2026-12-24T15:16:02.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Pocket Flip 3 Gets a Big Display and a Familiar Processor",
+      "url": "https://retrohandhelds.gg/retroid-pocket-flip-3-gets-a-big-display-and-a-familiar-processor/",
+      "date": "2026-12-24T14:39:30.000Z",
+      "score": null
+    },
+    {
+      "title": "Anbernic RG DDS Storage Controversy Might Be Part of a Bigger Problem",
+      "url": "https://retrohandhelds.gg/anbernic-rg-dds-storage-controversy-might-be-part-of-a-bigger-problem/",
+      "date": "2026-12-24T06:20:44.000Z",
+      "score": null
+    },
+    {
+      "title": "Blaze Drops One More Update for the Super Pocket Before 2027",
+      "url": "https://retrohandhelds.gg/blaze-drops-one-more-update-for-the-super-pocket-before-2027/",
+      "date": "2026-12-23T18:54:26.000Z",
+      "score": null
+    },
+    {
+      "title": "ModRetro is Making 2027 The Year of Native Resolution GBA and More",
+      "url": "https://retrohandhelds.gg/modretro-is-making-2027-the-year-of-native-resolution-gba-and-more/",
+      "date": "2026-12-23T17:17:23.000Z",
+      "score": null
+    }
+  ],
+  "dd": [
+    {
+      "title": "A New Pokémon TCG Advance Fan Game Is Here For Your GBA",
+      "url": "https://retrododo.com/a-new-pokemon-tcg-advance-fan-game-is-here-for-your-gba/",
+      "date": "2026-12-28T16:56:10.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Announces New Pocket Flip 3 Handheld Specs, Pricing & Release Date",
+      "url": "https://retrododo.com/retroid-announces-new-pocket-flip-3-handheld-specs-pricing-release-date/",
+      "date": "2026-12-26T14:38:21.000Z",
+      "score": null
+    },
+    {
+      "title": "\"2027 Will Be The Year Of The ModRetro GBA\", States CEO",
+      "url": "https://retrododo.com/2027-will-be-the-year-of-the-modretro-gba-states-ceo/",
+      "date": "2026-12-22T10:34:39.000Z",
+      "score": null
+    },
+    {
+      "title": "The ModRetro Chromatic Gets Save States, Checkpoints and Rewind Features",
+      "url": "https://retrododo.com/the-modretro-chromatic-gets-save-states-checkpoints-and-rewind-features/",
+      "date": "2026-12-22T10:08:53.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Teases New Pocket Flip 3 Handheld Dropping In 2027",
+      "url": "https://retrododo.com/retroid-teases-new-pocket-flip-3-handheld-dropping-in-2027/",
+      "date": "2026-12-18T15:04:21.000Z",
+      "score": null
+    },
+    {
+      "title": "Astral Flux Origins: A Perfectly Crafted GBC Game With Character & Heart",
+      "url": "https://retrododo.com/astral-flux-origins-review/",
+      "date": "2026-12-17T15:59:08.000Z",
+      "score": 9.2
+    },
+    {
+      "title": "The First GameCube Emulator For The PS3 Is Coming Soon",
+      "url": "https://retrododo.com/the-first-gamecube-emulator-for-the-ps3-is-coming-soon/",
+      "date": "2026-12-16T17:04:28.000Z",
+      "score": null
+    },
+    {
+      "title": "Pokémon Burning Sky Brings A Survival Horror Feel In New Fan Game",
+      "url": "https://retrododo.com/pokemon-burning-sky-brings-a-survival-horror-feel-in-new-fan-game/",
+      "date": "2026-12-16T16:29:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Earthworm Jim 1 & 2 Arrive On M64/N64 Alongside Driving Strikers 64",
+      "url": "https://retrododo.com/earthworm-jim-1-2-arrive-on-m64-n64-alongside-driving-strikers-64/",
+      "date": "2026-12-11T15:42:25.000Z",
+      "score": null
+    },
+    {
+      "title": "Dad Builds Retro Games Console That Stops The 'I Need To Find A Save Point' Problem",
+      "url": "https://retrododo.com/dad-builds-retro-games-console-that-stops-the-i-need-to-find-a-save-point-problem/",
+      "date": "2026-12-11T14:28:30.000Z",
+      "score": null
+    },
+    {
+      "title": "RetroFold Is A New Free PS1 Emulator For iPhone Duo That Doesn't Need A BIOS File",
+      "url": "https://retrododo.com/retrofold-is-a-new-free-ps1-emulator-for-iphone-duo-that-doesnt-need-a-bios-file/",
+      "date": "2026-12-11T14:07:20.000Z",
+      "score": null
+    },
+    {
+      "title": "Yep, We're Getting A Simpsons Hit & Run Remake",
+      "url": "https://retrododo.com/yep-were-getting-a-simpsons-hit-run-remake/",
+      "date": "2026-12-11T10:27:29.000Z",
+      "score": null
+    },
+    {
+      "title": "The Legend Of Mario: Ocarina Of Time 3D Combines Two Legendary N64 Games",
+      "url": "https://retrododo.com/the-legend-of-mario-ocarina-of-time-3d-combines-two-legendary-n64-games/",
+      "date": "2026-12-10T17:07:45.000Z",
+      "score": null
+    },
+    {
+      "title": "QuzucritteRs Handheld Lets You Collect & Battle Creatures By Scanning QR Codes",
+      "url": "https://retrododo.com/quzucritters-handheld-lets-you-collect-battle-creatures-by-scanning-qr-codes/",
+      "date": "2026-12-10T15:36:35.000Z",
+      "score": null
+    },
+    {
+      "title": "Why CeX Betting A Whole Store On Retro Games Makes Perfect Sense Right Now",
+      "url": "https://retrododo.com/why-cex-betting-a-whole-store-on-retro-games-makes-perfect-sense-right-now/",
+      "date": "2026-12-10T13:38:59.000Z",
+      "score": null
+    }
+  ],
+  "te": [
+    {
+      "title": "Best of 2026: The Making of Starflight - 'Don't Let Me Die Until This Game Is Out' - An Oral History Of The Trailblazing Space Sandbox Sim",
+      "url": "https://www.timeextension.com/features/best-of-2026-the-making-of-starflight-dont-let-me-die-until-this-game-is-out-an-oral-history-of-the-trailblazing-space-sandbox-sim",
+      "date": "2026-12-28T18:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Pay Attention, 007 - VGHF Receives Rare, Unseen Design Notes from N64 Classic GoldenEye 007",
+      "url": "https://www.timeextension.com/news/2026/12/pay-attention-007-vghf-receives-rare-unseen-design-notes-from-n64-classic-goldeneye-007",
+      "date": "2026-12-28T17:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Review: James Pond Collection (Evercade) - Water Way to End 2026",
+      "url": "https://www.timeextension.com/reviews/evercade/james-pond-collection",
+      "date": "2026-12-28T16:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Game Boy Mega Man II Receives Unofficial 35th Anniversary Update, Inc. Fixes, Tweaks, New OST, and More",
+      "url": "https://www.timeextension.com/news/2026/12/game-boy-mega-man-ii-receives-unofficial-35th-anniversary-update-inc-fixes-tweaks-new-ost-and-more",
+      "date": "2026-12-28T14:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: The DNA of Hideo Kojima, Video Gaming's Greatest Auteur",
+      "url": "https://www.timeextension.com/features/best-of-2026-the-dna-of-hideo-kojima-video-gamings-greatest-auteur",
+      "date": "2026-12-28T12:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Shmups! Fighting Games! A Dedicated App! Bitmap Books Outlines Bold Plans for 2027",
+      "url": "https://www.timeextension.com/news/2026/12/shmups-fighting-games-a-dedicated-app-bitmap-books-outlines-bold-plans-for-2027",
+      "date": "2026-12-28T10:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Dolphin Emulator Under Fire from Fans After New Update Features AI Agent Use",
+      "url": "https://www.timeextension.com/news/2026/12/dolphin-emulator-under-fire-from-fans-after-new-update-features-ai-agent-use",
+      "date": "2026-12-27T16:35:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: 'It's Almost Like a Religion' - the Incredible Journey to Document Nintendo's History in Brazil",
+      "url": "https://www.timeextension.com/features/best-of-2026-its-almost-like-a-religion-the-incredible-journey-to-document-nintendos-history-in-brazil",
+      "date": "2026-12-27T15:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Japan-Only PS1 Release Raiden DX Brings Shmup Superiority to the Console Archives",
+      "url": "https://www.timeextension.com/news/2026/12/japan-only-ps1-release-raiden-dx-brings-shmup-superiority-to-the-console-archives",
+      "date": "2026-12-27T14:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: The Making of a Nightmare on Elm Street - the Much-Maligned NES Game That Changed How Rare Worked Forever",
+      "url": "https://www.timeextension.com/features/best-of-2026-the-making-of-a-nightmare-on-elm-street-the-much-maligned-nes-game-that-changed-how-rare-worked-forever",
+      "date": "2026-12-27T12:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Retro Recap: Donkey Kong '94, GenAI Alundra & Cancelled Castlevania - All The Classic Gaming News From The Past Week",
+      "url": "https://www.timeextension.com/features/retro-recap-donkey-kong-94-genai-alundra-and-cancelled-castlevania-all-the-classic-gaming-news-from-the-past-week",
+      "date": "2026-12-27T10:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: The Making of Star Wars Episode 1 Racer - 'Maybe We Can't Make a Great Racing Game, but We Can Make an Excellent Toy'",
+      "url": "https://www.timeextension.com/features/best-of-2026-the-making-of-star-wars-episode-1-racer-maybe-we-cant-make-a-great-racing-game-but-we-can-make-an-excellent-toy",
+      "date": "2026-12-26T18:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "SAROO Link Brings Online Play, RetroAchievements, Save Backups and More to Sega Saturn",
+      "url": "https://www.timeextension.com/news/2026/12/saroo-link-brings-online-play-retroachievements-save-backups-and-more-to-sega-saturn",
+      "date": "2026-12-26T16:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Hamster Ends Arcade Archives Winter Sale, Immediately Begins Arcade Archives New Year Sale",
+      "url": "https://www.timeextension.com/news/2026/12/hamster-ends-arcade-archives-winter-sale-immediately-begins-arcade-archives-new-year-sale",
+      "date": "2026-12-26T14:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: 'I Was Making Fixes Right Up Until the Deadline' - the Story of Hudson Soft's Bizarre Super Mario Bros. \"Spin-Off\"",
+      "url": "https://www.timeextension.com/features/best-of-2026-i-was-making-fixes-right-up-until-the-deadline-the-story-of-hudson-softs-bizarre-super-mario-bros-spin-off",
+      "date": "2026-12-26T12:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Random Game Saturday: Demons of Asteborg DX (Game Boy Advance)",
+      "url": "https://www.timeextension.com/news/2026/12/random-game-saturday-demons-of-asteborg-dx-game-boy-advance",
+      "date": "2026-12-26T10:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Feature: The Best Christmas Video Game Commercials",
+      "url": "https://www.timeextension.com/features/the-best-christmas-video-game-commercials",
+      "date": "2026-12-25T20:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Poll: What Was Your Favourite Game of Christmas 2006?",
+      "url": "https://www.timeextension.com/news/2026/12/poll-what-was-your-favourite-game-of-christmas-2006",
+      "date": "2026-12-25T18:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: Thanks To These Upgrades, My Beloved Game Boy May Have Reached Its Final Form",
+      "url": "https://www.timeextension.com/features/best-of-2026-thanks-to-these-upgrades-my-beloved-game-boy-may-have-reached-its-final-form",
+      "date": "2026-12-25T16:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: 'He Is Truly One Of A Kind' - A Celebration Of Nobuo Uematsu, The Maestro Of Video Game Music",
+      "url": "https://www.timeextension.com/features/best-of-2026-he-is-truly-one-of-a-kind-a-celebration-of-nobuo-uematsu-the-maestro-of-video-game-music",
+      "date": "2026-12-25T13:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Site News: Merry Christmas And Happy Holidays From Time Extension",
+      "url": "https://www.timeextension.com/news/2026/12/site-news-merry-christmas-and-happy-holidays-from-time-extension",
+      "date": "2026-12-25T12:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Evercade's Smaller Sibling, The Super Pocket, Gets A Welcome Update",
+      "url": "https://www.timeextension.com/news/2026/12/evercades-smaller-sibling-the-super-pocket-gets-a-welcome-update",
+      "date": "2026-12-24T18:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: 'You'd Never Be Allowed This Kind Of Freedom Nowadays' - Remembering Fleetway's Sonic the Comic",
+      "url": "https://www.timeextension.com/features/best-of-2026-youd-never-be-allowed-this-kind-of-freedom-nowadays-remembering-fleetways-sonic-the-comic",
+      "date": "2026-12-24T16:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Have Yourself a Very C64 Christmas with This Festive New Demo from Commodore",
+      "url": "https://www.timeextension.com/news/2026/12/have-yourself-a-very-c64-christmas-with-this-festive-new-demo-from-commodore",
+      "date": "2026-12-24T13:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Best of 2026: How Did Resident Evil's Tyrant Become Mr. X? I Decided To Investigate",
+      "url": "https://www.timeextension.com/features/best-of-2026-how-did-resident-evils-tyrant-become-mr-x-i-decided-to-investigate",
+      "date": "2026-12-24T12:00:00.000Z",
+      "score": null
+    }
+  ],
+  "td": [
+    {
+      "title": "Amazing Must-Play XBOX Bangers",
+      "url": "https://www.youtube.com/watch?v=ESWJqdHa23k",
+      "date": "2026-12-27T22:11:09.000Z",
+      "score": null
+    },
+    {
+      "title": "A Little Christmas Ramble",
+      "url": "https://www.youtube.com/watch?v=6ZNM_ONV0Vs",
+      "date": "2026-12-24T23:24:59.000Z",
+      "score": null
+    },
+    {
+      "title": "~ Retro Handhelds of the Year Awards 2026 ~",
+      "url": "https://www.youtube.com/watch?v=uKBn9Vdf3gY",
+      "date": "2026-12-22T11:00:23.000Z",
+      "score": null
+    },
+    {
+      "title": "Comics on a TINY E-Reader? Actually… Yeah!",
+      "url": "https://www.youtube.com/watch?v=WN-UIejLNMQ",
+      "date": "2026-12-20T11:00:31.000Z",
+      "score": null
+    },
+    {
+      "title": "It's Only The Best Game Ever Made",
+      "url": "https://www.youtube.com/watch?v=ZUw4YP5Gs_c",
+      "date": "2026-12-17T11:00:31.000Z",
+      "score": null
+    },
+    {
+      "title": "An All-in-One Steam Machine",
+      "url": "https://www.youtube.com/watch?v=VULkWMaPE4g",
+      "date": "2026-12-15T11:00:04.000Z",
+      "score": null
+    },
+    {
+      "title": "The BE$T Way To Play 3DS!",
+      "url": "https://www.youtube.com/watch?v=56RVG_wkbmw",
+      "date": "2026-12-13T11:00:24.000Z",
+      "score": null
+    },
+    {
+      "title": "A Fresh Batch of Indie Bangers",
+      "url": "https://www.youtube.com/watch?v=G-Xc4H8q8As",
+      "date": "2026-12-11T11:00:04.000Z",
+      "score": null
+    },
+    {
+      "title": "Now THIS is an XBOX",
+      "url": "https://www.youtube.com/watch?v=TJJ6EfAlqc4",
+      "date": "2026-12-08T11:00:30.000Z",
+      "score": null
+    },
+    {
+      "title": "A Pocket Sized Solo PIRATE STUFF Adventure Game [FREE!]",
+      "url": "https://www.youtube.com/watch?v=demG7wYxcf8",
+      "date": "2026-12-05T11:00:08.000Z",
+      "score": null
+    },
+    {
+      "title": "WOW FOREVER on Amazon's Cheapest Mini PC",
+      "url": "https://www.youtube.com/watch?v=d5gwdxuUTFI",
+      "date": "2026-12-03T11:00:26.000Z",
+      "score": null
+    },
+    {
+      "title": "These Gaming Doodads Are Cute as Heck",
+      "url": "https://www.youtube.com/watch?v=zYvaBD_bFx8",
+      "date": "2026-11-30T23:04:39.000Z",
+      "score": null
+    },
+    {
+      "title": "The N64 Game That Would Have Changed History",
+      "url": "https://www.youtube.com/watch?v=-pfjTcHbBSw",
+      "date": "2026-11-29T11:00:27.000Z",
+      "score": null
+    },
+    {
+      "title": "The Most Powerful Mini PC I’ve Ever Used",
+      "url": "https://www.youtube.com/watch?v=xcFBH794szk",
+      "date": "2026-11-26T11:00:22.000Z",
+      "score": null
+    },
+    {
+      "title": "Brain-Off Retro Games for Burnt-Out Adults",
+      "url": "https://www.youtube.com/watch?v=6IPNT_NYAKM",
+      "date": "2026-11-24T11:00:13.000Z",
+      "score": null
+    }
+  ],
+  "rgc": [
+    {
+      "title": "Some Thoughts on the Retroid Pocket Flip 3",
+      "url": "https://www.youtube.com/watch?v=qwgOmRhml0M",
+      "date": "2026-12-27T14:00:25.000Z",
+      "score": null
+    },
+    {
+      "title": "Anbernic RG47G1 Review: Yikes All Around",
+      "url": "https://www.youtube.com/watch?v=eTWQoZb-5RU",
+      "date": "2026-12-24T14:00:27.000Z",
+      "score": null
+    },
+    {
+      "title": "Should You \"Switch\" to Peanuts Native?",
+      "url": "https://www.youtube.com/watch?v=QTLyTvYJIKs",
+      "date": "2026-12-22T14:00:31.000Z",
+      "score": null
+    },
+    {
+      "title": "My Favorite Handhelds of 2026",
+      "url": "https://www.youtube.com/watch?v=YJJigJCY7gQ",
+      "date": "2026-12-18T14:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Anbernic RG DDS Review: 3DS Done Right",
+      "url": "https://www.youtube.com/watch?v=6BQ1l9X5ZW8",
+      "date": "2026-12-16T14:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Mangmi Air X Pro Review: SD865 Supremacy",
+      "url": "https://www.youtube.com/watch?v=0tYo_DnmjNk",
+      "date": "2026-12-15T14:00:18.000Z",
+      "score": null
+    },
+    {
+      "title": "Retro Game Emulation on the iPhone Duo",
+      "url": "https://www.youtube.com/watch?v=a_OrkeAwHXo",
+      "date": "2026-12-13T14:00:12.000Z",
+      "score": null
+    },
+    {
+      "title": "I Tried Out a Bunch of Tiny e-Readers",
+      "url": "https://www.youtube.com/watch?v=879ZGwAgAyA",
+      "date": "2026-12-10T14:00:13.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Pocket Duo Lite Plus: Happy Medium",
+      "url": "https://www.youtube.com/watch?v=zjKFaEF6pDY",
+      "date": "2026-12-08T14:00:14.000Z",
+      "score": null
+    },
+    {
+      "title": "Anbernic RG DDS: Wonderfully Familiar",
+      "url": "https://www.youtube.com/watch?v=34kUZ4i1oZo",
+      "date": "2026-12-06T14:00:04.000Z",
+      "score": null
+    },
+    {
+      "title": "Xbox 360 on Android is Getting Really Good",
+      "url": "https://www.youtube.com/watch?v=KbsG3rN6GpY",
+      "date": "2026-12-05T14:00:23.000Z",
+      "score": null
+    },
+    {
+      "title": "Windows Handhelds, But Better",
+      "url": "https://www.youtube.com/watch?v=dqpnvhikqfk",
+      "date": "2026-12-03T14:00:24.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Pocket Duo Starter Guide",
+      "url": "https://www.youtube.com/watch?v=N6Blf6W0xAw",
+      "date": "2026-12-01T14:00:06.000Z",
+      "score": null
+    },
+    {
+      "title": "Battle of the Adorable Xbox Controllers",
+      "url": "https://www.youtube.com/watch?v=IRV12w_KD58",
+      "date": "2026-11-29T14:00:25.000Z",
+      "score": null
+    },
+    {
+      "title": "KONKR Pocket Block: Surprisingly Excellent",
+      "url": "https://www.youtube.com/watch?v=wvK3K_3i4VE",
+      "date": "2026-11-27T14:00:07.000Z",
+      "score": null
+    }
+  ],
+  "blog": [
+    {
+      "title": "AYN Thor (and other Dual-Screen Android Handhelds) Guide",
+      "url": "https://retrogamecorps.com/2025/10/27/dual-screen-android-handheld-guide/",
+      "date": "2025-10-27T14:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "MinUI Starter Guide",
+      "url": "https://retrogamecorps.com/2025/10/24/minui-starter-guide/",
+      "date": "2025-10-24T14:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Linux on Android Handhelds (ROCKNIX Guide)",
+      "url": "https://retrogamecorps.com/2025/03/03/linux-on-the-odin-2-rocknix-guide/",
+      "date": "2025-03-03T20:12:49.000Z",
+      "score": null
+    },
+    {
+      "title": "Emulation on Mac Starter Guide",
+      "url": "https://retrogamecorps.com/2025/02/23/emulation-on-mac-starter-guide/",
+      "date": "2025-02-23T15:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "How to Make the GKD Pixel II Software Suck Less",
+      "url": "https://retrogamecorps.com/2025/02/01/how-to-make-the-gkd-pixel-ii-software-suck-less/",
+      "date": "2025-02-01T15:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "My Simple TrimUI Brick Setup (MinUI Guide)",
+      "url": "https://retrogamecorps.com/2024/12/09/my-simple-trimui-brick-setup/",
+      "date": "2024-12-09T15:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Guide: Shaders and Overlays on Retro Handhelds",
+      "url": "https://retrogamecorps.com/2024/09/01/guide-shaders-and-overlays-on-retro-handhelds/",
+      "date": "2024-09-01T17:20:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Guide: Using Syncthing with Retro Handhelds",
+      "url": "https://retrogamecorps.com/2024/08/11/guide-using-syncthing-with-retro-handhelds/",
+      "date": "2024-08-11T17:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "PortMaster Starter Guide",
+      "url": "https://retrogamecorps.com/2024/07/12/portmaster-starter-guide/",
+      "date": "2024-07-12T15:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Native Pico-8 on Android (Guide)",
+      "url": "https://retrogamecorps.com/2024/06/21/native-pico-8-on-android-guide/",
+      "date": "2024-06-21T22:22:54.000Z",
+      "score": null
+    }
+  ],
+  "droix": [
+    {
+      "title": "EPOMAKER Galaxy75 Review – aluminium gasket-mount 75% with a creamy thock, tri-mode wireless and an 8,000mAh battery",
+      "url": "https://droix.net/blogs/epomaker-galaxy75-review/",
+      "date": "2026-12-28T10:00:00.000Z",
+      "score": null
+    },
+    {
+      "title": "AYANEO Controller Flex Review – Telescopic TMR Joysticks, Hall Effect Triggers and microSD Storage for 6″ to 9″ Android Devices",
+      "url": "https://droix.net/blogs/ayaneo-controller-flex-review/",
+      "date": "2026-12-24T14:01:28.000Z",
+      "score": null
+    },
+    {
+      "title": "EPOMAKER TH87 ISO-UK Review – Quiet Hot-Swap Wireless TKL with a 10000mAh Battery and a True British Layout",
+      "url": "https://droix.net/blogs/epomaker-th87-iso-uk-review/",
+      "date": "2026-12-21T09:14:46.000Z",
+      "score": null
+    },
+    {
+      "title": "ONEXPLAYER X2 Mini and X2 Mini Pro Pre-Orders: One 3-in-1 Handheld, Intel or AMD Inside",
+      "url": "https://droix.net/blogs/onexplayer-x2-mini-and-x2-mini-pro-pre-orders/",
+      "date": "2026-12-18T11:57:10.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Pocket Flip 3 Announced",
+      "url": "https://droix.net/blogs/retroid-pocket-flip-3-announced/",
+      "date": "2026-12-18T09:50:09.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Pocket Duo Review – Dual 120Hz AMOLED Screens, Android 16 and Emulation Tested",
+      "url": "https://droix.net/blogs/retroid-pocket-duo-review/",
+      "date": "2026-12-16T10:04:21.000Z",
+      "score": null
+    },
+    {
+      "title": "AYN Odin 3 Portal Review – 7-Inch 120Hz AMOLED Android Handheld With Dragonwing Q-8 Power",
+      "url": "https://droix.net/blogs/ayn-odin-3-portal-review/",
+      "date": "2026-12-16T10:00:30.000Z",
+      "score": null
+    },
+    {
+      "title": "KONKR Pocket Block Review – Pocket-Sized 4:3 Retro Gaming Tested from 8-Bit to PS1 and Beyond",
+      "url": "https://droix.net/blogs/konkr-pocket-block-review/",
+      "date": "2026-12-16T09:54:34.000Z",
+      "score": null
+    },
+    {
+      "title": "AYASPACE 2 Pocket Museum Now Plays Game Boy and GBC Games on AYANEO and KONKR Handhelds",
+      "url": "https://droix.net/blogs/ayaspace-2-pocket-museum/",
+      "date": "2026-12-15T12:49:49.000Z",
+      "score": null
+    },
+    {
+      "title": "Retroid Pocket Duo Gets Official LineageOS: Should You Install It?",
+      "url": "https://droix.net/blogs/retroid-pocket-duo-lineageos/",
+      "date": "2026-12-14T16:23:15.000Z",
+      "score": null
+    }
+  ],
+  "c4g": [
+    {
+      "title": "AyaNeo Pocket Air Mini Android Retro Game Console (AliExpress Retail Release) Review",
+      "url": "https://www.youtube.com/watch?v=yu2djT-KNnc",
+      "date": "2025-12-03T17:30:31.000Z",
+      "score": null
+    },
+    {
+      "title": "MangMi Air X Android Retro Game Console (AliExpress Early Release) Review",
+      "url": "https://www.youtube.com/watch?v=2iJkvQIDWss",
+      "date": "2025-10-09T17:15:00.000Z",
+      "score": null
+    },
+    {
+      "title": "Clamshell Retro Handhelds Compared: Powkiddy V90S vs Anbernic RG34XXSP vs Miyoo Flip",
+      "url": "https://www.youtube.com/watch?v=RMtwefndpn4",
+      "date": "2025-09-03T11:00:48.000Z",
+      "score": null
+    },
+    {
+      "title": "MagicX Zero 40 Review - The Budget Nintendo DS Android Emulation Handheld",
+      "url": "https://www.youtube.com/watch?v=2171HA5IuS8",
+      "date": "2025-07-25T16:30:03.000Z",
+      "score": null
+    },
+    {
+      "title": "Does This Budget Handheld Get Everything Right? Is Square the new cool? | Game Console XF40H Review",
+      "url": "https://www.youtube.com/watch?v=mDKusuQG8t4",
+      "date": "2025-07-17T16:14:18.000Z",
+      "score": null
+    },
+    {
+      "title": "K36S retro gaming handheld review: The Good, The Bad, and The Budget",
+      "url": "https://www.youtube.com/watch?v=y2OLMkuTw40",
+      "date": "2025-05-14T16:15:07.000Z",
+      "score": null
+    },
+    {
+      "title": "U8 Budget Retro Gaming Handheld Review - A good and cheap Aliexpress handheld?",
+      "url": "https://www.youtube.com/watch?v=HXP_nbXuvYA",
+      "date": "2025-03-26T17:15:01.000Z",
+      "score": null
+    },
+    {
+      "title": "Game Console R46S Square Retro Review - An Alliexpress Anniversary Sale Bargain Budget Handheld",
+      "url": "https://www.youtube.com/watch?v=bkYztsCq-vo",
+      "date": "2025-03-22T07:00:32.000Z",
+      "score": null
+    },
+    {
+      "title": "Game Console R40S Review - An Alliexpress Anniversary Sale Bargain Budget Handheld",
+      "url": "https://www.youtube.com/watch?v=OWwMe6M410s",
+      "date": "2025-03-18T08:30:16.000Z",
+      "score": null
+    },
+    {
+      "title": "AYANEO Pocket EVO Review - Powerful 7\" 1080P 165Hz OLED Android Retro Gaming Handheld",
+      "url": "https://www.youtube.com/watch?v=Z81wo2gQCPU",
+      "date": "2025-01-22T17:15:02.000Z",
+      "score": null
+    },
+    {
+      "title": "Game Console R36H Budget Retro Gaming Handheld Review - A fair entry level budget friendly handheld",
+      "url": "https://www.youtube.com/watch?v=cpWU0EE7IaM",
+      "date": "2025-01-08T17:15:02.000Z",
+      "score": null
+    },
+    {
+      "title": "Anbernic RG34XX Review - Is this peak GBA Retro Handheld goodness?",
+      "url": "https://www.youtube.com/watch?v=Qv9GR8V5144",
+      "date": "2025-01-08T08:15:00.000Z",
+      "score": null
+    },
+    {
+      "title": "AyaNeo's Pocket DMG Review - Indiegogo Retail First Impression Review",
+      "url": "https://www.youtube.com/watch?v=RYW85LSOFqg",
+      "date": "2025-01-07T17:15:02.000Z",
+      "score": null
+    },
+    {
+      "title": "Powkiddy RGB10X Handheld Retro Game Console Review",
+      "url": "https://www.youtube.com/watch?v=DvDNF_Z-CWM",
+      "date": "2024-10-28T17:15:01.000Z",
+      "score": null
+    },
+    {
+      "title": "Game Kiddy GKD Bubble Review - Sega Game Gear inspired retro gaming handheld",
+      "url": "https://www.youtube.com/watch?v=3hEWMonp_Hk",
+      "date": "2024-10-16T16:30:00.000Z",
+      "score": null
+    }
+  ]
+}

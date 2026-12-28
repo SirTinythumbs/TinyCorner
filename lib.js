@@ -1,0 +1,98 @@
+export const defaults = [
+  {id:'rh', name:'Retro Handhelds', url:'https://retrohandhelds.gg/', feed:'https://retrohandhelds.gg/feed/'},
+  {id:'rgc', name:'Retro Game Corps', url:'https://www.youtube.com/@RetroGameCorps', feed:'https://www.youtube.com/feeds/videos.xml?channel_id=UCoZQiN0o7f36H7PaW4fVhFw'},
+  {id:'td', name:'TechDweeb', url:'https://www.youtube.com/@TechDweeb', feed:'https://www.youtube.com/feeds/videos.xml?channel_id=UCgRaK4A7yi4ZELCLUjdP_pg'},
+  {id:'dd', name:'Retro Dodo', url:'https://retrododo.com/', feed:'https://retrododo.com/feed/'},
+  {id:'te', name:'Time Extension', url:'https://www.timeextension.com/', feed:'https://www.timeextension.com/feeds/latest'},
+  {id:'blog', name:'Retro Game Corps Blog', url:'https://retrogamecorps.com/', feed:'https://retrogamecorps.com/feed/'},
+  {id:'droix',name:'DROIX Blog',url:'https://droix.net/blogs/',feed:'https://droix.net/blogs/feed/'},
+  {id:'c4g',name:'Creative4Gaming',url:'https://www.youtube.com/@Creative4Gaming',feed:'https://www.youtube.com/feeds/videos.xml?channel_id=UCSru2EdeBc-HUneASUGiYAg'}
+].map(s=>({...s,active:true}))
+
+export const safeUrl = str => {
+  try {
+    const u = new URL(str)
+    if (u.protocol==='https:' && !u.username && !u.password && !u.port && u.hostname.includes('.') && u.href.length<1600) return u.href
+  } catch {}
+  return ''
+}
+export const normalize = str => str.toLowerCase().replace(/[^a-z0-9]+/g,'')
+export function aggregate(reviews) {
+  const values = reviews.filter(r=>Number.isFinite(r.score))
+  return {count:values.length, score:values.length?Math.round(10*values.reduce((sum,r)=>sum+r.score,0)/values.length)/10:null}
+}
+export function reviewMatch(title,devices) {
+  if(!/\breview\b|hands.on|first look|first impressions|deep dive|in.depth/i.test(title))return
+  const key=normalize(title)
+  return devices.filter(d=>key.includes(normalize(d.brand+d.name)) ||
+    ((/^RG\d/.test(d.name)||/^Pocket (Duo|6|5|Nova|Flip)/.test(d.name))&&key.includes(normalize(d.name))))
+    .sort((a,b)=>b.name.length-a.name.length)[0]
+}
+export function category(title) {
+  if(/\b(?:review|reviewed|hands.on|in.depth)\b/i.test(title))return 'Reviews'
+  if(/pre.?order|announc|launch|gets? (?:a|an) (?:new|big)|reveal|first look|first impressions|pre.?sale|ships|on sale|pricing|teases|debuts/i.test(title))return 'Announcements'
+  if(/firmware|update|new feature|emulat|support|brings|gets|android \d+|releas|linux|gammaos|muos|rocknix|driver/i.test(title))return 'Features'
+  if(/review|hands.on|impressions|in.depth/i.test(title))return 'Reviews'
+  if(/guide|setup|how to|set up/i.test(title))return 'Guides'
+  return 'Community'
+}
+export function sourceList(list) {
+  if(!Array.isArray(list) || list.length>100)throw Error('Choose a valid source list with up to 100 sources.')
+  const ids=new Set(), urls=new Set()
+  return list.map(s=>{
+    const url=safeUrl(s.url), feed=safeUrl(s.feed)
+    if(typeof s.id!=='string'||!/^[-\w]{1,64}$/.test(s.id)||Object.hasOwn(Object.prototype,s.id)||typeof s.name!=='string'||!s.name.trim()||s.name.length>65||!url||(s.feed&&!feed)||ids.has(s.id)||urls.has(url))throw Error('Check the source names, HTTPS links and duplicates.')
+    ids.add(s.id)
+    urls.add(url)
+    return {id:s.id,url,feed,name:s.name.trim(),active:s.active!==false}
+  })
+}
+
+// Only recognize known hardware families. Ignore accessory announcements and
+// model mentions in firmware updates, reviews or speculative headlines.
+const families=[
+  ['Retroid',/\bRetroid(?:\s+Pocket)?\s+((?:Duo|Flip|Classic|Nova|Mini|\d+[A-Z]?)(?:\s+(?:\d+|Lite|Pro|Max|Plus|V\d+))*)\b/i],
+  ['Anbernic',/\bAnbernic\s+(RG[\s-]*(?:\d{2,4}[a-z0-9]{0,5}|D{1,2}S|SP|Cube(?:XX)?|Vita|Slide|Rotate)(?:\s+(?:Plus|Pro|SP|H|V|XX))*)\b/i],
+  ['AYN',/\bAYN\s+((?:Thor|Odin|Loki)\s*\d*(?:\s+(?:Lite|Pro|Max|Mini|Portal|Ultra))*)\b/i],
+  ['Miyoo',/\bMiyoo\s+((?:Mini|Flip|A\d+)(?:\s+(?:Plus|Flip|V\d+|Pro|\d+))*)\b/i],
+  ['TrimUI',/\bTrimUI\s+((?:Brick|Smart|Model S)(?:\s+(?:Pro|S|U|Hammer|Plus|\d+))*)\b/i],
+  ['Powkiddy',/\bPowkiddy\s+((?:RGB|X|V|Q|RK|A)\d+[a-z0-9]*(?:\s+(?:Max|Pro|\d+))*)\b/i],
+  ['MagicX',/\bMagicX\s+((?:Zero|One|XU)\s*\d+[A-Z]*(?:\s+(?:Mini|M|Pro))*)\b/i],
+  ['MANGMI',/\bMangmi\s+((?:Air|Pocket)\s+(?:[XY]\d*|Max|Pro|Mini)(?:\s+(?:Pro|Plus|\d+))*)\b/i],
+  ...['AYANEO','KONKR'].map(b=>[b,new RegExp('\\b'+b+'\\s+(Pocket\\s+(?:Air|Micro|ACE|Fit|S\\d*|Block|Advance|Evo|DS|Vert|DMG)(?:\\s+(?:Mini|Classic|Max|Pro|Plus|\\d+))*)\\b','i')])
+]
+export const deviceKey=d=>normalize(d.brand+d.name)
+export function announced(title,store=false){
+  if(!store&&!/\b(?:announc\w*|pre[- ]?orders?|pre[- ]?sales?|reveal\w*|unveil\w*|debuts?|introduc\w*|launch\w*|confirms?|officially|shipping date|now available)\b/i.test(title))return
+  if(/\b(?:rumou?r\w*|leak\w*|case|guide|review|grip|accessories|protector|replacement|joystick|stick|screen add.on|controller|dock|charger|bag|shell|button\w*|strap|sd card|firmware|updates?|support|discount|coupon|giveaway|weekly|edition|mod|stand|adapter|cover|sticker|cable|skin|emulator|pouch)\b/i.test(title))return
+  const clean=title.replace(/[™®’']/g,'').replace(/\s+/g,' ').replace(/\b(announces?|reveals?|unveils?|introduces?|confirms?|launches?|the|a|its|new)\s+/ig,'')
+  for(const [brand,re] of families){
+    const match=clean.match(re)
+    if(!match)continue
+    const name=(brand==='Retroid'?'Pocket ':'')+match[1].trim()
+    return {brand,name}
+  }
+}
+export function discoverDevices(items,known){
+  const keys=new Set(known.map(deviceKey)),result=[]
+  for(const item of items){
+    const model=announced(item.title)
+    if(!model||!safeUrl(item.url)||keys.has(deviceKey(model)))continue
+    keys.add(deviceKey(model))
+    result.push({...model,id:'auto-'+deviceKey(model),price:null,stock:'Announced',form:'Unknown',os:'Unknown',
+      chip:'Unknown',screen:[],panel:'Unknown',url:item.url,checked:item.date,announcement:true,source:item.source,reviews:[]})
+  }
+  return result
+}
+export function combine(base,automatic,edits,removed){
+  const hidden=new Set(removed),list=new Map()
+  for(const d of [...base,...automatic,...edits])list.set(d.id,d)
+  const names=new Set([...base,...edits].map(deviceKey))
+  const manual=new Set(edits.map(d=>d.id))
+  return [...list.values()].filter(d=>{
+    if(hidden.has(d.id))return false
+    if(!manual.has(d.id)&&d.id.startsWith('auto-')&&names.has(deviceKey(d)))return false
+    return true
+  })
+}
+
