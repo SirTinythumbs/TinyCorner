@@ -1,6 +1,6 @@
 // Produce the static Pages feed. A failed publisher leaves its last good copy intact.
 import {readFile,writeFile} from 'node:fs/promises'
-import {defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl} from '../lib.js'
+import {defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing} from '../lib.js'
 import {parseFeed,offers,readScore} from './parse.js'
 
 const read=async path=>JSON.parse(await readFile(path,'utf8'))
@@ -8,8 +8,7 @@ const base=await read('data/devices.json')
 const prev=await read('latest.json').catch(()=>({}))
 const news=prev.news||await read('data/news.json')
 const stock=prev.stock||{}, ratings=prev.ratings||{}, checks=prev.checks||{}
-const known=new Map(base.map(d=>[deviceKey(d),d]))
-const extra=new Map((prev.extra||[]).filter(d=>!known.has(deviceKey(d))).map(d=>[deviceKey(d),d]))
+const extra=new Map((prev.extra||[]).filter(d=>isNewListing(d,base)).map(d=>[deviceKey(d),d]))
 const now=new Date().toISOString()
 async function load(url){
   const r=await fetch(url,{signal:AbortSignal.timeout(18000),headers:{'User-Agent':'TinyThumbs/1.0 (https://github.com/SirTinythumbs/TinyCorner)'}})
@@ -41,9 +40,13 @@ for(const host of new Set(base.map(d=>new URL(d.url).hostname))){
       for(const p of data.products){
         if(!/^[a-z0-9-]+$/.test(p.handle)||!p.variants?.length)continue
         const model=announced(p.title,true)
-        if(!model||known.has(deviceKey(model)))continue
+        if(!model)continue
         const url='https://'+host+'/products/'+p.handle
+        if(!isNewListing({...model,url},base))continue
+        const previous=extra.get(deviceKey(model))||[...extra.values()].find(d=>d.url===url)
+        if(previous)extra.delete(deviceKey(previous))
         const d={...model,id:'auto-'+deviceKey(model),url,image:safeUrl(p.images?.[0]?.src),
+          firstSeen:previous?.firstSeen||previous?.checked||p.published_at||now,
           price:null,stock:'Check store',chip:'Unknown',os:'Unknown',form:'Unknown',screen:[],panel:'Unknown',checked:now,reviews:[],discovered:true}
         extra.set(deviceKey(d),d)
       }
@@ -54,6 +57,7 @@ for(const host of new Set(base.map(d=>new URL(d.url).hostname))){
   await new Promise(resolve=>setTimeout(resolve,2200))
 }
 if(!Object.values(checks).includes(now))throw Error('No feeds could be refreshed')
+for(const id of Object.keys(stock))if(!base.some(d=>d.id===id)&&![...extra.values()].some(d=>d.id===id))delete stock[id]
 await writeFile('latest.json',JSON.stringify({news,stock,ratings,checks,extra:[...extra.values()],updated:now})+'\n')
 console.log('Refreshed',Object.values(checks).filter(t=>t===now).length,'feeds and',Object.keys(stock).length,'offers.',extra.size,'new handhelds tracked.')
 

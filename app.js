@@ -1,4 +1,4 @@
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList } from './lib.js'
+import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
 const main=$('#main'), modal=$('#modal')
@@ -39,7 +39,7 @@ function mergedChanges(){
 function rebuildDevices(){
   const published=combine(base,[],shared.edits,[])
   const enabled=new Set(active().map(s=>s.id))
-  const automatic=(current.extra||[]).filter(d=>!d.source||enabled.has(d.source))
+  const automatic=(current.extra||[]).filter(d=>isNewListing(d,base)&&(!d.source||enabled.has(d.source)))
   automatic.push(...discoverDevices(articles(),[...published,...automatic]))
   const all=combine(base,automatic,[...shared.edits,...changes.edits],shared.removed)
   hiddenDevices=all.filter(d=>changes.removed.includes(d.id))
@@ -167,7 +167,7 @@ function filterItems(){
     const key=normalize([title(d),d.chip,d.os,d.panel,d.form,d.screen.length===2?'dual screen':''].join(' '))
     return tokens.every(t=>key.includes(t)) && Object.entries(filters).every(([g,options])=>!options.length||options.some(v=>matches(d,g,v)))
   }).sort((a,b)=>({
-    'New arrivals':Number(b.id.startsWith('auto-'))-Number(a.id.startsWith('auto-'))||((b.checked||'').localeCompare(a.checked||'')),
+    'New arrivals':Number(b.id.startsWith('auto-'))-Number(a.id.startsWith('auto-'))||((b.firstSeen||b.checked||'').localeCompare(a.firstSeen||a.checked||'')),
     'Price low to high':(a.price??Infinity)-(b.price??Infinity),
     'Price high to low':(b.price??0)-(a.price??0),
     'Top rated':(b.score??-1)-(a.score??-1)||b.count-a.count,
@@ -245,7 +245,7 @@ function detail(id){
   dialog(`<div class="art big ${tint(d)}">${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
   <div class="row">${stars(d)}<span class="muted">${d.count?d.count+' scored review'+(d.count===1?'':'s')+' · ':''}${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span></div>
-  <dl>${[['Screen',display(d)+' '+d.panel],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  <dl>${[['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <div class="row buy">${link(d.url,(d.price?'From '+price(d.price)+' · ':'')+storeName(d)+icon('ArrowUpRight',16),'btn primary')}${compareBtn(id)}</div>
   <p class="hint">${d.manual?'Personal listing · Saved':d.announcement?'Announcement · Published':offers[id]?'Store updated':'Store snapshot from'} ${date(d.checked)}. ${d.announcement?'Specifications are pending confirmation.':'USD prices and availability vary by configuration and region.'}</p>
   <div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+'Edit handheld','text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>
@@ -491,7 +491,9 @@ function manage(){
     <p class="hint">Edits apply to this browser. Automatic listings keep updating until you edit or remove them.</p>
     <h3>Removed handhelds</h3>${rows(hiddenDevices,'recover','Restore')||'<p class="hint">None removed.</p>'}
     <h3>Added or edited</h3>${rows(changed,'edit-device','Edit')||'<p class="hint">No personal edits yet.</p>'}
-    <p class="hint">To share changes as the repository owner, export this file and replace <a class="text" href="https://github.com/SirTinythumbs/TinyCorner/edit/main/data/overrides.json" target="_blank" rel="noopener">data/overrides.json</a> on GitHub. Review it before publishing.</p>
+    <h3>Publish to GitHub</h3>
+    <p class="hint">Repository editors can copy the catalog changes, open <a class="text" href="https://github.com/SirTinythumbs/TinyCorner/edit/main/data/overrides.json" target="_blank" rel="noopener">data/overrides.json</a> and replace its contents. Review the changes before committing to main.</p>
+    ${button('copy-changes','Copy catalog changes','text')}
     <div class="row end">${button('export-devices',icon('Download',16)+'Export changes','btn')}${button('new-device','Add handheld','primary btn')}</div>
   </div>`)
 }
@@ -597,6 +599,11 @@ document.addEventListener('click',async e=>{
       changes.removed=changes.removed.filter(k=>k!==id)
       clear();storeEdits();toast('Handheld restored.');break
     case 'export-devices':exportSources(mergedChanges(),'overrides.json');break
+    case 'copy-changes':
+      navigator.clipboard.writeText(JSON.stringify(mergedChanges(),null,2)+'\n')
+        .then(()=>toast('Copied. Paste into the GitHub editor to share.'))
+        .catch(()=>toast('Clipboard unavailable. Use Export changes instead.'))
+      break
     case 'theme':theme=theme==='dark'?'light':'dark';save('theme',theme);header();break
     case 'grid':case 'list':view=act;save('view',view);results();break
     case 'filters':document.body.classList.add('filter-open');$('.mobile.done').focus({preventScroll:true});break

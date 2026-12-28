@@ -62,10 +62,16 @@ const families=[
   ...['AYANEO','KONKR'].map(b=>[b,new RegExp('\\b'+b+'\\s+(Pocket\\s+(?:Air|Micro|ACE|Fit|S\\d*|Block|Advance|Evo|DS|Vert|DMG)(?:\\s+(?:Mini|Classic|Max|Pro|Plus|\\d+))*)\\b','i')])
 ]
 export const deviceKey=d=>normalize(d.brand+d.name)
+export function isNewListing(d,base){
+  if(!safeUrl(d.url)||/\b(?:thumbsticks?|caps?|cases?|grips?|protectors?|docks?|chargers?|adapters?|accessories)\b/i.test(new URL(d.url).pathname))return false
+  return !base.some(item=>item.url===d.url||deviceKey(item)===deviceKey(d))
+}
 export function announced(title,store=false){
   if(!store&&!/\b(?:announc\w*|pre[- ]?orders?|pre[- ]?sales?|reveal\w*|unveil\w*|debuts?|introduc\w*|launch\w*|confirms?|officially|shipping date|now available)\b/i.test(title))return
   if(/\b(?:rumou?r\w*|leak\w*|case|guide|review|grip|accessories|protector|replacement|joystick|stick|screen add.on|controller|dock|charger|bag|shell|button\w*|strap|sd card|firmware|updates?|support|discount|coupon|giveaway|weekly|edition|mod|stand|adapter|cover|sticker|cable|skin|emulator|pouch)\b/i.test(title))return
-  const clean=title.replace(/[™®’']/g,'').replace(/\s+/g,' ').replace(/\b(announces?|reveals?|unveils?|introduces?|confirms?|launches?|the|a|its|new)\s+/ig,'')
+  if(/\b(?:thumbsticks?|caps?|cases?|grips?|protectors?|docks?|chargers?|adapters?)\b/i.test(title))return
+  const clean=title.replace(/[™®’']/g,'').replace(/\s+/g,' ').replace(/\b(announces?|reveals?|unveils?|introduces?|confirms?|launches?|the|a|its|new)\s+/ig,'').replace(/\s+\d+\.\d+\s*(?:"|inches?|inch|″|-inch)?/ig,' ')
+  if(/\bKONKR Pocket Fit 8 Elite\b/i.test(clean))return {brand:'KONKR',name:'Pocket Fit 8 Elite'}
   for(const [brand,re] of families){
     const match=clean.match(re)
     if(!match)continue
@@ -75,6 +81,12 @@ export function announced(title,store=false){
 }
 export function discoverDevices(items,known){
   const keys=new Set(known.map(deviceKey)),result=[]
+  for(const d of known){
+    const [first,second]=d.name.split(' / ')
+    if(!second)continue
+    const prefix=first.slice(0,first.lastIndexOf(' ')+1)
+    for(const n of [first,second,prefix+second])keys.add(normalize(d.brand+n))
+  }
   for(const item of items){
     const model=announced(item.title)
     if(!model||!safeUrl(item.url)||keys.has(deviceKey(model)))continue

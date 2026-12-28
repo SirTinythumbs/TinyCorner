@@ -1,7 +1,17 @@
 
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {announced,discoverDevices,combine} from '../lib.js'
+import {announced,discoverDevices,combine,isNewListing} from '../lib.js'
+
+test('store variants and accessories do not create extra handhelds',()=>{
+  const base=[{brand:'Retroid',name:'Pocket 4 / 4 Pro',url:'https://www.goretroid.com/products/retroid-pocket-4-handheld'}]
+  assert.equal(isNewListing({...base[0],name:'Pocket 4'},base),false)
+  assert.deepEqual(discoverDevices([{title:'Retroid Pocket 4 Pro announced',url:'https://example.org/'}],base),[])
+  assert.equal(announced('Thumbstick caps for KONKR Pocket FIT',true),undefined)
+  assert.equal(isNewListing({url:'https://shop.ayaneo.com/products/thumbstick-caps-for-ayaneo-pocket-micro-dmg'},[]),false)
+  assert.equal(announced('Powkiddy X55 5.5 inch console',true).name,'X55')
+  assert.equal(announced('KONKR Pocket FIT 8 Elite',true).name,'Pocket Fit 8 Elite')
+})
 
 test('name extraction works for announcement headlines and product titles',()=>{
   assert.equal(announced('Retroid announces the Pocket Flip 4 handheld').name,'Pocket Flip 4')
