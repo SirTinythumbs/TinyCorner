@@ -5977,5 +5977,1362 @@
         "title": "Evercade Super Pocket: Which Edition Should You Buy? | Held Games"
       }
     ]
+  },
+  {
+    "id": "game-console-r36s",
+    "brand": "Game Console",
+    "name": "R36S",
+    "price": 63.99,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.keepretro.com/products/r36s",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/r36s-vs-batleXP-g350/",
+        "kind": "Review",
+        "title": "R36S vs. BatleXP G350"
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/a-love-letter-to-the-r36s/",
+        "kind": "Review",
+        "title": "A Love Letter to the R36S"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/need-for-speed-hot-pursuit-2-r36s",
+        "kind": "Guide",
+        "title": "Need for Speed: Hot Pursuit 2 on R36S and H700 Handhelds: Native Port Setup | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/r36s",
+        "kind": "Review",
+        "title": "R36S Review 2026: Real vs Clone, and Is It Worth It | Held Games",
+        "score": 7,
+        "originalScore": 3.5,
+        "scale": 5
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/r36s-review/",
+        "kind": "Review",
+        "title": "R36S Review: The Budget Handheld King for a Steal - Junub Games",
+        "score": 7.1,
+        "originalScore": 7.1,
+        "scale": 10
+      },
+      {
+        "source": "apctv",
+        "url": "https://androidpctv.com/r36s-review-console/",
+        "kind": "Review",
+        "title": "R36S, Review: pocket retro console with 3.5\" screen",
+        "score": 6.7,
+        "originalScore": 6.7,
+        "scale": 10
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/r36s-handheld-console-hands-on-review/",
+        "kind": "Review",
+        "title": "R36S Handheld Game Console Hands-On Review - Tech Tactician"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/r36s-setup",
+        "kind": "Guide",
+        "title": "R36S Setup Guide: Clone Check, Firmware, Saving and Wi-Fi | Held Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/r36s-setup-guide/",
+        "kind": "Guide",
+        "title": "Ultimate R36S Starter Guide (+ArkOS): Full Optimization - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/rocknix-r36s/",
+        "kind": "Guide",
+        "title": "R36S ROCKNIX Complete Guide: Install OS & Games - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/darkos-r36s/",
+        "kind": "Guide",
+        "title": "R36S dArkOS (Enhanced) Full Guide: Install It, Load It, Play It - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/r36s-clones-detection/",
+        "kind": "Guide",
+        "title": "R36S Clones Detection Guide: How to Tell in 5 Minutes - Junub Games"
+      },
+      {
+        "source": "pocketable",
+        "url": "https://www.pocketablegaming.com/articles/other-handhelds/r36s-arkos-update-installation-guide",
+        "kind": "Guide",
+        "title": "R36S - ArkOS Update/Installation Guide - Pocketable Gaming"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/my-best-r36s-accessories/",
+        "kind": "Guide",
+        "title": "10 Best R36S Accessories Worth Getting (And What to Skip) - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/r36s-handheld-full-starter-guide/",
+        "kind": "Guide",
+        "title": "R36S Setup Guide (2026): Clone Check, dArkOSRE, SD Cards & Charging - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/r36s-vs-r36xx-r36plus-max-ultra-explained/",
+        "kind": "Guide",
+        "title": "R36S vs. R36XX, R36Plus, Max, Ultra & Others - Models Explained - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/how-to-update-r36s-arkos-no-wifi-adapter-no-pc/",
+        "kind": "Guide",
+        "title": "How To Update R36S ArkOS With No WiFi Adapter And No PC - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/how-to-install-darkos-r36s-r36h-dual-microsd-setup/",
+        "kind": "Guide",
+        "title": "How To Install dArkOSRE on R36S & R36H - Dual microSD Setup Guide - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/r36s-handheld-battery-replacement/",
+        "kind": "Guide",
+        "title": "R36S Handheld Battery Replacement & Common Issues - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/r36s-handheld-hotkeys-shortcuts-tricks/",
+        "kind": "Guide",
+        "title": "10 R36S/R35S Handheld ArkOS Hotkeys, Shortcuts & Extra Tricks! - Tech Tactician"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/r36s-vs-plus-max-ultra-pro/",
+        "kind": "Guide",
+        "title": "R36S vs Plus, Max, Ultra and Pro: Read before you Buy - Junub Games"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg35xx-plus",
+    "brand": "Anbernic",
+    "name": "RG35XX Plus",
+    "price": 49.99,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Allwinner H700",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg35xx-plus",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/anbernic-rg35xx-plus-review/",
+        "kind": "Review",
+        "title": "Anbernic RG35XX Plus"
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-has-new-xxs-a-bans-comparison",
+        "kind": "Review",
+        "title": "Comparing the new RG35XX models"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/need-for-speed-hot-pursuit-2-r36s",
+        "kind": "Guide",
+        "title": "Need for Speed: Hot Pursuit 2 on R36S and H700 Handhelds: Native Port Setup | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg35xx-plus",
+        "kind": "Review",
+        "title": "Anbernic RG35XX Plus Review | Held Games",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-pocket-air",
+    "brand": "AYANEO",
+    "name": "Pocket AIR",
+    "price": 279,
+    "stock": "Check store",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Dimensity 1200",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.ayaneo.com/product/AYANEO-Pocket-AIR",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ayaneo-pocket-air-a-full-review/",
+        "kind": "Review",
+        "title": "AYANEO Pocket AIR"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-gb/aya-neo-pocket-air-review-with-video/",
+        "kind": "Review",
+        "title": "Pocket AIR hardware and gameplay",
+        "score": 9
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/ayaneo-pocket-air",
+        "kind": "Review",
+        "title": "Ayaneo Pocket Air Review | Held Games",
+        "score": 8.6,
+        "originalScore": 4.3,
+        "scale": 5
+      }
+    ]
+  },
+  {
+    "id": "panic-playdate",
+    "brand": "Panic",
+    "name": "Playdate",
+    "price": 199,
+    "stock": "Check store",
+    "screen": [
+      2.7
+    ],
+    "os": "Other",
+    "chip": "Arm Cortex-M7",
+    "form": "Vertical",
+    "panel": "LCD",
+    "url": "https://play.date/",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/playdate-picking-things-up-where-the-game-boy-left-off",
+        "kind": "Review",
+        "title": "Playdate review",
+        "score": 8
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/panic-playdate/",
+        "kind": "Review",
+        "title": "Panic Playdate Review: Tiny, Fun, Creative | WIRED",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "logitech-g-cloud",
+    "brand": "Logitech",
+    "name": "G Cloud",
+    "price": 199.99,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 720G",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.logitechg.com/en-us/shop/p/cloud-handheld-gaming.940-000200",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/logitech-g-cloud-review/",
+        "kind": "Review",
+        "title": "Logitech G Cloud review"
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/logitech-g-cloud-test-opinie-gry-wydajnosc",
+        "kind": "Review",
+        "title": "Logitech G Cloud - czy to nowy hit dla polskich graczy? (test) - Telepolis.pl",
+        "language": "pl",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/videogioco/logitech-g-cloud-recensione",
+        "kind": "Review",
+        "title": "Logitech G Cloud | Recensione - Ottima idea, ma con qualche limite di troppo - Tom's Hardware",
+        "language": "it",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "abxylute-one-pro",
+    "brand": "abxylute",
+    "name": "One Pro",
+    "price": 289,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Android",
+    "chip": "MediaTek Genio 510",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://abxylute.com/collections/level-up-your-game-power-down-the-price/products/abxylute-one-pro-portable-handheld-console-for-cloud-gaming-remote-streaming",
+    "reviews": [
+      {
+        "source": "aa",
+        "url": "https://www.androidauthority.com/abxylute-one-pro-review-3590866/",
+        "kind": "Review",
+        "title": "abxylute One Pro streaming performance"
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/abxylute-one-pro-launches-on-kickstarter/",
+        "kind": "Announcement",
+        "title": "abxylute One Pro launch"
+      },
+      {
+        "source": "pnick",
+        "url": "https://www.pnicks-handhelds.com/post/abxylute-one-pro-short-term-review-en",
+        "kind": "Review",
+        "title": "🎮 abxylute One Pro Review: A Cloud-Focused Console With Surprising Punch"
+      }
+    ]
+  },
+  {
+    "id": "sony-playstation-portal",
+    "brand": "Sony",
+    "name": "PlayStation Portal",
+    "price": 249,
+    "stock": "Check store",
+    "screen": [
+      8
+    ],
+    "os": "Other",
+    "chip": "Qualcomm SG4150P",
+    "form": "Horizontal",
+    "panel": "LCD",
+    "url": "https://direct.playstation.com/en-us/buy-accessories/playstation-portal-remote-player",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/playstation-portal",
+        "kind": "Review",
+        "title": "PlayStation Portal review",
+        "score": 4
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/test-playstation-portal-to-niezly-sprzet-ktorego-nie-potrzebujesz",
+        "kind": "Review",
+        "title": "Test PlayStation Portal. To niezły sprzęt, którego nie potrzebujesz - Telepolis.pl",
+        "language": "pl",
+        "score": 6,
+        "originalScore": 6,
+        "scale": 10
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/videogioco/playstation-portal-recensione",
+        "kind": "Review",
+        "title": "PlayStation Portal | Recensione - Un accessorio utile? - Tom's Hardware",
+        "language": "it",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      },
+      {
+        "source": "cbloq",
+        "url": "https://www.creativebloq.com/reviews/playstation-portal",
+        "kind": "Review",
+        "title": "PlayStation Portal review: a one-trick-pony | Creative Bloq",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/sony-playstation-portal/",
+        "kind": "Review",
+        "title": "Sony PlayStation Portal Review: A Handheld PS5 Companion | WIRED",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "valve-steam-deck-lcd",
+    "brand": "Valve",
+    "name": "Steam Deck LCD",
+    "price": 399,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "SteamOS",
+    "chip": "AMD Zen 2 (Van Gogh)",
+    "form": "Horizontal",
+    "panel": "LCD",
+    "url": "https://www.steamdeck.com/en/tech/deck",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/steam-deck-review-the-nintendo-switch-for-adults",
+        "kind": "Review",
+        "title": "Steam Deck LCD review",
+        "score": 8.5
+      },
+      {
+        "source": "ubr",
+        "url": "https://www.ultrabookreview.com/56132-steam-deck-review/",
+        "kind": "Review",
+        "title": "My Steam Deck review - as an Aya Neo, GPD Win and Nintendo Switch owner",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/steam-deck-review-after-one-year/",
+        "kind": "Review",
+        "title": "The OG Steam Deck - My Review After One Year (Is It Still Worth It?) - Tech Tactician"
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/videogioco/steam-deck-tanti-difetti-e-alcuni-pregi-chi-dovrebbe-acquistarla-recensione",
+        "kind": "Review",
+        "title": "Steam Deck: tanti difetti e alcuni pregi, chi dovrebbe acquistarla? | Recensione - Tom's Hardware",
+        "language": "it",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/valve-steam-deck/",
+        "kind": "Review",
+        "title": "Valve Steam Deck Review: Glitchy but Promising | WIRED",
+        "score": 5,
+        "originalScore": 5,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-dreamcast-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play Dreamcast Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-ds-3ds-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play DS and 3DS Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-gamecube-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play GameCube Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-gba-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play Game Boy Advance Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-n64-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play N64 Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-ps1-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play PS1 Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-ps2-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play PS2 Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-psp-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play PSP Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-saturn-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play Saturn Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-wii-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play Wii Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/how-to-install-geforce-now-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to install GeForce Now on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-play-morrowind-steam-deck",
+        "kind": "Guide",
+        "title": "I got Morrowind working on Steam Deck — here's the best way to do it | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-install-decky-loader-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to install Decky Loader on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-check-battery-health-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to check battery health on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/steam-deck-how-to-check-calibrate-and-disable-the-gyro",
+        "kind": "Guide",
+        "title": "Steam Deck — how to check, calibrate and disable the gyro | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/heres-how-to-play-baldurs-gate-3-with-your-friends-on-steam-deck",
+        "kind": "Guide",
+        "title": "Here's how to play Baldur's Gate 3 with your friends on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-use-ipad-as-a-screen-for-steam-deck",
+        "kind": "Guide",
+        "title": "How to use iPad as a screen for Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-install-an-ssd-into-a-steam-deck",
+        "kind": "Guide",
+        "title": "How to install an SSD into a Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-bring-up-the-keyboard-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to bring up the keyboard on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-update-a-steam-deck",
+        "kind": "Guide",
+        "title": "How to update a Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-change-the-keyboard-theme-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to change the keyboard theme on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-customize-your-controller-layout-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to customize your controller layout on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-enable-desktop-mode-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to enable Desktop Mode on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-format-an-sd-card-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to format an SD card on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-enable-the-performance-overlay-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to enable the performance overlay on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-take-a-screenshot-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to take a screenshot on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/news/how-to-check-which-steam-games-will-run-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to check if a Steam game works on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/story/how-to-install-ssd-steam-deck/",
+        "kind": "Guide",
+        "title": "Steam Deck SSD Upgrade: How to, Instructions, Parts, Photos | WIRED"
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/story/how-to-get-better-steam-deck-battery-life/",
+        "kind": "Guide",
+        "title": "How to Get the Best Battery Life Out of Your Steam Deck (2022) | WIRED"
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/story/how-to-use-steam-deck-tips/",
+        "kind": "Guide",
+        "title": "How to Use Valve’s Steam Deck: Tips on Setup, Controls, and More | WIRED"
+      }
+    ]
+  },
+  {
+    "id": "valve-steam-deck-oled",
+    "brand": "Valve",
+    "name": "Steam Deck OLED",
+    "price": 549,
+    "stock": "Check store",
+    "screen": [
+      7.4
+    ],
+    "os": "SteamOS",
+    "chip": "AMD Zen 2 (6 nm)",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.steamdeck.com/en/tech/oled/",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/steam-deck-oled",
+        "kind": "Review",
+        "title": "Steam Deck OLED review",
+        "score": 9
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/steam-deck-oled",
+        "kind": "Review",
+        "title": "Steam Deck OLED Review | Held Games",
+        "score": 9.4,
+        "originalScore": 4.7,
+        "scale": 5
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/videogioco/steam-deck-oled-un-upgrade-in-pieno-stile-console-recensione",
+        "kind": "Review",
+        "title": "Steam Deck OLED, un upgrade in pieno stile console | Recensione - Tom's Hardware",
+        "language": "it",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/valve-steam-deck-oled/",
+        "kind": "Review",
+        "title": "Valve Steam Deck OLED Review: A Brighter, Sharper Upgrade | WIRED",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-dreamcast-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play Dreamcast Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-ds-3ds-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play DS and 3DS Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-gamecube-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play GameCube Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-gba-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play Game Boy Advance Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-n64-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play N64 Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-ps1-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play PS1 Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-ps2-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play PS2 Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-psp-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play PSP Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-saturn-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play Saturn Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/how-to-play-wii-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to Play Wii Games on Steam Deck | Held Games"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/how-to-install-geforce-now-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to install GeForce Now on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-play-morrowind-steam-deck",
+        "kind": "Guide",
+        "title": "I got Morrowind working on Steam Deck — here's the best way to do it | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-install-decky-loader-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to install Decky Loader on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-check-battery-health-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to check battery health on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/steam-deck-how-to-check-calibrate-and-disable-the-gyro",
+        "kind": "Guide",
+        "title": "Steam Deck — how to check, calibrate and disable the gyro | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/heres-how-to-play-baldurs-gate-3-with-your-friends-on-steam-deck",
+        "kind": "Guide",
+        "title": "Here's how to play Baldur's Gate 3 with your friends on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-use-ipad-as-a-screen-for-steam-deck",
+        "kind": "Guide",
+        "title": "How to use iPad as a screen for Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-install-an-ssd-into-a-steam-deck",
+        "kind": "Guide",
+        "title": "How to install an SSD into a Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-bring-up-the-keyboard-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to bring up the keyboard on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-update-a-steam-deck",
+        "kind": "Guide",
+        "title": "How to update a Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-change-the-keyboard-theme-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to change the keyboard theme on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-customize-your-controller-layout-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to customize your controller layout on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-enable-desktop-mode-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to enable Desktop Mode on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-format-an-sd-card-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to format an SD card on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-enable-the-performance-overlay-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to enable the performance overlay on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/how-to/how-to-take-a-screenshot-on-the-steam-deck",
+        "kind": "Guide",
+        "title": "How to take a screenshot on the Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/news/how-to-check-which-steam-games-will-run-on-steam-deck",
+        "kind": "Guide",
+        "title": "How to check if a Steam game works on Steam Deck | Tom's Guide"
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/story/how-to-install-ssd-steam-deck/",
+        "kind": "Guide",
+        "title": "Steam Deck SSD Upgrade: How to, Instructions, Parts, Photos | WIRED"
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/story/how-to-get-better-steam-deck-battery-life/",
+        "kind": "Guide",
+        "title": "How to Get the Best Battery Life Out of Your Steam Deck (2022) | WIRED"
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/story/how-to-use-steam-deck-tips/",
+        "kind": "Guide",
+        "title": "How to Use Valve’s Steam Deck: Tips on Setup, Controls, and More | WIRED"
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-ally",
+    "brand": "ASUS",
+    "name": "ROG Ally",
+    "price": 699,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen Z1 Extreme",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://rog.asus.com/gaming-handhelds/rog-ally/rog-ally-2023/spec/",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/asus-rog-ally",
+        "kind": "Review",
+        "title": "ROG Ally review",
+        "score": 7
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/asus-rog-ally-test-opinie-recenzja",
+        "kind": "Review",
+        "title": "ASUS ROG Ally – test. Zachwyca, by wkurzyć - Telepolis.pl",
+        "language": "pl",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "ubr",
+        "url": "https://www.ultrabookreview.com/66289-asus-rog-ally-longterm-review/",
+        "kind": "Review",
+        "title": "Asus ROG Ally long-term review (Steam Deck user)",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/videogioco/rog-ally-la-recensione-completa-dopo-un-mese-duso-comprarla-o-no",
+        "kind": "Review",
+        "title": "ROG Ally: la recensione completa dopo un mese d'uso, comprarla o no? - Tom's Hardware",
+        "language": "it",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "cbloq",
+        "url": "https://www.creativebloq.com/reviews/asus-rog-ally",
+        "kind": "Review",
+        "title": "ASUS ROG Ally review: gaming machine with a double life | Creative Bloq",
+        "score": 7,
+        "originalScore": 3.5,
+        "scale": 5
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/asus-rog-ally/",
+        "kind": "Review",
+        "title": "Asus ROG Ally Review: Handheld Gaming With a Limited Lifespan | WIRED",
+        "score": 3,
+        "originalScore": 3,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-ally-x",
+    "brand": "ASUS",
+    "name": "ROG Ally X",
+    "price": 799,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen Z1 Extreme",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://rog.asus.com/us/gaming-handhelds/rog-ally/rog-ally-x-2024/spec/",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/asus-rog-ally-x-review",
+        "kind": "Review",
+        "title": "ROG Ally X review",
+        "score": 8
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/videogioco/rog-ally-x-recensione",
+        "kind": "Review",
+        "title": "ROG Ally X | Recensione - Vale davvero la pena? - Tom's Hardware",
+        "language": "it",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/asus-rog-ally-x/",
+        "kind": "Review",
+        "title": "Asus ROG Ally X Review: More Battery and Storage, Same Windows Problems | WIRED",
+        "score": 6,
+        "originalScore": 6,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-xbox-ally-x",
+    "brand": "ASUS",
+    "name": "ROG Xbox Ally X",
+    "price": 999,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen AI Z2 Extreme",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://rog.asus.com/us/gaming-handhelds/rog-ally/rog-xbox-ally-x-2025/spec/",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/rog-xbox-ally-x-review",
+        "kind": "Review",
+        "title": "ROG Xbox Ally X review",
+        "score": 8
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/asus-rog-ally-x",
+        "kind": "Review",
+        "title": "ROG Xbox Ally X Review | Held Games",
+        "score": 8.8,
+        "originalScore": 4.4,
+        "scale": 5
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/asus-rog-xbox-ally-x-test-recenzja",
+        "kind": "Review",
+        "title": "ASUS ROG Xbox Ally X to dobry sprzęt, ale słaba konsola - Telepolis.pl",
+        "language": "pl",
+        "score": 6,
+        "originalScore": 6,
+        "scale": 10
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/hardware/rog-xbox-ally-x-e-lanello-di-congiunzione-tra-console-e-pc-gaming-recensione",
+        "kind": "Review",
+        "title": "ROG Xbox Ally X è l’anello di congiunzione tra console e PC gaming? | Recensione - Tom's Hardware",
+        "language": "it",
+        "score": 7.5,
+        "originalScore": 7.5,
+        "scale": 10
+      },
+      {
+        "source": "ptactics",
+        "url": "https://www.pockettactics.com/asus/rog-xbox-ally-x-review",
+        "kind": "Review",
+        "title": "ROG Xbox Ally X review - good, but not $999 worth of greatness - Pocket Tactics",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "lenovo-legion-go",
+    "brand": "Lenovo",
+    "name": "Legion Go",
+    "price": 699,
+    "stock": "Check store",
+    "screen": [
+      8.8
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen Z1 Extreme",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://psref.lenovo.com/WDProduct/legion_go_8apu1",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/lenovo-legion-go",
+        "kind": "Review",
+        "title": "Legion Go review",
+        "score": 8
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/lenovo-legion-go-test-opinia-czy-warto",
+        "kind": "Review",
+        "title": "Test Lenovo Legion Go. Godny konkurent Steam Decka i ASUSA - Telepolis.pl",
+        "language": "pl",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "ubr",
+        "url": "https://www.ultrabookreview.com/66707-lenovo-legion-go-review/",
+        "kind": "Review",
+        "title": "Lenovo Legion Go review (AMD Z1 Extreme)",
+        "score": 8.5,
+        "originalScore": 4.25,
+        "scale": 5
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/hardware/lenovo-legion-go-recensione",
+        "kind": "Review",
+        "title": "Lenovo Legion Go | Recensione e Test - Tom's Hardware",
+        "language": "it",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/lenovo-legion-go/",
+        "kind": "Review",
+        "title": "Lenovo Legion Go Review: The ... Third Best Gaming Handheld? | WIRED",
+        "score": 5,
+        "originalScore": 5,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "lenovo-legion-go-s",
+    "brand": "Lenovo",
+    "name": "Legion Go S",
+    "price": 829,
+    "stock": "Check store",
+    "screen": [
+      8
+    ],
+    "os": "SteamOS",
+    "chip": "AMD Ryzen Z1 Extreme",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.lenovo.com/us/en/p/handheld/legion-go-s/83n6000gus",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/lenovo-legion-go-steamos-review",
+        "kind": "Review",
+        "title": "Legion Go S (SteamOS) review",
+        "score": 9
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/lenovo-legion-go-s",
+        "kind": "Review",
+        "title": "Lenovo Legion Go S Review (SteamOS) | Held Games",
+        "score": 8.8,
+        "originalScore": 4.4,
+        "scale": 5
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/lenovo-legion-go-s-steamos-test-recenzja-opinie",
+        "kind": "Review",
+        "title": "O co tyle szumu? Lenovo Legion Go S SteamOS okiem sceptyka (test) - Telepolis.pl",
+        "language": "pl",
+        "score": 7.5,
+        "originalScore": 7.5,
+        "scale": 10
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/hardware/lenovo-legion-go-s-comoda-e-con-tanto-potenziale-se-dite-addio-a-windows-11-test-recensione",
+        "kind": "Review",
+        "title": "Lenovo Legion Go S: comoda e con tanto potenziale… se dite addio a Windows 11 | Test & Recensione - Tom's Hardware",
+        "language": "it",
+        "score": 6,
+        "originalScore": 6,
+        "scale": 10
+      },
+      {
+        "source": "ptactics",
+        "url": "https://www.pockettactics.com/lenovo-legion-go-s-steamos-review",
+        "kind": "Review",
+        "title": "Lenovo Legion Go S SteamOS review - finally, a true Steam Deck rival - Pocket Tactics",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/lenovo-legion-go-s-hands-on-review",
+        "kind": "Review",
+        "title": "Lenovo Legion Go S review: the Steam Deck killer? | Tom's Guide",
+        "score": 6,
+        "originalScore": 3,
+        "scale": 5
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/lenovo-legion-go-s/",
+        "kind": "Review",
+        "title": "Lenovo Legion Go S Review: Held Back By Microsoft | WIRED",
+        "score": 6,
+        "originalScore": 6,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "lenovo-legion-go-gen-2",
+    "brand": "Lenovo",
+    "name": "Legion Go Gen 2",
+    "price": 1349,
+    "stock": "Check store",
+    "screen": [
+      8.8
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen Z2 Extreme",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://psref.lenovo.com/Product/Legion_Go_8ASP2",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/lenovo-legion-go-2-review",
+        "kind": "Review",
+        "title": "Legion Go Gen 2 review",
+        "score": 7
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/lenovo-legion-go-gen-2/",
+        "kind": "Review",
+        "title": "Lenovo Legion Go Gen 2 Review: A High-End Gaming Handheld | WIRED",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "gpd-win-4",
+    "brand": "GPD",
+    "name": "WIN 4",
+    "price": 799,
+    "stock": "Check store",
+    "screen": [
+      6
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen 7 6800U",
+    "form": "Slider",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/gpd-win-4",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-gb/gpd-win-4-review/",
+        "kind": "Review",
+        "title": "GPD WIN 4 review",
+        "score": 9.2
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/gpd-win-4",
+        "kind": "Review",
+        "title": "GPD Win 4 Review | Held Games",
+        "score": 8.6,
+        "originalScore": 4.3,
+        "scale": 5
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-air-1s",
+    "brand": "AYANEO",
+    "name": "AIR 1S",
+    "price": 799,
+    "stock": "Check store",
+    "screen": [
+      5.5
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen 7 7840U",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://retrocatalog.com/retro-handhelds/ayaneo-air-1s",
+    "reviews": [
+      {
+        "source": "sdhq",
+        "url": "https://steamdeckhq.com/news/ayaneo-air-1s-review-an-amazing-handheld/",
+        "kind": "Review",
+        "title": "AYANEO AIR 1S review",
+        "score": 9
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/videogioco/ayaneo-air-1s-lammazza-rog-ally-in-versione-compatta-test-recensione",
+        "kind": "Review",
+        "title": "Ayaneo Air 1S, l’ammazza ROG Ally in versione compatta | Test & Recensione - Tom's Hardware",
+        "language": "it"
+      }
+    ]
+  },
+  {
+    "id": "msi-claw-a1m",
+    "brand": "MSI",
+    "name": "Claw A1M",
+    "price": 699,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "Intel Core Ultra 5 135H / Ultra 7 155H",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/msi-claw-a1m",
+    "reviews": [
+      {
+        "source": "nbc",
+        "url": "https://www.notebookcheck.net/MSI-Claw-review-The-gaming-handheld-with-an-Intel-Core-Ultra-processor-disappoints.848787.0.html",
+        "kind": "Review",
+        "title": "MSI Claw A1M (Core Ultra 7 155H) review"
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/i-wanted-to-like-the-msi-claw-and-then-i-tested-it",
+        "kind": "Preview",
+        "title": "Testing the original MSI Claw"
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/msi-claw/",
+        "kind": "Review",
+        "title": "MSI Claw Review: Don't Buy This Gaming Handheld | WIRED",
+        "score": 2,
+        "originalScore": 2,
+        "scale": 10
+      }
+    ]
+  },
+  {
+    "id": "msi-claw-a8",
+    "brand": "MSI",
+    "name": "Claw A8",
+    "price": 1150,
+    "stock": "Check store",
+    "screen": [
+      8
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen Z2 Extreme",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/msi-claw-a8",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/msi-claw-a8-review",
+        "kind": "Review",
+        "title": "MSI Claw A8 review: Ryzen Z2 Extreme dominates, but at what cost? | Tom's Guide",
+        "score": 7,
+        "originalScore": 3.5,
+        "scale": 5
+      }
+    ]
   }
 ]

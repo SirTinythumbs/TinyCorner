@@ -12,7 +12,9 @@ Dogica Pixel by Roberto Mocci and DM Sans by the DM Sans Project Authors are dis
 App icons, logos and screenshots come from the linked projects.
 
 ## Product photos
-Photos come from manufacturers and retailers. We crop and align them for comparison. Each image belongs to its respective owner.`},
+Photos come from manufacturers, retailers and Retro Catalog. We crop and align them for comparison. Each image belongs to its respective owner.
+
+The [Playdate front view](https://commons.wikimedia.org/wiki/File:Playdate_front-view.png) by Louiemantia was resized and converted to WebP. The original and this version are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).`},
   {key:'aiDisclaimer',name:'AI Disclaimer',glyph:'BookOpen',text:`## How we use AI
 AI assisted with the design and code for Tinythumbs. This desktop theme uses product photos and pixel icons. No generative imagery was created for the theme.
 

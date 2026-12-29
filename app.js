@@ -1,5 +1,5 @@
 import {contactPage} from './assets/contact.js?v=4'
-import {topics,infoMarkup} from './info.js'
+import {topics,infoMarkup} from './info.js?v=catalog91'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=4'
@@ -411,7 +411,7 @@ const groupOptions={
   Brand:unique(['Anbernic','AYN','Retroid','Miyoo','TrimUI','Powkiddy',...devices.map(d=>d.brand)]),
   Availability:['Announced','In stock','Pre-order','Backorder','Sold out','Check store'],
   'Form factor':['Horizontal','Vertical','Clamshell','Slider','Rotating','Unknown'],
-  'Operating system':['Android','Linux','Windows','Other','Unknown'],
+  'Operating system':['Android','Linux','SteamOS','Windows','Other','Unknown'],
   'Screen layout':['Single screen','Dual screen'],
   'Display type':unique([...base.map(d=>d.panel),'Unknown']).sort(),
   'Screen size':['Under 3.5″','3.5″ to 4.4″','4.5″ to 5.4″','5.5″ to 6.4″','6.5″ or more'],
