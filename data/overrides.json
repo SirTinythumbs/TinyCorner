@@ -57,13 +57,6 @@
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSru2EdeBc-HUneASUGiYAg",
       "name": "Creative4Gaming",
       "active": true
-    },
-    {
-      "id": "55419c16-b7af-4f65-86c3-d50f265dd52d",
-      "name": "Libretro (temporary test LC621)",
-      "url": "https://www.libretro.com/",
-      "feed": "https://www.libretro.com/index.php/feed/",
-      "active": true
     }
   ],
   "reviews": []
