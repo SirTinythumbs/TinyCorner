@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {marketClient,ebayItems} from '../supabase/functions/market/providers.js'
 import {handle} from '../supabase/functions/market/index.js'
-import {searchStores,storeSearch,defaultStores,shoppingRows} from '../shopping.js'
+import {listingGroups,hasListings,defaultStores,shoppingRows} from '../shopping.js'
 
 const device={id:'rp6',brand:'Retroid',name:'Pocket 6'}
 const catalog=[device,{...device,name:'Pocket 6 Pro'}]
@@ -73,14 +73,18 @@ test('edge endpoint rejects other origins and client-supplied unknown models bef
   const r=await handle(req('https://tinythumbs.blog'))
   assert.deepEqual(await r.json(),{status:'unknown'})
 })
-test('separate direct store offers from third parties and encode the full model in every retailer search',()=>{
+test('only display groups with matching offers, including sold-out listings',()=>{
+  assert.deepEqual(listingGroups([]),[])
   for(const store of [defaultStores[0],defaultStores.at(-1)]){
     const [offer]=shoppingRows({...device,url:store.url+'products/device'},[store],new Set())
     assert.equal(offer.firstParty,store===defaultStores[0])
+    assert.deepEqual(listingGroups([{...offer,stock:'Sold out'}]).map(([name])=>name),
+      [offer.firstParty?'First party':'Third-party retailers'])
   }
-  assert.equal(searchStores.length,5)
-  for(const store of searchStores){
-    const url=new URL(storeSearch(store,{...device,name:'Pocket 6 + 7 & 8'}))
-    assert.deepEqual([...url.searchParams.values()],['Retroid Pocket 6 + 7 & 8'])
+})
+test('only reveal the eBay tab after listings arrive',()=>{
+  for(const result of [undefined,{status:'error'},{status:'unconfigured'},{status:'ok',items:[]}]){
+    assert.equal(hasListings(result),false)
   }
+  assert.equal(hasListings({status:'ok',items:[{title:'Retroid Pocket 6'}]}),true)
 })

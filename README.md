@@ -31,7 +31,7 @@ For rollout, deploy the updated TinyCorner Edge Function with the existing owner
 
 ### Marketplace tabs
 
-**Stores** separates manufacturer offers, third-party offers, and model searches. Walmart, Amazon, AliExpress, GameStop and Best Buy open search results. These five links can be hidden in Sources and never influence stock or price filters.
+**Stores** shows only enabled retailers with a product listing for the selected handheld. Empty groups and generic retailer searches are hidden. Sold-out listings remain visible. The eBay tab appears only when the lookup returns matching listings.
 
 **Price history** tracks each retailer's starting USD price and stock status. The low and high include only in-stock offers in the selected period. The chart omits disabled stores and shows gaps longer than six hours. Search links, sold listings and eBay results never enter the history. No external valuation API or credentials are needed.
 

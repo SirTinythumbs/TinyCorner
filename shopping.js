@@ -9,16 +9,15 @@ export const defaultStores=Object.entries({...makers,
   'www.keepretro.com':'KeepRetro','www.whatgeek.com':'WhatGeek','www.litnxt.com':'LITNXT'
 }).map(([host,name])=>({name,url:'https://'+host+'/'}))
 
-export const searchStores=[
-  ['Walmart','https://www.walmart.com/','search?q='],
-  ['Amazon','https://www.amazon.com/','s?k='],
-  ['AliExpress','https://www.aliexpress.com/','wholesale?SearchText='],
-  ['GameStop','https://www.gamestop.com/','search/?q='],
-  ['Best Buy','https://www.bestbuy.com/','site/searchpage.jsp?st=']
-].map(([name,url,path])=>({name,url,path}))
+export function listingGroups(rows){
+  return [
+    ['First party',rows.filter(o=>o.firstParty)],
+    ['Third-party retailers',rows.filter(o=>!o.firstParty)]
+  ].filter(([,offers])=>offers.length)
+}
 
-export function storeSearch(store,device){
-  return store.url+store.path+encodeURIComponent(device.brand+' '+device.name)
+export function hasListings(result){
+  return result?.status==='ok'&&Array.isArray(result.items)&&result.items.length>0
 }
 
 const ranks=['In stock','Pre-order','Backorder','Sold out']
