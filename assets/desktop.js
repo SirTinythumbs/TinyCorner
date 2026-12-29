@@ -1,4 +1,4 @@
-import {icon,sprite} from './icons.js?v=w64m'
+import {icon,sprite} from './icons.js?v=contact1'
 
 // Each app owns one pane. Only the front window hosts the shared tabs,
 // comparison tray and owner controls. Mobile shows just that window.

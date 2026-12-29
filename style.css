@@ -776,3 +776,24 @@ thead th{text-align:center;vertical-align:bottom}
 
 .art .saved-thumb{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain;pointer-events:none}
 .art .model-photo{position:absolute;bottom:5px;right:5px;background:var(--bg);color:var(--muted);font-size:11px;padding:2px 5px;box-shadow:var(--etched)}
+
+.contact-page{max-width:720px;margin:clamp(6px,3vh,28px) auto}
+.contact-form{padding:clamp(14px,2.4vw,26px);background:var(--bg);box-shadow:var(--raised);display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.contact-to,.contact-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.contact-to{border-bottom:1px solid var(--lo);padding-bottom:12px;box-shadow:0 1px var(--hi)}
+.contact-to a{overflow-wrap:anywhere}
+.contact-fields{display:grid;grid-template-columns:minmax(175px,1fr) minmax(0,2fr);gap:14px}
+.contact-form label{font-weight:600;min-width:0}
+.contact-form label span,.contact-form p{font-weight:400;color:var(--muted);font-size:13px}
+.contact-form :is(input,textarea,select){display:block;min-width:0;width:100%;margin-top:5px;box-shadow:var(--inset);background:var(--soft);color:var(--fg);padding:9px 10px;border:0;font:400 16px/1.4 Tahoma,sans-serif}
+.contact-form textarea{resize:vertical;min-height:90px}
+.contact-form #contact-hint{margin-top:-9px}
+.contact-actions button{height:38px}
+.contact-actions output{flex:1 1 180px;color:var(--accent);font-size:13px}
+@media(max-width:600px){
+ .contact-fields{grid-template-columns:1fr}
+ .contact-form{gap:12px}
+ .window-tabs a[href="#contact"]{flex:0 0 32px}
+ .window-tabs a[href="#contact"] span{display:none}
+}
+@media(max-height:710px){.shortcuts{gap:6px;padding-block:8px}.shortcuts .sprite{width:36px;height:36px}}

@@ -1,11 +1,12 @@
+import {contactPage} from './assets/contact.js'
 import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=4'
 import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles,savedThumbnail} from './assets/product-view.js?v=9'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
-import {icon,sprite} from './assets/icons.js?v=w64m'
-import {mountDesktop} from './assets/desktop.js?v=find1'
+import {icon,sprite} from './assets/icons.js?v=contact1'
+import {mountDesktop} from './assets/desktop.js?v=contact1'
 import {createFinder,catalogFilter} from './assets/find.js?v=2'
 import {frontViews} from './assets/front-views.js?v=w64h'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
@@ -208,7 +209,7 @@ function rebuild(){
 }
 const get=id=>catalog.find(d=>d.id===id)
 const handheldsTitle='Handheld Explorinator'
-const navItems=[['handhelds','Gamepad2','Handhelds'],['dual','DualScreen','Dual Screen'],['community','Radio','Community'],['sources','Library','Sources'],['saved','Bookmark','Saved']]
+const navItems=[['handhelds','Gamepad2','Handhelds'],['dual','DualScreen','Dual Screen'],['community','Radio','Community'],['sources','Library','Sources'],['saved','Bookmark','Saved'],['contact','Mail','Contact Me']]
 function desktopSearch(q){
   const words=q.toLowerCase().split(/\s+/).map(normalize)
   const includes=value=>words.every(word=>normalize(value).includes(word))
@@ -225,6 +226,7 @@ function desktopSearch(q){
 }
 const desktop=mountDesktop({items:navItems,search:desktopSearch,onOpen:detail,createApp,read,save})
 function createApp(id,pane){
+  if(id==='contact')return contactPage(pane,{hero,icon})
   if(id==='search')return createFinder(pane,{
     groups:groupOptions,option,link,esc,publishers:()=>sources,
     count:state=>[catalog.filter(catalogFilter(state,searchable,matches)).length,catalog.length],

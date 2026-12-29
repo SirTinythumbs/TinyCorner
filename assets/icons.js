@@ -40,6 +40,7 @@ const sheet={
   ChevronDown:'2004 1008 0810 0420 0240 0180',
   ArrowRight:'0100 0080 0040 0020 0010 0008 0004 0008 0010 0020 0040 0080 0100',
   // Adaptations of the pack's panel, plus button, sliders and file.
+  Mail:'3fff 2001 3003 2c0d 2331 20c1 2331 2409 2805 3003 2001 3fff',
   Smartphone:'0ff0 1008 1008 1008 1008 1008 1008 1008 1008 1008 1008 1188 1008 0ff0',
   Check:'1ff8 2004 2004 2004 2014 2024 2844 2484 2304 2004 2004 2004 1ff8',
   List:'3000 33fe 0000 0000 3000 33fe 0000 0000 3000 33fe 0000',
@@ -94,6 +95,7 @@ export function icon(name,size=18){
 // Paint the enclosed pixels of the same PIXX outlines for desktop shortcuts.
 // Each row stays aligned with the original artwork on its 18-pixel grid.
 const paints={
+  Mail:['#fff4bc','#d99346'],
   DualScreen:['#9ee9ff','#419ed8'],
   Gamepad2:['#edeff9','#9699b7'],Rows2:['#79dafa','#406fc5'],
   Radio:['#8ff1c6','#3daf93'],Library:['#ffe372','#ee962d'],
