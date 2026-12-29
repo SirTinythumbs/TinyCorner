@@ -11,9 +11,9 @@ export async function submitContact({topic,subject,email,message,website},send=f
   if(website||!Object.hasOwn(topics,topic)||!subject.trim()||!message.trim()||
     subject.length>120||message.length>5000||email.length>254||/[\r\n]/.test(email+subject))return false
   const response=await send('https://formsubmit.co/ajax/'+recipient,{
-    method:'POST',credentials:'omit',signal:AbortSignal.timeout(25000),
-    headers:{'Content-Type':'application/json',Accept:'application/json'},
-    body:JSON.stringify({
+    method:'POST',credentials:'omit',signal:AbortSignal.timeout(75000),
+    headers:{Accept:'application/json'},
+    body:new URLSearchParams({
       _subject:'[Tinythumbs · '+topic+'] '+subject.trim(),
       topic,subject:subject.trim(),message:message.trim(),...(email.trim()?{email:email.trim()}:{}),
       _honey:'',_template:'table'
@@ -21,6 +21,7 @@ export async function submitContact({topic,subject,email,message,website},send=f
   })
   if(!response.ok)return false
   const result=await response.json()
+  if(/needs activation/i.test(result.message))throw new Error('activation')
   return result.success===true||result.success==='true'
 }
 
@@ -70,8 +71,10 @@ export function contactPage(pane,{hero,icon}){
       form.reset()
       update()
       status.textContent='Thanks! FormSubmit accepted your message.'
-    }catch{
-      status.textContent='Delivery could not be confirmed. Your draft is still here. Try again or email the address above.'
+    }catch(error){
+      status.textContent=error.message==='activation'?
+        'Email forwarding is awaiting activation. Please use the email address above for now.':
+        'Delivery could not be confirmed. Your draft is still here. Try again or email the address above.'
     }finally{
       for(const control of fields)control.disabled=false
     }
