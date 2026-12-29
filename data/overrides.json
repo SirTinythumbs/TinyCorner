@@ -1,1 +1,70 @@
-{"edits":[],"removed":[]}
+{
+  "edits": [],
+  "removed": [],
+  "sources": [
+    {
+      "id": "rh",
+      "url": "https://retrohandhelds.gg/",
+      "feed": "https://retrohandhelds.gg/feed/",
+      "name": "Retro Handhelds",
+      "active": true
+    },
+    {
+      "id": "rgc",
+      "url": "https://www.youtube.com/@RetroGameCorps",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoZQiN0o7f36H7PaW4fVhFw",
+      "name": "Retro Game Corps",
+      "active": true
+    },
+    {
+      "id": "td",
+      "url": "https://www.youtube.com/@TechDweeb",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgRaK4A7yi4ZELCLUjdP_pg",
+      "name": "TechDweeb",
+      "active": true
+    },
+    {
+      "id": "dd",
+      "url": "https://retrododo.com/",
+      "feed": "https://retrododo.com/feed/",
+      "name": "Retro Dodo",
+      "active": true
+    },
+    {
+      "id": "te",
+      "url": "https://www.timeextension.com/",
+      "feed": "https://www.timeextension.com/feeds/latest",
+      "name": "Time Extension",
+      "active": true
+    },
+    {
+      "id": "blog",
+      "url": "https://retrogamecorps.com/",
+      "feed": "https://retrogamecorps.com/feed/",
+      "name": "Retro Game Corps Blog",
+      "active": true
+    },
+    {
+      "id": "droix",
+      "url": "https://droix.net/blogs/",
+      "feed": "https://droix.net/blogs/feed/",
+      "name": "DROIX Blog",
+      "active": true
+    },
+    {
+      "id": "c4g",
+      "url": "https://www.youtube.com/@Creative4Gaming",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSru2EdeBc-HUneASUGiYAg",
+      "name": "Creative4Gaming",
+      "active": true
+    },
+    {
+      "id": "701140c9-9794-4877-afee-fc2bdcab623f",
+      "name": "Libretro (temporary test TC8153)",
+      "url": "https://www.libretro.com/",
+      "feed": "https://www.libretro.com/index.php/feed/",
+      "active": true
+    }
+  ],
+  "reviews": []
+}
