@@ -1,4 +1,5 @@
 import {planFeeds,preview} from './feeds.js'
+import {retailerList} from '../../../lib.js'
 
 // Never include the editor session, GitHub credentials or request headers in
 // the public cache. The catalog is the same document already committed to main.
@@ -15,6 +16,7 @@ async function rest(method,query='',body){
 
 export async function cacheCatalog(state,sha,write=rest,read=preview){
   const catalog={edits:state.edits,removed:state.removed,sources:state.sources,reviews:state.reviews}
+  if(state.retailers!==undefined)catalog.retailers=retailerList(state.retailers)
   for(const key of ['about','assetSources','aiDisclaimer']){
     if(typeof state[key]==='string')catalog[key]=state[key]
   }

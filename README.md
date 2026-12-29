@@ -19,6 +19,16 @@ The Supabase Edge Function in [supabase/functions/tinycorner](supabase/functions
 
 Each successful save commits [data/overrides.json](data/overrides.json) to main and triggers Pages and the refresh job. The site checks the GitHub account ID, repository ID and access before opening the editor. Saves include the current file SHA to prevent stale edits. Reload and sign in again if GitHub reports a conflict. Allow time for the public deployment and cache refresh. Previous browser-only edits are never automatically uploaded.
 
+## Shopping
+
+Open a handheld to compare store offers. **Sources → Shopping** controls the stores included in catalog prices, availability filters and comparisons. Switches are saved in this browser. The first offer prioritizes in-stock models, then lower prices within each availability group. Prices are starting prices before shipping and taxes. Configurations can vary.
+
+In the owner editor, **Sources → Shopping → Add store** accepts an HTTPS storefront homepage. Use the trash button to remove a store for everyone. The shared list supports up to 32 stores, including the defaults. Removing a manufacturer from shopping leaves its device announcements enabled.
+
+The three-hour inventory job also runs after an admin save on main. New retailers need a public Shopify-style USD catalog (`/cart.js` for currency and `/products.json` for variants). Checks scan up to four pages of 250 products per store. Partial checks are labeled. Exact product links take precedence for identification. Cross-store matches require a recognizable brand and model, so some listings may be missed. On failure the last known prices stay dated and are excluded from current catalog prices.
+
+For rollout, deploy the updated TinyCorner Edge Function with the existing owner authentication settings and refresh the shared script and stylesheet versions in TinyCornerAdmin. No new tables or secrets are needed.
+
 ## Apps and companions
 
 The Dual Screen directory uses [data/apps.json](data/apps.json) for the names, categories, repositories and descriptions. Run `node scripts/app-media.js` to rebuild the local artwork and release cache. The scheduled GitHub job runs the same script every three hours and publishes `app-media.json` to the updates branch. It requires no AI service or additional API key.
