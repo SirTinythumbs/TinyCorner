@@ -1,4 +1,5 @@
 // Supabase OAuth broker. GitHub secrets never enter the public Pages application.
+import {cacheCatalog} from './cache.js'
 const site='https://sirtinythumbs.github.io/TinyCorner/'
 const origin=new URL(site).origin
 const repo='/repos/SirTinythumbs/TinyCorner', file=repo+'/contents/data/overrides.json'
@@ -89,6 +90,11 @@ export async function handle(req,store=vault){
     if(action==='resume')return reply(await readCatalog(token))
     if(action!=='save'||typeof sha!=='string'||!/^[a-f0-9]{40}$/.test(sha))fail(400,'Invalid request.')
     const result=await github(file,token,{content:encode(state),sha,branch:'main',message:'Update TinyCorner catalog and sources'})
+    // The GitHub commit is authoritative. A slow or unavailable feed must
+    // never turn an accepted edit into a failed save.
+    if(typeof EdgeRuntime!=='undefined'){
+      EdgeRuntime.waitUntil(cacheCatalog(state,result.content.sha).catch(()=>console.warn('Live cache unavailable, using GitHub fallback')))
+    }
     return reply({sha:result.content.sha})
   }catch(e){
     if(e instanceof Response)return e

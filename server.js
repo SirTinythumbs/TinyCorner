@@ -49,7 +49,7 @@ const server=http.createServer(async(req,res)=>{
     return
   }
   if(path==='/')path='/index.html'
-  if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|publisher\.js|app\.js|style\.css)$/.test(path) || !types[extname(path)]){
+  if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|app\.js|style\.css)$/.test(path) || !types[extname(path)]){
     res.writeHead(404).end();return
   }
   try{

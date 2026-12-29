@@ -1,4 +1,5 @@
 import {connect,startLogin} from './publisher.js?v=oauth3'
+import {readLive,preferredFeed} from './live.js'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
@@ -27,8 +28,10 @@ function toast(s){
 }
 function read(k,fallback){try{return JSON.parse(localStorage.getItem('tt.'+k))??fallback}catch{return fallback}}
 function save(k,v){try{localStorage.setItem('tt.'+k,JSON.stringify(v))}catch{toast('Browser storage is full or unavailable. Changes apply to this tab only.')}}
-const [base,photos,seed,apps,shared]=await Promise.all(['devices','photos','news','apps','overrides'].map(n=>fetch('data/'+n+'.json').then(r=>r.json())))
 const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+const firstLive=local?null:readLive().catch(()=>null)
+const [base,photos,seed,apps,shared]=await Promise.all(['devices','photos','news','apps','overrides'].map(n=>fetch('data/'+n+'.json',n==='overrides'?{cache:'no-store'}:{}).then(r=>r.json())))
+let live=null,checkingLive=false,lastStaticCheck=Date.now()
 const snapshotUrl='https://raw.githubusercontent.com/SirTinythumbs/TinyCorner/updates/latest.json'
 let current=read('latest',{})
 let devices=[],byId={},hiddenDevices=[]
@@ -65,6 +68,7 @@ async function publish(message){
   modal.close()
   rebuild();render()
   toast('Saved to GitHub. The public site will update shortly.')
+  setTimeout(()=>checkLive(),1200)
   return true
 }
 async function signIn(resume=false){
@@ -351,7 +355,7 @@ function sourcePage(){
   <div class="news">${sources.map(s=>{
     const n=devices.flatMap(d=>d.reviews).concat(personal).filter(r=>r.source===s.id).length
     const status=feeds[s.id]?.status
-    const note=!s.active?'Disabled':status==='pending'?'Waiting for refresh':status==='error'?'Feed unavailable · saved links only':status==='ok'?'Updated '+date(feeds[s.id].checked):s.feed?'Feed included':'Links only'
+    const note=!s.active?'Disabled':status==='pending'?'Checking for articles…':status==='error'?'Feed unavailable · saved links only':status==='ok'?'Updated '+date(feeds[s.id].checked):s.feed?'Feed included':'Links only'
     return `<div class="source"><div class="story-icon">${icon(s.url.includes('youtube.com')?'Monitor':'Globe',21)}</div>
     <div class="source-name">${link(s.url,esc(s.name)+icon('ArrowUpRight',14))}<small>${esc(new URL(s.url).hostname)} · ${n} catalog link${n===1?'':'s'}</small></div>
     <small class="status">${note}</small>${session?`<div class="row">
@@ -387,10 +391,8 @@ async function api(type,value){
       const def=sources.find(s=>(s.feed||s.url)===value)
       if(def){
         const original=defaults.find(d=>d.id===def.id)
-        const address=current.addresses?.[def.id]??original?.feed
-        const items=current.news?.[def.id]
-        if(address===value&&items&&current.checks?.[def.id])return {feed:value,items,checked:current.checks[def.id]}
-        if(!address||address!==value)throw Error('Waiting for scheduled feed discovery')
+          const selected=preferredFeed(def,current,original,live?.feeds)
+          if(selected)return selected
         throw Error('Feed unavailable')
       }
     }
@@ -462,7 +464,7 @@ function updatePage(){
 async function refresh(explicit=false){
   if(refreshing)return
   refreshing=true
-  if(explicit)updatePage()
+  if(explicit){updatePage();await checkLive()}
   const updated=await loadSnapshot()
   const targets=active().filter(s=>explicit||updated||!feeds[s.id]?.checked||Date.now()-Date.parse(feeds[s.id].checked)>900000)
   const checks=await Promise.all(targets.map(syncSource))
@@ -734,17 +736,47 @@ if(!local)signIn(true)
 $('#fresh').textContent='Prices in USD · Inventory checked '+date(initial)
 refresh();stock()
 setInterval(()=>{if(!document.hidden){refresh();stock()}},900000)
-setInterval(async()=>{
-  if(session||document.hidden||pending||modal.open||local)return
+// Filter unchanged revisions on the server. During the publication window,
+// stale Pages data must not undo a recent save, including a source removal.
+async function checkLive(initialRequest){
+  if(local||checkingLive||(!initialRequest&&document.hidden))return
+  checkingLive=true
   try{
-    const r=await fetch('data/overrides.json',{cache:'no-store'})
-    if(!r.ok)return
-    const next=await r.json()
-    if(session||pending||modal.open||JSON.stringify(shared)===JSON.stringify(next))return
-    Object.assign(shared,next)
-    applyShared(next);newsSource='';rebuild();render();refresh()
-  }catch{ /* Keep the last published catalog when offline. */ }
-},120000)
+    const row=await (initialRequest||readLive(live?.revision).catch(()=>null))
+    if(pending||modal.open)return
+    let next=row?.catalog
+    if(!row){
+      if(live&&Date.now()-Date.parse(live.published_at)<1800000)return
+      if(session||Date.now()-lastStaticCheck<120000)return
+      lastStaticCheck=Date.now()
+      const r=await fetch('data/overrides.json',{cache:'no-store',signal:AbortSignal.timeout(6000)})
+      if(!r.ok||pending||modal.open||session)return
+      next=await r.json()
+      if(pending||modal.open||session)return
+      if(!live&&JSON.stringify(next)===JSON.stringify(shared))return
+    }
+    // Editors keep their GitHub file SHA and draft. They still see fresh stories.
+    if(!session){
+      applyShared(next)
+      if(!active().some(s=>s.id===newsSource))newsSource=''
+      for(const id of Object.keys(feeds)){
+        const s=sourcesById(id)
+        if(!s||!s.active||feeds[id].address!==(s.feed||s.url))delete feeds[id]
+      }
+    }
+    live=row||null
+    await Promise.all(active().map(syncSource))
+    updatePage()
+  }catch{ /* The static catalog and scheduled feed remain available offline. */ }
+  finally{checkingLive=false}
+}
+if(!local){
+  checkLive(firstLive)
+  setInterval(()=>checkLive(),10000)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkLive()})
+  window.addEventListener('online',()=>checkLive())
+  modal.addEventListener('close',()=>{if(!pending)checkLive()})
+}
 window.addEventListener('pageshow',e=>{if(e.persisted&&!local&&!session)signIn(true)})
 window.addEventListener('pagehide',()=>{if(session){session=null;modal.close();render()}})
 
