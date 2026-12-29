@@ -2,7 +2,7 @@ import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=4'
-import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice} from './assets/product-view.js?v=7'
+import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles} from './assets/product-view.js?v=8'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
@@ -161,13 +161,13 @@ async function loadSnapshot(commit){
 const sourcesById=id=>sources.find(s=>s.id===id)
 
 let feeds=read('publishedFeeds',{}),offers=read('stock',{}),ratings=read('ratings',{})
-const savedVariants=new Map(Object.entries(read('savedVariants',{})))
+const saved=readBookmarks(read('bookmarks',null),read('saved',[]),read('savedVariants',{}))
+const savedCount=()=>visibleBookmarks(Array.from(saved.values(),entry=>entry.id),byId)
 function storeBookmarks(){
-  save('savedVariants',Object.fromEntries(savedVariants))
-  save('saved',[...saved])
+  save('bookmarks',[...saved.values()])
   header()
 }
-let saved=new Set(read('saved',[])),compare=[],theme=read('desktopTheme','light')
+let compare=[],theme=read('desktopTheme','light')
 let topic='All',newsSource='',appType='All',openId,refreshing=false
 const unique=a=>[...new Set(a)]
 const price=n=>n==null?'Check price':'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})
@@ -291,7 +291,7 @@ async function infoPage(main){
 function header(){
   if(admin)$('#account').innerHTML=session?button('logout','Sign out','text'):''
   document.documentElement.dataset.theme=theme
-  $('.saved b').textContent=visibleBookmarks(saved,byId)
+  $('.saved b').textContent=savedCount()
   $('.tools').innerHTML=button('theme',icon(theme==='dark'?'Sun':'Moon',20),'square','Use '+(theme==='dark'?'light':'dark')+' theme')
 }
 function hero(name,subtitle,query=null){
@@ -322,10 +322,10 @@ let serial=0
 const badge=d=>`<span class="badge ${d.stock.split(' ')[0].toLowerCase()}">${d.stock}</span>`
 const stars=d=>d.count?`<span class="stars" title="${d.count} published rating${d.count===1?'':'s'} out of 10">${icon('Star',15)}${d.score.toFixed(1)}</span>`:''
 function mark(id,selection){
-  const update=saved.has(id)&&selection?.variant&&selection.variant!==savedVariants.get(id)?.variant
-  const active=saved.has(id)&&!update
-  const label=update?'Update saved configuration for ':active?'Unsave ':'Save '
-  return button('save:'+id,icon(active?'BookmarkFilled':'Bookmark',17),'mark square '+(active?'selected':''),label+title(byId[id]),`aria-pressed="${active}"`)
+  const active=saved.has(bookmarkKey(id,selection))
+  const label=active?'Unsave ':'Save '
+  const suffix=selection?.variant?' · '+(selection.label||selection.description):''
+  return button('save:'+id,icon(active?'BookmarkFilled':'Bookmark',17),'mark square '+(active?'selected':''),label+title(byId[id])+suffix,`aria-pressed="${active}"`)
 }
 const compareBtn=id=>button('compare:'+id,icon(compare.includes(id)?'Check':'Plus',16)+(compare.includes(id)?'Added':'Compare'),'compare btn '+(compare.includes(id)?'selected':''),'',`aria-pressed="${compare.includes(id)}"`)
 const backdrop=cardBackdrop(asset,photos,views,idWidth)
@@ -379,8 +379,8 @@ function dropLabel(offer,compact=false){
   return `<span class="drop-label" title="${esc(note)}">${icon('ChevronDown',14)}${amount} lower${compact?'':' · '+price(median/100)+' median (30d)'}</span>`
 }
 function card(d){
-  return `<article class="card">
-    <div class="art" ${artStyle(d)}>${stockIcon(d)}${mark(d.id)}${photo(d)}</div>
+  return `<article class="card" ${d.bookmarkKey?`data-bookmark="${esc(d.bookmarkKey)}"`: ''}>
+    <div class="art" ${artStyle(d)}>${stockIcon(d)}${mark(d.id,d.bookmark)}${photo(d)}</div>
     <div class="body">
       <div class="heading">${button('open:'+d.id,esc(title(d)),'device-link')}${stars(d)}</div>
       <div class="specs"><span>${icon('Monitor',16)}${d.screen.length?d.screen[0]+'″ '+(d.panel==='Unknown'?'':esc(d.panel)):'Display TBD'}</span><i></i><span>${icon(d.os==='Windows'?'Laptop':'Smartphone',15)}${d.os}</span>${d.screen.length>1?`<i></i><span>${icon('DualScreen',15)}Dual</span>`:''}</div>
@@ -421,10 +421,10 @@ function createCatalog(main,page){
   let savedRows
   function rows(){
     if(page!=='saved')return catalog
-    return savedRows??=catalog.filter(d=>saved.has(d.id)).map(d=>savedDevice(d,savedVariants.get(d.id)))
+    return savedRows??=savedTiles(catalog,saved)
   }
   function filterItems(){
-    const include=catalogFilter({query,range,filters},searchable,matches)
+    const include=catalogFilter({query,range,filters},d=>searchable(d)+' '+(d.savedOffer?.description||''),matches)
     return rows().filter(include).sort((a,b)=>({
       'New arrivals':Number(b.id.startsWith('auto-'))-Number(a.id.startsWith('auto-'))||((b.firstSeen||b.checked||'').localeCompare(a.firstSeen||a.checked||'')),
       'Price low to high':(a.price??Infinity)-(b.price??Infinity),
@@ -467,9 +467,9 @@ function createCatalog(main,page){
   function results(){
     if(!$('[data-grid]'))return
     const data=filterItems()
-    $('[data-count]').innerHTML=`${data.length} handheld${data.length===1?'':'s'}`
+    $('[data-count]').innerHTML=`${data.length} ${page==='saved'?'saved item':'handheld'}${data.length===1?'':'s'}`
     $('[data-grid]').className='cards '+view
-    $('[data-grid]').innerHTML=data.map(card).join('')||(page==='saved'&&!visibleBookmarks(saved,byId)?empty('Your list is empty','Select the bookmark on any handheld to save it here.','<a class="btn" href="#handhelds">Browse handhelds</a>'):empty('No matching handhelds','Try a different search or remove some filters.',button('reset','Clear search and filters','btn')))
+    $('[data-grid]').innerHTML=data.map(card).join('')||(page==='saved'&&!savedCount()?empty('Your list is empty','Select the bookmark on any handheld to save it here.','<a class="btn" href="#handhelds">Browse handhelds</a>'):empty('No matching handhelds','Try a different search or remove some filters.',button('reset','Clear search and filters','btn')))
     for(let mode of ['grid','list'])$('.modes [data-action="'+mode+'"]').setAttribute('aria-pressed',mode===view)
     $('[data-chips]').innerHTML=Object.entries(filters).flatMap(([g,vals])=>vals.map(v=>button('chip:'+g+':'+esc(v),esc(v)+icon('X',13),'chip','Remove '+v))).join('')
     $('.search').classList.toggle('filled',!!query)
@@ -828,10 +828,10 @@ function shopPanel(){
     <div class="shop-tabs tabs" role="group" aria-label="Shopping views">${Object.entries(shopTabs).map(([key,label])=>button('shop-tab:'+key,label,'btn')).join('')}</div>
     <div class="shop-content"></div></section>`
 }
-function detail(id,tab='stores'){
+function detail(id,tab='stores',bookmark=null){
   const d=get(id)
   const continuing=modal.open&&id===openId
-  const pinned=!continuing&&saved.has(id)?savedDevice(d,savedVariants.get(id)):null
+  const pinned=!continuing&&bookmark?savedDevice(d,bookmark):null
   const selectedImage=continuing?modal.querySelector('.gallery-main')?.dataset.src:pinned?.restore?.image
   const variantState=continuing?modal.querySelector('.shop-content')?.variantState:pinned?.restore?.state
   if(!continuing){historyStore='';historyDays=0;historyProduct=''}
@@ -1093,7 +1093,7 @@ function updateReadingView(){
 }
 function updatePage(){
   rebuild()
-  $('.saved b').textContent=visibleBookmarks(saved,byId)
+  $('.saved b').textContent=savedCount()
   desktop.refresh()
   tray()
   updateReadingView()
@@ -1329,27 +1329,26 @@ document.addEventListener('click',async e=>{
     case 'remove-device':confirmChange('Remove '+title(get(id))+'?', 'This removes the handheld for all visitors, including after automatic updates. You can restore it in Catalog changes.','hide:'+id,'Remove handheld');break
     case 'hide':
       changes.removed.push(id)
-      if(await publish('Remove a handheld')){saved.delete(id);savedVariants.delete(id);storeBookmarks()}
+      if(await publish('Remove a handheld')){for(const [key,entry] of saved)if(entry.id===id)saved.delete(key);storeBookmarks()}
       break
     case 'recover':
       changes.removed=changes.removed.filter(k=>k!==id)
       desktop.app('handhelds')?.reset();await publish('Restore a handheld');break
     case 'export-devices':exportSources(sharedState(),'overrides.json');break
     case 'theme':theme=theme==='dark'?'light':'dark';save('desktopTheme',theme);header();break
-    case 'open':detail(id);break
+    case 'open':detail(id,'stores',saved.get(el.closest('[data-bookmark]')?.dataset.bookmark));break
     case 'save':{
       const selection=modal.contains(el)?modal.querySelector('.shop-content')?.selection:null
       const bookmark=bookmarkVariant(get(id),selection)
-      if(bookmark&&(!saved.has(id)||bookmark.variant!==savedVariants.get(id)?.variant)){
-        saved.add(id)
-        savedVariants.set(id,bookmark)
-        toast('Saved '+bookmark.label)
-      }else{
-        savedVariants.delete(id)
-        saved.has(id)?saved.delete(id):saved.add(id)
+      const key=el.closest('[data-bookmark]')?.dataset.bookmark||bookmarkKey(id,bookmark)
+      if(!saved.delete(key)){
+        saved.set(key,{id,...bookmark})
+        if(bookmark)toast('Saved '+bookmark.label)
       }
       storeBookmarks()
-      document.querySelectorAll('[data-action="save:'+id+'"]').forEach(b=>b.outerHTML=mark(id))
+      document.querySelectorAll('[data-action="save:'+id+'"]').forEach(b=>{
+        if(!b.closest('[data-bookmark]'))b.outerHTML=mark(id,modal.contains(b)?selection:null)
+      })
       desktop.app('saved')?.refresh()
       break
     }

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bookmarkVariant,savedDevice,selectedOffer} from '../assets/product-view.js'
+import {bookmarkVariant,savedDevice,selectedOffer,bookmarkKey,readBookmarks,savedTiles} from '../assets/product-view.js'
 
 function fixture(){
   const url='https://shop.example/products/handheld'
@@ -11,6 +11,24 @@ function fixture(){
   const selection=selectedOffer(d,{url,selected:url+'?variant=2|Black / 12 GB'})
   return {d,store,bookmark:JSON.parse(JSON.stringify(bookmarkVariant(d,selection)))}
 }
+
+test('legacy bookmarks migrate and same-photo options restore and remove independently',()=>{
+  const {d,store,bookmark}=fixture()
+  d.id='rp6'
+  const saved=readBookmarks(null,[d.id,'other'],{rp6:bookmark})
+  const first=bookmarkVariant(d,selectedOffer(d,{url:store.url,selected:store.url+'?variant=1|Black / 8 GB'}))
+  saved.set(bookmarkKey(d.id,first),{...first,id:d.id})
+  saved.set(bookmarkKey(d.id),{id:d.id})
+  const restored=readBookmarks(JSON.parse(JSON.stringify([...saved.values()])))
+  assert.equal(restored.size,4)
+  const rows=savedTiles([d],restored)
+  assert.deepEqual(rows.map(r=>r.price),[279,244,244])
+  assert.equal(rows[0].restore.state.selected,store.url+'?variant=2|Black / 12 GB')
+  assert.equal(rows[1].restore.state.selected,store.url+'?variant=1|Black / 8 GB')
+  restored.delete(rows[1].bookmarkKey)
+  assert.deepEqual(savedTiles([d],restored).map(r=>r.price),[279,244])
+  assert.equal(readBookmarks([],['rp6'],{rp6:bookmark}).size,0)
+})
 
 test('a saved configuration resolves current stock, drop and price without changing the main catalog',()=>{
   const {d,store,bookmark}=fixture()

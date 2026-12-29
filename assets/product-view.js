@@ -19,6 +19,29 @@ function variantURL(offer,v){
 }
 
 // Save identity only. Prices, stock and drops must come from the current feed.
+export function bookmarkKey(id,choice){
+  return JSON.stringify([id,choice?.variant||''])
+}
+
+export function readBookmarks(entries,oldIds=[],oldVariants={}){
+  const rows=Array.isArray(entries)?entries:oldIds.map(id=>({...oldVariants[id],id}))
+  const saved=new Map()
+  for(const row of rows){
+    if(typeof row?.id==='string')saved.set(bookmarkKey(row.id,row),row)
+  }
+  return saved
+}
+
+export function savedTiles(catalog,saved){
+  const devices=new Map(catalog.map(d=>[d.id,d]))
+  const tiles=[]
+  for(const [key,choice] of saved){
+    const device=devices.get(choice.id)
+    if(device)tiles.push({...savedDevice(device,choice),bookmark:choice,bookmarkKey:key})
+  }
+  return tiles
+}
+
 export function bookmarkVariant(d,selection){
   if(!selection?.variant)return null
   return {model:deviceKey(d),variant:selection.variant,label:selection.description}
