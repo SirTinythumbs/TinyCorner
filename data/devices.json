@@ -8384,5 +8384,354 @@
         "title": "GameForce ACE hardware preview"
       }
     ]
+  },
+  {
+    "id": "anbernic-rg280v",
+    "brand": "Anbernic",
+    "name": "RG280V",
+    "price": 70,
+    "stock": "Check store",
+    "screen": [
+      2.8
+    ],
+    "os": "Linux",
+    "chip": "Ingenic JZ4770",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rg-280v",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/rg280v/",
+        "kind": "Review",
+        "title": "Anbernic RG280V review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg351p",
+    "brand": "Anbernic",
+    "name": "RG351P",
+    "price": 99,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rg-351p",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/anbernic-rg351p-review/",
+        "kind": "Review",
+        "title": "Anbernic RG351P review",
+        "score": 8.6
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rg351p-rg351m-review/",
+        "kind": "Review",
+        "title": "RG351P and RG351M review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg351m",
+    "brand": "Anbernic",
+    "name": "RG351M",
+    "price": 140,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rg-351m",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-au/anbernic-rg351m-review/",
+        "kind": "Review",
+        "title": "Anbernic RG351M review",
+        "score": 9.8
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rg351p-rg351m-review/",
+        "kind": "Review",
+        "title": "RG351P and RG351M review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg351mp",
+    "brand": "Anbernic",
+    "name": "RG351MP",
+    "price": 147,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rg-351mp",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rg351mp-review/",
+        "kind": "Review",
+        "title": "Anbernic RG351MP review"
+      },
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/rg351mp/",
+        "kind": "Review",
+        "title": "Anbernic RG351MP review"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg503",
+    "brand": "Anbernic",
+    "name": "RG503",
+    "price": 140,
+    "stock": "Check store",
+    "screen": [
+      4.95
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://retrocatalog.com/retro-handhelds/rg-503",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg503-now-packing-oled-goodness-but-is-that-enough",
+        "kind": "Review",
+        "title": "Anbernic RG503 review",
+        "score": 7
+      },
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2022/04/24/anbernic-rg503-review-and-initial-setup-guide/",
+        "kind": "Setup guide",
+        "title": "RG503 review and initial setup"
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/a-head-to-head-widescreen-3566-comparison/",
+        "kind": "Review",
+        "title": "RGB10 Max 3, X55 and RG503 comparison"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg353p",
+    "brand": "Anbernic",
+    "name": "RG353P",
+    "price": 140,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rg-353p",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/news/2022/08/review-anbernic-rg353p-shamelessly-inspired-by-nintendo",
+        "kind": "Review",
+        "title": "Anbernic RG353P review",
+        "score": 8
+      },
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2022/06/19/anbernic-rg353p-in-depth-review/",
+        "kind": "Guide",
+        "title": "RG353P review and guide"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg406h",
+    "brand": "Anbernic",
+    "name": "RG406H",
+    "price": 168,
+    "stock": "Check store",
+    "screen": [
+      4
+    ],
+    "os": "Android",
+    "chip": "Unisoc T820",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rg-406h",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/anbernic-rg406h-review/",
+        "kind": "Review",
+        "title": "Anbernic RG406H review"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rk2023",
+    "brand": "Powkiddy",
+    "name": "RK2023",
+    "price": 75,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rk2023",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/powkiddy-rk2023-review/",
+        "kind": "Review",
+        "title": "Powkiddy RK2023 review"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rgb10-max-3",
+    "brand": "Powkiddy",
+    "name": "RGB10 Max 3",
+    "price": 90,
+    "stock": "Check store",
+    "screen": [
+      5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rgb10max3",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/a-head-to-head-widescreen-3566-comparison/",
+        "kind": "Review",
+        "title": "RGB10 Max 3, X55 and RG503 comparison"
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/max-3-powkiddys-next-big-device-169-and-rk3566/",
+        "kind": "Announcement",
+        "title": "Powkiddy RGB10 Max 3 announcement"
+      }
+    ]
+  },
+  {
+    "id": "nintendo-switch",
+    "brand": "Nintendo",
+    "name": "Switch",
+    "price": 339.99,
+    "stock": "Check store",
+    "screen": [
+      6.2
+    ],
+    "os": "Other",
+    "chip": "NVIDIA Tegra X1",
+    "form": "Horizontal",
+    "panel": "LCD",
+    "url": "https://www.nintendo.com/us/gaming-systems/switch/system/",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/nintendo-switch",
+        "kind": "Review",
+        "title": "Nintendo Switch review",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "id": "nintendo-switch-lite",
+    "brand": "Nintendo",
+    "name": "Switch Lite",
+    "price": 229.99,
+    "stock": "Check store",
+    "screen": [
+      5.5
+    ],
+    "os": "Other",
+    "chip": "NVIDIA Tegra X1+",
+    "form": "Horizontal",
+    "panel": "LCD",
+    "url": "https://www.nintendo.com/us/gaming-systems/switch/lite/",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/nintendo-switch-lite",
+        "kind": "Review",
+        "title": "Nintendo Switch Lite review",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "id": "nintendo-switch-oled",
+    "brand": "Nintendo",
+    "name": "Switch OLED",
+    "price": 399.99,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Other",
+    "chip": "NVIDIA Tegra X1+",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://www.nintendo.com/us/gaming-systems/switch/oled-model/",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/nintendo-switch-oled",
+        "kind": "Review",
+        "title": "Nintendo Switch OLED review",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "id": "nintendo-switch-2",
+    "brand": "Nintendo",
+    "name": "Switch 2",
+    "price": 499.99,
+    "stock": "Check store",
+    "screen": [
+      7.9
+    ],
+    "os": "Other",
+    "chip": "NVIDIA Tegra T239",
+    "form": "Horizontal",
+    "panel": "LCD",
+    "url": "https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/nintendo/nintendo-switch-2-console-review",
+        "kind": "Review",
+        "title": "Nintendo Switch 2 review",
+        "score": 9
+      }
+    ]
   }
 ]
