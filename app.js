@@ -179,9 +179,8 @@ function header(){
   $('nav').innerHTML=navItems.map(([id,g,label])=>`<a href="#${id}" ${id===page?'aria-current="page"':''}>${icon(g,19)}${label}</a>`).join('')
   $('.tools').innerHTML=`<a class="saved ${page==='saved'?'selected':''}" href="#saved">${icon('Bookmark',19)}<span>Saved</span><b>${visibleBookmarks(saved,byId)}</b></a><i></i>${button('theme',icon(theme==='dark'?'Sun':'Moon',20),'square','Use '+(theme==='dark'?'light':'dark')+' theme')}`
 }
-const sparks=`<svg class="sparks" viewBox="0 0 38 38" aria-hidden="true"><path fill="#ffda77" d="M14 4h4v7h4v4h6v4h-6v4h-4v7h-4v-7h-4v-4H4v-4h6v-4h4zM30 0h3v4h4v3h-4v4h-3V7h-4V4h4z"/><path fill="#ffafa0" d="M28 26h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/></svg>`
 function hero(name,subtitle,search=false){
-  return `<section class="hero ${search?'':'short'}"><div class="wrap"><h1>${name}${sparks}</h1><p>${subtitle}</p>
+  return `<section class="hero ${search?'':'short'}"><div class="wrap"><h1>${name}</h1><p>${subtitle}</p>
   ${search?`<label class="search">${icon('Search',21)}<input id="search" aria-label="Search handhelds" autocomplete="off" placeholder="Search handhelds, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}<kbd>/</kbd></label>`:''}</div></section>`
 }
 const views=frontViews()
