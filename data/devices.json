@@ -7334,5 +7334,1055 @@
         "scale": 5
       }
     ]
+  },
+  {
+    "id": "second-bedroom-game-bub",
+    "brand": "Second Bedroom",
+    "name": "Game Bub",
+    "price": 269,
+    "stock": "Check store",
+    "screen": [
+      4
+    ],
+    "os": "Other",
+    "chip": "AMD Artix 7 FPGA",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.crowdsupply.com/second-bedroom/game-bub",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/game-bub-the-analogue-pocket-alternative-you-need/"
+      }
+    ]
+  },
+  {
+    "id": "funnyplaying-fpgbc-console",
+    "brand": "FunnyPlaying",
+    "name": "FPGBC Console",
+    "price": 99,
+    "stock": "Check store",
+    "screen": [
+      3
+    ],
+    "os": "Other",
+    "chip": "FPGA",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://funnyplaying.com/products/fpgbc-console",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/game-boy-color-ish-the-color-clone-catalog/"
+      }
+    ]
+  },
+  {
+    "id": "funnyplaying-fpgb-mini",
+    "brand": "FunnyPlaying",
+    "name": "FPGB Mini",
+    "price": 89,
+    "stock": "Check store",
+    "screen": [
+      2.98
+    ],
+    "os": "Other",
+    "chip": "FPGA",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://funnyplaying.com/products/fpgb-mini-fpga-game-handheld-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/we-finally-have-official-specs-of-the-fpgb-mini-handheld-that-plays-gb-gbc-cartridges/"
+      }
+    ]
+  },
+  {
+    "id": "evercade-exp-r",
+    "brand": "Evercade",
+    "name": "EXP-R",
+    "price": 99.99,
+    "stock": "Check store",
+    "screen": [
+      4.3
+    ],
+    "os": "Other",
+    "chip": "1.5 GHz",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://evercade.co.uk/exp-r/",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/the-2025-evercade-exp-r-and-vs-r-models-please-me-as-a-nintendo-fan"
+      }
+    ]
+  },
+  {
+    "id": "gkd-pixel-ii",
+    "brand": "GKD",
+    "name": "Pixel II",
+    "price": 115.99,
+    "stock": "Check store",
+    "screen": [
+      2.4
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326S",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.litnxt.com/products/litnxt-gkd-pixel-2-2-4inch-metal-portable-handheld-game-console",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/gkd-pixel-ii-review/",
+        "kind": "Review",
+        "title": "GKD Pixel II",
+        "score": 8.5
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/gkd-pixel-2-review/",
+        "kind": "Review",
+        "title": "Pixel 2 pocket review"
+      },
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2025/02/01/how-to-make-the-gkd-pixel-ii-software-suck-less/",
+        "kind": "Guide",
+        "title": "Pixel II software setup"
+      }
+    ]
+  },
+  {
+    "id": "gkd-bubble",
+    "brand": "GKD",
+    "name": "Bubble",
+    "price": 81.99,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.keepretro.com/products/gkd-bubble",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/gkd-bubble-review/",
+        "kind": "Review",
+        "title": "GKD Bubble"
+      },
+      {
+        "source": "c4g",
+        "url": "https://www.youtube.com/watch?v=3hEWMonp_Hk",
+        "kind": "Video",
+        "title": "Game Gear–inspired controls"
+      }
+    ]
+  },
+  {
+    "id": "funkey-s",
+    "brand": "FunKey",
+    "name": "S",
+    "price": 88,
+    "stock": "Check store",
+    "screen": [
+      1.54
+    ],
+    "os": "Linux",
+    "chip": "Allwinner V3s",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://funkey-project.myshopify.com/collections/frontpage",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/funkey-s/",
+        "kind": "Review",
+        "title": "FunKey S"
+      }
+    ]
+  },
+  {
+    "id": "zpg-a1-unicorn",
+    "brand": "ZPG",
+    "name": "A1 Unicorn",
+    "price": 199.99,
+    "stock": "Check store",
+    "screen": [
+      4
+    ],
+    "os": "Android",
+    "chip": "Helio G99",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://gogamegeek.com/products/zpg-a1-unicorn-helio-g99-retro-handheld-game-console-android-13",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/zpg-a1-unicorn-review/",
+        "kind": "Review",
+        "title": "ZPG A1 Unicorn"
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/a1-unicorn-vs-rg-cube/",
+        "kind": "Review",
+        "title": "A1 Unicorn vs. RG Cube"
+      }
+    ]
+  },
+  {
+    "id": "kt-pocket-kt-r1",
+    "brand": "KT Pocket",
+    "name": "KT-R1",
+    "price": 129,
+    "stock": "Check store",
+    "screen": [
+      4.5
+    ],
+    "os": "Android",
+    "chip": "Helio G99",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://ktpocket.com/detail/1",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/ktr1-game-on-or-game-over/",
+        "kind": "Review",
+        "title": "KTR1 – Game On or Game Over?"
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-mini-v2",
+    "brand": "Retroid",
+    "name": "Pocket Mini V2",
+    "price": 199,
+    "stock": "Check store",
+    "screen": [
+      3.92
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 865",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://retrocatalog.com/retro-handhelds/retroid-pocket-mini-v2",
+    "reviews": [
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/retroid-pocket-mini-v2-review/",
+        "kind": "Review",
+        "title": "Pocket Mini V2 screen revision"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-nano",
+    "brand": "Anbernic",
+    "name": "RG Nano",
+    "price": 39.99,
+    "stock": "Check store",
+    "screen": [
+      1.54
+    ],
+    "os": "Linux",
+    "chip": "Allwinner V3s",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg-nano",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg-nano/",
+        "kind": "Review",
+        "title": "Anbernic RG Nano"
+      },
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/so-youve-just-bought-an-rg-nano/",
+        "kind": "Guide",
+        "title": "Getting started with the RG Nano"
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg-arc-d-arc-s",
+    "brand": "Anbernic",
+    "name": "RG ARC-D / ARC-S",
+    "price": 67.99,
+    "stock": "Check store",
+    "screen": [
+      4
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://win.anbernic.com/product/334.html",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-gb/anbernic-rg-arc-s-arc-d-review-with-video/",
+        "kind": "Review",
+        "title": "ARC-S and ARC-D compared",
+        "score": 9.2
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/anbernic-rg-arc-six-months-on-the-dream-becomes-a-nightmare",
+        "kind": "Review",
+        "title": "RG ARC after six months",
+        "score": 7
+      }
+    ]
+  },
+  {
+    "id": "anbernic-rg353m",
+    "brand": "Anbernic",
+    "name": "RG353M",
+    "price": 117.99,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://anbernic.com/products/rg353m",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-au/rg353m-review/",
+        "kind": "Review",
+        "title": "RG353M hardware and dual boot",
+        "score": 9.4
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/google-play-store-on-the-rg353v-rg353m-and-rg353p/",
+        "kind": "Guide",
+        "title": "Installing Google Play on the RG353M"
+      }
+    ]
+  },
+  {
+    "id": "tinycircuits-thumby-color",
+    "brand": "TinyCircuits",
+    "name": "Thumby Color",
+    "price": 49.95,
+    "stock": "Check store",
+    "screen": [
+      0.85
+    ],
+    "os": "Other",
+    "chip": "RP2350",
+    "form": "Horizontal",
+    "panel": "TFT",
+    "url": "https://tinycircuits.com/products/thumby-color",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/the-thumby-effect-how-small-can-handheld-gaming-get/",
+        "kind": "Review",
+        "title": "Thumby and Thumby Color"
+      },
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/hands-on-thumby-color/",
+        "kind": "Preview",
+        "title": "Hands on with Thumby Color"
+      }
+    ]
+  },
+  {
+    "id": "arduboy-fx",
+    "brand": "Arduboy",
+    "name": "FX",
+    "price": 74,
+    "stock": "Check store",
+    "screen": [
+      1.3
+    ],
+    "os": "Other",
+    "chip": "ATmega32U4",
+    "form": "Vertical",
+    "panel": "OLED",
+    "url": "https://www.arduboy.com/quick-start/",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/arduboy-fx-a-pint-sized-portable/",
+        "kind": "Review",
+        "title": "Arduboy FX review"
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-2s",
+    "brand": "Retroid",
+    "name": "Pocket 2S",
+    "price": 99,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "Unisoc T610",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/retroid-pocket-2s",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/retroid-pocket-2s-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket 2S review"
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-3-plus",
+    "brand": "Retroid",
+    "name": "Pocket 3+",
+    "price": 149,
+    "stock": "Check store",
+    "screen": [
+      4.7
+    ],
+    "os": "Android",
+    "chip": "Unisoc T618",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/retroid-pocket-3-plus",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/retroid-pocket-3-plus/",
+        "kind": "Review",
+        "title": "Retroid Pocket 3+ review"
+      }
+    ]
+  },
+  {
+    "id": "razer-edge",
+    "brand": "Razer",
+    "name": "Edge",
+    "price": 399.99,
+    "stock": "Check store",
+    "screen": [
+      6.8
+    ],
+    "os": "Android",
+    "chip": "Snapdragon G3x Gen 1",
+    "form": "Horizontal",
+    "panel": "AMOLED",
+    "url": "https://www.razer.com/mobile-handhelds/razer-edge/RZ80-04610100-B3U1",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/razer-edge/",
+        "kind": "Preview",
+        "title": "Razer Edge hardware and controls"
+      }
+    ]
+  },
+  {
+    "id": "msi-claw-8-ai-plus",
+    "brand": "MSI",
+    "name": "Claw 8 AI+",
+    "price": 899,
+    "stock": "Check store",
+    "screen": [
+      8
+    ],
+    "os": "Windows",
+    "chip": "Intel Core Ultra 7 258V",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://www.msi.com/Handheld/Claw-8-AI-Plus-A2VMX/Specification",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/msi-claw-8-ai-plus-review",
+        "kind": "Review",
+        "title": "Claw 8 AI+ review",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "id": "gpd-win-mini-2025",
+    "brand": "GPD",
+    "name": "WIN Mini (2025)",
+    "price": 769,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen AI 9 HX 370",
+    "form": "Clamshell",
+    "panel": "LTPS",
+    "url": "https://retrocatalog.com/retro-handhelds/gpd-win-mini-2025",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-gb/gpd-win-mini-2025-review/",
+        "kind": "Review",
+        "title": "GPD WIN Mini (2025) review",
+        "score": 9.2
+      }
+    ]
+  },
+  {
+    "id": "gpd-win-max-2",
+    "brand": "GPD",
+    "name": "WIN Max 2",
+    "price": 899,
+    "stock": "Check store",
+    "screen": [
+      10.1
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen 7 6800U",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/gpd-win-max-2",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/gpd-win-max-2-review/",
+        "kind": "Review",
+        "title": "GPD WIN Max 2 review",
+        "score": 9.4
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-flip-ds",
+    "brand": "AYANEO",
+    "name": "FLIP DS",
+    "price": 739,
+    "stock": "Check store",
+    "screen": [
+      7,
+      3.5
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen 7 7840U / 8840U",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/ayaneo-flip-ds",
+    "reviews": [
+      {
+        "source": "sdhq",
+        "url": "https://steamdeckhq.com/news/ayaneo-flip-ds-review/",
+        "kind": "Review",
+        "title": "AYANEO FLIP DS review",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-flip-kb",
+    "brand": "AYANEO",
+    "name": "FLIP KB",
+    "price": 699,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen 7 7840U / 8840U",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/ayaneo-flip-kb",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-gb/ayaneo-flip-review-with-video/",
+        "kind": "Review",
+        "title": "AYANEO FLIP KB and DS review (7840U)",
+        "score": 9.4
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-slide",
+    "brand": "AYANEO",
+    "name": "SLIDE",
+    "price": 699,
+    "stock": "Check store",
+    "screen": [
+      6
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen 7 7840U",
+    "form": "Slider",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/ayaneo-slide",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/aya-neo-slide-review-with-video/",
+        "kind": "Review",
+        "title": "AYANEO SLIDE review",
+        "score": 9.6
+      }
+    ]
+  },
+  {
+    "id": "onexplayer-g1",
+    "brand": "OneXPlayer",
+    "name": "G1",
+    "price": 899,
+    "stock": "Check store",
+    "screen": [
+      8.8
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen AI 9 HX 370",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/onexplayer-g1",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-gb/onexplayer-g1-review/",
+        "kind": "Review",
+        "title": "OneXPlayer G1 review",
+        "score": 8.4
+      }
+    ]
+  },
+  {
+    "id": "asus-rog-xbox-ally",
+    "brand": "ASUS",
+    "name": "ROG Xbox Ally",
+    "price": 599,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen Z2 A",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/rog-xbox-ally",
+    "reviews": [
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/rog-xbox-ally-review",
+        "kind": "Review",
+        "title": "ASUS ROG Xbox Ally review",
+        "score": 6
+      }
+    ]
+  },
+  {
+    "id": "msi-claw-7-ai-plus",
+    "brand": "MSI",
+    "name": "Claw 7 AI+",
+    "price": 800,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "Intel Core Ultra 7 258V",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/msi-claw-7-ai",
+    "reviews": [
+      {
+        "source": "nbc",
+        "url": "https://www.notebookcheck.net/MSI-Claw-7-AI-A2VM.1188419.0.html",
+        "kind": "Guide",
+        "title": "MSI Claw 7 AI+ specifications and review roundup"
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/its-official-msi-claw-8-ai-and-claw-7-ai-release-on-christmas/",
+        "kind": "Announcement",
+        "title": "MSI Claw 7 AI+ and 8 AI+ launch"
+      }
+    ]
+  },
+  {
+    "id": "gpd-win-5",
+    "brand": "GPD",
+    "name": "WIN 5",
+    "price": 1448,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen AI Max+ 395",
+    "form": "Horizontal",
+    "panel": "LTPS",
+    "url": "https://retrocatalog.com/retro-handhelds/gpd-win-5",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/gpd-win-5-review/",
+        "kind": "Review",
+        "title": "GPD WIN 5 review",
+        "score": 9.8
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-3",
+    "brand": "AYANEO",
+    "name": "3",
+    "price": 1490,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen AI 9 HX 370",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://retrocatalog.com/retro-handhelds/ayaneo-3",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-ie/ayaneo-3-review/",
+        "kind": "Review",
+        "title": "AYANEO 3 review",
+        "score": 9.4
+      }
+    ]
+  },
+  {
+    "id": "ayaneo-kun",
+    "brand": "AYANEO",
+    "name": "KUN",
+    "price": 999,
+    "stock": "Check store",
+    "screen": [
+      8.4
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen 7 7840U",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/ayaneo-kun",
+    "reviews": [
+      {
+        "source": "sdhq",
+        "url": "https://steamdeckhq.com/news/ayaneo-kun-testing-roundup-heat-and-gameplay/",
+        "kind": "Guide",
+        "title": "AYANEO KUN display, heat and gameplay tests"
+      }
+    ]
+  },
+  {
+    "id": "onexfly-f1-pro",
+    "brand": "OneXFly",
+    "name": "F1 Pro",
+    "price": 1099,
+    "stock": "Check store",
+    "screen": [
+      7
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen AI 9 HX 370",
+    "form": "Horizontal",
+    "panel": "OLED",
+    "url": "https://retrocatalog.com/retro-handhelds/onexfly-f1-pro",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/en-ie/onexplayer-onexfly-f1-pro-review/",
+        "kind": "Review",
+        "title": "OneXFly F1 Pro review",
+        "score": 9.4
+      }
+    ]
+  },
+  {
+    "id": "onexfly-apex",
+    "brand": "OneXFly",
+    "name": "APEX",
+    "price": 1799,
+    "stock": "Check store",
+    "screen": [
+      8
+    ],
+    "os": "Windows",
+    "chip": "AMD Ryzen AI Max+ 395",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/onexfly-apex",
+    "reviews": [
+      {
+        "source": "droix",
+        "url": "https://droix.net/blogs/onexplayer-onexfly-apex-review-pc/",
+        "kind": "Review",
+        "title": "OneXFly APEX review",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-flip",
+    "brand": "Retroid",
+    "name": "Pocket Flip",
+    "price": 159,
+    "stock": "Check store",
+    "screen": [
+      4.7
+    ],
+    "os": "Android",
+    "chip": "Unisoc T618",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/retroid-pocket-flip",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/retroid-pocket-flip/",
+        "kind": "Review",
+        "title": "Retroid Pocket Flip review"
+      }
+    ]
+  },
+  {
+    "id": "retroid-pocket-2",
+    "brand": "Retroid",
+    "name": "Pocket 2",
+    "price": 80,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Android",
+    "chip": "MediaTek MT6580A",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/retroid-pocket-2",
+    "reviews": [
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2020/10/18/retroid-pocket-2-in-depth-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket 2 review"
+      }
+    ]
+  },
+  {
+    "id": "ayn-odin",
+    "brand": "AYN",
+    "name": "Odin",
+    "price": 199,
+    "stock": "Check store",
+    "screen": [
+      5.98
+    ],
+    "os": "Android",
+    "chip": "Snapdragon 845",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/odin",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-ayn-odin-base-pro-and-lite/",
+        "kind": "Review",
+        "title": "AYN Odin Base, Pro and Lite review"
+      },
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2022/05/28/ayn-odin-starter-guide/",
+        "kind": "Guide",
+        "title": "AYN Odin and Odin 2 starter guide"
+      }
+    ]
+  },
+  {
+    "id": "ayn-odin-lite",
+    "brand": "AYN",
+    "name": "Odin Lite",
+    "price": 165,
+    "stock": "Check store",
+    "screen": [
+      5.98
+    ],
+    "os": "Android",
+    "chip": "Dimensity 900",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/odin-lite",
+    "reviews": [
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2022/09/17/odin-lite-review/",
+        "kind": "Review",
+        "title": "AYN Odin Lite review"
+      },
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/rh-reviews-the-ayn-odin-base-pro-and-lite/",
+        "kind": "Review",
+        "title": "AYN Odin Base, Pro and Lite review"
+      },
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2022/05/28/ayn-odin-starter-guide/",
+        "kind": "Guide",
+        "title": "AYN Odin and Odin 2 starter guide"
+      }
+    ]
+  },
+  {
+    "id": "gkd-pixel",
+    "brand": "GKD",
+    "name": "Pixel",
+    "price": 76,
+    "stock": "Check store",
+    "screen": [
+      2.31
+    ],
+    "os": "Linux",
+    "chip": "Ingenic X1830",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/gkd-pixel",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/game-kiddy-pixel-the-best-tiny-handheld-you-can-buy-right-now",
+        "kind": "Review",
+        "title": "GKD Pixel review",
+        "score": 7
+      },
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/game-kiddy-pixel-review/",
+        "kind": "Review",
+        "title": "GKD Pixel review",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "id": "gkd-mini-plus",
+    "brand": "GKD",
+    "name": "Mini Plus",
+    "price": 109,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3566",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/gkd-mini-plus",
+    "reviews": [
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/gkd-mini-plus/",
+        "kind": "Announcement",
+        "title": "GKD Mini Plus and its analog stick attachment"
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/news/2022/09/this-game-boy-mini-style-emulation-handheld-comes-with-detachable-analogue-sticks",
+        "kind": "Announcement",
+        "title": "GKD Mini Plus announcement"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-v90",
+    "brand": "Powkiddy",
+    "name": "V90",
+    "price": 40,
+    "stock": "Check store",
+    "screen": [
+      2.8
+    ],
+    "os": "Linux",
+    "chip": "Allwinner F1C100S",
+    "form": "Clamshell",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/powkiddy-v90",
+    "reviews": [
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2021/02/01/review-powkiddy-v90/",
+        "kind": "Review",
+        "title": "Powkiddy V90 review and setup guide"
+      },
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/powkiddy-v90/",
+        "kind": "Review",
+        "title": "Powkiddy V90 review"
+      }
+    ]
+  },
+  {
+    "id": "powkiddy-rgb10s",
+    "brand": "Powkiddy",
+    "name": "RGB10S",
+    "price": 80,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Linux",
+    "chip": "Rockchip RK3326",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/powkiddy-rgb10s",
+    "reviews": [
+      {
+        "source": "blog",
+        "url": "https://retrogamecorps.com/2022/03/26/review-powkiddy-rgb10s/",
+        "kind": "Review",
+        "title": "Powkiddy RGB10S review"
+      },
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/powkiddy-rgb10s/",
+        "kind": "Review",
+        "title": "Powkiddy RGB10S review"
+      }
+    ]
+  },
+  {
+    "id": "gameforce-ace",
+    "brand": "GameForce",
+    "name": "ACE",
+    "price": 162,
+    "stock": "Check store",
+    "screen": [
+      5.5
+    ],
+    "os": "Android",
+    "chip": "Rockchip RK3588S",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://retrocatalog.com/retro-handhelds/gameforce-ace",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/gameforce-an-indie-company-with-an-ace-up-their-sleeve/",
+        "kind": "Preview",
+        "title": "GameForce ACE hardware preview"
+      }
+    ]
   }
 ]
