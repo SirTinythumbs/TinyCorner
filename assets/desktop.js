@@ -10,14 +10,14 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   const mobile=matchMedia('(max-width:760px)')
   const windows=new Map()
   let order=[],current=null,full=false
-  const apps=[...items,['info','Info','Info']]
-  root.style.setProperty('--last-step',apps.length-1)
+  const apps=[...items,['info','Info','Info'],['search','Search','Search']]
+  root.style.setProperty('--last-step',apps.length-2)
   const link=([id,g,label])=>
     `<a href="#${id}" aria-label="${label}">${sprite(g)}<span>${label}</span></a>`
   const links=apps.map(link).join('')
   const control=(id,g,label)=>`<button type="button" id="${id}" title="${label}" aria-label="${label}">${icon(g)}</button>`
   root.innerHTML=`
-    <div class="shortcuts" aria-label="Desktop shortcuts" role="group">${links}</div>
+    <div class="shortcuts" aria-label="Desktop shortcuts" role="group">${apps.slice(0,-1).map(link).join('')}</div>
     <div class="parking" hidden>
       <div class="tab-row">
         <nav class="window-tabs" aria-label="Window tabs">${items.map(link).join('')}</nav>
@@ -109,7 +109,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     // Cascade in opening order, independent of which task has focus.
     let step=0
     for(const win of windows.values()){
-      win.frame.style.setProperty('--step',step++)
+      win.frame.style.setProperty('--step',win.id==='search'?0:step++)
       const front=win===current
       win.frame.classList.toggle('active',front)
       win.frame.classList.toggle('maximized',single&&front)
@@ -133,6 +133,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     if(mobile.matches&&current)current.footer.append(tools)
     else clock.before(tools)
     row.hidden=!single
+    mobileFind.setAttribute('aria-pressed',String(current?.id==='search'))
     for(const a of tabs.children){
       if(a.hash==='#'+current?.id)a.setAttribute('aria-current','page')
       else a.removeAttribute('aria-current')
@@ -278,24 +279,17 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   function hideMenu(){
     menu.hidden=true
     start.setAttribute('aria-expanded','false')
-    mobileFind.setAttribute('aria-expanded','false')
   }
   function showMenu(){
     menu.hidden=false
     start.setAttribute('aria-expanded','true')
-    mobileFind.setAttribute('aria-expanded','true')
     document.body.classList.remove('filter-open')
     input.value=''
     updateMatches()
     input.focus()
   }
-  start.onclick=mobileFind.onclick=()=>menu.hidden?showMenu():hideMenu()
-  mobileFind.setAttribute('aria-controls','start-menu')
-  mobileFind.setAttribute('aria-expanded','false')
-  find('#find').onclick=()=>{
-    if(menu.hidden)showMenu()
-    else{input.focus();input.select()}
-  }
+  start.onclick=()=>menu.hidden?showMenu():hideMenu()
+  mobileFind.onclick=find('#find').onclick=()=>open('search').focus()
   const outside=e=>{
     if(!palette.contains(e.target))palette.hidden=true
     if(!menu.hidden&&!menu.contains(e.target)&&!e.target.closest('#start,#find,#mobile-find'))hideMenu()
@@ -314,7 +308,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       e.preventDefault()
       const field=current?.pane.querySelector('.catalog-search')
       if(slash&&field)field.focus()
-      else showMenu()
+      else open('search').focus()
     }
   })
   function updateMatches(){
@@ -331,7 +325,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     if(/^about(\.txt)?$/i.test(q)){open('info');return}
     const exact=apps.find(([id,,name])=>[id,name.toLowerCase()].includes(q.toLowerCase()))
     if(exact){open(exact[0]);return}
-    open('handhelds').search(q)
+    open('search').start(q)
   }
   find('#desktop-search').onsubmit=e=>{e.preventDefault();submit()}
   matches.onclick=e=>{
@@ -348,7 +342,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     options[(options.indexOf(e.target)+step+options.length)%options.length].focus()
   }
   return {
-    route,
+    route,open,
     app:id=>windows.get(id)?.app,
     render(){for(const {app} of windows.values())app.render()},
     refresh(){for(const {app} of windows.values())app.refresh()}

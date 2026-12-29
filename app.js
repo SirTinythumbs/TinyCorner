@@ -4,7 +4,8 @@ import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.j
 import {historyFile,recordPrices,priceSeries} from './price-history.js'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
-import {mountDesktop} from './assets/desktop.js?v=w64m'
+import {mountDesktop} from './assets/desktop.js?v=find1'
+import {createFinder,catalogFilter} from './assets/find.js?v=1'
 import {frontViews} from './assets/front-views.js?v=w64h'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
@@ -216,6 +217,11 @@ function desktopSearch(q){
 }
 const desktop=mountDesktop({items:navItems,search:desktopSearch,onOpen:detail,createApp,read,save})
 function createApp(id,pane){
+  if(id==='search')return createFinder(pane,{
+    groups:groupOptions,option,link,esc,publishers:()=>sources,
+    count:state=>[catalog.filter(catalogFilter(state,searchable,matches)).length,catalog.length],
+    show:state=>desktop.open('handhelds').search(state)
+  })
   if(id==='handhelds'||id==='saved')return createCatalog(pane,id)
   if(id==='community'){topic='All';newsSource=''}
   if(id==='dual')appType='All'
@@ -392,15 +398,8 @@ function createCatalog(main,page){
   let query='',sort='Featured',view=read('view','grid'),filters={},range=[0,600],expanded=false
   const $=s=>main.querySelector(s)
   function filterItems(){
-    const tokens=query.trim().toLowerCase().split(/\s+/).map(normalize)
-    return catalog.filter(d=>{
-      if(page==='saved'&&!saved.has(d.id))return false
-      if(range[0]!==0||range[1]!==600){
-        if(!d.price ||d.price<range[0]||(range[1]<600&&d.price>range[1]))return false
-      }
-      const key=normalize(searchable(d))
-      return tokens.every(t=>key.includes(t)) && Object.entries(filters).every(([g,options])=>!options.length||options.some(v=>matches(d,g,v)))
-    }).sort((a,b)=>({
+    const include=catalogFilter({query,range,filters},searchable,matches)
+    return catalog.filter(d=>(page!=='saved'||saved.has(d.id))&&include(d)).sort((a,b)=>({
       'New arrivals':Number(b.id.startsWith('auto-'))-Number(a.id.startsWith('auto-'))||((b.firstSeen||b.checked||'').localeCompare(a.firstSeen||a.checked||'')),
       'Price low to high':(a.price??Infinity)-(b.price??Infinity),
       'Price high to low':(b.price??0)-(a.price??0),
@@ -495,12 +494,15 @@ function createCatalog(main,page){
   return {
     render:renderCatalog,refresh,
     reset(){clear();sort='Featured'},
-    search(value){
+    search(state){
       clear()
-      query=value
+      query=state.query
+      filters=state.filters
+      range=state.range
+      expanded=Boolean(filters.Brand)
       renderCatalog()
       main.scrollTop=0
-      $('.catalog-search').focus()
+      main.focus({preventScroll:true})
     }
   }
 }
