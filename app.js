@@ -614,7 +614,10 @@ function storeOffers(rows){
 }
 function storePanel(d){
   if(!d.shopping.length)return '<p class="hint">No listings for this handheld at your selected stores.</p>'
+  const extras=d.shopping.filter(o=>o.firstParty&&o.url===d.url&&o.accessories?.length)
+    .map(o=>`<h4>Accessories from ${esc(o.name)}</h4>${storeOffers(o.accessories.map(a=>({...a,stale:o.stale})))}`).join('')
   return listingGroups(d.shopping).map(([label,rows])=>`<h4>${label}</h4>${storeOffers(rows)}`).join('')+
+    extras+
     '<p class="hint">Starting prices in USD before tax and shipping.</p>'
 }
 const shopTabs={stores:'Stores',ebay:'eBay',history:'Price history'}

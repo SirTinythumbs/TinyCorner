@@ -1,5 +1,6 @@
 import {deviceKey,normalize} from '../lib.js'
-import {compareOffers,defaultStores} from '../shopping.js'
+import {compareOffers,defaultStores,makers} from '../shopping.js'
+import {accessories,attachAccessories} from './accessories.js'
 import {offers} from './parse.js'
 import {download} from './download.js'
 
@@ -37,7 +38,6 @@ export async function loadStore(url,load,read=download){
   return {products,partial:true}
 }
 
-const accessories=/\b(?:cases?|bags?|grips?|protectors?|film|skins?|docks?|chargers?|charging|stands?|holders?|buttons?|caps?|cables?|adapters?|accessories|replacement|shells?|straps?|keychains?|screen glass|pouch|thumbsticks?|joysticks?|parts?|batter(?:y|ies)|sd cards?|carrying|earphones?|controllers?|tempered|covers?|repair|deposit|stickers?)\b/i
 export function storeMatches(url,data,devices){
   const exact=new Map(devices.map(d=>[d.url,d]))
   const models=devices.map(d=>({d,key:deviceKey(d)})).sort((a,b)=>b.key.length-a.key.length)
@@ -69,5 +69,7 @@ export function storeMatches(url,data,devices){
 
 export function storeSnapshot(url,data,catalog,previous,checked){
   if(!data)return {...previous,failed:true,attempted:checked}
-  return {items:storeMatches(url,data,catalog),checked,partial:data.partial}
+  const items=storeMatches(url,data,catalog)
+  if(Object.hasOwn(makers,new URL(url).hostname))attachAccessories(url,data.products,catalog,items)
+  return {items,checked,partial:data.partial}
 }

@@ -5,6 +5,7 @@ import {parseFeed,offers,readScore,discover} from './parse.js'
 import {download} from './download.js'
 import {defaultStores,makers} from '../shopping.js'
 import {loadStore,storeSnapshot} from './shopping.js'
+import {accessories} from './accessories.js'
 import {saveHistory} from './price-history.js'
 import {inferChip,withChip} from '../benchmarks.js'
 import {refreshBenchmarks,productChip} from './benchmarks.js'
@@ -75,6 +76,7 @@ async function inventory({url:root}){
           const chip=productChip(p)
           if(chip)chipHints[known.id]={chip,url,model:known.brand+' '+known.name}
         }
+        if(accessories.test(p.title))continue
         const model=announced(p.title,true)
         if(!model)continue
         if(!isNewListing({...model,url},base))continue
@@ -89,7 +91,9 @@ async function inventory({url:root}){
     }
     const rows=[...base,...extra.values()].filter(d=>new URL(d.url).hostname===host)
     Object.assign(stock,offers(data,rows))
-    feeds.set(root,{partial:data.partial,products:data.products.map(({handle,title,variants})=>({handle,title,variants}))})
+    feeds.set(root,{partial:data.partial,products:data.products.map(({handle,title,variants,body_html})=>({
+      handle,title,variants,body_html:Object.hasOwn(makers,host)?body_html:undefined
+    }))})
   }catch(e){console.warn(host,e.message)}
 }
 // Shopping preferences do not disable automatic manufacturer announcements.
