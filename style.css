@@ -222,6 +222,7 @@ input[type=checkbox]:checked+.icon{display:block;color:white}
 .sort svg:last-child{right:3px;left:auto;width:27px;height:28px;padding:5px;box-shadow:var(--raised);background:var(--bg)}
 .modes{gap:2px}
 .modes button{width:34px;height:34px}
+.review-link{margin:0 0 12px;text-decoration:underline}
 [data-chips]:not(:empty){display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px}
 .chip{font-size:12px;padding:7px 10px}
 .cards{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -234,9 +235,13 @@ input[type=checkbox]:checked+.icon{display:block;color:white}
 .device.custom-photo{object-fit:contain}
 .device.placeholder{display:grid;place-items:center}
 .placeholder .sprite{width:80%;height:80%;max-width:135px}
-.device foreignObject div{clip-path:inset(2px round var(--case))}
 .art .device{position:absolute;top:55%;left:50%;translate:-50% -50%;height:73%;width:77%;pointer-events:none}
-.card .art{isolation:auto}
+.card .art{isolation:auto;height:clamp(150px,60cqi,224px)}
+.card .art .device{
+  top:var(--thumb-top,54%);
+  width:calc(84% / var(--fill-x,1));
+  height:calc(min(88%,var(--thumb-height,73%)) / var(--fill-y,1))
+}
 .mark,.stock-icon{width:28px;height:28px}
 .art .mark,.stock-icon,.art .badge{position:absolute;top:9px;z-index:3}
 .art .mark{right:9px}
@@ -276,7 +281,7 @@ input[type=checkbox]:checked+.icon{display:block;color:white}
 .cards.list{grid-template-columns:1fr;gap:10px}
 .list .card{flex-direction:row}
 .list .art{width:26%;min-height:130px;height:auto}
-.list .art .device{height:65%;top:59%}
+.list .art .device{height:calc(min(65%,var(--thumb-height,65%)) / var(--fill-y,1));top:59%}
 .list .stock-icon span{top:100%;left:0;padding:0 6px;font-size:11px}
 .list .body{display:grid;align-content:center;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;padding:12px 16px}
 .list .heading{justify-content:start;gap:13px}

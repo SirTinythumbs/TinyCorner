@@ -1,14 +1,14 @@
 import {contactPage} from './assets/contact.js?v=5'
-import {topics,infoMarkup} from './info.js?v=catalog91'
+import {topics,infoMarkup} from './info.js?v=photos7-catalog91'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=4'
 import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles,savedThumbnail} from './assets/product-view.js?v=9'
-import {cardBackdrop} from './assets/backdrops.js?v=w64h'
+import {cardArtwork} from './assets/backdrops.js?v=photos6'
 import {icon,sprite} from './assets/icons.js?v=contact1'
 import {mountDesktop} from './assets/desktop.js?v=contact1'
 import {createFinder,catalogFilter} from './assets/find.js?v=2'
-import {frontViews} from './assets/front-views.js?v=w64h'
+import {frontViews} from './assets/front-views.js?v=photos7'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community15'
@@ -303,25 +303,11 @@ function hero(name,subtitle,query=null){
   ${search?`<div class="search" role="search">${icon('Search',21)}<input class="catalog-search" aria-label="Search handhelds" autocomplete="off" placeholder="Search handhelds, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}<kbd>/</kbd>
     ${button('advanced-search',icon('SlidersHorizontal',19),'square advanced-search','Advanced search')}</div>`:''}</div></section>`
 }
-const views=frontViews()
-const idWidth=id=>id==='ayaneo-pocket-ds'?720:640
-function frontPhoto(d,view){
-  const {width,height,planes}=view
-  const url=asset('assets/devices/'+d.id+'.webp')
-  const html=planes.map(({h,radius,transform})=>
-    `<div style="overflow:hidden;height:${h}px;--case:${radius};border-radius:var(--case)"><img alt="" width="${idWidth(d.id)}" style="display:block;transform-origin:0 0;transform:matrix3d(${transform})" src="${url}"></div>`
-  ).join('')
-  return `<svg class="device" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title(d))}"><foreignObject width="${width}" height="${height}">${html}</foreignObject></svg>`
-}
+const views=frontViews(photos,asset)
 function photo(d){
   if(safeUrl(d.image))return `<img class="device custom-photo" referrerpolicy="no-referrer" alt="${esc(title(d))}" src="${esc(d.image)}">`
-  if(views[d.id])return frontPhoto(d,views[d.id])
-  if(!photos[d.id])return `<div class="device placeholder" role="img" aria-label="${esc(title(d))}">${sprite('Gamepad2')}</div>`
-  const [x,y,w,h,height,path]=photos[d.id]
-  const mask='cut-'+d.id+'-'+ ++serial
-  return `<svg class="device" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${esc(title(d))}"><clipPath id="${mask}"><path d="${path}"/></clipPath><image width="360" height="${height}" href="${asset('assets/devices/'+d.id+'.webp')}" clip-path="url(#${mask})"/></svg>`
+  return views[d.id]?.render(esc(title(d)))??`<div class="device placeholder" role="img" aria-label="${esc(title(d))}">${sprite('Gamepad2')}</div>`
 }
-let serial=0
 const badge=d=>`<span class="badge ${d.stock.split(' ')[0].toLowerCase()}">${d.stock}</span>`
 const stars=d=>d.count?`<span class="stars" title="${d.count} published rating${d.count===1?'':'s'} out of 10">${icon('Star',15)}${d.score.toFixed(1)}</span>`:''
 function mark(id,selection){
@@ -331,8 +317,8 @@ function mark(id,selection){
   return button('save:'+id,icon(active?'BookmarkFilled':'Bookmark',17),'mark square '+(active?'selected':''),label+title(byId[id])+suffix,`aria-pressed="${active}"`)
 }
 const compareBtn=id=>button('compare:'+id,icon(compare.includes(id)?'Check':'Plus',16)+(compare.includes(id)?'Added':'Compare'),'compare btn '+(compare.includes(id)?'selected':''),'',`aria-pressed="${compare.includes(id)}"`)
-const backdrop=cardBackdrop(asset,photos,views,idWidth)
-const artStyle=d=>`data-photo="${esc(d.id)}" style="background-color:${backdrop(d.id,safeUrl(d.image))}"`
+const artwork=cardArtwork(views)
+const artStyle=d=>`data-photo="${esc(d.id)}" style="${artwork(d.id,safeUrl(d.image))}"`
 const stockSymbols=new Map([
   ['In stock',  ['Cart','available','In Stock']],
   ['Backorder', ['Clock3','waiting','Backorder']],
@@ -476,6 +462,7 @@ function createCatalog(main,page){
     <section class="results"><div class="bar"><h2 aria-live="polite" data-count></h2>${button('filters',icon('SlidersHorizontal')+'Filters','mobile btn')}
     <div class="right">${favorites||!session?'':button('catalog-changes',icon('Pencil',16),'square manage-btn','Catalog changes')+button('new-device',icon('Plus',17)+'<span>Add handheld</span>','btn primary add-device','Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select class="catalog-sort" aria-label="Sort handhelds">${['Featured','New arrivals','Top rated','Most reviewed','Price low to high','Price high to low','Name A–Z'].map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>
     <div class="modes">${button('grid',icon('LayoutGrid',18),'square','Grid view')}${button('list',icon('List',19),'square','List view')}</div></div></div>
+    ${local&&!favorites&&location.protocol==='http:'?'<a class="text review-link" href="/thumbnails">'+icon('Search',16)+'Review thumbnails</a>':''}
     <div data-chips></div><div data-grid></div></section></div>`
     rangeDisplay()
     results()
@@ -923,9 +910,9 @@ function appTile([name,type,repo,desc]){
   const {image,version}=appMedia[repo]||{}
   const src=typeof image==='string'&&/^data:image\/(?:png|jpeg|webp|svg\+xml);base64,[a-z0-9+/]+=*$/i.test(image)?image:''
   const id='app-'+repo
-  const background=src?backdrop(id,src):''
+  const background=src?artwork(id,src):''
   return link('https://github.com/'+repo,`
-    <div class="art app-art" data-photo="${esc(id)}" style="background-color:${background}">
+    <div class="art app-art" data-photo="${esc(id)}" style="${background}">
       ${src?`<img class="device custom-photo" alt="" src="${src}">`:''}
       <div class="device placeholder">${sprite(symbol)}</div>
     </div>

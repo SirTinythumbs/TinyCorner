@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thumbnail review · Tinythumbs</title>
+  <link rel="icon" href="assets/gamepad.svg">
+  <link rel="stylesheet" href="style.css?v=photos6">
+  <link rel="stylesheet" href="assets/thumbnail-review.css?v=photos3">
+  <script type="module" src="assets/thumbnail-review.js?v=photos7"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="titlebar">
+        <img src="assets/gamepad.svg" width="24" height="24" alt="">
+        <h1>Thumbnail review</h1>
+        <a class="btn" href="/#handhelds">Catalog</a>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Show thumbnails">
+          <button class="btn" data-show="all" aria-pressed="true">All <b></b></button>
+          <button class="btn" data-show="updated" aria-pressed="false">Updated <b></b></button>
+          <button class="btn" data-show="redo" aria-pressed="false">Needs redo <b></b></button>
+        </div>
+        <label class="search"><input type="search" aria-label="Find a handheld" placeholder="Find a handheld…"></label>
+        <output role="status">Loading photos…</output>
+      </div>
+    </header>
+    <div class="review-grid"></div>
+    <p id="empty" hidden></p>
+  </main>
+  <dialog aria-labelledby="name">
+    <div class="titlebar">
+      <strong id="name"></strong>
+      <button class="square close" aria-label="Close preview"></button>
+    </div>
+    <div id="preview"></div>
+    <div class="controls">
+      <button class="btn" id="prev">Previous</button>
+      <button class="btn redo" id="toggle"></button>
+      <button class="btn" id="next">Next</button>
+    </div>
+    <output role="status"></output>
+  </dialog>
+</body>
+</html>
