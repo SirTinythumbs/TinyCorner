@@ -1,6 +1,6 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
-import {historyFile,recordPrices} from '../price-history.js'
+import {historyFile,recordPrices,annotatePrices} from '../price-history.js'
 
 // The first two updates snapshots with accessory data predate the recorder.
 // Merge only into archives that haven't been migrated yet.
@@ -20,6 +20,7 @@ export async function saveHistory(catalog,shopping,seed,root='.'){
     if(seedItem&&!previous?.accessories&&(!previous||previous.model===seedItem.model)){
       previous={...seedItem,...previous}
     }
+    annotatePrices(previous,d,shopping)
     const record=recordPrices(previous,d,shopping)
     if(Object.keys(record.stores).length||Object.keys(record.accessories).length)await writeFile(path,JSON.stringify(record)+'\n')
   }

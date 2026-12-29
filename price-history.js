@@ -7,6 +7,33 @@ export function historyFile(d){
   return 'history/'+d.id+'.json'
 }
 
+// Compare like-for-like starting prices within one retailer's series.
+// Exclude the current check, failed imports, and unavailable observations.
+export function priceDrop(points,offer){
+  if(offer.stock!=='In stock'||!Number.isFinite(offer.price)||offer.price<=0)return
+  const end=Date.parse(offer.checked),start=end-30*86400000
+  const values=(points||[]).filter(([t,c,s])=>t>=start&&t<end&&s==='In stock'&&c>0)
+    .map(p=>p[1]).sort((a,b)=>a-b)
+  if(values.length<3)return
+  const mid=Math.floor(values.length/2)
+  const median=values.length%2?values[mid]:Math.round((values[mid-1]+values[mid])/2)
+  const cents=Math.round(offer.price*100)
+  if(cents<median)return {median,percent:Math.floor(100*(median-cents)/median)}
+}
+
+export function annotatePrices(previous,d,feeds){
+  const model=deviceKey(d)
+  for(const [url,feed] of Object.entries(feeds)){
+    const offer=feed?.items?.[d.id]
+    if(!offer||offer.model!==model||!offer.url.startsWith(url+'products/'))continue
+    const prior=!feed.failed&&previous?.model===model?previous:null
+    offer.drop=priceDrop(prior?.stores?.[url],offer)
+    for(const item of offer.accessories||[]){
+      item.drop=priceDrop(prior?.accessories?.[item.url],item)
+    }
+  }
+}
+
 function append(points=[],offer){
   const time=Date.parse(offer.checked),cents=Math.round(offer.price*100)
   if(!Number.isFinite(time)||!Number.isSafeInteger(cents)||cents<=0||typeof offer.price!=='number')return

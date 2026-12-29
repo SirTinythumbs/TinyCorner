@@ -1,6 +1,7 @@
 import {normalize,safeUrl} from '../lib.js'
 import {offers} from './parse.js'
 import {compareOffers} from '../shopping.js'
+import {productOptions} from './product-options.js'
 
 export const accessories=/\b(?:cases?|bags?|grips?|protectors?|film|skins?|docks?|chargers?|charging|stands?|holders?|buttons?|caps?|cables?|adapters?|accessor(?:y|ies)|replacement|shells?|straps?|keychains?|screen glass|pouch|thumbsticks?|joysticks?|parts?|batter(?:y|ies)|sd cards?|carrying|earphones?|controllers?|tempered|covers?|repair|deposit|stickers?|lanyards?|sleeves?|stylus|kickstands?|hubs?)\b/i
 
@@ -88,7 +89,10 @@ export function attachAccessories(root,products,catalog,items){
       const offer=offers({products:[{...p,variants:selected.map(v=>v.variant)}]},[{id:'item',url}]).item
       if(!offer)continue
       const rows=items[id].accessories??=[]
-      if(!rows.some(row=>row.url===url))rows.push({...offer,name:p.title.trim().slice(0,140),url,image:thumbnail(root,p,selected)})
+      if(rows.some(row=>row.url===url))continue
+      const options=productOptions(p,selected.map(v=>v.variant))
+      rows.push({...offer,name:p.title.trim().slice(0,140),url,image:thumbnail(root,p,selected),
+        options:options.length?options:undefined})
     }
   }
   for(const item of Object.values(items))item.accessories?.sort(compareOffers)

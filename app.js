@@ -1,7 +1,8 @@
 import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=3'
-import {historyFile,recordPrices,priceSeries} from './price-history.js?v=2'
+import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=3'
+import {mountGallery,variantListings,renderVariants} from './assets/product-view.js'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
@@ -359,6 +360,13 @@ for(const type of ['focusin','pointerover']){
 }
 document.addEventListener('focusout',event=>event.target.closest('.stock-icon')?.classList.remove('pinned'))
 
+function dropLabel(offer,compact=false){
+  if(!offer?.drop||offer.stale||offer.stock!=='In stock')return ''
+  const {median,percent}=offer.drop
+  const amount=percent?percent+'%':'&lt;1%'
+  const note='Starting price below the median of in-stock checks at '+offer.name+' over the prior 30 days ('+price(median/100)+')'
+  return `<span class="drop-label" title="${esc(note)}">${icon('ChevronDown',14)}${amount} lower${compact?'':' · '+price(median/100)+' median (30d)'}</span>`
+}
 function card(d){
   return `<article class="card">
     <div class="art" ${artStyle(d)}>${stockIcon(d)}${mark(d.id)}${photo(d)}</div>
@@ -366,7 +374,7 @@ function card(d){
       <div class="heading">${button('open:'+d.id,esc(title(d)),'device-link')}${stars(d)}</div>
       <div class="specs"><span>${icon('Monitor',16)}${d.screen.length?d.screen[0]+'″ '+(d.panel==='Unknown'?'':esc(d.panel)):'Display TBD'}</span><i></i><span>${icon(d.os==='Windows'?'Laptop':'Smartphone',15)}${d.os}</span>${d.screen.length>1?`<i></i><span>${icon('DualScreen',15)}Dual</span>`:''}</div>
       <div class="list-details">${esc(d.chip)} · ${d.form} · ${d.reviews.length} links</div>
-      <div class="price"><strong>${price(d.price)}</strong>${compareBtn(d.id)}</div>
+      <div class="price"><span><strong>${price(d.price)}</strong>${dropLabel(d.shopping[0],true)}</span>${compareBtn(d.id)}</div>
     </div>
   </article>`
 }
@@ -613,7 +621,7 @@ function accessoryThumb(o){
 }
 function storeOffers(rows,accessory=false){
   return rows.length?`<div class="shop-list">${rows.map(o=>{
-    const name=`<strong>${esc(o.name)}${accessory?' '+icon('ArrowUpRight',14):''}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small>`
+    const name=`<strong>${esc(o.name)}${accessory?' '+icon('ArrowUpRight',14):''}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small>${dropLabel(o)}`
     const status=`<span class="shop-stock">${icon(stockSymbols.get(o.stale?'Check store':o.stock)?.[0]||'CircleHelp',15)}${o.stale?'Check store':esc(o.stock)}</span>${consolePrice(o.price)}`
     if(accessory)return `<div class="shop-offer">${accessoryThumb(o)}${link(o.url,name,'accessory-link')}${status}
       ${button('accessory-history','History','btn','Price history for '+o.name,`data-product="${esc(o.url)}"`)}</div>`
@@ -626,7 +634,7 @@ function storePanel(d){
     '<p class="hint">Starting prices in USD before tax and shipping.</p>'
 }
 const accessoryStores=d=>d.shopping.filter(o=>o.firstParty&&o.url===d.url&&o.accessories?.length)
-const shopTabs={stores:'Stores',accessories:'Accessories',ebay:'eBay',history:'Price history'}
+const shopTabs={stores:'Stores',variants:'Variants',accessories:'Accessories',ebay:'eBay',history:'Price history'}
 const archives=new Map()
 let priceSeed,historyStore='',historyDays=0,historyProduct=''
 async function loadHistory(d){
@@ -757,6 +765,10 @@ function showShopTab(d,source){
   })
   panel.dataset.source=source
   if(source==='stores'){panel.innerHTML=storePanel(d);return}
+  if(source==='variants'){
+    renderVariants(panel,d,{esc,price,link,option,stamp,icon})
+    return
+  }
   if(source==='accessories'){
     panel.innerHTML=accessoryStores(d).map(o=>`<h4>Accessories from ${esc(o.name)}</h4>${
       storeOffers(o.accessories.map(a=>({...a,stale:o.stale})),true)}`).join('')+
@@ -768,6 +780,9 @@ function showShopTab(d,source){
   panel.innerHTML=marketPanel(d,source,panel.listings)
 }
 function initShop(d,tab){
+  const variants=modal.querySelector('[data-action="shop-tab:variants"]')
+  variants.hidden=!variantListings(d).length
+  if(variants.hidden&&tab==='variants')tab='stores'
   const extras=modal.querySelector('[data-action="shop-tab:accessories"]')
   extras.hidden=!accessoryStores(d).length
   if(extras.hidden&&tab==='accessories')tab='stores'
@@ -790,6 +805,8 @@ function shopPanel(){
     <div class="shop-content"></div></section>`
 }
 function detail(id,tab='stores'){
+  const selectedImage=id===openId?modal.querySelector('.gallery-main')?.dataset.src:null
+  const variantState=id===openId?modal.querySelector('.shop-content')?.variantState:null
   if(id!==openId){historyStore='';historyDays=0;historyProduct=''}
   const d=get(id)
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
@@ -804,6 +821,8 @@ function detail(id,tab='stores'){
   <p class="hint">${d.count?'Average of numeric ratings on a 10-point scale. Each scored link counts once.':'No numeric ratings from your enabled sources.'} ${button('rating:'+id,'Refresh scores','text')}</p>
   <div class="reviews">${d.reviews.map(item).join('')}</div>
   <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div></div>`,'detail',id)
+  mountGallery(modal.querySelector('.art.big'),d,title(d),selectedImage,{icon,esc})
+  modal.querySelector('.shop-content').variantState=variantState
   initShop(d,tab)
 }
 function reviewForm(id){
@@ -1071,7 +1090,9 @@ async function stock(){
       for(const id of Object.keys(data.shopping.items)){
         if(!byId[id])continue
         const key='history.'+id
-        save(key,recordPrices(read(key,null),byId[id],{[url]:data.shopping}))
+        const previous=read(key,null),feeds={[url]:data.shopping}
+        annotatePrices(previous,byId[id],feeds)
+        save(key,recordPrices(previous,byId[id],feeds))
       }
       checked[url]=Date.now()
     }catch{localShopping[url]={...localShopping[url],failed:true}}

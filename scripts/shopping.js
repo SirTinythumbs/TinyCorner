@@ -3,6 +3,7 @@ import {compareOffers,defaultStores,makers} from '../shopping.js'
 import {accessories,attachAccessories} from './accessories.js'
 import {offers} from './parse.js'
 import {download} from './download.js'
+import {galleryImages,productOptions} from './product-options.js'
 
 // Only preconfigured hosts use the inventory loader. Custom domains and
 // redirects go through the same pinned public-address checks as publishers.
@@ -62,6 +63,11 @@ export function storeMatches(url,data,devices){
     const result=offers({products:[{...p,variants}]},[{url:target,id:'match'}]).match
     if(!result)continue
     const entry={...result,url:target,model:deviceKey(device)}
+    if(Object.hasOwn(makers,new URL(url).hostname)&&target===device.url){
+      entry.images=galleryImages(p,url)
+    }
+    const options=productOptions(p,variants,entry.images)
+    if(options.length)entry.options=options
     if(!Object.hasOwn(items,device.id)||compareOffers(entry,items[device.id])<0)items[device.id]=entry
   }
   return items
