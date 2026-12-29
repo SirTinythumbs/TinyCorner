@@ -11,6 +11,23 @@ const consoles=[product('rp6','Retroid Pocket 6 Handheld','244'),product('duo','
   product('lite','Retroid Pocket Duo Lite','149')]
 const devices=consoles.map(p=>({id:p.handle,brand:'Retroid',name:p.title.slice(8).replace(' Handheld',''),url:root+'products/'+p.handle}))
 const snapshot=(...extras)=>storeSnapshot(root,{products:[...consoles,...extras]},devices,null,checked)
+test('thumbnails use the matching manufacturer variant and preserve the image version',()=>{
+  const src='https://cdn.shopify.com/s/files/1/'
+  const {items}=snapshot({handle:'glass',title:'Screen Protector',variants:[
+    {id:1,title:'Duo Lite',price:'8',available:true},{id:2,title:'RP6',price:'15',available:true}
+  ],images:[
+    {src:src+'duo.jpg',variant_ids:[1]},{src:src+'rp6.jpg?v=7',variant_ids:[2]}
+  ]})
+  assert.equal(items.rp6.accessories[0].image,src+'rp6.jpg?v=7&width=160')
+  assert.equal(items.lite.accessories[0].image,src+'duo.jpg?width=160')
+})
+test('only manufacturer or Shopify photos are used, and missing photos retain the listing',()=>{
+  const grip=product('grip','RP6 Grip')
+  const photo=images=>snapshot({...grip,images}).items.rp6.accessories[0].image
+  assert.equal(photo([{src:'https://other.example/item.png'},{src:root+'cdn/shop/files/grip.jpg'}]),root+'cdn/shop/files/grip.jpg?width=160')
+  assert.equal(photo([{src:'javascript:alert(1)'},{src:'https://cdn.shopify.com.other.example/a'}]),undefined)
+  assert.equal(photo(undefined),undefined)
+})
 test('manufacturer accessories support abbreviated, shared and model-specific names',()=>{
   const grip=product('grip','Retroid Official Grip for RP6')
   const {items}=snapshot(grip,grip,product('bag','Retroid Pocket Duo and Duo Lite Carrying Case'),

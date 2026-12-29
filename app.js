@@ -606,21 +606,25 @@ function comparison(){
   ${row('Store',d=>d.shopping.length?link(d.shopping[0].url,esc(d.shopping[0].name)+icon('ArrowUpRight',14),'text'):d.managed?'—':link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div>
   <section class="bench" tabindex="-1" aria-labelledby="chip-title">${benchmarkChart(items)}</section></div>`,'comparison')
 }
-function storeOffers(rows){
+function accessoryThumb(o){
+  const src=safeUrl(o.image)
+  return `<span class="accessory-thumb" aria-hidden="true">${icon('Cart',24)}${src?
+    `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`
+}
+function storeOffers(rows,accessory=false){
   return rows.length?`<div class="shop-list">${rows.map(o=>link(o.url,`
+    ${accessory?accessoryThumb(o):''}
     <span><strong>${esc(o.name)}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small></span>
     <span class="shop-stock">${icon(stockSymbols.get(o.stale?'Check store':o.stock)?.[0]||'CircleHelp',15)}${o.stale?'Check store':esc(o.stock)}</span>
     ${consolePrice(o.price)}<span class="shop-visit">View ${icon('ArrowUpRight',14)}</span>`,'shop-offer')).join('')}</div>`:''
 }
 function storePanel(d){
   if(!d.shopping.length)return '<p class="hint">No listings for this handheld at your selected stores.</p>'
-  const extras=d.shopping.filter(o=>o.firstParty&&o.url===d.url&&o.accessories?.length)
-    .map(o=>`<h4>Accessories from ${esc(o.name)}</h4>${storeOffers(o.accessories.map(a=>({...a,stale:o.stale})))}`).join('')
   return listingGroups(d.shopping).map(([label,rows])=>`<h4>${label}</h4>${storeOffers(rows)}`).join('')+
-    extras+
     '<p class="hint">Starting prices in USD before tax and shipping.</p>'
 }
-const shopTabs={stores:'Stores',ebay:'eBay',history:'Price history'}
+const accessoryStores=d=>d.shopping.filter(o=>o.firstParty&&o.url===d.url&&o.accessories?.length)
+const shopTabs={stores:'Stores',accessories:'Accessories',ebay:'eBay',history:'Price history'}
 const archives=new Map()
 let priceSeed,historyStore='',historyDays=0
 async function loadHistory(d){
@@ -742,10 +746,20 @@ function showShopTab(d,source){
   })
   panel.dataset.source=source
   if(source==='stores'){panel.innerHTML=storePanel(d);return}
+  if(source==='accessories'){
+    panel.innerHTML=accessoryStores(d).map(o=>`<h4>Accessories from ${esc(o.name)}</h4>${
+      storeOffers(o.accessories.map(a=>({...a,stale:o.stale})),true)}`).join('')+
+      '<p class="hint">Starting prices in USD before tax and shipping.</p>'
+    for(const img of panel.querySelectorAll('.accessory-thumb img'))img.onerror=()=>img.remove()
+    return
+  }
   if(source==='history'){panel.replaceChildren();historyPanel(panel,d);return}
   panel.innerHTML=marketPanel(d,source,panel.listings)
 }
 function initShop(d,tab){
+  const extras=modal.querySelector('[data-action="shop-tab:accessories"]')
+  extras.hidden=!accessoryStores(d).length
+  if(extras.hidden&&tab==='accessories')tab='stores'
   const ebay=modal.querySelector('[data-action="shop-tab:ebay"]')
   const panel=modal.querySelector('.shop-content')
   ebay.hidden=true

@@ -1,4 +1,4 @@
-import {normalize} from '../lib.js'
+import {normalize,safeUrl} from '../lib.js'
 import {offers} from './parse.js'
 import {compareOffers} from '../shopping.js'
 
@@ -49,6 +49,21 @@ function linkedHandles(html,root){
   return handles
 }
 
+function thumbnail(root,product,variants){
+  const ids=new Set(variants.map(v=>v.variant.id).filter(Boolean))
+  const images=Array.isArray(product.images)?product.images:[]
+  const matches=img=>Array.isArray(img?.variant_ids)&&img.variant_ids.some(id=>ids.has(id))
+  for(const img of [...images.filter(matches),...images.filter(i=>!i?.variant_ids?.length),...images]){
+    const src=safeUrl(img?.src)
+    if(!src)continue
+    const url=new URL(src)
+    if(url.hostname==='cdn.shopify.com'||(url.origin===new URL(root).origin&&url.pathname.startsWith('/cdn/shop/'))){
+      url.searchParams.set('width','160')
+    }else if(url.origin!==new URL(root).origin)continue
+    return url.href
+  }
+}
+
 export function attachAccessories(root,products,catalog,items){
   const names=new Map(),links=new Map(),devices=new Set(catalog.map(d=>d.url))
   const pages=new Map(products.map(p=>[root+'products/'+p.handle,p]))
@@ -73,7 +88,7 @@ export function attachAccessories(root,products,catalog,items){
       const offer=offers({products:[{...p,variants:selected.map(v=>v.variant)}]},[{id:'item',url}]).item
       if(!offer)continue
       const rows=items[id].accessories??=[]
-      if(!rows.some(row=>row.url===url))rows.push({...offer,name:p.title.trim().slice(0,140),url})
+      if(!rows.some(row=>row.url===url))rows.push({...offer,name:p.title.trim().slice(0,140),url,image:thumbnail(root,p,selected)})
     }
   }
   for(const item of Object.values(items))item.accessories?.sort(compareOffers)

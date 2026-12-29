@@ -91,8 +91,8 @@ async function inventory({url:root}){
     }
     const rows=[...base,...extra.values()].filter(d=>new URL(d.url).hostname===host)
     Object.assign(stock,offers(data,rows))
-    feeds.set(root,{partial:data.partial,products:data.products.map(({handle,title,variants,body_html})=>({
-      handle,title,variants,body_html:Object.hasOwn(makers,host)?body_html:undefined
+    feeds.set(root,{partial:data.partial,products:data.products.map(({handle,title,variants,body_html,images})=>({
+      handle,title,variants,...(Object.hasOwn(makers,host)?{body_html,images}:{})
     }))})
   }catch(e){console.warn(host,e.message)}
 }
