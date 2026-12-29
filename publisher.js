@@ -23,13 +23,20 @@ export async function startLogin(register=false){
   sessionStorage.setItem(flowKey,JSON.stringify({state,verifier,register,hash:location.hash,created:Date.now()}))
   if(register){
     const form=document.createElement('form'),input=document.createElement('input')
+    form.id='github-registration'
     form.method='POST'
     form.action='https://github.com/settings/apps/new?state='+state
     input.type='hidden';input.name='manifest'
     input.value=JSON.stringify({name:'TinyCorner by SirTinythumbs',url:site,redirect_url:site,
       callback_urls:[site],public:false,hook_attributes:{active:false},
       default_permissions:{contents:'write'},default_events:[]})
-    form.append(input);document.body.append(form);form.submit()
+    const submit=document.createElement('button')
+    submit.className='btn primary'
+    submit.textContent='Continue to GitHub'
+    form.append(input,submit)
+    const main=document.querySelector('#main')
+    main.innerHTML='<div class="wrap section"><h2>Register TinyCorner</h2><p>Register a private GitHub App for SirTinythumbs with repository contents access. Select only TinyCorner when installing it.</p></div>'
+    main.firstChild.append(form)
     return
   }
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))

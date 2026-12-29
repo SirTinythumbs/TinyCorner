@@ -1,4 +1,4 @@
-import {connect,startLogin} from './publisher.js?v=oauth'
+import {connect,startLogin} from './publisher.js?v=oauth2'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
@@ -547,6 +547,7 @@ function manage(){
 
 let importing
 document.addEventListener('submit',async e=>{
+  if(e.target.id==='github-registration')return
   e.preventDefault()
   if(!session||pending)return
   const form=e.target, fields=new FormData(form),url=safeUrl(fields.get('url'))
