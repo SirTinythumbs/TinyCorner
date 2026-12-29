@@ -32,12 +32,16 @@ export function catalogSettings(state,groups,sorts,ceiling,defaultView){
 }
 
 const fields=['Brand','Budget','Operating system','Form factor','Screen layout','Availability']
+const priceCeiling=scope=>scope==='consoles'?1500:600
+export function budgetValue(scope,range){
+  return range?.[0]===0&&range[1]<priceCeiling(scope)?String(range[1]):''
+}
 export function searchCriteria(data){
   const filters={}
   for(const group of fields){
     if(group!=='Budget'&&data.get(group))filters[group]=[data.get(group)]
   }
-  const scope=data.get('scope')||'all',ceiling=scope==='consoles'?1500:600
+  const scope=data.get('scope')||'all',ceiling=priceCeiling(scope)
   return {scope,ceiling,query:data.get('terms').trim(),filters,range:[0,Number(data.get('Budget'))||ceiling]}
 }
 
@@ -136,13 +140,13 @@ export function createFinder(pane,{groups,home,option,link,esc,count,publishers,
     const button=e.submitter||target()
     if(button&&!button.hidden&&!button.disabled)show(criteria(),button.value)
   }
-  function start(query,filters={},range=[0,600],scope='all',autoFocus=true){
+  function start(query,filters={},range,scope='all',autoFocus=true){
     field('scope').value=scope
     refresh()
     field('terms').value=query
     for(const group of fields){
       const select=field(group)
-      const value=group==='Budget'?(range[0]===0?range[1]:''):
+      const value=group==='Budget'?budgetValue(scope,range):
         filters[group]?.length===1?filters[group][0]:''
       select.value=String(value)
       if(select.selectedIndex<0)select.value=''
@@ -152,7 +156,7 @@ export function createFinder(pane,{groups,home,option,link,esc,count,publishers,
   }
   const details=form.querySelector('details')
   const scope=['consoles','handhelds'].includes(saved.scope)?saved.scope:'all'
-  start(typeof saved.query==='string'?saved.query:'',saved.filters??{},saved.range??[0,0],scope,false)
+  start(typeof saved.query==='string'?saved.query:'',saved.filters??{},saved.range,scope,false)
   details.open=saved.expanded===true
   return {render:refresh,refresh,focus,start,
     snapshot:()=>({...criteria(),query:field('terms').value,expanded:details.open})}

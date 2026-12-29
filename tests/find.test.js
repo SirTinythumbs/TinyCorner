@@ -1,6 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {catalogFilter,searchCriteria,externalSearch,catalogSettings} from '../assets/find.js'
+import {budgetValue,catalogFilter,searchCriteria,externalSearch,catalogSettings} from '../assets/find.js'
+
+test('reset selects Any price in every scope and preserves an explicit console budget on restore',()=>{
+  for(const scope of ['all','handhelds','consoles']){
+    const budget=budgetValue(scope,undefined)
+    assert.equal(budget,'')
+    const reset=searchCriteria(new Map([['scope',scope],['terms',''],['Budget',budget]]))
+    assert.equal(budgetValue(scope,reset.range),'')
+    const matches=catalogFilter(reset,()=>'',()=>true)
+    assert.ok(matches({price:899})&&matches({price:null}))
+  }
+  assert.equal(budgetValue('consoles',[0,600]),'600')
+})
 
 test('window catalog preferences round-trip and discard obsolete filters and invalid prices',()=>{
   const groups={Brand:['AYN','Anbernic'],Availability:['In stock']}
