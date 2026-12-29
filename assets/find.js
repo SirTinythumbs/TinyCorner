@@ -94,5 +94,17 @@ export function createFinder(pane,{groups,option,link,esc,count,publishers,show}
     if(!form.querySelector('[type=submit]').disabled)show(criteria())
   }
   refresh()
-  return {render:refresh,refresh,focus,start(q){form.reset();field('terms').value=q;update();focus()}}
+  function start(query,filters={},range=[0,600]){
+    field('terms').value=query
+    for(const group of fields){
+      const select=field(group)
+      const value=group==='Budget'?(range[0]===0?range[1]:''):
+        filters[group]?.length===1?filters[group][0]:''
+      select.value=String(value)
+      if(select.selectedIndex<0)select.value=''
+    }
+    update()
+    focus()
+  }
+  return {render:refresh,refresh,focus,start}
 }

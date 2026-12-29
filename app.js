@@ -5,7 +5,7 @@ import {historyFile,recordPrices,priceSeries} from './price-history.js'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
-import {createFinder,catalogFilter} from './assets/find.js?v=1'
+import {createFinder,catalogFilter} from './assets/find.js?v=2'
 import {frontViews} from './assets/front-views.js?v=w64h'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
@@ -290,7 +290,8 @@ function header(){
 function hero(name,subtitle,query=null){
   const search=query!==null
   return `<section class="hero ${search?'':'short'}"><div class="wrap"><h1>${name}</h1><p${search?' class="sr-only"':''}>${subtitle}</p>
-  ${search?`<label class="search">${icon('Search',21)}<input class="catalog-search" aria-label="Search handhelds" autocomplete="off" placeholder="Search handhelds, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}<kbd>/</kbd></label>`:''}</div></section>`
+  ${search?`<div class="search" role="search">${icon('Search',21)}<input class="catalog-search" aria-label="Search handhelds" autocomplete="off" placeholder="Search handhelds, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}<kbd>/</kbd>
+    ${button('advanced-search',icon('SlidersHorizontal',19),'square advanced-search','Advanced search')}</div>`:''}</div></section>`
 }
 const views=frontViews()
 const idWidth=id=>id==='ayaneo-pocket-ds'?720:640
@@ -478,6 +479,7 @@ function createCatalog(main,page){
       case 'close-filter':document.body.classList.remove('filter-open');break
       case 'reset':clear();renderCatalog();break
       case 'clear-search':query='';$('.catalog-search').value='';results();$('.catalog-search').focus();break
+      case 'advanced-search':desktop.open('search').start(query,filters,range);break
       case 'chip':filters[id]=filters[id].filter(v=>v!==el.dataset.action.split(':').slice(2).join(':'));renderCatalog();break
       case 'expand':expanded=!expanded;$('aside').innerHTML=filterPanel();rangeDisplay();break
     }
