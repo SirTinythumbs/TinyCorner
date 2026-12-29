@@ -1,1 +1,407 @@
-{"edits":[],"removed":[]}
+{
+  "edits": [
+    {
+      "id": "home-custom-45266c96-4823-4955-9326-317f0918f2db",
+      "name": "Temporary QA7392",
+      "brand": "Tinythumbs",
+      "chip": "Unknown",
+      "image": "",
+      "url": "https://tinythumbs.blog/#consoles",
+      "price": null,
+      "stock": "Check store",
+      "os": "Unknown",
+      "form": "Home console",
+      "panel": "Unknown",
+      "screen": [],
+      "checked": "2026-12-29T22:51:46.596Z",
+      "manual": true,
+      "reviews": [],
+      "home": true,
+      "layout": "TV / monitor",
+      "gpu": "Unknown",
+      "description": "Temporary publishing test only. This is not a real product."
+    }
+  ],
+  "removed": [],
+  "sources": [
+    {
+      "id": "rh",
+      "url": "https://retrohandhelds.gg/",
+      "feed": "https://retrohandhelds.gg/feed/",
+      "name": "Retro Handhelds",
+      "active": true
+    },
+    {
+      "id": "rgc",
+      "url": "https://www.youtube.com/@RetroGameCorps",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoZQiN0o7f36H7PaW4fVhFw",
+      "name": "Retro Game Corps",
+      "active": true
+    },
+    {
+      "id": "td",
+      "url": "https://www.youtube.com/@TechDweeb",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgRaK4A7yi4ZELCLUjdP_pg",
+      "name": "TechDweeb",
+      "active": true
+    },
+    {
+      "id": "dd",
+      "url": "https://retrododo.com/",
+      "feed": "https://retrododo.com/feed/",
+      "name": "Retro Dodo",
+      "active": true
+    },
+    {
+      "id": "te",
+      "url": "https://www.timeextension.com/",
+      "feed": "https://www.timeextension.com/feeds/latest",
+      "name": "Time Extension",
+      "active": true
+    },
+    {
+      "id": "blog",
+      "url": "https://retrogamecorps.com/",
+      "feed": "https://retrogamecorps.com/feed/",
+      "name": "Retro Game Corps Blog",
+      "active": true
+    },
+    {
+      "id": "droix",
+      "url": "https://droix.net/blogs/",
+      "feed": "https://droix.net/blogs/feed/",
+      "name": "DROIX Blog",
+      "active": true
+    },
+    {
+      "id": "c4g",
+      "url": "https://www.youtube.com/@Creative4Gaming",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSru2EdeBc-HUneASUGiYAg",
+      "name": "Creative4Gaming",
+      "active": true
+    },
+    {
+      "id": "joey",
+      "url": "https://www.joeysretrohandhelds.com/",
+      "feed": "https://www.joeysretrohandhelds.com/feed/",
+      "name": "Joey’s Retro Handhelds",
+      "active": true
+    },
+    {
+      "id": "gba",
+      "url": "https://gbatemp.net/",
+      "feed": "https://rss-index.gbatemp.net/reviews.rss",
+      "name": "GBAtemp",
+      "active": true
+    },
+    {
+      "id": "aa",
+      "url": "https://www.androidauthority.com/",
+      "feed": "https://www.androidauthority.com/tag/anbernic,retroid,ayn,miyoo,ayaneo,trimui,mangmi,powkiddy,magicx/feed/",
+      "name": "Android Authority",
+      "active": true
+    },
+    {
+      "id": "gr",
+      "url": "https://www.gamesradar.com/",
+      "feed": "https://www.gamesradar.com/feeds/tag/handhelds/",
+      "name": "GamesRadar+",
+      "active": true
+    },
+    {
+      "id": "rtd",
+      "url": "https://www.youtube.com/channel/UCK252LBdiJMlarfrFl5TItA",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCK252LBdiJMlarfrFl5TItA",
+      "name": "Retro Tech Dad",
+      "active": true
+    },
+    {
+      "id": "adin",
+      "url": "https://www.youtube.com/channel/UCA4z98EQYrxQW4oIzOgycow",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCA4z98EQYrxQW4oIzOgycow",
+      "name": "Adin Walls",
+      "active": true
+    },
+    {
+      "id": "pg",
+      "url": "https://www.pocketgamer.com/",
+      "feed": "https://www.pocketgamer.com/hardware-reviews/index.rss",
+      "name": "Pocket Gamer",
+      "active": true
+    },
+    {
+      "id": "stuff",
+      "url": "https://www.stuff.tv/",
+      "feed": "https://www.stuff.tv/feed/",
+      "name": "Stuff",
+      "active": true
+    },
+    {
+      "id": "tsa",
+      "url": "https://www.thesixthaxis.com/",
+      "feed": "https://www.thesixthaxis.com/feed/",
+      "name": "TheSixthAxis",
+      "active": true
+    },
+    {
+      "id": "sdhq",
+      "url": "https://steamdeckhq.com/",
+      "feed": "https://steamdeckhq.com/category/other-reviews/handheld-reviews/feed/",
+      "name": "Steam Deck HQ",
+      "active": true
+    },
+    {
+      "id": "nbc",
+      "url": "https://www.notebookcheck.net/",
+      "feed": "https://www.notebookcheck.net/RSS-Feed-All-Articles-EN.165552.0.html",
+      "name": "Notebookcheck",
+      "active": true
+    },
+    {
+      "id": "snr",
+      "url": "https://somethingnewreviews.wordpress.com/",
+      "feed": "https://somethingnewreviews.wordpress.com/feed/",
+      "name": "Something New Reviews",
+      "active": true
+    },
+    {
+      "id": "tonchi",
+      "url": "https://tonchikiroku.com/",
+      "feed": "https://tonchikiroku.com/feed/",
+      "name": "Tonchikiroku",
+      "active": true
+    },
+    {
+      "id": "hgc",
+      "url": "https://handheldgamingcommunity.com/",
+      "feed": "https://handheldgamingcommunity.com/feed/",
+      "name": "Handheld Gaming Community",
+      "active": true
+    },
+    {
+      "id": "resolve",
+      "url": "https://retroresolve.com/",
+      "feed": "https://retroresolve.com/feed/",
+      "name": "RetroResolve",
+      "active": true
+    },
+    {
+      "id": "tr",
+      "url": "https://www.techradar.com/",
+      "feed": "https://www.techradar.com/feeds/tag/handheld-gaming",
+      "name": "TechRadar",
+      "active": true
+    },
+    {
+      "id": "eta",
+      "url": "https://www.youtube.com/channel/UC_0CVCfC_3iuHqmyClu59Uw",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_0CVCfC_3iuHqmyClu59Uw",
+      "name": "ETA PRIME",
+      "active": true
+    },
+    {
+      "id": "wulff",
+      "url": "https://www.youtube.com/channel/UCr613nJgA50o8DUUT00qHvw",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCr613nJgA50o8DUUT00qHvw",
+      "name": "WULFF DEN",
+      "active": true
+    },
+    {
+      "id": "taki",
+      "url": "https://www.youtube.com/channel/UCKF5151a6yAooOILrYTvfJg",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKF5151a6yAooOILrYTvfJg",
+      "name": "Taki Udon",
+      "active": true
+    },
+    {
+      "id": "mlp",
+      "url": "https://www.youtube.com/channel/UC0oMYbkaO_bFN4Fh4J0LpYg",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0oMYbkaO_bFN4Fh4J0LpYg",
+      "name": "Madlittlepixel",
+      "active": true
+    },
+    {
+      "id": "dna",
+      "url": "https://www.youtube.com/channel/UCjK3KfZtAXnsiYGSyjvoYnQ",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjK3KfZtAXnsiYGSyjvoYnQ",
+      "name": "DNA Mobile Gaming",
+      "active": true
+    },
+    {
+      "id": "phawx",
+      "url": "https://www.youtube.com/channel/UCNpxh2vUm0kZJP_D6C4OMSA",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNpxh2vUm0kZJP_D6C4OMSA",
+      "name": "The Phawx",
+      "active": true
+    },
+    {
+      "id": "pandory",
+      "url": "https://www.youtube.com/channel/UCeKaed2KK7YXndS0eZVWrPA",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeKaed2KK7YXndS0eZVWrPA",
+      "name": "Team Pandory",
+      "active": true
+    },
+    {
+      "id": "breeze",
+      "url": "https://www.youtube.com/channel/UCo5Sx6s-xi7ustoubr3Dovw",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCo5Sx6s-xi7ustoubr3Dovw",
+      "name": "RetroBreeze",
+      "active": true
+    },
+    {
+      "id": "rhg",
+      "url": "https://retrohandheldguides.com/",
+      "feed": "https://retrohandheldguides.com/feed/",
+      "name": "Retro Handheld Guides",
+      "active": true
+    },
+    {
+      "id": "onion",
+      "url": "https://onionui.github.io/",
+      "feed": "https://onionui.github.io/blog/rss.xml",
+      "name": "Onion",
+      "active": true
+    },
+    {
+      "id": "muos",
+      "url": "https://muos.dev/",
+      "feed": "https://github.com/MustardOS/release/releases.atom",
+      "name": "MustardOS (muOS)",
+      "active": true
+    },
+    {
+      "id": "knulli",
+      "url": "https://knulli.org/",
+      "feed": "https://github.com/knulli-cfw/knulli-linux/releases.atom",
+      "name": "KNULLI",
+      "active": true
+    },
+    {
+      "id": "rocknix",
+      "url": "https://rocknix.org/",
+      "feed": "https://github.com/ROCKNIX/distribution/releases.atom",
+      "name": "ROCKNIX",
+      "active": true
+    },
+    {
+      "id": "ac",
+      "url": "https://www.androidcentral.com/",
+      "feed": "https://www.androidcentral.com/feeds/tag/gaming-handhelds",
+      "name": "Android Central",
+      "active": true
+    },
+    {
+      "id": "held",
+      "url": "https://heldgames.com/",
+      "feed": "https://heldgames.com/feed.xml",
+      "name": "Held Games",
+      "active": true
+    },
+    {
+      "id": "junub",
+      "url": "https://junubgames.com/",
+      "feed": "",
+      "name": "Junub Games",
+      "active": true
+    },
+    {
+      "id": "telepolis",
+      "url": "https://www.telepolis.pl/",
+      "feed": "https://www.telepolis.pl/rss",
+      "name": "Telepolis",
+      "active": true
+    },
+    {
+      "id": "pnick",
+      "url": "https://www.pnicks-handhelds.com/",
+      "feed": "https://www.pnicks-handhelds.com/blog-feed.xml",
+      "name": "P’Nick’s Handhelds",
+      "active": true
+    },
+    {
+      "id": "pocg",
+      "url": "https://pocg.net/",
+      "feed": "https://pocg.net/feed/",
+      "name": "POCG",
+      "active": true
+    },
+    {
+      "id": "julsa",
+      "url": "https://www.julsa.fr/",
+      "feed": "https://www.julsa.fr/feed/",
+      "name": "Julsa",
+      "active": true
+    },
+    {
+      "id": "ubr",
+      "url": "https://www.ultrabookreview.com/",
+      "feed": "https://www.ultrabookreview.com/feed/",
+      "name": "Ultrabookreview",
+      "active": true
+    },
+    {
+      "id": "gtg",
+      "url": "https://geektogeekmedia.com/",
+      "feed": "https://geektogeekmedia.com/category/geekery/hardware-and-tech/feed/",
+      "name": "Geek to Geek Media",
+      "active": true
+    },
+    {
+      "id": "pocketable",
+      "url": "https://www.pocketablegaming.com/",
+      "feed": "https://www.pocketablegaming.com/feed",
+      "name": "Pocketable Gaming",
+      "active": true
+    },
+    {
+      "id": "apctv",
+      "url": "https://androidpctv.com/",
+      "feed": "https://androidpctv.com/category/news/news-console/feed/",
+      "name": "AndroidPCtv",
+      "active": true
+    },
+    {
+      "id": "tactician",
+      "url": "https://techtactician.com/",
+      "feed": "https://techtactician.com/hardware/gaming-retro-handhelds/feed/",
+      "name": "Tech Tactician",
+      "active": true
+    },
+    {
+      "id": "tomshwit",
+      "url": "https://www.tomshw.it/",
+      "feed": "https://www.tomshw.it/feed/videogioco",
+      "name": "Tom’s Hardware Italia",
+      "active": true
+    },
+    {
+      "id": "cbloq",
+      "url": "https://www.creativebloq.com/",
+      "feed": "https://www.creativebloq.com/feeds.xml",
+      "name": "Creative Bloq",
+      "active": true
+    },
+    {
+      "id": "ptactics",
+      "url": "https://www.pockettactics.com/",
+      "feed": "https://www.pockettactics.com/steam-deck/feed",
+      "name": "Pocket Tactics",
+      "active": true
+    },
+    {
+      "id": "tomsguide",
+      "url": "https://www.tomsguide.com/",
+      "feed": "https://www.tomsguide.com/feeds/tag/handheld-gaming",
+      "name": "Tom’s Guide",
+      "active": true
+    },
+    {
+      "id": "wired",
+      "url": "https://www.wired.com/",
+      "feed": "https://www.wired.com/feed/category/gear/latest/rss",
+      "name": "WIRED",
+      "active": true
+    }
+  ],
+  "reviews": []
+}
