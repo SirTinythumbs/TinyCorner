@@ -7,7 +7,7 @@ import {mountDesktop} from './assets/desktop.js?v=w64m'
 import {frontViews} from './assets/front-views.js?v=w64h'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js'
+import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=history1'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
