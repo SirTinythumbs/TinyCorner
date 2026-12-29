@@ -28,7 +28,7 @@ export async function startLogin(register=false){
     form.action='https://github.com/settings/apps/new?state='+state
     input.type='hidden';input.name='manifest'
     input.value=JSON.stringify({name:'TinyCorner by SirTinythumbs',url:site,redirect_url:site,
-      callback_urls:[site],public:false,hook_attributes:{active:false},
+      callback_urls:[site],public:false,hook_attributes:{url:service,active:false},
       default_permissions:{contents:'write'},default_events:[]})
     const submit=document.createElement('button')
     submit.className='btn primary'

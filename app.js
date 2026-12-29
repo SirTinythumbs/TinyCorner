@@ -1,4 +1,4 @@
-import {connect,startLogin} from './publisher.js?v=oauth2'
+import {connect,startLogin} from './publisher.js?v=oauth3'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
