@@ -6,10 +6,23 @@ function sized(src,width){
   return url.href
 }
 
-export function mountGallery(art,d,label,selected,{icon,esc}){
+export function variantPhoto(offer,v){
+  if(offer.accessory)return ''
+  return safeUrl(Number.isInteger(v.image)?offer.images?.[v.image]:v.preview)
+}
+
+function markPreview(panel,key){
+  if(panel.variantState)panel.variantState.selected=key
+  for(const button of panel.querySelectorAll('.variant-preview')){
+    button.setAttribute('aria-pressed',String(button.dataset.key===key))
+  }
+}
+
+export function mountGallery(art,d,label,selected,{icon,esc,panel}){
   const original=d.shopping.find(o=>o.firstParty&&o.images?.length)
-  const images=original?.images.map(safeUrl).filter(Boolean)
-  if(!images?.length)return
+  const images=original?.images.map(safeUrl).filter(Boolean)||[]
+  const previews=d.shopping.flatMap(o=>(o.options||[]).map(v=>variantPhoto(o,v))).filter(Boolean)
+  if(!images.length&&!previews.length)return
   const gallery=document.createElement('section')
   gallery.className='product-gallery'
   gallery.setAttribute('aria-label',label+' product photos')
@@ -20,7 +33,7 @@ export function mountGallery(art,d,label,selected,{icon,esc}){
     </a>
     <span class="gallery-count" aria-live="polite"></span>
   </div>
-  <div class="gallery-nav" ${images.length===1?'hidden':''}>
+  <div class="gallery-nav" ${images.length<2?'hidden':''}>
     ${arrow(-1,'Previous')}
     <div class="gallery-strip">${images.map((src,i)=>`<button type="button" data-photo="${i}" aria-label="Show photo ${i+1}">
       <img loading="lazy" alt="" referrerpolicy="no-referrer" src="${esc(sized(src,128))}"></button>`).join('')}</div>
@@ -38,35 +51,57 @@ export function mountGallery(art,d,label,selected,{icon,esc}){
     thumb.firstElementChild.onerror=()=>{thumb.textContent=Number(thumb.dataset.photo)+1}
   }
   let index=0
-  function show(i){
-    index=(i+images.length)%images.length
-    const src=images[index]
+  const nav=gallery.querySelector('.gallery-nav')
+  function show(i,src=images[i],name=''){
+    index=i
+    nav.hidden=!images.length||(images.length===1&&i===0)
+    const caption=i<0?'Store photo':(i+1)+' / '+images.length
     main.dataset.src=main.href=src
-    main.hidden=false
+    main.hidden=count.hidden=false
     art.hidden=true
-    img.alt=label+' · photo '+(index+1)+' of '+images.length
+    img.alt=label+' · '+(name||(i<0?caption:'photo '+(i+1)+' of '+images.length))
     img.src=sized(src,1100)
-    count.textContent=(index+1)+' / '+images.length
+    count.textContent=caption
     for(const b of strip.children)b.setAttribute('aria-pressed',String(Number(b.dataset.photo)===index))
     const active=strip.children[index]
-    strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2
+    if(active)strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2
+  }
+  function navigate(step,photo){
+    if(!images.length)return
+    markPreview(panel,null)
+    const start=index<0&&step<0?0:index
+    show(photo??(start+step+images.length)%images.length)
   }
   img.onerror=()=>{
     main.hidden=true
     art.hidden=false
-    count.textContent='Photo unavailable · '+(index+1)+' / '+images.length
+    count.textContent='Photo unavailable'
   }
   gallery.onclick=e=>{
     const b=e.target.closest('button')
-    if(b)show(b.dataset.move?index+Number(b.dataset.move):Number(b.dataset.photo))
+    if(b?.dataset.move)navigate(Number(b.dataset.move))
+    else if(b?.hasAttribute('data-photo'))navigate(0,Number(b.dataset.photo))
   }
   gallery.onkeydown=e=>{
     if(!['ArrowRight','ArrowLeft'].includes(e.key))return
     e.preventDefault()
-    show(index+(e.key==='ArrowRight'?1:-1))
+    navigate(e.key==='ArrowRight'?1:-1)
     if(strip.contains(e.target))strip.children[index].focus({preventScroll:true})
   }
-  show(Math.max(0,images.indexOf(selected)))
+  panel.previewVariant=(src,name,key)=>{
+    markPreview(panel,key)
+    show(images.indexOf(src),src,name)
+    const bounds=stage.getBoundingClientRect()
+    if(bounds.top<gallery.closest('dialog').getBoundingClientRect().top+40||bounds.bottom>window.innerHeight){
+      gallery.scrollIntoView({block:'start'})
+    }
+  }
+  if(selected&&(images.includes(selected)||previews.includes(selected)))show(images.indexOf(selected),selected)
+  else{
+    markPreview(panel,null)
+    if(images.length)show(0)
+    else main.hidden=count.hidden=true
+  }
 }
 
 export function variantListings(d){
@@ -97,13 +132,28 @@ export function renderVariants(panel,d,{esc,price,link,option,stamp,icon}){
     panel.querySelector('.variant-results').innerHTML=`
       <p class="variant-summary" role="status">${rows.length} of ${offer.options.length} options · ${status} ${stamp(offer.checked)}</p>
       ${rows.length?`<div class="shop-list variant-list">${rows.map(v=>{
-        const src=Number.isInteger(v.image)&&safeUrl(offer.images?.[v.image])
+        const src=variantPhoto(offer,v)
         const url=new URL(v.url||offer.url)
         if(/^\d+$/.test(v.id))url.searchParams.set('variant',v.id)
-        return link(url.href,`${src?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(sized(src,96))}" alt="">`:''}
-          <span><strong>${esc(v.name)}</strong><small>${offer.stale?'Check store':esc(v.stock)}</small></span>
-          <b>${price(v.price)}</b>${icon('ArrowUpRight',16)}`,'variant-row')
+        const info=`<span><strong>${esc(v.name)}</strong><small>${offer.stale?'Check store':esc(v.stock)}</small></span>
+          <b>${price(v.price)}</b>`
+        const arrow=icon('ArrowUpRight',16)
+        if(offer.accessory)return link(url.href,info+arrow,'variant-row')
+        const storeLink=link(url.href,`<span class="sr-only">View ${esc(v.name)} at ${esc(offer.name)}</span>${arrow}`,'variant-store square')
+        if(!src)return `<div class="variant-row"><div class="variant-missing"><small>No photo</small>${info}</div>${storeLink}</div>`
+        const key=url.href+'|'+v.name
+        return `<div class="variant-row">
+          <button type="button" class="variant-preview" data-key="${esc(key)}" data-photo-url="${esc(src)}"
+            aria-pressed="${state.selected===key}" title="Preview this colorway">
+            <img loading="lazy" referrerpolicy="no-referrer" src="${esc(sized(src,96))}" alt="">
+            <span class="sr-only">Preview </span>${info}
+          </button>
+          ${storeLink}
+        </div>`
       }).join('')}</div>`:'<p class="hint">No confirmed in-stock options for this listing.</p>'}`
+    for(const button of panel.querySelectorAll('.variant-preview')){
+      button.onclick=()=>panel.previewVariant(button.dataset.photoUrl,button.querySelector('strong').textContent,button.dataset.key)
+    }
     for(const img of panel.querySelectorAll('.variant-row img'))img.onerror=()=>img.remove()
   }
   panel.querySelector('select').onchange=e=>{state.url=e.target.value;draw()}

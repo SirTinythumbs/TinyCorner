@@ -2,7 +2,7 @@ import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=3'
-import {mountGallery,variantListings,renderVariants} from './assets/product-view.js?v=2'
+import {mountGallery,variantListings,renderVariants} from './assets/product-view.js?v=3'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
@@ -821,8 +821,9 @@ function detail(id,tab='stores'){
   <p class="hint">${d.count?'Average of numeric ratings on a 10-point scale. Each scored link counts once.':'No numeric ratings from your enabled sources.'} ${button('rating:'+id,'Refresh scores','text')}</p>
   <div class="reviews">${d.reviews.map(item).join('')}</div>
   <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div></div>`,'detail',id)
-  mountGallery(modal.querySelector('.art.big'),d,title(d),selectedImage,{icon,esc})
-  modal.querySelector('.shop-content').variantState=variantState
+  const panel=modal.querySelector('.shop-content')
+  panel.variantState=variantState
+  mountGallery(modal.querySelector('.art.big'),d,title(d),selectedImage,{icon,esc,panel})
   initShop(d,tab)
 }
 function reviewForm(id){

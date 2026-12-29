@@ -65,10 +65,17 @@ export function storeMatches(url,data,devices){
     const result=offers({products:[{...p,variants}]},[{url:target,id:'match'}]).match
     if(!result)continue
     const entry={...result,url:target,model:deviceKey(device)}
+    const imagesForProduct=galleryImages(p,url)
+    const options=productOptions(p,variants,imagesForProduct)
     if(maker&&(target===device.url||normalize(maker)===normalize(device.brand))){
-      entry.images=galleryImages(p,url)
+      entry.images=imagesForProduct
+    }else{
+      // Keep only explicitly linked retailer photos, outside the maker's gallery.
+      for(const option of options){
+        option.preview=imagesForProduct[option.image]
+        delete option.image
+      }
     }
-    const options=productOptions(p,variants,entry.images)
     const resolution=maker==='AYANEO'&&p.title.match(/\b(1080|1440)p\b/i)?.[0]
     if(resolution)for(const option of options)option.name=resolution+' · '+option.name
     if(options.length)entry.options=options

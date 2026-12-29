@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {storeSnapshot} from '../scripts/shopping.js'
 import {priceDrop,annotatePrices} from '../price-history.js'
-import {variantListings} from '../assets/product-view.js'
+import {variantListings,variantPhoto} from '../assets/product-view.js'
 
 const root='https://www.goretroid.com/',image='https://cdn.shopify.com/s/files/black.jpg'
 const d={id:'rp6',name:'Pocket 6',brand:'Retroid',url:root+'products/rp6'}
@@ -27,7 +27,18 @@ test('manufacturer gallery preserves order and variants retain stock, price, and
   const reseller=storeSnapshot('https://shop.example.org/',{products:[p]},[d],null,checked).items.rp6
   assert.equal(reseller.images,undefined)
   assert.equal(reseller.options.length,3)
+  assert.equal(variantPhoto(row,row.options[1]),image)
+  assert.equal(variantPhoto(reseller,reseller.options[1]),image)
+  assert.equal(variantPhoto(reseller,reseller.options[0]),'')
   assert.equal(variantListings({shopping:[row,reseller]}).length,2)
+})
+test('color previews use only explicit image associations, including photo zero',()=>{
+  const offer={images:[image,root+'white.jpg']}
+  assert.equal(variantPhoto(offer,{image:0}),image)
+  assert.equal(variantPhoto(offer,{image:1}),root+'white.jpg')
+  assert.equal(variantPhoto(offer,{image:2}),'')
+  assert.equal(variantPhoto(offer,{preview:'javascript:alert(1)'}),'')
+  assert.equal(variantPhoto({...offer,accessory:true},{image:0}),'')
 })
 test('only real options are listed and an accessory keeps its parent store freshness',()=>{
   const feed=storeSnapshot(root,{products:[{...p,variants:[{...p.variants[0],title:'Default Title'}]},

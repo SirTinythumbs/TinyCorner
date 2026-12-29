@@ -385,7 +385,7 @@ dialog.properties{width:min(1110px,96%)}
 .property-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr}
 .property-main .pad{padding-bottom:0}
 .property-main{min-width:0}
-.product-gallery{margin:8px 8px 0}
+.product-gallery{margin:8px 8px 0;scroll-margin-top:46px}
 .gallery-stage{position:relative;background:white;height:clamp(205px,34vh,325px)}
 .gallery-stage:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:var(--inset)}
 .gallery-stage .art.big{height:100%;margin:0}
@@ -412,11 +412,17 @@ dialog.properties{width:min(1110px,96%)}
 .pad .variant-tools input[type=checkbox]{appearance:auto;width:16px;height:16px;accent-color:var(--control);margin:0;padding:0;box-shadow:none}
 .variant-summary{font-size:12px;color:var(--muted);margin-top:9px}
 .variant-list{max-height:min(50dvh,485px);overflow:auto;scrollbar-width:thin}
-.variant-row{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px}
+.variant-row{display:flex;align-items:center;font-size:14px}
+a.variant-row,.variant-preview,.variant-missing{gap:10px;padding:10px 12px}
+.variant-preview,.variant-missing{flex:1;text-align:left;display:flex;align-items:center;min-width:0}
+.variant-missing>small{width:44px;text-align:center}
+.variant-store.square{display:grid;place-items:center;width:36px;height:36px;flex:none;margin-right:8px}
 .variant-row:nth-child(even){background:var(--bg2)}
-.variant-row:hover,.variant-row:focus-visible{background:var(--hover)}
+.variant-row:hover,.variant-row:focus-within{background:var(--hover)}
+.variant-row:has([aria-pressed=true]){background:var(--tint);box-shadow:inset 4px 0 var(--control)}
+.variant-preview[aria-pressed=true] img{outline:2px solid var(--control)}
 .variant-row img{width:44px;height:44px;object-fit:contain;background:white}
-.variant-row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.variant-row span:not(.sr-only){flex:1;min-width:0;overflow-wrap:anywhere}
 .variant-row small{display:block;font-size:13px;margin-top:3px;color:var(--muted)}
 .variant-row b{color:var(--accent)}
 .property-main dl{margin-bottom:0}
