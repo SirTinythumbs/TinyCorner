@@ -132,13 +132,6 @@
       "active": true
     },
     {
-      "id": "stuff",
-      "url": "https://www.stuff.tv/",
-      "feed": "https://www.stuff.tv/feed/",
-      "name": "Stuff",
-      "active": true
-    },
-    {
       "id": "tsa",
       "url": "https://www.thesixthaxis.com/",
       "feed": "https://www.thesixthaxis.com/feed/",
