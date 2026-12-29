@@ -54,6 +54,66 @@
         "url": "https://rocknix.org/devices/retroid/retroid-pocket-6/",
         "kind": "Guide",
         "title": "Retroid Pocket 6 - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/retroid-pocket-6",
+        "kind": "Review",
+        "title": "Retroid Pocket 6 Review: $244 and Still the One to Beat | Held Games",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-6-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket 6 Review: The New Ultimate Handheld? - Junub Games",
+        "score": 8.1,
+        "originalScore": 8.1,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-retroid-pocket-6",
+        "kind": "Guide",
+        "title": "Best Accessories for the Retroid Pocket 6 in 2026 | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/retroid-pocket-6-setup",
+        "kind": "Guide",
+        "title": "How to Set Up Your Retroid Pocket 6 | Held Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-6-accessories/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 6 Accessories: What's Worth Buying - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-6-setup-guide/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 6 Setup Guide: Start Here - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-6-rocknix/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 6 ROCKNIX Guide: Linux and Steam Setup - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-6-armada-os/",
+        "kind": "Guide",
+        "title": "Armada OS on Retroid Pocket 6: Step-by-Step Setup - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-6-turnip-drivers/",
+        "kind": "Guide",
+        "title": "How to Install Turnip Drivers on the Retroid Pocket 6 - Junub Games"
       }
     ]
   },
@@ -132,6 +192,60 @@
         "url": "https://rocknix.org/devices/ayn/thor-sm8550/",
         "kind": "Guide",
         "title": "Ayn Thor (SM8550) - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/ayn-thor",
+        "kind": "Review",
+        "title": "AYN Thor Review: The Dual Screen DS Handheld (2026) | Held Games",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/ayn-thor-review/",
+        "kind": "Review",
+        "title": "AYN Thor Review: The 3DS Nintendo Never Made - Junub Games",
+        "score": 7.9,
+        "originalScore": 7.9,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/ayn-thor-setup",
+        "kind": "Guide",
+        "title": "AYN Thor Setup Guide: First Boot to Dual Screen DS | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-ayn-thor",
+        "kind": "Guide",
+        "title": "Best Accessories for the AYN Thor in 2026 | Held Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/ayn-thor-setup-guide/",
+        "kind": "Guide",
+        "title": "AYN Thor Full Setup Guide: From Box to Play - Junub Games"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/ayn-thor-buyers-guide-model-comparison-and-common-issues/",
+        "kind": "Guide",
+        "title": "AYN Thor Buyer's Notes - Model Comparison & Early Issues - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/my-best-ayn-thor-accessories/",
+        "kind": "Guide",
+        "title": "12 Best AYN Thor Accessories Worth Getting (And What to Skip) - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/ayn-thor-odin-3-oled-mura-test/",
+        "kind": "Guide",
+        "title": "AYN Thor & Odin 3 OLED Mura Test - Examples & Fixes - Tech Tactician"
       }
     ]
   },
@@ -194,6 +308,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/trimui-brick-pro-setup-guide/",
         "kind": "Guide",
         "title": "TrimUI Brick Pro Setup Guide"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/trimui-brick-pro-review/",
+        "kind": "Review",
+        "title": "TrimUI Brick Pro Review: Bigger Brick, Same Brain - Junub Games",
+        "score": 7.5,
+        "originalScore": 7.5,
+        "scale": 10
       }
     ]
   },
@@ -324,6 +447,15 @@
         "url": "https://rocknix.org/devices/anbernic/rg34xx-sp/",
         "kind": "Guide",
         "title": "RG34XX SP - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg34xx-sp",
+        "kind": "Review",
+        "title": "Anbernic RG34XX SP Review: The GBA SP Clone That Actually Delivers | Held Games",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
       }
     ]
   },
@@ -399,6 +531,88 @@
         "url": "https://onionui.github.io/docs/installation/update",
         "kind": "Guide",
         "title": "Upgrading | Onion"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/miyoo-mini-plus",
+        "kind": "Review",
+        "title": "Miyoo Mini Plus Review | Held Games",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/miyoo-mini-plus-review/",
+        "kind": "Review",
+        "title": "Miyoo Mini Plus Review: A Retro Handheld That Means It - Junub Games",
+        "score": 7.4,
+        "originalScore": 7.4,
+        "scale": 10
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/miyoo-mini-plus-test-recenzja-opinie",
+        "kind": "Review",
+        "title": "Twoje dzieciństwo zamknięte w kieszeni. Test Miyoo Mini Plus - Telepolis.pl",
+        "language": "pl",
+        "score": 9,
+        "originalScore": 9,
+        "scale": 10
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-plus-handheld-emulator-console-hands-on-review/",
+        "kind": "Review",
+        "title": "Miyoo Mini Plus Handheld Emulator Console Hands-On Review - Tech Tactician"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-miyoo-mini-plus",
+        "kind": "Guide",
+        "title": "Best Accessories for the Miyoo Mini Plus in 2026 | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/onion-os-miyoo-mini",
+        "kind": "Guide",
+        "title": "How to Set Up Onion OS on the Miyoo Mini Plus | Held Games"
+      },
+      {
+        "source": "pocketable",
+        "url": "https://www.pocketablegaming.com/articles/miyoo/miyoo-mini-plus-fixing-a-wobbly-loose-battery",
+        "kind": "Guide",
+        "title": "Miyoo Mini (Plus) - Fixing a wobbly battery - Pocketable Gaming"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-setup-starter-guide/",
+        "kind": "Guide",
+        "title": "Miyoo Mini Setup Guide (2026): V1-V4 and Plus, Onion UI, Settings & Battery - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-onion-os-tricks-features-shortcuts/",
+        "kind": "Guide",
+        "title": "Onion OS Shortcuts & Hotkeys - 16 Miyoo Mini & Plus Tricks - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-battery-replacement-guide-all-models/",
+        "kind": "Guide",
+        "title": "Miyoo Mini Plus Battery Replacement & Upgrade Guide (All Models) - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-simple-overclocking-guide-onion-os/",
+        "kind": "Guide",
+        "title": "Simple Miyoo Mini Overclocking Guide In 3 Short Steps - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/how-to-play-old-mobile-java-games-on-miyoo-mini-in-4-short-steps/",
+        "kind": "Guide",
+        "title": "How To Play Old Mobile Java Games on Miyoo Mini - In 4 Short Steps - Tech Tactician"
       }
     ]
   },
@@ -471,6 +685,18 @@
         "kind": "Review",
         "title": "AYN Odin 3 Review: The Android Handheld to Beat",
         "score": 8.4
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/ayn-odin-3-setup",
+        "kind": "Guide",
+        "title": "AYN Odin 3 Setup Guide: First Boot to Custom GPU Drivers | Held Games"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/ayn-thor-odin-3-oled-mura-test/",
+        "kind": "Guide",
+        "title": "AYN Thor & Odin 3 OLED Mura Test - Examples & Fixes - Tech Tactician"
       }
     ]
   },
@@ -584,6 +810,24 @@
         "url": "https://rocknix.org/devices/retroid/retroid-pocket-nova/",
         "kind": "Guide",
         "title": "Retroid Pocket Nova - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/retroid-pocket-nova",
+        "kind": "Review",
+        "title": "Retroid Pocket Nova Review: $239 for a True 4:3 AMOLED | Held Games",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-nova-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket Nova Review: Premium 4:3 Done Right - Junub Games",
+        "score": 8.3,
+        "originalScore": 8.3,
+        "scale": 10
       }
     ]
   },
@@ -731,6 +975,36 @@
         "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-v90s-setup-guide/",
         "kind": "Guide",
         "title": "Powkiddy V90S Setup Guide"
+      },
+      {
+        "source": "pnick",
+        "url": "https://www.pnicks-handhelds.com/post/powkiddy-v90s-short-term-review-en",
+        "kind": "Review",
+        "title": "Powkiddy V90S Review – Retro Magic or Missed Opportunity?",
+        "score": 5.65,
+        "originalScore": 39,
+        "scale": 69
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/powkiddy-v90s-clamshell-handheld-hands-on-review/",
+        "kind": "Review",
+        "title": "Powkiddy V90S Clamshell Hands-On Review - Tech Tactician",
+        "score": 7,
+        "originalScore": 3.5,
+        "scale": 5
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/powkiddy-v90s-battery-replacement-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy V90S Battery Replacement Guide - Step by Step - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/how-to-fix-the-we-cant-find-any-systems-error-powkiddy-v90s/",
+        "kind": "Guide",
+        "title": "How To Fix The \"We Can't Find Any Systems\" Error - Powkiddy V90S - Tech Tactician"
       }
     ]
   },
@@ -808,6 +1082,15 @@
         "url": "https://www.youtube.com/watch?v=QcFWSPVM-Kw",
         "kind": "Guide",
         "title": "Gamma OS For Dummies Retroid Pocket Duo Lite | How To Guide"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-duo-lite-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket Duo Lite Review: Right Body, Wrong Chip - Junub Games",
+        "score": 6.5,
+        "originalScore": 6.5,
+        "scale": 10
       }
     ]
   },
@@ -863,6 +1146,15 @@
         "url": "https://rocknix.org/devices/retroid/retroid-pocket-flip2/",
         "kind": "Guide",
         "title": "Retroid Pocket Flip2 - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/retroid-pocket-flip-2",
+        "kind": "Review",
+        "title": "Retroid Pocket Flip 2 Review: The Clamshell That Does Everything | Held Games",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
       }
     ]
   },
@@ -964,6 +1256,48 @@
         "url": "https://rocknix.org/devices/retroid/retroid-pocket-5/",
         "kind": "Guide",
         "title": "Retroid Pocket 5 - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/retroid-pocket-5",
+        "kind": "Review",
+        "title": "Retroid Pocket 5 Review: Still Worth It at $179? | Held Games",
+        "score": 9.2,
+        "originalScore": 4.6,
+        "scale": 5
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-5-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket 5 Review: The Ultimate Handheld? - Junub Games",
+        "score": 7.9,
+        "originalScore": 7.9,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/retroid-pocket-5-setup",
+        "kind": "Guide",
+        "title": "How to Set Up Your Retroid Pocket 5: Complete Setup Guide | Held Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-5-setup-guide/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 5: The Ultimate Setup Guide You Need - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/rocknix-on-retroid-pocket-5/",
+        "kind": "Guide",
+        "title": "PS3 on Retroid Pocket 5 via ROCKNIX: Full Setup, Tests & Tips - Junub Games"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/retroid-pocket-5-overclocking/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 5 Overclock Guide (No PC): Reach 905MHz - Junub Games"
       }
     ]
   },
@@ -1009,6 +1343,15 @@
         "kind": "Review",
         "title": "中華ゲーム機「Retroid Pocket 4 Pro」レビュー｜Android 13、Dimensity 1100 搭載機│とんちき録",
         "language": "ja"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/retroid-pocket-4-pro",
+        "kind": "Review",
+        "title": "Retroid Pocket 4 Pro Review: Who Should Still Buy One | Held Games",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
       }
     ]
   },
@@ -1051,6 +1394,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/ayn-odin-3-portal-setup-guide/",
         "kind": "Guide",
         "title": "AYN Odin 3 Portal Setup Guide"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/ayn-odin-3-portal-review/",
+        "kind": "Review",
+        "title": "AYN Odin 3 Portal Review: Big, Brilliant, Runs Hot - Junub Games",
+        "score": 8.2,
+        "originalScore": 8.2,
+        "scale": 10
       }
     ]
   },
@@ -1099,6 +1451,18 @@
         "score": 9.2,
         "originalScore": 4.6,
         "scale": 5
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/ayn-odin-2-portal-pro-setup",
+        "kind": "Guide",
+        "title": "AYN Odin 2 Portal Pro Setup Guide: First Boot to Switch | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-ayn-odin-2-portal-pro",
+        "kind": "Guide",
+        "title": "Best Accessories for the AYN Odin 2 Portal Pro in 2026 | Held Games"
       }
     ]
   },
@@ -1288,6 +1652,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-ds-plus-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG DS Plus Setup Guide"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/anbernic-rg-ds-plus-review/",
+        "kind": "Review",
+        "title": "Anbernic RG DS Plus Review: The Best Cheap DS Yet - Junub Games",
+        "score": 8.1,
+        "originalScore": 8.1,
+        "scale": 10
       }
     ]
   },
@@ -1410,6 +1783,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-sp-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG SP Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg-sp",
+        "kind": "Review",
+        "title": "Anbernic RG SP Review: The Best Cheap Clamshell Anbernic Has Made | Held Games",
+        "score": 8.6,
+        "originalScore": 4.3,
+        "scale": 5
       }
     ]
   },
@@ -1470,6 +1852,21 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-rotate-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG Rotate Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg-rotate",
+        "kind": "Review",
+        "title": "Anbernic RG Rotate Review: An $88 Swivel Screen Retro Handheld | Held Games",
+        "score": 8.4,
+        "originalScore": 4.2,
+        "scale": 5
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/anbernic-rg-rotate-battery-replacement-notes/",
+        "kind": "Guide",
+        "title": "Anbernic RG Rotate Battery Replacement - What We Know So Far - Tech Tactician"
       }
     ]
   },
@@ -1533,6 +1930,24 @@
         "kind": "Review",
         "title": "【レビュー】ANBERNIC RG VITA Pro｜PS Vita風デザインの上位モデル Androidゲーム機│とんちき録",
         "language": "ja"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg-vita-pro",
+        "kind": "Review",
+        "title": "Anbernic RG Vita Pro Review | Held Games",
+        "score": 7.6,
+        "originalScore": 3.8,
+        "scale": 5
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg-vita",
+        "kind": "Review",
+        "title": "Anbernic RG Vita Review: PS Vita Nostalgia on a Budget | Held Games",
+        "score": 7,
+        "originalScore": 3.5,
+        "scale": 5
       }
     ]
   },
@@ -1714,6 +2129,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg477m-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG477M Setup Guide"
+      },
+      {
+        "source": "pnick",
+        "url": "https://www.pnicks-handhelds.com/post/anbernic-rg477m-short-term-review-en",
+        "kind": "Review",
+        "title": "Anbernic RG477M Review: Is This The Ultimate Premium Retro Gaming Handheld of 2025?",
+        "score": 7.97,
+        "originalScore": 55,
+        "scale": 69
       }
     ]
   },
@@ -1754,6 +2178,24 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-slide-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG Slide Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg-slide",
+        "kind": "Review",
+        "title": "Anbernic RG Slide Review: A PSP Go Style Slider for Retro Fans | Held Games",
+        "score": 8.2,
+        "originalScore": 4.1,
+        "scale": 5
+      },
+      {
+        "source": "pnick",
+        "url": "https://www.pnicks-handhelds.com/post/anbernic-rg-slide-short-term-review-en",
+        "kind": "Review",
+        "title": "🎮 The RG Slide Review: Anbernic’s Best Idea Yet?",
+        "score": 8.41,
+        "originalScore": 58,
+        "scale": 69
       }
     ]
   },
@@ -1819,6 +2261,12 @@
         "score": 6.96,
         "originalScore": 48,
         "scale": 69
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-anbernic-rg35xx-pro",
+        "kind": "Guide",
+        "title": "Best Accessories for the Anbernic RG35XX Pro in 2026 | Held Games"
       }
     ]
   },
@@ -1859,6 +2307,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg557-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG557 Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg557",
+        "kind": "Review",
+        "title": "Anbernic RG557 Review: A Big 16:9 AMOLED and a 5,500 mAh Battery | Held Games",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
       }
     ]
   },
@@ -1923,6 +2380,12 @@
         "url": "https://rocknix.org/devices/anbernic/rg34xx/",
         "kind": "Guide",
         "title": "RG34XX - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/need-for-speed-hot-pursuit-2-r36s",
+        "kind": "Guide",
+        "title": "Need for Speed: Hot Pursuit 2 on R36S and H700 Handhelds: Native Port Setup | Held Games"
       }
     ]
   },
@@ -2103,6 +2566,31 @@
         "url": "https://rocknix.org/devices/anbernic/rg40xx-v/",
         "kind": "Guide",
         "title": "RG40XX V - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg40xxv",
+        "kind": "Review",
+        "title": "Anbernic RG40XXV Review | Held Games",
+        "score": 8.6,
+        "originalScore": 4.3,
+        "scale": 5
+      },
+      {
+        "source": "julsa",
+        "url": "https://www.julsa.fr/anbernic-rg-40xxv-test-et-avis-dune-console-retro/",
+        "kind": "Review",
+        "title": "Anbernic RG 40XXV : Test et avis d'une console rétro",
+        "language": "fr",
+        "score": 7,
+        "originalScore": 7,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-anbernic-rg40xxv",
+        "kind": "Guide",
+        "title": "Best Accessories for the Anbernic RG40XXV in 2026 | Held Games"
       }
     ]
   },
@@ -2235,6 +2723,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-cube-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG Cube Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg-cube",
+        "kind": "Review",
+        "title": "Anbernic RG Cube Review: The Square Screen That Actually Works | Held Games",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
       }
     ]
   },
@@ -2544,6 +3041,31 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg556-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG556 Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg556",
+        "kind": "Review",
+        "title": "Anbernic RG556 Review | Held Games",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
+      },
+      {
+        "source": "julsa",
+        "url": "https://www.julsa.fr/avis-test-anbernic-rg556/",
+        "kind": "Review",
+        "title": "Test Anbernic RG556 : la console parfaite ?",
+        "language": "fr",
+        "score": 9,
+        "originalScore": 9,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-anbernic-rg556",
+        "kind": "Guide",
+        "title": "Best Accessories for the Anbernic RG556 in 2026 | Held Games"
       }
     ]
   },
@@ -2613,6 +3135,21 @@
         "url": "https://rocknix.org/devices/anbernic/rg35xx-h/",
         "kind": "Guide",
         "title": "RG35XX H - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg35xx-h",
+        "kind": "Review",
+        "title": "Anbernic RG35XX H Review: The $58 Horizontal With Sticks, Still Worth It in 2026? | Held Games",
+        "score": 8.6,
+        "originalScore": 4.3,
+        "scale": 5
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/need-for-speed-hot-pursuit-2-r36s",
+        "kind": "Guide",
+        "title": "Need for Speed: Hot Pursuit 2 on R36S and H700 Handhelds: Native Port Setup | Held Games"
       }
     ]
   },
@@ -2836,6 +3373,21 @@
         "url": "https://rocknix.org/devices/anbernic/rg35xx-2024/",
         "kind": "Guide",
         "title": "RG35XX 2024 - ROCKNIX Wiki"
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/rg35xx-new-review/",
+        "kind": "Review",
+        "title": "New 2024 RG35XX Review: Good yet Confusing - Junub Games",
+        "score": 7.3,
+        "originalScore": 7.3,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/need-for-speed-hot-pursuit-2-r36s",
+        "kind": "Guide",
+        "title": "Need for Speed: Hot Pursuit 2 on R36S and H700 Handhelds: Native Port Setup | Held Games"
       }
     ]
   },
@@ -3183,6 +3735,33 @@
         "url": "https://retrohandheldguides.com/trimui-smart-pro-setup-guide/",
         "kind": "Guide",
         "title": "TrimUI Smart Pro Setup Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/trimui-smart-pro",
+        "kind": "Review",
+        "title": "Trimui Smart Pro Review | Held Games",
+        "score": 8.4,
+        "originalScore": 4.2,
+        "scale": 5
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/trimui-smart-pro-review/",
+        "kind": "Review",
+        "title": "Trimui Smart Pro Detailed & Honest Review - Junub Games",
+        "score": 7.6,
+        "originalScore": 7.6,
+        "scale": 10
+      },
+      {
+        "source": "apctv",
+        "url": "https://androidpctv.com/trimui-smart-pro-review/",
+        "kind": "Review",
+        "title": "TRIMUI SMART PRO, Review: The retro console of the moment with PSP style",
+        "score": 6.9,
+        "originalScore": 6.9,
+        "scale": 10
       }
     ]
   },
@@ -3348,6 +3927,27 @@
         "url": "https://knulli.org/devices/trimui/brick/",
         "kind": "Guide",
         "title": "Brick - KNULLI Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/trimui-brick",
+        "kind": "Review",
+        "title": "Trimui Brick Review | Held Games",
+        "score": 8.8,
+        "originalScore": 4.4,
+        "scale": 5
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-trimui-brick",
+        "kind": "Guide",
+        "title": "Best Accessories for the TrimUI Brick in 2026 | Held Games"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/rez-recompiled-deadcast-trimui-brick",
+        "kind": "Guide",
+        "title": "Rez Recompiled and Deadcast: Dreamcast on the TrimUI Brick (2026) | Held Games"
       }
     ]
   },
@@ -3567,6 +4167,42 @@
         "score": 7,
         "originalScore": 3.5,
         "scale": 5
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/miyoo-mini-v4-guide",
+        "kind": "Guide",
+        "title": "Miyoo Mini V4: Specs, Onion OS, and Whether to Buy in 2026 | Held Games"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-setup-starter-guide/",
+        "kind": "Guide",
+        "title": "Miyoo Mini Setup Guide (2026): V1-V4 and Plus, Onion UI, Settings & Battery - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-onion-os-tricks-features-shortcuts/",
+        "kind": "Guide",
+        "title": "Onion OS Shortcuts & Hotkeys - 16 Miyoo Mini & Plus Tricks - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-battery-replacement-guide-all-models/",
+        "kind": "Guide",
+        "title": "Miyoo Mini Plus Battery Replacement & Upgrade Guide (All Models) - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/miyoo-mini-simple-overclocking-guide-onion-os/",
+        "kind": "Guide",
+        "title": "Simple Miyoo Mini Overclocking Guide In 3 Short Steps - Tech Tactician"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/how-to-play-old-mobile-java-games-on-miyoo-mini-in-4-short-steps/",
+        "kind": "Guide",
+        "title": "How To Play Old Mobile Java Games on Miyoo Mini - In 4 Short Steps - Tech Tactician"
       }
     ]
   },
@@ -3726,6 +4362,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/mangmi-pocket-max-setup-guide/",
         "kind": "Guide",
         "title": "Mangmi Pocket Max Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/mangmi-pocket-max",
+        "kind": "Review",
+        "title": "Mangmi Pocket Max Review: 7 Inch 144Hz AMOLED with Modular Controls | Held Games",
+        "score": 8.2,
+        "originalScore": 4.1,
+        "scale": 5
       }
     ]
   },
@@ -3782,6 +4427,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/mangmi-air-y-setup-guide/",
         "kind": "Guide",
         "title": "Mangmi Air Y Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/mangmi-air-y-pro",
+        "kind": "Review",
+        "title": "Mangmi Air Y Pro Review: A Snapdragon 865 in a Game Boy Shape | Held Games",
+        "score": 8.2,
+        "originalScore": 4.1,
+        "scale": 5
       }
     ]
   },
@@ -4014,6 +4668,21 @@
         "url": "https://rocknix.org/devices/powkiddy/rgb30/",
         "kind": "Guide",
         "title": "RGB30 - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/powkiddy-rgb30",
+        "kind": "Review",
+        "title": "Powkiddy RGB30 Review | Held Games",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/best-accessories-powkiddy-rgb30",
+        "kind": "Guide",
+        "title": "Best Accessories for the Powkiddy RGB30 in 2026 | Held Games"
       }
     ]
   },
@@ -4291,6 +4960,12 @@
         "url": "https://www.joeysretrohandhelds.com/guides/magicx-zero-40-setup-guide/",
         "kind": "Guide",
         "title": "MagicX Zero 40 Setup Guide"
+      },
+      {
+        "source": "pnick",
+        "url": "https://www.pnicks-handhelds.com/post/magicx-zero-40-short-term-review-en",
+        "kind": "Review",
+        "title": "🎮 MagicX Zero 40 Review – A Vertical Android Handheld That’s Perfect for DS and Retro Fans"
       }
     ]
   },
@@ -4654,6 +5329,15 @@
         "kind": "Review",
         "title": "Androidゲーム機「AYANEO Pocket S」レビュー｜Android 13、Snapdragon G3x Gen2搭載機│とんちき録",
         "language": "ja"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/ayaneo-pocket-s",
+        "kind": "Review",
+        "title": "Ayaneo Pocket S Review | Held Games",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
       }
     ]
   },
@@ -4737,6 +5421,16 @@
         "url": "https://www.joeysretrohandhelds.com/guides/ayaneo-pocket-air-mini-setup-guide/",
         "kind": "Guide",
         "title": "Ayaneo Pocket Air Mini Setup Guide"
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/ayaneo-poecket-air-mini-test-recenzja-opinie",
+        "kind": "Review",
+        "title": "Za 600 zł nie kupisz lepszej konsoli. Test Ayaneo Pocket Air Mini - Telepolis.pl",
+        "language": "pl",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
       }
     ],
     "checked": "2026-12-28T22:37:47.983Z"
@@ -4847,6 +5541,12 @@
         "score": 8.8,
         "originalScore": 4.4,
         "scale": 5
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/ayaneo-pocket-micro-2-setup-guide",
+        "kind": "Guide",
+        "title": "AYANEO Pocket Micro 2 Setup Guide: Best Emulators and Settings | Held Games"
       }
     ]
   },
@@ -5086,6 +5786,39 @@
         "kind": "Review",
         "title": "携帯ゲーム互換機「ModRetro Chromatic」レビュー｜ゲームボーイ・ゲームボーイカラー互換モデル│とんちき録",
         "language": "ja"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/modretro-chromatic",
+        "kind": "Review",
+        "title": "ModRetro Chromatic Review: A Game Boy So Faithful It Feels Real | Held Games",
+        "score": 8.6,
+        "originalScore": 4.3,
+        "scale": 5
+      },
+      {
+        "source": "cbloq",
+        "url": "https://www.creativebloq.com/entertainment/gaming/modretro-chromatic-review-a-mostly-pixel-perfect-game-boy-console-ideal-for-the-modern-era",
+        "kind": "Review",
+        "title": "Modretro Chromatic review: a mostly pixel-perfect Game Boy console, ideal for the modern era | Creative Bloq",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/modretro-chromatic/",
+        "kind": "Review",
+        "title": "ModRetro Chromatic Review: Chic and Durable | WIRED",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/modretro-chromatic-beta-save-states",
+        "kind": "Guide",
+        "title": "ModRetro Chromatic Beta: Save States, Rewind and How to Install | Held Games"
       }
     ]
   },
@@ -5121,6 +5854,42 @@
         "kind": "Review",
         "title": "Evercade Nexus review: smooth, vibrant retro gaming on the go | TechRadar",
         "score": 8
+      },
+      {
+        "source": "cbloq",
+        "url": "https://www.creativebloq.com/reviews/evercade-nexus-review-banjo-kazooie-makes-this-retro-handheld-a-must-have",
+        "kind": "Review",
+        "title": "Evercade Nexus review: Banjo-Kazooie and Doom make this retro handheld a must-have | Creative Bloq",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "ptactics",
+        "url": "https://www.pockettactics.com/evercade-nexus-review",
+        "kind": "Review",
+        "title": "Evercade Nexus review - my new favorite retro-style handheld - Pocket Tactics",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/evercade-nexus/",
+        "kind": "Review",
+        "title": "Evercade Nexus Review: The Best Retro Handheld Yet | WIRED",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/gaming/handheld-gaming/evercade-nexus-review",
+        "kind": "Review",
+        "title": "Evercade Nexus review | Tom's Guide",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
       }
     ]
   },
@@ -5164,6 +5933,48 @@
         "kind": "Review",
         "title": "Super Pocket review: portable perfection | TechRadar",
         "score": 10
+      },
+      {
+        "source": "cbloq",
+        "url": "https://www.creativebloq.com/reviews/hyper-mega-tech-super-pocket",
+        "kind": "Review",
+        "title": "Hyper Mega Tech! Super Pocket review: retro gaming greatness at a brilliant budget price | Creative Bloq",
+        "score": 8,
+        "originalScore": 4,
+        "scale": 5
+      },
+      {
+        "source": "ptactics",
+        "url": "https://www.pockettactics.com/super-pocket-rare-edition-review",
+        "kind": "Review",
+        "title": "Super Pocket Rare Edition review - a delightful Rare handheld with a special new Banjo-Kazooie port - Pocket Tactics",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/super-pocket-neo-geo-edition/",
+        "kind": "Review",
+        "title": "Super Pocket Neo Geo Edition Review: Pocketable Fun | WIRED",
+        "score": 6,
+        "originalScore": 6,
+        "scale": 10
+      },
+      {
+        "source": "ptactics",
+        "url": "https://www.pockettactics.com/super-pocket-review",
+        "kind": "Review",
+        "title": "Super Pocket review - Capcom + Taito - Pocket Tactics",
+        "score": 8,
+        "originalScore": 8,
+        "scale": 10
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/guides/evercade-super-pocket-guide",
+        "kind": "Guide",
+        "title": "Evercade Super Pocket: Which Edition Should You Buy? | Held Games"
       }
     ]
   }
