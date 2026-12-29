@@ -1,6 +1,7 @@
 // Geekbench Browser v6 CPU run ID, reference device, single-core, multi-core.
 // Use a consistent reference per chipset, even when several handhelds share it.
 const results = new Map([
+  ['Snapdragon 8 Elite', [19428417, 'AYANEO Pocket FIT Elite', 3034, 8448]],
   ['Snapdragon 8 Gen 2', [19640910, 'AYN Thor', 2028, 5488]],
   ['Snapdragon 865', [19546029, 'Retroid Pocket 5', 1210, 3525]],
   ['Snapdragon 662', [18500122, 'Xiaomi Poco M3', 337, 1155]],
@@ -33,6 +34,7 @@ const results = new Map([
 // Geekbench 6 Vulkan run ID, points, reported GPU and device if different
 // from the CPU test. Keep results from other APIs out of this scale.
 const vulkan = new Map([
+  ['Snapdragon 8 Elite', [6961151, 25275, 'Adreno 830']],
   ['Snapdragon 8 Gen 2', [7009145, 9993, 'Adreno 740']],
   ['Snapdragon 865', [5528147, 3455, 'Adreno 650']],
   ['Snapdragon 662', [4870798, 478, 'Adreno 610']],
@@ -67,22 +69,64 @@ export function chipsetScore(single,multi,gpu){
   return Math.round(1000*Math.sqrt(cpuRatio*(gpu/referenceGPU)))
 }
 
-const key = s => s.toLowerCase().replace(/^(qualcomm|mediatek)\s+/,'').replace(/[\s-]/g,'')
+export const benchmarkKey = s => s.trim().toLowerCase().replace(/^(qualcomm|mediatek)\s+/,'')
+  .replace(/^unisoc tiger /,'unisoc ').replace(/[\s®™-]/g,'')
+const key = benchmarkKey
 const names = new Map([...results.keys()].map(name=>[key(name),name]))
 
-export function benchmarks(chip){
+// Only infer unambiguous chip names. A different configuration must not
+// inherit the base model's results, even when its name begins identically.
+export function inferChip(text){
+  const value=String(text||'').replace(/[®™]/g,' ').replace(/\s+/g,' ')
+  if(/\b(?:versus|vs\.?|compared|comparison|faster than|rumou?r|upgrade from)\b|\d\s*\/\s*\d/i.test(value))return
+  const found=new Set()
+  const chips=/\b(?:Snapdragon\s*(?:[0-9]s?\+?\s*Gen\s*\d+|8\s*Elite(?:\s*Gen\s*\d+)?|\d{3}G?\+?)|(?:Snapdragon\s*)?G[123]x?\s*Gen\s*\d+|(?:Dimensity|Helio|Unisoc(?: Tiger)?)\s*[A-Z]?\d{2,5}[A-Z]?|(?:Rockchip\s*)?RK\d{4}[A-Z]?|Allwinner\s*[A-Z]\d{2,4}[A-Z]?|(?:Dragonwing\s*)?QCS\d{4})\b(?!\s*(?:\+|Plus\b|Ultra\b|Extreme\b|Pro\b|for Galaxy\b|Gen\s*\d))/ig
+  for(let [match] of value.matchAll(chips)){
+    if(/^G[123]/i.test(match))match='Snapdragon '+match
+    if(/^RK/i.test(match))match='Rockchip '+match
+    found.add(names.get(key(match))||match)
+  }
+  if(/^KONKR Pocket FIT 8 Elite$/i.test(value.trim()))found.add('Snapdragon 8 Elite')
+  if(found.size===1)return [...found][0]
+}
+
+export function withChip(d,hints={}){
+  if(d.chip&&d.chip!=='Unknown')return d
+  const hint=hints[d.id]
+  const chip=(hint?.url===d.url&&hint?.model===d.brand+' '+d.name&&hint.chip)||inferChip(d.brand+' '+d.name)
+  return chip?{...d,chip}:d
+}
+
+const valid=n=>Number.isSafeInteger(n)&&n>0
+export function benchmarks(chip,imports={}){
   const parts = (chip || 'Unknown').split('/').map(s=>s.trim())
   const family = parts[0].match(/(?:Snapdragon|Dimensity|Helio|Rockchip)\s/i)?.[0]
   return parts.map(part=>{
-    const name = names.get(key(part)) || (family && names.get(key(family+part))) ||
-      (/^rk\d+$/i.test(part) && names.get(key('Rockchip '+part)))
-    if(!name)return {name:part || 'Unknown'}
-    const [id,device,single,multi,note] = results.get(name)
-    const [gpuId,gpu,gpuName,gpuDevice=device] = vulkan.get(name) || []
-    return {name,device,single,multi,note,cpu:Math.round(Math.sqrt(single*multi)),
-      gpu,gpuName,gpuDevice:gpuId?gpuDevice:undefined,
-      gpuUrl:gpuId?'https://browser.geekbench.com/v6/compute/'+gpuId:undefined,
-      overall:chipsetScore(single,multi,gpu),
-      url:'https://browser.geekbench.com/v6/cpu/'+id}
+    const full=/^rk\d+$/i.test(part)?'Rockchip '+part:
+      family&&/^\d/.test(part)?family+part:part
+    const name=names.get(key(full))||full||'Unknown'
+    const row=Object.hasOwn(imports,key(name))?imports[key(name)]:null
+    const run={name}
+    const [id,device,single,multi,note]=results.get(name)||[]
+    const [gpuId,gpu,gpuName,gpuDevice=device]=vulkan.get(name)||[]
+    const cpuRef=id?{id,device,single,multi}:row?.cpu
+    const gpuRef=gpuId?{id:gpuId,score:gpu,name:gpuName,device:gpuDevice}:row?.gpu
+    const open=row?.open
+    if(open&&/^[a-z0-9-]+$/.test(open.slug)&&/^\d{4}-\d{2}-\d{2}$/.test(open.date)){
+      run.openUrl='https://innoreviews.com/soc/'+open.slug
+      run.openDate=open.date
+      if(valid(open.wild))run.wild=open.wild
+      if(valid(open.single)&&valid(open.multi))
+        Object.assign(run,{single:open.single,multi:open.multi,device:'InnoReviews',url:run.openUrl})
+    }
+    if(cpuRef&&[cpuRef.id,cpuRef.single,cpuRef.multi].every(valid))
+      Object.assign(run,{single:cpuRef.single,multi:cpuRef.multi,device:cpuRef.device,note,
+        url:'https://browser.geekbench.com/v6/cpu/'+cpuRef.id})
+    if(gpuRef&&[gpuRef.id,gpuRef.score].every(valid))
+      Object.assign(run,{gpu:gpuRef.score,gpuName:gpuRef.name,gpuDevice:gpuRef.device,
+        gpuUrl:'https://browser.geekbench.com/v6/compute/'+gpuRef.id})
+    if(run.url)run.cpu=Math.round(Math.sqrt(run.single*run.multi))
+    if(run.cpu&&run.gpu)run.overall=chipsetScore(run.single,run.multi,run.gpu)
+    return run
   })
 }

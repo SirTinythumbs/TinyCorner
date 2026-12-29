@@ -8,6 +8,7 @@ on:
     paths:
       - 'scripts/**'
       - 'lib.js'
+      - 'benchmarks.js'
       - 'data/devices.json'
       - 'data/overrides.json'
       - '.github/workflows/refresh.yml'
@@ -33,6 +34,8 @@ jobs:
             git show FETCH_HEAD:latest.json > latest.json
           fi
       - run: node scripts/refresh.js
+        env:
+          GEEKBENCH_API_KEY: ${{ secrets.GEEKBENCH_API_KEY }}
       - name: Publish data to the updates branch
         env:
           GH_TOKEN: ${{ github.token }}

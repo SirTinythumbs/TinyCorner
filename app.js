@@ -1,5 +1,5 @@
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
-import {benchmarks} from './benchmarks.js?v=gpu1'
+import {benchmarks,withChip} from './benchmarks.js?v=auto1'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
@@ -108,7 +108,7 @@ function rebuildDevices(){
   const enabled=new Set(active().map(s=>s.id))
   const automatic=(current.extra||[]).filter(d=>isNewListing(d,base)&&(!d.source||enabled.has(d.source)))
   automatic.push(...discoverDevices(articles(),[...published,...automatic]))
-  const all=combine(base,automatic,changes.edits,[])
+  const all=combine(base,automatic,changes.edits,[]).map(d=>withChip(d,current.chipHints))
   hiddenDevices=all.filter(d=>changes.removed.includes(d.id))
   devices=all.filter(d=>!changes.removed.includes(d.id))
   devices.sort((a,b)=>Number(b.id.startsWith('custom-'))-Number(a.id.startsWith('custom-')))
@@ -315,10 +315,11 @@ function toggleScores(el){
   panel.hidden=!panel.hidden
   el.setAttribute('aria-expanded',String(!panel.hidden))
 }
-const metrics={overall:'Overall',gpu:'GPU',cpu:'CPU',single:'Single-core',multi:'Multi-core'}
+const metrics={overall:'Overall',gpu:'GPU',cpu:'CPU',single:'Single-core',multi:'Multi-core',wild:'3DMark'}
 const descriptions={
   overall:'TinyThumbs index · 50% CPU, 50% GPU',
   gpu:'Geekbench 6 Vulkan · GPU compute',
+  wild:'3DMark Wild Life Extreme · GPU graphics',
   cpu:'Geekbench 6 · Combined CPU',
   single:'Geekbench 6 CPU · Single-core',
   multi:'Geekbench 6 CPU · Multi-core'
@@ -328,40 +329,49 @@ function benchmarkLinks(run){
   const source=(url,text)=>link(url,esc(text)+icon('ArrowUpRight',12),'text')
   const sources=[]
   if(metric==='overall'){
-    sources.push(source(run.url,'CPU '+points(run.cpu)+' · '+run.device))
+    if(run.url)sources.push(source(run.url,'CPU '+points(run.cpu)+' · '+run.device))
     if(run.gpuUrl)sources.push(source(run.gpuUrl,'GPU '+points(run.gpu)+' · '+run.gpuDevice))
+  }else if(metric==='wild'){
+    if(run.wild)sources.push(source(run.openUrl,'InnoReviews · '+run.openDate))
   }else if(metric==='gpu'){
     if(run.gpuUrl)sources.push(source(run.gpuUrl,run.gpuName+' · '+run.gpuDevice))
-  }else{
+  }else if(run.url){
     sources.push(source(run.url,'Tested on '+run.device))
   }
-  if(run.note&&metric!=='gpu')sources.push(`<span>${esc(run.note)}</span>`)
+  if(run.url&&run.url===run.openUrl&&metric!=='gpu'&&metric!=='wild')sources.push(`<span>${esc(run.openDate)}</span>`)
+  if(run.note&&metric!=='gpu'&&metric!=='wild')sources.push(`<span>${esc(run.note)}</span>`)
   return sources.length?`<div class="bench-source">${sources.join('')}</div>`:''
 }
 let metric='overall'
 function benchmarkChart(items){
-  const runs=items.flatMap(d=>benchmarks(d.chip).map(run=>({...run,model:title(d)})))
+  const runs=items.flatMap(d=>benchmarks(d.chip,current.benchmarks).map(run=>({...run,model:title(d)})))
+  const hasWild=runs.some(r=>r.wild)
+  if(metric==='wild'&&!hasWild)metric='overall'
+  const choices=Object.entries(metrics).filter(([id])=>id!=='wild'||hasWild)
   const max=Math.max(0,...runs.map(run=>run[metric]||0))
   const notes={
     overall:'Overall gives equal weight to CPU and Vulkan GPU scores, using their geometric mean relative to the Snapdragon 865 (1,000 points). Both tests are required.',
     gpu:'Vulkan measures GPU compute performance. Game frame rates also depend on drivers, cooling and emulator support.',
+    wild:'Wild Life Extreme measures graphics performance on a separate scale. Only Geekbench 6 Vulkan counts toward Overall.',
     cpu:'CPU is the geometric mean of the single-core and multi-core results.',
     single:'Single-core measures the performance of one CPU core.',
     multi:'Multi-core measures performance across CPU cores working together.'
   }
   return `<div class="bench-head"><div><h3 id="chip-title">Chipset benchmarks</h3>
     <span>${descriptions[metric]}</span></div>
-    <div class="bench-controls" role="group" aria-label="Benchmark metric">${Object.entries(metrics).map(([id,label])=>button('metric:'+id,label,'','',`aria-pressed="${metric===id}"`)).join('')}</div></div>
+    <div class="bench-controls" role="group" aria-label="Benchmark metric">${choices.map(([id,label])=>button('metric:'+id,label,'','',`aria-pressed="${metric===id}"`)).join('')}</div></div>
     <div class="bench-chart" aria-live="polite">${runs.map(run=>{
       const name=esc(run.model)+' · '+esc(run.name)
       const score=run[metric]
-      if(!score)return `<div class="bench-row"><div class="bench-label"><span>${name}</span><small>${run.url?'No GPU result':'No verified result'}</small></div>${run.url?benchmarkLinks(run):''}</div>`
+      const missing=metric==='wild'?'No 3DMark result':(metric==='overall'||metric==='gpu')&&run.cpu?'No Vulkan result':run.gpu?'No CPU result':'No verified result'
+      if(!score)return `<div class="bench-row"><div class="bench-label"><span>${name}</span><small>${missing}</small></div>${benchmarkLinks(run)}${run.wild&&!run.gpu?button('metric:wild','See 3DMark GPU result','text'):''}</div>`
       return `<div class="bench-row"><div class="bench-label"><span><b>${esc(run.model)}</b> · ${esc(run.name)}</span>
         <strong>${points(score)}</strong></div>
         <div class="bench-track" role="img" aria-label="${name} · ${metrics[metric]} ${score} points"><i style="width:${100*score/max}%"></i></div>
         ${benchmarkLinks(run)}</div>`
     }).join('')}</div>
-    <p class="bench-note">${notes[metric]} ${max?'Higher is better. Bars scale to the highest result shown.':runs.some(r=>r.cpu)?'Choose CPU to compare available results.':'No verified Geekbench 6 runs for these chips yet.'}</p>`
+    <p class="bench-note">${notes[metric]} ${max?'Higher is better. Bars scale to the highest result shown.':runs.some(r=>r.cpu)?'Choose CPU to compare available results.':runs.some(r=>r.gpu)?'Choose GPU to compare available results.':'No verified Geekbench 6 runs for these chips yet.'}
+    ${runs.some(r=>metric==='wild'?r.wild:r.openUrl&&r.url===r.openUrl&&metric!=='gpu')?link('https://creativecommons.org/licenses/by/4.0/','InnoReviews · CC BY 4.0','text'):''}</p>`
 }
 function comparison(){
   const items=compare.map(get)

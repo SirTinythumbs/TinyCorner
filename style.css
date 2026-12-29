@@ -297,10 +297,11 @@ thead th{text-align:center;vertical-align:bottom}
   .bench-label b{display:block}
   .bench-label small{max-width:72px;text-align:right}
 }
-@media(max-width:425px){
+@media(max-width:510px){
   .bench-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
   .bench-controls button{grid-column:span 2}
   .bench-controls button:nth-child(n+4){grid-column:span 3}
+  .bench-controls:has(button:nth-child(6)) button{grid-column:span 2}
 }
 :root[data-theme=light] .stars{color:#9a6100}
 :root[data-theme=light] .btn.compare{border-color:var(--border)}

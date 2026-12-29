@@ -3,6 +3,8 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList} from '../lib.js'
 import {parseFeed,offers,readScore,discover} from './parse.js'
 import {download} from './download.js'
+import {inferChip,withChip} from '../benchmarks.js'
+import {refreshBenchmarks,productChip} from './benchmarks.js'
 
 const read=async path=>JSON.parse(await readFile(path,'utf8'))
 const shared=await read('data/overrides.json')
@@ -11,6 +13,11 @@ const publishers=sourceList(shared.sources??defaults).filter(s=>s.active)
 const prev=await read('latest.json').catch(()=>({}))
 const news={}, checks={}, addresses={}, stock=prev.stock||{}, ratings=prev.ratings||{}
 const seed=await read('data/news.json')
+const chipHints={}
+for(const d of base){
+  if(d.chip==='Unknown'&&withChip(d,prev.chipHints).chip!=='Unknown'&&prev.chipHints?.[d.id])
+    chipHints[d.id]=prev.chipHints[d.id]
+}
 for(const s of publishers){
   addresses[s.id]=s.feed||s.url
   const bundled=defaults.find(d=>d.id===s.id)?.feed===addresses[s.id]
@@ -36,7 +43,10 @@ async function refreshPublisher(s){
     for(const item of [...fresh,...news[s.id]||[]])if(!dedup.has(item.url))dedup.set(item.url,item)
     news[s.id]=[...dedup.values()].slice(0,90)
     checks[s.id]=now
-    for(const d of discoverDevices(fresh.map(a=>({...a,source:s.id})),[...base,...extra.values()]))extra.set(deviceKey(d),d)
+    for(const d of discoverDevices(fresh.map(a=>({...a,source:s.id})),[...base,...extra.values()])){
+      d.chip=inferChip(fresh.find(a=>a.url===d.url)?.title)||'Unknown'
+      extra.set(deviceKey(d),d)
+    }
     for(const a of fresh){
       if(!reviewMatch(a.title,[...base,...extra.values()])||ratings[a.url]||new URL(a.url).hostname!==new URL(s.url).hostname||s.url.includes('youtube.com'))continue
       try{
@@ -54,15 +64,21 @@ for(const host of new Set(base.map(d=>new URL(d.url).hostname).filter(h=>makers.
     if(makers.includes(host)){
       for(const p of data.products){
         if(!/^[a-z0-9-]+$/.test(p.handle)||!p.variants?.length)continue
+        const url='https://'+host+'/products/'+p.handle
+        const known=base.find(d=>d.url===url&&d.chip==='Unknown')
+        if(known){
+          const chip=productChip(p)
+          if(chip)chipHints[known.id]={chip,url,model:known.brand+' '+known.name}
+        }
         const model=announced(p.title,true)
         if(!model)continue
-        const url='https://'+host+'/products/'+p.handle
         if(!isNewListing({...model,url},base))continue
         const previous=extra.get(deviceKey(model))||[...extra.values()].find(d=>d.url===url)
         if(previous)extra.delete(deviceKey(previous))
+        const chip=productChip(p)||previous?.chip||'Unknown'
         const d={...model,id:'auto-'+deviceKey(model),url,image:safeUrl(p.images?.[0]?.src),
           firstSeen:previous?.firstSeen||previous?.checked||p.published_at||now,
-          price:null,stock:'Check store',chip:'Unknown',os:'Unknown',form:'Unknown',screen:[],panel:'Unknown',checked:now,reviews:[],discovered:true}
+          price:null,stock:'Check store',chip,os:'Unknown',form:'Unknown',screen:[],panel:'Unknown',checked:now,reviews:[],discovered:true}
         extra.set(deviceKey(d),d)
       }
     }
@@ -73,6 +89,14 @@ for(const host of new Set(base.map(d=>new URL(d.url).hostname).filter(h=>makers.
 }
 if(!Object.values(checks).includes(now))console.warn('No feeds refreshed. Preserving matching snapshots.')
 for(const id of Object.keys(stock))if(!base.some(d=>d.id===id)&&![...extra.values()].some(d=>d.id===id))delete stock[id]
-await writeFile('latest.json',JSON.stringify({news,stock,ratings,checks,addresses,extra:[...extra.values()],updated:now})+'\n')
+const catalog=combine(base,[...extra.values()],shared.edits,shared.removed)
+  .filter(d=>!d.source||publishers.some(s=>s.id===d.source))
+  .map(d=>withChip(d,chipHints))
+let benchmarks=prev.benchmarks||{}
+try{
+  benchmarks=await refreshBenchmarks(catalog,benchmarks)
+  console.log('Benchmark cache:',Object.keys(benchmarks).length,'entries')
+}catch{console.warn('Benchmark refresh failed. Keeping previous results.')}
+await writeFile('latest.json',JSON.stringify({news,stock,ratings,checks,addresses,extra:[...extra.values()],benchmarks,chipHints,updated:now})+'\n')
 console.log('Refreshed',Object.values(checks).filter(t=>t===now).length,'feeds and',Object.keys(stock).length,'offers.',extra.size,'new handhelds tracked.')
 

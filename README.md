@@ -24,6 +24,14 @@ The graph links to individual Geekbench 6 CPU and Vulkan compute runs. Each chip
 
 The CPU score is the geometric mean of single-core and multi-core points. Overall weights CPU and GPU equally relative to the Retroid Pocket 5 with Snapdragon 865 ([CPU](https://browser.geekbench.com/v6/cpu/19546029), [GPU](https://browser.geekbench.com/v6/compute/5528147)). The formula is `round(1000 × sqrt((CPU / sqrt(1210 × 3525)) × (GPU / 3455)))`. Only the final result is rounded. Missing Vulkan tests leave Overall unscored while the CPU tabs remain available. Reference data lives in [benchmarks.js](benchmarks.js).
 
+### Automatic benchmark imports
+
+GitHub Actions checks the active catalog after device saves and during the scheduled three-hour refresh. The importer recognizes chip names in store listings and announcement headlines, respects explicit owner edits and reuses results across devices with the same chipset. For new listings, entering the chipset in the editor gives the most reliable match. If a listing has multiple configurations, enter them separated by a slash.
+
+The key-free importer matches the [InnoReviews mobile chipset directory](https://innoreviews.com/data) by full chip name. It reads Geekbench 6 single-core and multi-core results and 3DMark Wild Life Extreme graphics scores from the matching chipset page. InnoReviews data is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Links in the chart give the source and retrieval date. Successful pages are cached for seven days. Missing data is retried on future refreshes. A failed import preserves prior scores. The 3DMark tab uses a separate scale and never substitutes for Vulkan in Overall.
+
+For direct searches of the [Geekbench Browser API](https://www.geekbench.com/api/api.html), add a repository Actions secret named `GEEKBENCH_API_KEY` and run **Refresh handhelds and community news**. No key belongs in the client, the repository files or the updates snapshot. Without this optional key the refresh still uses bundled Geekbench references and the public data importer. With a key, missing Geekbench results are checked in batches, rotating device names and chipset queries. Only public, valid version 6 runs with an exact device or processor match qualify. GPU runs must explicitly identify Vulkan. The importer chooses the middle observed result by score and links to its original test. Curated runs take priority.
+
 ## Running locally
 
 A local retro handheld catalog and community reader. Run `node server.js` with Node.js 22 or later and open [TinyThumbs](http://127.0.0.1:4317/). There are no dependencies to install. The server listens on the loopback interface only. Use `node server.js --port 4320` to change ports. Stop it with Ctrl+C.
