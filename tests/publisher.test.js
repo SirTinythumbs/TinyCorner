@@ -3,12 +3,14 @@ import assert from 'node:assert/strict'
 import {handle} from '../supabase/functions/tinycorner/index.js'
 
 const owner={id:20562923}, repo={id:1515779035,owner,permissions:{push:true}}
-const site='https://sirtinythumbs.github.io'
+const site='https://tinythumbs.blog'
 const file={sha:'a'.repeat(40),content:btoa(JSON.stringify({edits:[],removed:[]}))}
 const state={edits:[],removed:[],reviews:[],sources:[{name:'🎮 日本'}]}
 function setup(t,...queue){
   const writes=[],sessions=new Map()
   t.mock.method(globalThis,'fetch',async(url,opts)=>{
+    if(url==='https://github.com/login/oauth/access_token')
+      assert.equal(opts.body.get('redirect_uri'),site+'/')
     if(opts.method==='PUT'){
       assert.equal(url,'https://api.github.com/repos/SirTinythumbs/TinyCorner/contents/data/overrides.json')
       writes.push(JSON.parse(opts.body))
@@ -26,6 +28,14 @@ function setup(t,...queue){
   return {call,writes,sessions}
 }
 const auth={action:'login',code:'abcdefghij',verifier:'2'.repeat(64)}
+test('only the HTTPS site at the root domain can start an editor session',async()=>{
+  const preflight=origin=>handle(new Request('https://example.org',{method:'OPTIONS',headers:{Origin:origin}}))
+  const allowed=await preflight(site)
+  assert.equal(allowed.status,204)
+  assert.equal(allowed.headers.get('Access-Control-Allow-Origin'),site)
+  for(const other of ['http://tinythumbs.blog','https://www.tinythumbs.blog','https://sirtinythumbs.github.io'])
+    assert.equal((await preflight(other)).status,403)
+})
 test('visitors, invalid sessions, bad origins and other GitHub users cannot publish',async t=>{
   const {call,writes,sessions}=setup(t,{access_token:'mock'},{id:7})
   assert.equal((await call({action:'save'})).status,401)

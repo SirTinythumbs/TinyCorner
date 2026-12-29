@@ -1,4 +1,4 @@
-import {connect,startLogin} from './publisher.js?v=oauth3'
+import {connect,startLogin} from './publisher.js?v=oauth4'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 

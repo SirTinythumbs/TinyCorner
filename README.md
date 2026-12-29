@@ -2,19 +2,19 @@
 
 A little corner of the web to see things about handhelds.
 
-[Open TinyThumbs](https://sirtinythumbs.github.io/TinyCorner/) on GitHub Pages. The site publishes from the root of `main`.
+[Open TinyThumbs](https://tinythumbs.blog/) on GitHub Pages. The site publishes from the root of `main`.
 
 ## Publishing from the website
 
 Visitors can browse, filter, compare and bookmark. Only the repository owner's GitHub account can enter the site editor. GitHub enforces repository write permissions on each API request. People separately granted GitHub write access can still modify the repository outside this site.
 
-1. Click **GitHub login** on [TinyCorner](https://sirtinythumbs.github.io/TinyCorner/). Authorize the private GitHub App when prompted.
+1. Click **GitHub login** on [TinyCorner](https://tinythumbs.blog/). Authorize the private GitHub App when prompted.
 2. Use **Add handheld**, open a device to edit or remove it, or open **Sources** to manage publishers. The pencil above the catalog opens the restore and export controls.
 3. Use **Sign out** when finished. A tab can resume its editor session for up to four hours.
 
 The Supabase Edge Function in [supabase/functions/tinycorner](supabase/functions/tinycorner/index.js) handles the GitHub OAuth code exchange and checks the numeric owner and repository IDs. The browser verifies OAuth state and uses PKCE. Only a temporary editor session ID is saved in session storage. GitHub credentials remain on the server in Supabase Vault via [the service-only RPC](supabase/oauth.sql).
 
-For initial setup only, the owner can [register or install the GitHub App](https://sirtinythumbs.github.io/TinyCorner/?register=1). Select **Only select repositories** and **SirTinythumbs/TinyCorner**. A second registration cannot overwrite the stored app. The public function uses GitHub OAuth and its own session checks in place of Supabase JWT verification. The hosted site is the only OAuth callback. Local preview sign-in opens the hosted site.
+For initial setup only, the owner can [register or install the GitHub App](https://tinythumbs.blog/?register=1). Select **Only select repositories** and **SirTinythumbs/TinyCorner**. A second registration cannot overwrite the stored app. The public function uses GitHub OAuth and its own session checks in place of Supabase JWT verification. The hosted site is the only OAuth callback. Local preview sign-in opens the hosted site.
 
 Each successful save commits [data/overrides.json](data/overrides.json) to main and triggers Pages and the refresh job. The site checks the GitHub account ID, repository ID and access before opening the editor. Saves include the current file SHA to prevent stale edits. Reload and sign in again if GitHub reports a conflict. Allow time for the public deployment and cache refresh. Previous browser-only edits are never automatically uploaded.
 

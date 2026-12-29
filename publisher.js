@@ -1,5 +1,5 @@
 const service='https://oarsrcmxwwdxeawkiidq.supabase.co/functions/v1/tinycorner'
-const site='https://sirtinythumbs.github.io/TinyCorner/'
+const site='https://tinythumbs.blog/'
 const key='tinycorner.session', flowKey='tinycorner.oauth'
 const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')
 async function request(action,body={}){
