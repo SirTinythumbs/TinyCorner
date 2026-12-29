@@ -174,5 +174,35 @@
     "batch": "retro",
     "approved": true,
     "note": "NES and Famicom cartridge system"
+  },
+  {
+    "id": "home-intellivision-sprint",
+    "name": "Intellivision Sprint",
+    "source": "https://www.kmart.com.au/product/intellivision-sprint-video-game-console-110190245/",
+    "orig": "https://assets.kmart.com.au/transform/a461e620-bb0a-427c-890f-68e351a35700/110190245-7?io=transform%3Afit%2Cwidth%3A3840%2Cheight%3A4800&quality=90",
+    "credit": "Kmart Australia",
+    "batch": "minis",
+    "approved": true,
+    "note": "Woodgrain front · Both controllers docked"
+  },
+  {
+    "id": "home-my-arcade-atari-gamestation-pro",
+    "name": "My Arcade Atari Gamestation Pro",
+    "source": "https://www.arcademachines-australia.com.au/products/my-arcade-dgunl-7012-atari-gamestation-pro-plug-n-play-video-game-system-200-games",
+    "orig": "https://www.arcademachines-australia.com.au/cdn/shop/products/61b08fA9hSL._AC_SL1500_1024x1024%402x.jpg?v=1704369514",
+    "credit": "Arcade Machines Australia",
+    "batch": "minis",
+    "approved": true,
+    "note": "Silver and black · Console only"
+  },
+  {
+    "id": "home-atari-400-mini",
+    "name": "Atari 400 Mini",
+    "source": "https://atari.com/products/atari-400-mini-1",
+    "orig": "https://atari.com/cdn/shop/files/ProductImage-A-1_0c6882d2-5112-4f6f-b5b4-04844b7cca19.jpg?v=1706020937&width=1445",
+    "credit": "Atari",
+    "batch": "minis",
+    "approved": true,
+    "note": "Beige case · Keyboard and front ports"
   }
 ]

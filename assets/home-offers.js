@@ -12,6 +12,7 @@ export const consoleStores=[
   {url:gamestop,name:'GameStop'},
   {url:'https://store.analogue.co/',name:'Analogue Store'},
   {url:'https://atari.com/',name:'Atari'},
+  {url:'https://myarcade.com/',name:'My Arcade'},
   {url:'https://videogametrader.com/',name:'Video Game Trader'},
   {url:'https://songbird-productions.com/',name:'Songbird Productions'}
 ].map(s=>({...s,manualOnly:true}))
@@ -19,6 +20,9 @@ export const consoleStores=[
 const gs=gamestop+'consoles-hardware/'
 const series=gs+'xbox-series-x%7Cs/consoles/products/'
 const listings={
+  'home-intellivision-sprint':[[149.99,'45 games · Two wireless controllers','https://atari.com/products/intellivision-sprint-console']],
+  'home-my-arcade-atari-gamestation-pro':[[99.99,'200+ games · Two wireless joysticks','https://myarcade.com/products/atari-gamestation-pro']],
+  'home-atari-400-mini':[[119.99,'25 games · USB joystick','https://atari.com/products/atari-400-mini-1']],
   'home-analogue-3d':[[269.99,'Black · Console only','https://store.analogue.co/products/analogue-3d-black']],
   'home-analogue-duo':[[249.99,'USA · Black','https://store.analogue.co/products/analogue-duo-black']],
   'home-atari-2600-plus':[[129.99,'CX40+ joystick · 10-in-1','https://atari.com/products/atari-2600-plus']],

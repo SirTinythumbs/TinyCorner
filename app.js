@@ -1,7 +1,7 @@
-import {homeModels,homeCatalog,homeMatches,homeText,homeGroups,homePhoto,homeArt,inventoryNote} from './assets/home-consoles.js?v=8'
+import {homeModels,homeCatalog,homeMatches,homeText,homeGroups,homePhoto,homeArt,inventoryNote} from './assets/home-consoles.js?v=9'
 import {steamStore} from './assets/home-stock.js?v=2'
-import {consoleStores,observed,withConsoleOffers} from './assets/home-offers.js?v=3'
-import {homeMasks,homeAsset} from './assets/home-masks.js?v=4'
+import {consoleStores,observed,withConsoleOffers} from './assets/home-offers.js?v=4'
+import {homeMasks,homeAsset} from './assets/home-masks.js?v=5'
 import {contactPage} from './assets/contact.js?v=5'
 import {topics,infoMarkup} from './info.js?v=photos7-catalog91-dual4'
 import {directory,appLink,catalogs,catalogLink,gaftLink,appSymbols,appResults,mediaKey,dualStories,matchesText} from './assets/companions.js?v=4'
@@ -297,7 +297,7 @@ async function editInfo(key){
 }
 const infoVersions=new WeakMap()
 async function infoPage(main){
-  const [fallback,credits,homeCredits]=await Promise.all([defaultAbout,creditsData,fetch(asset('assets/home-photos.json?v=4')).then(r=>r.json()).catch(()=>[])])
+  const [fallback,credits,homeCredits]=await Promise.all([defaultAbout,creditsData,fetch(asset('assets/home-photos.json?v=5')).then(r=>r.json()).catch(()=>[])])
   const texts=topics.map(t=>changes[t.key]??t.text??fallback??'Could not load the About text. Reload the site and try again.')
   const version=JSON.stringify([Boolean(session),texts,gaft.checked])
   if(infoVersions.get(main)===version&&main.querySelector('.manual'))return

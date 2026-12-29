@@ -140,7 +140,28 @@ export const systems=[
     description:'Plays original NES and Famicom cartridges over HDMI and has four controller ports. Production ended in 2025.',
     photoCredit:'retroUSB',photoSource:'https://www.retrousb.com/AVS',
     reviews:[article('Nintendo Life','https://www.nintendolife.com/news/2016/09/hardware_retrousb_avs_review'),
-      video('John Hancock','rk65s_WDPzk')]}
+      video('John Hancock','rk65s_WDPzk')]},
+  {id:'home-intellivision-sprint',brand:'Intellivision',name:'Sprint',form:'Home console',retro:true,
+    year:2025,os:'Intellivision firmware',chip:'Rockchip RK3128',gpu:'HDMI',
+    url:'https://atari.com/products/intellivision-sprint-console',
+    description:'Atari’s recreation of the Intellivision includes 45 games and two wireless disc controllers that recharge in the console.',
+    photoCredit:'Kmart Australia',photoSource:'https://www.kmart.com.au/product/intellivision-sprint-video-game-console-110190245/',
+    reviews:[article('GamesRadar+','https://www.gamesradar.com/hardware/retro/intellivision-sprint-review/'),
+      video('GenXGrownUp','RYLxGIAAnZc'),video('Lon.TV','UnHK-rRNE2A')]},
+  {id:'home-my-arcade-atari-gamestation-pro',brand:'My Arcade',name:'Atari Gamestation Pro',form:'Home console',retro:true,
+    year:2023,os:'My Arcade firmware',chip:'Rockchip RK3032',gpu:'HDMI',
+    url:'https://myarcade.com/products/atari-gamestation-pro',
+    description:'Over 200 games span Atari arcade, 2600, 5200 and 7800 titles and bonus games. Both wireless joysticks have paddle controls.',
+    photoCredit:'Arcade Machines Australia',photoSource:'https://www.arcademachines-australia.com.au/products/my-arcade-dgunl-7012-atari-gamestation-pro-plug-n-play-video-game-system-200-games',
+    reviews:[article('XStreamed.tv','https://xstreamed.tv/my-arcade-atari-gamestation-pro-review/'),
+      video('GenXGrownUp','E5DzaF4H7EA'),video('Retro Zoltan','03kNZDZMXJk')]},
+  {id:'home-atari-400-mini',brand:'Atari',name:'400 Mini',form:'Home console',retro:true,
+    year:2024,os:'THE400 firmware',chip:'Allwinner H3',gpu:'HDMI',
+    url:'https://atari.com/products/atari-400-mini-1',
+    description:'A half-size Atari 400 with 25 built-in games and a USB joystick. It supports the Atari 8-bit computer family and the Atari 5200.',
+    photoCredit:'Atari',photoSource:'https://atari.com/products/atari-400-mini-1',
+    reviews:[article('The Video Game Critic','https://videogamecritic.com/extras/reviews/400mini.htm'),
+      video('Crazy Burger','_J_JOychTpc'),video('Commodore is not the only fruit','1BSoAtrYBQU')]}
 ]
 
 // Home edits share the signed catalog file with handhelds, keyed by stable ID.
