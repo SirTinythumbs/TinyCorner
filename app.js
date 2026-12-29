@@ -1,3 +1,5 @@
+import {icon} from './assets/icons.js?v=pixx2'
+import {frontViews} from './assets/front-views.js'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
@@ -5,7 +7,7 @@ import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, cate
 const $=s=>document.querySelector(s)
 const main=$('#main'), modal=$('#modal')
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-const icon=(name,size=18)=>`<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`
+const consolePrice=value=>`<span class="console-price">${price(value)}</span>`
 const button=(action,body,cl='',label='',extra='')=>`<button type="button" class="${cl}" data-action="${action}" ${label?`title="${esc(label)}" aria-label="${esc(label)}"`:''} ${extra}>${body}</button>`
 const link=(url,body,cl='')=>`<a class="${cl}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${body}</a>`
 const option=(v,text,current)=>`<option value="${esc(v)}" ${current===v?'selected':''}>${esc(text)}</option>`
@@ -179,11 +181,22 @@ function header(){
 }
 const sparks=`<svg class="sparks" viewBox="0 0 38 38" aria-hidden="true"><path fill="#ffda77" d="M14 4h4v7h4v4h6v4h-6v4h-4v7h-4v-7h-4v-4H4v-4h6v-4h4zM30 0h3v4h4v3h-4v4h-3V7h-4V4h4z"/><path fill="#ffafa0" d="M28 26h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/></svg>`
 function hero(name,subtitle,search=false){
-  return `<section class="hero ${search?'':'short'}"><div class="landscape"></div><div class="wrap"><h1>${name}${sparks}</h1><p>${subtitle}</p>
+  return `<section class="hero ${search?'':'short'}"><div class="wrap"><h1>${name}${sparks}</h1><p>${subtitle}</p>
   ${search?`<label class="search">${icon('Search',21)}<input id="search" aria-label="Search handhelds" autocomplete="off" placeholder="Search handhelds, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}<kbd>/</kbd></label>`:''}</div></section>`
+}
+const views=frontViews()
+const idWidth=id=>id==='ayaneo-pocket-ds'?720:640
+function frontPhoto(d,view){
+  const {width,height,planes}=view
+  const url=asset('assets/devices/'+d.id+'.webp')
+  const html=planes.map(({h,radius,transform})=>
+    `<div style="overflow:hidden;height:${h}px;--case:${radius};border-radius:var(--case)"><img alt="" width="${idWidth(d.id)}" style="display:block;transform-origin:0 0;transform:matrix3d(${transform})" src="${url}"></div>`
+  ).join('')
+  return `<svg class="device" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title(d))}"><foreignObject width="${width}" height="${height}">${html}</foreignObject></svg>`
 }
 function photo(d){
   if(safeUrl(d.image))return `<img class="device custom-photo" referrerpolicy="no-referrer" alt="${esc(title(d))}" src="${esc(d.image)}">`
+  if(views[d.id])return frontPhoto(d,views[d.id])
   if(!photos[d.id])return `<img class="device placeholder" src="${asset('assets/tiny.svg')}" alt="">`
   const [x,y,w,h,height,path]=photos[d.id]
   const mask='cut-'+d.id+'-'+ ++serial
@@ -192,12 +205,53 @@ function photo(d){
 let serial=0
 const badge=d=>`<span class="badge ${d.stock.split(' ')[0].toLowerCase()}">${d.stock}</span>`
 const stars=d=>d.count?`<span class="stars" title="${d.count} published rating${d.count===1?'':'s'} out of 10">${icon('Star',15)}${d.score.toFixed(1)}</span>`:''
-const mark=id=>button('save:'+id,icon('Bookmark',17),'mark square '+(saved.has(id)?'selected':''),(saved.has(id)?'Unsave ':'Save ')+title(byId[id]),`aria-pressed="${saved.has(id)}"`)
+const mark=id=>button('save:'+id,icon(saved.has(id)?'BookmarkFilled':'Bookmark',17),'mark square '+(saved.has(id)?'selected':''),(saved.has(id)?'Unsave ':'Save ')+title(byId[id]),`aria-pressed="${saved.has(id)}"`)
 const compareBtn=id=>button('compare:'+id,icon(compare.includes(id)?'Check':'Plus',16)+(compare.includes(id)?'Added':'Compare'),'compare btn '+(compare.includes(id)?'selected':''),'',`aria-pressed="${compare.includes(id)}"`)
 const tint=d=>['violet','blue','rose','aqua','amber','blue'][devices.indexOf(byId[d.id])%6]
+const stockSymbols=new Map([
+  ['In stock',  ['Cart','available','In Stock']],
+  ['Backorder', ['Clock3','waiting','Backorder']],
+  ['Pre-order', ['CalendarDays','advance','Pre-order']],
+  ['Sold out',  ['StockUnavailable','unavailable','Sold Out']],
+  ['Announced', ['Bell','announced','Announced']],
+  ['Check store',['CircleHelp','unknown','Check Store']]
+])
+
+function stockIcon(d){
+  const [symbol,tone,label]=stockSymbols.get(d.stock)??['CircleHelp','unknown',d.stock||'Check Store']
+  return `<button type="button" class="stock-icon ${tone}" aria-label="${esc(label)}">
+    ${icon(symbol,18)}<span aria-hidden="true">${esc(label)}</span>
+  </button>`
+}
+
+// Touch screens have no persistent hover. A tap pins the label until the
+// next tap, and Escape dismisses it without changing keyboard focus.
+document.addEventListener('click',event=>{
+  const target=event.target.closest('.stock-icon')
+  const pinned=document.querySelector('.stock-icon.pinned')
+  pinned?.classList.remove('pinned')
+  if(!target)return
+  target.classList.toggle('dismissed',target===pinned)
+  if(target!==pinned && event.pointerType!=='mouse')target.classList.add('pinned')
+})
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return
+  document.querySelectorAll('.stock-icon:is(:focus,:hover,.pinned)').forEach(el=>{
+    el.classList.remove('pinned')
+    el.classList.add('dismissed')
+  })
+})
+for(const type of ['focusin','pointerover']){
+  document.addEventListener(type,event=>{
+    const el=event.target.closest('.stock-icon')
+    if(el&&!el.contains(event.relatedTarget))el.classList.remove('dismissed')
+  })
+}
+document.addEventListener('focusout',event=>event.target.closest('.stock-icon')?.classList.remove('pinned'))
+
 function card(d){
   return `<article class="card">
-    <div class="art ${tint(d)}">${badge(d)}${mark(d.id)}${photo(d)}</div>
+    <div class="art ${tint(d)}">${stockIcon(d)}${mark(d.id)}${photo(d)}</div>
     <div class="body">
       <div class="heading">${button('open:'+d.id,esc(title(d)),'device-link')}${stars(d)}</div>
       <div class="specs"><span>${icon('Monitor',16)}${d.screen.length?d.screen[0]+'″ '+(d.panel==='Unknown'?'':esc(d.panel)):'Display TBD'}</span><i></i><span>${icon(d.os==='Windows'?'Laptop':'Smartphone',15)}${d.os}</span>${d.screen.length>1?`<i></i><span>${icon('Rows2',15)}Dual</span>`:''}</div>
@@ -378,7 +432,7 @@ function comparison(){
   const items=compare.map(get)
   const row=(heading,fn)=>`<tr><th scope="row">${heading}</th>${items.map(d=>`<td>${fn(d)}</td>`).join('')}</tr>`
   dialog(`<div class="pad"><h2 id="dialogTitle">Compare handhelds</h2><div class="scroller"><table><thead><tr><th></th>${items.map(d=>`<th>${photo(d)}${button('open:'+d.id,esc(title(d)),'text')}</th>`).join('')}</tr></thead><tbody>
-  ${row('Price',d=>price(d.price))}${row('Availability',badge)}${row('Rating',ratingBreakdown)}
+  ${row('Price',d=>consolePrice(d.price))}${row('Availability',badge)}${row('Rating',ratingBreakdown)}
   ${row('Screen',d=>display(d)+' '+d.panel)}${row('OS',d=>d.os)}${row('Form',d=>d.form)}${row('Chipset<br>'+button('chart','Benchmarks ↓','text'),d=>esc(d.chip))}
   ${row('Store',d=>link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div>
   <section class="bench" tabindex="-1" aria-labelledby="chip-title">${benchmarkChart(items)}</section></div>`,'comparison')
@@ -390,7 +444,7 @@ function detail(id){
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
   <div class="detail-rating">${ratingBreakdown(d)}<span class="muted">${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span></div>
   <dl>${[['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-  <div class="row buy">${link(d.url,(d.price?'From '+price(d.price)+' · ':'')+storeName(d)+icon('ArrowUpRight',16),'btn primary')}${compareBtn(id)}</div>
+  <div class="row buy">${link(d.url,(d.price?'From '+consolePrice(d.price)+' · ':'')+storeName(d)+icon('ArrowUpRight',16),'btn primary')}${compareBtn(id)}</div>
   <p class="hint">${d.manual?'Catalog update · Saved':d.announcement?'Announcement · Published':offers[id]?'Store updated':'Store snapshot from'} ${date(d.checked)}. ${d.announcement?'Specifications are pending confirmation.':'USD prices and availability vary by configuration and region.'}</p>
   ${session?`<div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+'Edit handheld','text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>`:''}
   <div class="heading"><h3>Reviews &amp; guides</h3>${session?button('add-review:'+id,icon('Plus',15)+'Add review','text'):''}</div>
@@ -909,6 +963,3 @@ if(!local){
 }
 window.addEventListener('pageshow',e=>{if(e.persisted&&admin&&!session)signIn(true)})
 window.addEventListener('pagehide',()=>{if(session){session=null;modal.close();render()}})
-
-
-
