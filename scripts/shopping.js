@@ -40,6 +40,7 @@ export async function loadStore(url,load,read=download){
 }
 
 export function storeMatches(url,data,devices){
+  const maker=makers[new URL(url).hostname]
   const exact=new Map(devices.map(d=>[d.url,d]))
   const models=devices.map(d=>({d,key:deviceKey(d)})).sort((a,b)=>b.key.length-a.key.length)
   const items={}
@@ -56,19 +57,33 @@ export function storeMatches(url,data,devices){
       const candidate=models.find(m=>m.key.length>=5&&title.includes(m.key))
       if(!candidate)continue
       const tail=title.split(candidate.key)[1]
-      if(tail&&!/^(?:retro|handheld|portable|gaming|game|console|android|linux|dual|open|classicgame|horizontal|vertical|preorder|presale|oled|ips|with|rk\d|t\d{3}|\d{2,3}(?:inch|gb|grom|amoled|ips|oled|lcd))/.test(tail))continue
+      const edition=maker==='AYANEO'&&/^(?:g3xgen2|(?:1080|1440)p(?:advance)?edition)$/.test(tail)
+      if(tail&&!edition&&!/^(?:retro|handheld|portable|gaming|game|console|android|linux|dual|open|classicgame|horizontal|vertical|preorder|presale|oled|ips|with|rk\d|t\d{3}|\d{2,3}(?:inch|gb|grom|amoled|ips|oled|lcd))/.test(tail))continue
       device=candidate.d
     }
     const variants=p.variants.filter(v=>v&&!/(?:\b(?:no|without) (?:console|device|machine|handheld)|\bonly\b.*\b(?:card|bag|case|grip|glass)|(?:card|bag|case|grip|glass|protector) only\b)/i.test(v.title))
     const result=offers({products:[{...p,variants}]},[{url:target,id:'match'}]).match
     if(!result)continue
     const entry={...result,url:target,model:deviceKey(device)}
-    if(Object.hasOwn(makers,new URL(url).hostname)&&target===device.url){
+    if(maker&&(target===device.url||normalize(maker)===normalize(device.brand))){
       entry.images=galleryImages(p,url)
     }
     const options=productOptions(p,variants,entry.images)
+    const resolution=maker==='AYANEO'&&p.title.match(/\b(1080|1440)p\b/i)?.[0]
+    if(resolution)for(const option of options)option.name=resolution+' · '+option.name
     if(options.length)entry.options=options
-    if(!Object.hasOwn(items,device.id)||compareOffers(entry,items[device.id])<0)items[device.id]=entry
+    const previous=items[device.id]
+    if(!previous){items[device.id]=entry;continue}
+    const [best,other]=compareOffers(entry,previous)<0?[entry,previous]:[previous,entry]
+    // Some stores sell different configurations on separate product pages.
+    // Keep one starting price while retaining every option's original URL.
+    const images=[...new Set([...(best.images||[]),...(other.images||[])])]
+    const combined=[best,other].flatMap(row=>(row.options||[]).map(v=>({
+      ...v,url:v.url||row.url,image:v.image==null?undefined:images.indexOf(row.images[v.image])
+    })))
+    if(images.length)best.images=images
+    if(combined.length)best.options=combined
+    items[device.id]=best
   }
   return items
 }

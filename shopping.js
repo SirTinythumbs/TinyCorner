@@ -3,7 +3,7 @@ import {deviceKey} from './lib.js'
 export const makers={
   'www.goretroid.com':'Retroid','www.ayntec.com':'AYN','anbernic.com':'Anbernic',
   'www.trimuistore.com':'TrimUI','powkiddy.com':'Powkiddy','mangmi.com':'MANGMI',
-  'shop.ayaneo.com':'AYANEO','shop.magicx.team':'MagicX'
+  'shop.ayaneo.com':'AYANEO','shop.magicx.team':'MagicX','lomiyoo.com':'Miyoo'
 }
 export const defaultStores=Object.entries({...makers,
   'www.keepretro.com':'KeepRetro','www.whatgeek.com':'WhatGeek','www.litnxt.com':'LITNXT'

@@ -7,7 +7,7 @@ function sized(src,width){
 }
 
 export function mountGallery(art,d,label,selected,{icon,esc}){
-  const original=d.shopping.find(o=>o.firstParty&&o.url===d.url&&o.images?.length)
+  const original=d.shopping.find(o=>o.firstParty&&o.images?.length)
   const images=original?.images.map(safeUrl).filter(Boolean)
   if(!images?.length)return
   const gallery=document.createElement('section')
@@ -98,7 +98,7 @@ export function renderVariants(panel,d,{esc,price,link,option,stamp,icon}){
       <p class="variant-summary" role="status">${rows.length} of ${offer.options.length} options · ${status} ${stamp(offer.checked)}</p>
       ${rows.length?`<div class="shop-list variant-list">${rows.map(v=>{
         const src=Number.isInteger(v.image)&&safeUrl(offer.images?.[v.image])
-        const url=new URL(offer.url)
+        const url=new URL(v.url||offer.url)
         if(/^\d+$/.test(v.id))url.searchParams.set('variant',v.id)
         return link(url.href,`${src?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(sized(src,96))}" alt="">`:''}
           <span><strong>${esc(v.name)}</strong><small>${offer.stale?'Check store':esc(v.stock)}</small></span>

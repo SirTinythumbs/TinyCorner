@@ -37,6 +37,17 @@ test('only real options are listed and an accessory keeps its parent store fresh
   assert.equal(list[0].stale,true)
   assert.equal(list[0].options[0].name,'Black')
 })
+test('manufacturer pages for a reseller-listed model preserve images and variant destinations across editions',()=>{
+  const root='https://shop.ayaneo.com/'
+  const device={id:'s',name:'Pocket S',brand:'AYANEO',url:'https://store.example/products/pocket-s'}
+  const products=[1440,1080].map(n=>({handle:'pocket-s-'+n,title:'AYANEO Pocket S '+n+'P Edition',
+    images:[{src:root+n+'.jpg',variant_ids:[n]}],variants:[{title:'Black '+n,id:n,price:n,available:true}]}))
+  const row=storeSnapshot(root,{products},[device],null,checked).items.s
+  assert.equal(row.price,1080)
+  assert.deepEqual(row.options.map(v=>[v.url,row.images[v.image]]),[
+    [root+'products/pocket-s-1080',root+'1080.jpg'],[root+'products/pocket-s-1440',root+'1440.jpg']
+  ])
+})
 test('drops use only earlier in-stock checks for this store and product in the prior 30 days',()=>{
   const row={model:'retroidpocket6',url:d.url,stock:'In stock',checked,price:180}
   const history=[1,2,3].map(n=>[time-n*86400000,20000,'In stock'])
