@@ -33,6 +33,24 @@ test('unconfigured providers, including a token without public display rights, m
   const client=marketClient(k=>k==='PRICECHARTING_TOKEN'?'test':null,()=>assert.fail())
   for(const source of ['ebay','pricecharting'])assert.deepEqual(await client.lookup(source,device,catalog),{status:'unconfigured'})
 })
+test('sandbox uses separate credentials, endpoints and clearly labeled listings',async()=>{
+  const env={EBAY_SANDBOX_CLIENT_ID:'test-app',EBAY_SANDBOX_CLIENT_SECRET:'test-secret'}
+  const get=name=>env[name]
+  assert.equal(marketClient(get).configured('ebay'),false)
+  const client=marketClient(get,async(url,opts)=>{
+    assert.equal(new URL(url).origin,'https://api.sandbox.ebay.com')
+    if(url.endsWith('/token')){
+      assert.equal(opts.headers.Authorization,'Basic '+btoa('test-app:test-secret'))
+      return Response.json({access_token:'test-token',expires_in:3600})
+    }
+    return Response.json({itemSummaries:[listing(1),{...listing(2),itemWebUrl:'https://www.sandbox.ebay.com/itm/2'}]})
+  },{sandbox:true})
+  const result=await client.lookup('ebay',device,catalog)
+  assert.equal(result.sandbox,true)
+  assert.equal(result.items.length,1)
+  assert.equal(result.items[0].url,'https://www.sandbox.ebay.com/itm/2')
+  assert.doesNotMatch(JSON.stringify(result),/test-secret|test-token/)
+})
 test('provider adapters request the correct model, reuse OAuth and only return public fields',async()=>{
   const calls=[]
   const client=marketClient(k=>k==='PRICECHARTING_PUBLIC_DISPLAY'?'approved':'dummy',async(url,options)=>{

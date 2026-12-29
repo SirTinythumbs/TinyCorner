@@ -12,7 +12,7 @@ const port=Number(process.env.PORT || (process.argv.includes('--port') ? process
 const hosts=new Set(data.map(d=>new URL(d.url).hostname))
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
 const cache=new Map()
-const market=marketClient(name=>process.env[name])
+const market=marketClient(name=>process.env[name],fetch,{sandbox:process.env.EBAY_ENV==='sandbox'})
 let nextChart=0
 async function api(path,params){
   if(path==='/api/market'){

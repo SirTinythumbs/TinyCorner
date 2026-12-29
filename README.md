@@ -38,6 +38,7 @@ For rollout, deploy the updated TinyCorner Edge Function with the existing owner
 For live marketplace results, apply [market-cache.sql](supabase/market-cache.sql) and deploy [market](supabase/functions/market/index.js) as a public read-only Edge Function with gateway JWT verification off. Include its relative dependencies. It accepts only catalog lookups, restricts browser origins, and uses service-only cache access. The first lookup after three hours for eBay or 24 hours for PriceCharting refreshes that model. The local server also supports these environment variables for testing.
 
 * After [eBay production approval](https://developer.ebay.com/api-docs/buy/buy-requirements.html), set server secrets `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`.
+* For local eBay sandbox testing, run the server with `EBAY_ENV=sandbox`, `EBAY_SANDBOX_CLIENT_ID` (App ID) and `EBAY_SANDBOX_CLIENT_SECRET` (Cert ID) in its environment. The hosted function only uses production credentials. Sandbox results are test data and may be empty. The Sold listings button opens a separate eBay search for completed sales.
 * After obtaining [PriceCharting commercial permission](https://www.pricecharting.com/api-documentation) and a paid token, set server secrets `PRICECHARTING_TOKEN` and `PRICECHARTING_PUBLIC_DISPLAY=approved`. Remove them when authorization ends and purge the PriceCharting cache with `delete from public.market_cache where key like 'pricecharting:%'`.
 
 ## Apps and companions

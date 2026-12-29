@@ -398,6 +398,7 @@ dialog.properties{width:min(1110px,96%)}
 .shop-search:hover,.market-item:hover{background:var(--hover)}
 .market-item span:first-of-type{flex:1;overflow-wrap:anywhere}
 .market-item small{display:block;color:var(--muted)}
+.market-links{flex-wrap:wrap}
 .shop-content .console-price{font-size:13px}
 .shop-content{container-type:inline-size}
 .shopping h3,.shop-stock{display:flex;align-items:center;gap:7px}

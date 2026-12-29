@@ -642,7 +642,7 @@ function marketPanel(d,source,result){
   let rows=''
   if(ebay){
     const listings=result?.items||[]
-    rows=`<h4>Top 5 · Best Match</h4>`+(listings.length?`<div class="shop-list">${listings.slice(0,5).map((o,i)=>
+    rows=`<h4>${result?.sandbox?'Sandbox · Test listings':'Top 5 · Best Match'}</h4>`+(listings.length?`<div class="shop-list">${listings.slice(0,5).map((o,i)=>
       link(o.url,`<b>${i+1}</b><span>${esc(o.title)}<small>${esc(o.condition)}</small></span>${consolePrice(o.price)}${icon('ArrowUpRight',14)}`,'market-item')).join('')}</div>`:
       note?'':'<p class="hint">No matching console listings found.</p>')
   }else{
@@ -654,7 +654,8 @@ function marketPanel(d,source,result){
       (item?link(item.url,esc(item.name)+' on PriceCharting '+icon('ArrowUpRight',14),'text'):note?'':'<p class="hint">No exact model match on PriceCharting.</p>')
   }
   return rows+`<p class="hint" role="status">${note||'Checked '+esc(new Date(result.checked).toLocaleString())}</p>`+
-    link(target,'Search '+shopTabs[source]+icon('ArrowUpRight',14),'btn')
+    `<div class="row market-links">${link(target,'Search '+shopTabs[source]+icon('ArrowUpRight',14),'btn')}
+      ${ebay?link(target+'&LH_Sold=1&LH_Complete=1','Sold listings'+icon('ArrowUpRight',14),'btn'):''}</div>`
 }
 function showShopTab(d,source){
   const panel=modal.querySelector('.shop-content')
