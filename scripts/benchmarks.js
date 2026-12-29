@@ -38,7 +38,7 @@ export function openScores(html,{name,slug},date){
     for(const item of heading.split('</ul>')[0].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)){
       const text=item[1].replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()
       if(!text.startsWith(name+' '))continue
-      const raw=text.slice(name.length).trim().match(/^([\d,]+)(?: Top \d+%)?$/)?.[1]
+      const raw=text.slice(name.length).trim().match(/^(\d{1,3}(?:,\d{3})+|\d+)(?: (?:Top|Bottom) \d+%)?$/)?.[1]
       const n=Number(raw?.replaceAll(',',''))
       if(positive(n))matches.push(n)
     }

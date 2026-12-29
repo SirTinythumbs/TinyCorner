@@ -28,6 +28,7 @@ test('new listings inherit both scores only when the chipset is unambiguous',()=
 test('public data requires a unique exact match, ignores adjacent devices and keeps 3DMark separate',async()=>{
   assert.equal(directory([csv,csv].join('\n')).get('snapdragon8gen3'),null)
   assert.equal(openScores(html,{name:name+' Pro',slug},date),undefined)
+  assert.equal(openScores(html.replaceAll('Top 4%','Bottom 23%'),{name,slug},date).wild,4300)
   const calls=[]
   const load=async (url,secret)=>{calls.push(url);assert.equal(secret,undefined);return url.endsWith('.csv')?csv:html}
   const data=await refreshBenchmarks([device,{...device,name:'Other'}],{},{...options,load})
