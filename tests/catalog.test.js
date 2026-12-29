@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync, existsSync} from 'node:fs'
-import {aggregate, defaults, sourceList, reviewMatch, category, safeUrl} from '../lib.js'
+import {aggregate, combine, defaults, sourceList, reviewMatch, category, safeUrl} from '../lib.js'
 import {readScore, discover, parseFeed, offers} from '../scripts/parse.js'
 
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url)))
@@ -95,4 +95,22 @@ test('uses available variants for starting prices and skips stores with missing 
   assert.equal(price([{price:30,available:false}]).stock,'Sold out')
   assert.equal(price([{price:30}]),undefined)
   assert.throws(()=>offers({},sample))
+})
+
+test('guide ratings never enter the published average',()=>{
+  assert.deepEqual(aggregate([{kind:'Setup guide',score:4},{kind:'Review',score:9}]),{score:9,count:1})
+})
+
+test('automatic Pocket S2 listings keep distinct links through repeated refreshes',()=>{
+  const models=['auto-ayaneopockets2','auto-ayaneopockets2pro'].map((id,i)=>({id,brand:'AYANEO',name:i?'Pocket S2 Pro':'Pocket S2',reviews:[]}))
+  const once=combine([],models,[],[])
+  assert.deepEqual(once.map(d=>d.reviews.map(r=>r.kind)),[['Guide'],['Review']])
+  assert.deepEqual(combine([],once,[],[]),once)
+  assert.deepEqual(models.map(d=>d.reviews),[[],[]])
+})
+
+test('Smart Pro setup guides stay with the correct revision',()=>{
+  const setup=id=>read('devices').find(d=>d.id===id).reviews.filter(r=>r.url.endsWith('/trimui-smart-pro-setup-guide/'))
+  assert.equal(setup('trimui-smart-pro').length,2)
+  assert.equal(setup('trimui-smart-pro-s').length,0)
 })

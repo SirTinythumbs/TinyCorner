@@ -61,8 +61,9 @@ export function retailerList(list){
     return {name,url}
   })
 }
+export const isGuide=r=>/\bguide\b/i.test(r.kind||'')
 export function aggregate(reviews) {
-  const values = reviews.filter(r=>Number.isFinite(r.score))
+  const values = reviews.filter(r=>!isGuide(r)&&Number.isFinite(r.score))
   return {count:values.length, score:values.length?Math.round(10*values.reduce((sum,r)=>sum+r.score,0)/values.length)/10:null}
 }
 export function reviewMatch(title,devices) {
@@ -140,9 +141,37 @@ export function discoverDevices(items,known){
   }
   return result
 }
+// Keep curated links for feed-discovered devices across inventory refreshes.
+const automaticReviews={
+  "auto-ayaneopockets2": [
+    {
+      "source": "rocknix",
+      "url": "https://rocknix.org/devices/ayaneo/pocket-s2/",
+      "kind": "Guide",
+      "title": "AYANEO Pocket S2 - ROCKNIX Wiki"
+    }
+  ],
+  "auto-ayaneopockets2pro": [
+    {
+      "source": "tonchi",
+      "url": "https://tonchikiroku.com/ayaneo-pocket-s2-pro-review/",
+      "kind": "Review",
+      "title": "Androidゲーム機「AYANEO Pocket S2 Pro」レビュー｜さらに進化した Snapdragon G3 Gen 3搭載モデル│とんちき録",
+      "language": "ja"
+    }
+  ]
+}
+export function withAutomaticReviews(device){
+  const links=automaticReviews[device.id]
+  if(!Array.isArray(links))return device
+  const reviews=new Map(links.map(r=>[r.url,r]))
+  for(const r of device.reviews||[])reviews.set(r.url,r)
+  return {...device,reviews:[...reviews.values()]}
+}
+
 export function combine(base,automatic,edits,removed){
   const hidden=new Set(removed),list=new Map()
-  for(const d of [...base,...automatic,...edits])list.set(d.id,d)
+  for(const d of [...base,...automatic.map(withAutomaticReviews),...edits])list.set(d.id,d)
   const names=new Set([...base,...edits].map(deviceKey))
   const manual=new Set(edits.map(d=>d.id))
   return [...list.values()].filter(d=>{

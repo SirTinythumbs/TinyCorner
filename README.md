@@ -72,7 +72,7 @@ On Windows, double-click `Start Tinythumbs.cmd` to start the local server. Keep 
 
 ## Using the site
 
-- **Handhelds** includes 100 listings from 10 brands. Type a name or chip, use the filters, switch between grid and list, or compare two or three devices. Press `/` to search. Bookmark devices to keep a shortlist.
+- **Handhelds** includes 104 listings from 14 brands. Type a name or chip, use the filters, switch between grid and list, or compare two or three devices. Press `/` to search. Bookmark devices to keep a shortlist.
 - **Dual Screen** lists the seven dual-screen devices in the catalog and links to nine GitHub projects. Consult each project’s documentation for model and firmware compatibility.
 - **Community** highlights announcements and features and lists the latest dated feed items. Select an outlet or topic to narrow the feed.
 - **Sources** controls both the feed and the review links used for scoring. Add a public HTTPS website, RSS or Atom feed, or YouTube channel. A publisher without a detectable feed can still be used for reviews. Open a device and choose **Add review** to enter a direct URL and optional published score.
@@ -101,7 +101,7 @@ GitHub Pages reads the shared snapshot. New sources are checked by the refresh j
 
 Each visible review URL with a numeric rating contributes once. Published values are scaled to ten, averaged with equal weight and rounded to one decimal place. Unscored videos, guides and articles remain useful links and do not enter the denominator. One published rating yields a single-source score. No numeric rating means no star score. A review may cover one configuration in a family.
 
-The catalog bundles 243 direct links and 38 default sources. See the [feed and score checks](review-sources.md#compatibility-results) for the 30 additions. Direct URLs are in `data/devices.json` and feed URLs in `lib.js`. Review-like headlines are matched against device names. New ratings are read from article markup where supported. The parser recognizes Retro Dodo, Time Extension, Steam Deck HQ and Jetpack review fields and structured review ratings with an explicit scale. **Refresh scores** checks supported web articles for a device. The server caches score requests for an hour. This tool does not transcribe videos, infer scores from sentiment, or use store customer ratings. Some older or ambiguously named articles need a direct link.
+The catalog bundles 558 direct links plus two links for automatically discovered models and 38 default sources. See the [feed and score checks](review-sources.md#compatibility-results) for the 30 additions. Catalog links are in `data/devices.json`. Links for automatically discovered devices and feed URLs are in `lib.js`. Review-like headlines are matched against device names. New ratings are read from article markup where supported. The parser recognizes Retro Dodo, Time Extension, Steam Deck HQ and Jetpack review fields and structured review ratings with an explicit scale. **Refresh scores** checks supported web articles for a device. The server caches score requests for an hour. This tool does not transcribe videos, infer scores from sentiment, or use store customer ratings. Some older or ambiguously named articles need a direct link.
 
 Feed snapshots are in `data/news.json`. Product images are locally cached from the shops and manufacturers listed in `data/credits.json`. Image rights remain with the respective owners. The landscape is an original generated illustration. DM Sans and Lucide licenses are included in `assets`.
 

@@ -10,7 +10,7 @@ import {createFinder,catalogFilter} from './assets/find.js?v=2'
 import {frontViews} from './assets/front-views.js?v=w64h'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=history1'
+import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=coverage1'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -187,7 +187,7 @@ function rebuild(){
   catalog=devices.map(d=>{
     const links=new Map()
     for(const r of [...(found[d.id]||[]),...d.reviews,...personal.filter(p=>p.device===d.id)]){
-      if(ids.has(r.source))links.set(r.url,{...r,score:r.score??ratings[r.url]?.score})
+      if(ids.has(r.source))links.set(r.url,{...r,score:isGuide(r)?null:r.score??ratings[r.url]?.score})
     }
     const reviews=[...links.values()]
     const original=info(d)
@@ -814,7 +814,7 @@ function detail(id,tab='stores'){
   const variantState=id===openId?modal.querySelector('.shop-content')?.variantState:null
   if(id!==openId){historyStore='';historyDays=0;historyProduct=''}
   const d=get(id)
-  const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
+  const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc([r.kind||(r.url.includes('youtube.com')?'Video':'Review'),r.language==='ja'?'Japanese':'',r.title].filter(Boolean).join(' · '))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
   <div class="detail-offer" role="status" aria-atomic="true"></div>
@@ -1339,7 +1339,7 @@ document.addEventListener('click',async e=>{
     case 'clear-compare':compare=[];render();break
     case 'close':modal.close();break
     case 'rating':{
-      const links=get(id).reviews.filter(r=>!r.manual&&!r.url.includes('youtube.com'))
+      const links=get(id).reviews.filter(r=>!r.manual&&!isGuide(r)&&!r.url.includes('youtube.com'))
       if(!links.length)return toast('No web reviews to refresh.')
       el.disabled=true;el.textContent='Checking…'
       const scores=await Promise.all(links.map(r=>rate(r.url)))

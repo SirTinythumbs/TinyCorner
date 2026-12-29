@@ -1,6 +1,6 @@
 // Produce the static Pages feed. A failed publisher leaves its last good copy intact.
 import {readFile,writeFile} from 'node:fs/promises'
-import {defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList,retailerList} from '../lib.js'
+import {withAutomaticReviews,defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList,retailerList} from '../lib.js'
 import {parseFeed,offers,readScore,discover} from './parse.js'
 import {download} from './download.js'
 import {defaultStores,makers} from '../shopping.js'
@@ -111,6 +111,6 @@ try{
   benchmarks=await refreshBenchmarks(catalog,benchmarks)
   console.log('Benchmark cache:',Object.keys(benchmarks).length,'entries')
 }catch{console.warn('Benchmark refresh failed. Keeping previous results.')}
-await writeFile('latest.json',JSON.stringify({news,stock,shopping,ratings,checks,addresses,extra:[...extra.values()],benchmarks,chipHints,updated:now})+'\n')
+await writeFile('latest.json',JSON.stringify({news,stock,shopping,ratings,checks,addresses,extra:[...extra.values()].map(withAutomaticReviews),benchmarks,chipHints,updated:now})+'\n')
 console.log('Refreshed',Object.values(checks).filter(t=>t===now).length,'feeds and',Object.keys(stock).length,'offers.',extra.size,'new handhelds tracked.')
 

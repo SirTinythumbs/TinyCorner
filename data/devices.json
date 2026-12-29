@@ -35,6 +35,25 @@
       {
         "source": "rtd",
         "url": "https://www.youtube.com/watch?v=7vZqMIX6O3o"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/retroid-pocket-6-review/",
+        "kind": "Review",
+        "title": "【レビュー】Retroid Pocket 6｜有機EL＆Snapdragon 8 Gen 2搭載のAndroidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/retroid-pocket-6-setup-guide/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 6 Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/retroid/retroid-pocket-6/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 6 - ROCKNIX Wiki"
       }
     ]
   },
@@ -95,6 +114,24 @@
         "source": "sdhq",
         "url": "https://steamdeckhq.com/news/ayn-thor-review/",
         "score": 9
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/ayn-thor-review/",
+        "kind": "Review",
+        "title": "AYN Thor Review: So Much Fun"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/ayn-thor-setup-guide/",
+        "kind": "Guide",
+        "title": "AYN Thor Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayn/thor-sm8550/",
+        "kind": "Guide",
+        "title": "Ayn Thor (SM8550) - ROCKNIX Wiki"
       }
     ]
   },
@@ -131,6 +168,32 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=y9FDU_IWnTw"
+      },
+      {
+        "source": "hgc",
+        "url": "https://handheldgamingcommunity.com/trimui-brick-pro/",
+        "kind": "Review",
+        "title": "TrimUI Brick Pro Review: The Screen Upgrade the Brick Always Needed - Handheld Gaming Community",
+        "score": 8.3
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/trimui-brick-pro-review/",
+        "kind": "Review",
+        "title": "TrimUI Brick Pro Review: A Bigger Brick"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/trimui-brick-pro-review/",
+        "kind": "Review",
+        "title": "【レビュー】TRIMUI Brick Pro｜大画面化＆デュアルスティック採用の縦型モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/trimui-brick-pro-setup-guide/",
+        "kind": "Guide",
+        "title": "TrimUI Brick Pro Setup Guide"
       }
     ]
   },
@@ -177,6 +240,31 @@
         "source": "droix",
         "url": "https://droix.net/blogs/retroid-pocket-duo-review/",
         "score": 9.4
+      },
+      {
+        "source": "adin",
+        "url": "https://www.youtube.com/watch?v=nHo5ZunsYTQ",
+        "kind": "Review",
+        "title": "Is the Retroid Pocket Duo Worth it?"
+      },
+      {
+        "source": "hgc",
+        "url": "https://handheldgamingcommunity.com/retroid-pocket-duo-review-folded-not-flawed/",
+        "kind": "Review",
+        "title": "Retroid Pocket Duo Review: Folded, Not Flawed - Handheld Gaming Community",
+        "score": 9.2
+      },
+      {
+        "source": "wulff",
+        "url": "https://www.youtube.com/watch?v=lxK0MNE38MI",
+        "kind": "Review",
+        "title": "The new Dual Screen to get: Retroid Pocket Duo"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/retroid-pocket-duo-setup-guide/",
+        "kind": "Guide",
+        "title": "Retroid Pocket Duo Setup Guide"
       }
     ]
   },
@@ -204,6 +292,38 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg34xxsp-review/",
         "kind": "Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2025/08/02/anbernic-rg34xx-sp-review/",
+        "kind": "Review",
+        "title": "Anbernic RG34XX SP review. – Something New Reviews"
+      },
+      {
+        "source": "tsa",
+        "url": "https://www.thesixthaxis.com/2025/12/04/anbernic-rg34xxsp-retro-handheld-review-the-gba-sp-returns/",
+        "kind": "Review",
+        "title": "Anbernic RG34XXSP Retro Handheld Review - The GBA SP returns | TheSixthAxis",
+        "score": 8
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg34xxsp-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG34XXSP」レビュー｜小型・折りたたみ、アナログスティック搭載モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg34xxsp-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG34XXSP Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg34xx-sp/",
+        "kind": "Guide",
+        "title": "RG34XX SP - ROCKNIX Wiki"
       }
     ]
   },
@@ -235,6 +355,50 @@
         "source": "droix",
         "url": "https://droix.net/blogs/miyoo-mini-plus-review-with-video/",
         "score": 8.6
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/miyoo-mini-plus-review/",
+        "kind": "Review",
+        "title": "Miyoo Mini Plus Review"
+      },
+      {
+        "source": "resolve",
+        "url": "https://retroresolve.com/reviews/miyoo-mini-plus-review/",
+        "kind": "Review",
+        "title": "Miyoo Mini Plus Review: The Best Budget Handheld – RetroResolve",
+        "score": 7
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/03/17/miyoo-mini-plus-the-same-just-bigger/",
+        "kind": "Review",
+        "title": "Miyoo Mini Plus….. the same, just bigger!! – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/miyoo-mini-plus-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「Miyoo Mini+」レビュー｜人気モデルのアップグレード版│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/miyoo-mini-plus-setup-guide/",
+        "kind": "Guide",
+        "title": "Miyoo Mini Plus Setup Guide (OnionOS)"
+      },
+      {
+        "source": "onion",
+        "url": "https://onionui.github.io/docs/installation/fresh",
+        "kind": "Guide",
+        "title": "Fresh install | Onion"
+      },
+      {
+        "source": "onion",
+        "url": "https://onionui.github.io/docs/installation/update",
+        "kind": "Guide",
+        "title": "Upgrading | Onion"
       }
     ]
   },
@@ -266,6 +430,31 @@
         "source": "droix",
         "url": "https://droix.net/blogs/ayn-odin3-review/",
         "score": null
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/ayn-odin-3-review/",
+        "kind": "Review",
+        "title": "AYN Odin 3 Review: Fast, but Not Ready"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayn-odin3-review/",
+        "kind": "Review",
+        "title": "【レビュー】AYN Odin3｜Snapdragon 8 Elite搭載の次世代フラッグシップAndroidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/ayn-odin-3-setup-guide/",
+        "kind": "Guide",
+        "title": "AYN Odin 3 Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayn/odin3/",
+        "kind": "Guide",
+        "title": "Ayn Odin 3 - ROCKNIX Wiki"
       }
     ]
   },
@@ -296,6 +485,18 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=F9bJjwyUD4U"
+      },
+      {
+        "source": "adin",
+        "url": "https://www.youtube.com/watch?v=9WZxHSSdQ1o",
+        "kind": "Review",
+        "title": "Anbernic RG DDS is the best Handheld of 2026"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg-dds/",
+        "kind": "Guide",
+        "title": "RG DDS - ROCKNIX Wiki"
       }
     ]
   },
@@ -336,6 +537,37 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=ct9d1oI-TYE"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/retroid-pocket-nova-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket Nova Review: Great Power, Small Niche"
+      },
+      {
+        "source": "rtd",
+        "url": "https://www.youtube.com/watch?v=hNTHxsBZDMM",
+        "kind": "Review",
+        "title": "The Retroid Pocket NOVA is Out of This World"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/retroid-pocket-nova-review/",
+        "kind": "Review",
+        "title": "【レビュー】Retroid Pocket Nova｜4:3有機EL＆QCS8550搭載のAndroidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/retroid-pocket-nova-setup-guide/",
+        "kind": "Guide",
+        "title": "Retroid Pocket Nova Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/retroid/retroid-pocket-nova/",
+        "kind": "Guide",
+        "title": "Retroid Pocket Nova - ROCKNIX Wiki"
       }
     ]
   },
@@ -380,6 +612,31 @@
       {
         "source": "sdhq",
         "url": "https://steamdeckhq.com/news/mangmi-air-x-review-a-stellar-budget-handheld/"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/mangmi-air-x-review/",
+        "kind": "Review",
+        "title": "Mangmi Air X Review: A Budget Handheld Worth Buying"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/mangmi-air-x-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「MANGMI AIR X」レビュー｜90ドル以下の高コスパ Androidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/mangmi-air-x-setup-guide/",
+        "kind": "Guide",
+        "title": "Mangmi Air X Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/mangmi/air-x/",
+        "kind": "Guide",
+        "title": "Air X - ROCKNIX Wiki"
       }
     ]
   },
@@ -413,6 +670,19 @@
         "source": "droix",
         "url": "https://droix.net/blogs/ayaneo-pocket-ds-review/",
         "score": 9.4
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-ds-review/",
+        "kind": "Review",
+        "title": "【レビュー】AYANEO Pocket DS｜2画面クラムシェル・Snapdragon G3x Gen 2搭載のAndroidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayaneo/pocket-ds/",
+        "kind": "Guide",
+        "title": "AYANEO Pocket DS - ROCKNIX Wiki"
       }
     ]
   },
@@ -439,6 +709,12 @@
       {
         "source": "snr",
         "url": "https://somethingnewreviews.wordpress.com/2025/07/07/powkiddy-v90s-review/"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-v90s-setup-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy V90S Setup Guide"
       }
     ]
   },
@@ -504,6 +780,18 @@
       {
         "source": "dna",
         "url": "https://www.youtube.com/watch?v=hJ1ltqJEUPI"
+      },
+      {
+        "source": "adin",
+        "url": "https://www.youtube.com/watch?v=EpPgkUo0udQ",
+        "kind": "Review",
+        "title": "THE ONE TO GET: Retroid Pocket Duo Lite"
+      },
+      {
+        "source": "dna",
+        "url": "https://www.youtube.com/watch?v=QcFWSPVM-Kw",
+        "kind": "Guide",
+        "title": "Gamma OS For Dummies Retroid Pocket Duo Lite | How To Guide"
       }
     ]
   },
@@ -535,6 +823,30 @@
       {
         "source": "tonchi",
         "url": "https://tonchikiroku.com/retroid-pocket-flip2-review/"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/retroid-pocket-flip-2-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket Flip 2 Review: Great, but Not for Me"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/retroid-pocket-flip-2-setup-guide/",
+        "kind": "Guide",
+        "title": "Retroid Pocket Flip 2 Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/goretroid/retroid-pocket-flip-2/",
+        "kind": "Guide",
+        "title": "Retroid Pocket Flip 2 - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/retroid/retroid-pocket-flip2/",
+        "kind": "Guide",
+        "title": "Retroid Pocket Flip2 - ROCKNIX Wiki"
       }
     ]
   },
@@ -562,6 +874,18 @@
         "source": "te",
         "url": "https://www.timeextension.com/reviews/retroid-pocket-classic-6-the-portable-sega-saturn-ive-always-wanted",
         "score": 9
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/retroid-pocket-classic-review/",
+        "kind": "Review",
+        "title": "Retroid Pocket Classic Review: They Nailed It"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/retroid-pocket-classic-setup-guide/",
+        "kind": "Guide",
+        "title": "Retroid Pocket Classic Setup Guide"
       }
     ]
   },
@@ -606,6 +930,24 @@
       {
         "source": "eta",
         "url": "https://www.youtube.com/watch?v=vBJDNGYabbE"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/retroid-pocket-5-setup-guide/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 5 Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/goretroid/retroid-pocket-5/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 5 - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/retroid/retroid-pocket-5/",
+        "kind": "Guide",
+        "title": "Retroid Pocket 5 - ROCKNIX Wiki"
       }
     ]
   },
@@ -638,6 +980,19 @@
         "source": "resolve",
         "url": "https://retroresolve.com/reviews/retroid-pocket-4-pro-review-the-perfect-upgrade/",
         "score": 9
+      },
+      {
+        "source": "taki",
+        "url": "https://www.youtube.com/watch?v=W2jSGUdtrZY",
+        "kind": "Review",
+        "title": "This Emulates [Almost] Everything! - Retroid Pocket 4 Pro Deep Dive"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/retroid-pocket-4pro-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「Retroid Pocket 4 Pro」レビュー｜Android 13、Dimensity 1100 搭載機│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -668,6 +1023,18 @@
         "source": "droix",
         "url": "https://droix.net/blogs/ayn-odin-3-portal-review/",
         "score": 9.4
+      },
+      {
+        "source": "adin",
+        "url": "https://www.youtube.com/watch?v=6St1YAYbqr8",
+        "kind": "Review",
+        "title": "AYN Odin 3 Portal: pricey and poignant"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/ayn-odin-3-portal-setup-guide/",
+        "kind": "Guide",
+        "title": "AYN Odin 3 Portal Setup Guide"
       }
     ]
   },
@@ -689,6 +1056,24 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=L7l2D2T-njU"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/ayn-odin-2-portal-review/",
+        "kind": "Review",
+        "title": "AYN Odin 2 Portal Review: Best Handheld of 2025"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/ayn-odin-2-portal-setup-guide/",
+        "kind": "Guide",
+        "title": "AYN Odin 2 Portal Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayn/odin2portal/",
+        "kind": "Guide",
+        "title": "Ayn Odin 2 Portal - ROCKNIX Wiki"
       }
     ]
   },
@@ -726,6 +1111,43 @@
         "source": "tr",
         "url": "https://www.techradar.com/gaming/ayn-odin-2-review",
         "score": 10
+      },
+      {
+        "source": "gr",
+        "url": "https://www.gamesradar.com/ayn-odin-2-review/",
+        "kind": "Review",
+        "title": "Ayn Odin 2 review: \"a killer Steam Deck alternative\" | GamesRadar+",
+        "score": 9
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/ayn-odin-2-review/",
+        "kind": "Review",
+        "title": "AYN Odin 2 Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/ayn-odin-2-setup-guide/",
+        "kind": "Guide",
+        "title": "AYN Odin 2 Setup Guide"
+      },
+      {
+        "source": "resolve",
+        "url": "https://retroresolve.com/guides/ayn-odin-2-emulation-performance-and-results/",
+        "kind": "Guide",
+        "title": "AYN Odin 2 Emulation Performance and Results – RetroResolve"
+      },
+      {
+        "source": "resolve",
+        "url": "https://retroresolve.com/guides/heres-how-to-play-infinity-nikki-on-the-ayn-odin-2/",
+        "kind": "Guide",
+        "title": "Here’s How to Play Infinity Nikki on the AYN Odin 2 – RetroResolve"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayn/odin2/",
+        "kind": "Guide",
+        "title": "Ayn Odin 2 - ROCKNIX Wiki"
       }
     ]
   },
@@ -748,6 +1170,31 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/ayn-odin-2-mini-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/ayn-odin-2-mini-review/",
+        "kind": "Review",
+        "title": "AYN Odin 2 Mini Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayn-odin2-mini-review/",
+        "kind": "Review",
+        "title": "Androidゲーム機「AYN Odin2 Mini」レビュー｜小型・軽量、Snapdragon 8 Gen 2 搭載機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/ayn-odin-2-mini-setup-guide/",
+        "kind": "Guide",
+        "title": "AYN Odin 2 Mini Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayn/odin2mini/",
+        "kind": "Guide",
+        "title": "Ayn Odin 2 Mini - ROCKNIX Wiki"
       }
     ]
   },
@@ -810,6 +1257,12 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=iIJwoj87qnE"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-ds-plus-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG DS Plus Setup Guide"
       }
     ]
   },
@@ -862,6 +1315,18 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg55g1-review/",
         "kind": "Review"
+      },
+      {
+        "source": "adin",
+        "url": "https://www.youtube.com/watch?v=3lG-4ODE5HM",
+        "kind": "Review",
+        "title": "SHOULD YOU BUY the Anbernic RG55G1?"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg55g1/",
+        "kind": "Guide",
+        "title": "RG 55G1 - ROCKNIX Wiki"
       }
     ]
   },
@@ -901,6 +1366,25 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=VxJPao2lVbc"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg-sp.2742/",
+        "kind": "Review",
+        "title": "Anbernic RG SP Review | GBAtemp.net",
+        "score": 8
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg-sp-review/",
+        "kind": "Review",
+        "title": "Anbernic RG SP Review: The Modern GBA SP"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-sp-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG SP Setup Guide"
       }
     ]
   },
@@ -941,6 +1425,26 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=j0Jp6w4_T1E"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg-rotate-retro-handheld.2726/",
+        "kind": "Review",
+        "title": "Anbernic RG Rotate Retro Handheld Review | GBAtemp.net",
+        "score": 7
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg-rotate-review/",
+        "kind": "Review",
+        "title": "【レビュー】ANBERNIC RG Rotate｜回転スライド機構を採用したAndroidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-rotate-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG Rotate Setup Guide"
       }
     ]
   },
@@ -977,6 +1481,33 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=pFT2LDWu0P8"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg-vita.2705/",
+        "kind": "Review",
+        "title": "Anbernic RG Vita Review | GBAtemp.net",
+        "score": 8
+      },
+      {
+        "source": "phawx",
+        "url": "https://www.youtube.com/watch?v=-vcgQDb4r_o",
+        "kind": "Review",
+        "title": "VITA MEANS LIFE! Anbernic RG Vita Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg-vita-review/",
+        "kind": "Review",
+        "title": "【レビュー】ANBERNIC RG VITA｜PS Vita風デザインを採用したAndroidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg-vita-pro-review/",
+        "kind": "Review",
+        "title": "【レビュー】ANBERNIC RG VITA Pro｜PS Vita風デザインの上位モデル Androidゲーム機│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -998,6 +1529,19 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=x9gW9To_saQ"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg477v-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG477V」レビュー｜120Hz LTPS、Dimensity 8300 搭載の縦型モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg477v-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG477V Setup Guide"
       }
     ]
   },
@@ -1020,6 +1564,31 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=6ie-XteMeIw"
+      },
+      {
+        "source": "adin",
+        "url": "https://www.youtube.com/watch?v=AjZHNcN9Gic",
+        "kind": "Review",
+        "title": "FINE! It's better in every way! Anbernic RG DS"
+      },
+      {
+        "source": "dna",
+        "url": "https://www.youtube.com/watch?v=IGn-e49B2fo",
+        "kind": "Review",
+        "title": "A Hunk Of Junk By Anbernic The RG DS Final Thoughts"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg-ds-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG DS」レビュー｜1万円台の 2画面クラムシェル型 Androidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-ds-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG DS Setup Guide"
       }
     ]
   },
@@ -1051,6 +1620,25 @@
       {
         "source": "rgc",
         "url": "https://www.youtube.com/watch?v=cCx4BpIrTRY"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg476h-review/",
+        "kind": "Review",
+        "title": "Anbernic RG476H Review: Great 120Hz 4:3 Handheld"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg476h-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG476H」レビュー｜4.7インチLTPS、120Hzスクリーンのコスパモデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg476h-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG476H Setup Guide"
       }
     ]
   },
@@ -1078,6 +1666,12 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg477m-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg477m-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG477M Setup Guide"
       }
     ]
   },
@@ -1105,6 +1699,19 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg-slide-review/",
         "kind": "Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg-slide-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG Slide」レビュー｜PSP go風デザインの横型スライド式モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-slide-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG Slide Setup Guide"
       }
     ]
   },
@@ -1127,6 +1734,31 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg35xx-pro-review/",
         "kind": "Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2025/07/26/anbernic-rg35xx-pro-review/",
+        "kind": "Review",
+        "title": "Anbernic RG35XX Pro review. – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg35xxpro-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG35XXPro」レビュー｜定番スペックの縦型・アナログスティック搭載モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-35xxpro-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG 35XXPro Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg35xx-pro/",
+        "kind": "Guide",
+        "title": "RG35XX Pro - ROCKNIX Wiki"
       }
     ]
   },
@@ -1154,6 +1786,19 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg557-review/",
         "kind": "Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg557-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG557」レビュー｜最高スペック、有機EL＆Dimensity 8300搭載機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg557-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG557 Setup Guide"
       }
     ]
   },
@@ -1186,6 +1831,38 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg34xx-review/",
         "kind": "Review"
+      },
+      {
+        "source": "hgc",
+        "url": "https://handheldgamingcommunity.com/rg34xx/",
+        "kind": "Review",
+        "title": "Anbernic RG34XX Review - A Pocketful of Nostalgia - Handheld Gaming Community",
+        "score": 8.3
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg34xx-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG34XX」レビュー｜GBA風デザインが魅力の定番スペックモデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg34xx-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG34XX Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rg34xx/",
+        "kind": "Guide",
+        "title": "RG34XX - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg34xx/",
+        "kind": "Guide",
+        "title": "RG34XX - ROCKNIX Wiki"
       }
     ]
   },
@@ -1208,6 +1885,43 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg-cubexx-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg-cubexx-review/",
+        "kind": "Review",
+        "title": "Anbernic RG CubeXX Review: The Budget King"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/12/14/anbernic-rg-cubexx-review/",
+        "kind": "Review",
+        "title": "Anbernic RG CubeXX Review. – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg-cubexx-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG CubeXX」レビュー｜定番スペックの正方形ディスプレイ│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-cubexx-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG CubeXX Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rgcubexx/",
+        "kind": "Guide",
+        "title": "RGCubeXX - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg-cubexx/",
+        "kind": "Guide",
+        "title": "RG CubeXX - ROCKNIX Wiki"
       }
     ]
   },
@@ -1230,6 +1944,25 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg406v-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg406v-review/",
+        "kind": "Review",
+        "title": "Anbernic RG406V Review: A Big Step Up"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg-406v-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG406V」レビュー｜4インチ縦型、Android 13 搭載機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg406v-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG406V Setup Guide"
       }
     ]
   },
@@ -1257,6 +1990,36 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg40xxv-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg40xx-v-review/",
+        "kind": "Review",
+        "title": "Anbernic RG40XX V Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/09/20/anbernic-rg40xx-v-review-de-ja-vu-anyone/",
+        "kind": "Review",
+        "title": "Anbernic RG40XX V Review….De Ja Vu anyone? – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg40xx-v-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG40XX V Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rg40xx-v/",
+        "kind": "Guide",
+        "title": "RG40XX V - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg40xx-v/",
+        "kind": "Guide",
+        "title": "RG40XX V - ROCKNIX Wiki"
       }
     ]
   },
@@ -1289,6 +2052,43 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg40xx-h-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg40xx-h-review/",
+        "kind": "Review",
+        "title": "Anbernic RG40XX H Review: Fine, but Nothing New"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/08/11/anbernic-rg40xx-h-review/",
+        "kind": "Review",
+        "title": "Anbernic RG40XX H review. – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg40xx-h-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG40XX H」レビュー｜定番スペックの 4インチ横型モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg40xx-h-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG40XX H Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rg40xx-h/",
+        "kind": "Guide",
+        "title": "RG40XX H - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg40xx-h/",
+        "kind": "Guide",
+        "title": "RG40XX H - ROCKNIX Wiki"
       }
     ]
   },
@@ -1320,6 +2120,38 @@
       {
         "source": "mlp",
         "url": "https://www.youtube.com/watch?v=04cYsVUNFb0"
+      },
+      {
+        "source": "gr",
+        "url": "https://www.gamesradar.com/hardware/handhelds/anbernic-rg-cube-review/",
+        "kind": "Review",
+        "title": "Anbernic RG Cube review: “I’ve completely fallen for this weird little handheld” | GamesRadar+",
+        "score": 10
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg-cube-review/",
+        "kind": "Review",
+        "title": "Anbernic RG Cube Review"
+      },
+      {
+        "source": "taki",
+        "url": "https://www.youtube.com/watch?v=h7XaTWz8zSU",
+        "kind": "Review",
+        "title": "The King of Niche Retro Handhelds - RG Cube Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg-cube-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG Cube」レビュー｜正方形ディスプレイ、Android 13 搭載機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-cube-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG Cube Setup Guide"
       }
     ]
   },
@@ -1362,6 +2194,43 @@
         "source": "gr",
         "url": "https://www.gamesradar.com/hardware/handhelds/anbernic-rg35xxsp-review/",
         "score": 8
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg35xxsp-review/",
+        "kind": "Review",
+        "title": "Anbernic RG35XXSP Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/06/15/anbernic-rg35xx-sp-is-something-special/",
+        "kind": "Review",
+        "title": "Anbernic RG35XX SP is something special. – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg35xxsp-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG35XXSP」レビュー｜定番スペックの折りたたみモデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg35xxsp-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG35XXSP Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rg35xx-sp/",
+        "kind": "Guide",
+        "title": "RG35XX SP - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg35xx-sp/",
+        "kind": "Guide",
+        "title": "RG35XX SP - ROCKNIX Wiki"
       }
     ]
   },
@@ -1394,6 +2263,57 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg28xx-review/",
         "kind": "Review"
+      },
+      {
+        "source": "gr",
+        "url": "https://www.gamesradar.com/hardware/handhelds/anbernic-rg28xx-review/",
+        "kind": "Review",
+        "title": "Anbernic RG28XX review: “a tiny budget handheld that fits in my weird tiny jeans pocket” | GamesRadar+",
+        "score": 8
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg28xx.2492/",
+        "kind": "Review",
+        "title": "Anbernic RG28XX Review | GBAtemp.net",
+        "score": 8
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg28xx-review/",
+        "kind": "Review",
+        "title": "Anbernic RG28XX Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/05/11/anbernic-rg28xx-handheld-is-smaller-still-mighty/",
+        "kind": "Review",
+        "title": "Anbernic RG28XX handheld… is smaller still mighty? – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg28xx-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG28XX」レビュー｜定番スペックのコンパクトな横型モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg28xx-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG28XX Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rg28xx/",
+        "kind": "Guide",
+        "title": "RG28XX - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg28xx/",
+        "kind": "Guide",
+        "title": "RG28XX - ROCKNIX Wiki"
       }
     ]
   },
@@ -1415,6 +2335,78 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=xpi0PHgD8cw"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg35xx-review/",
+        "kind": "Review",
+        "title": "Anbernic RG35XX Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/01/05/anbernic-rg35xx-gaming-handheldnot-as-mini-as-it-thinks-it-is/",
+        "kind": "Review",
+        "title": "Anbernic RG35XX gaming handheld……not as mini as it thinks it is. – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg35xx-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG35XX Setup Guide (GarlicOS)"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rg35xx/",
+        "kind": "Guide",
+        "title": "RG35XX Original - KNULLI Wiki"
+      },
+      {
+        "source": "muos",
+        "url": "https://muos.dev/devices/notes",
+        "kind": "Guide",
+        "title": "Device Notes | MustardOS"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-garlicos-install-guide/",
+        "kind": "Guide",
+        "title": "How to install GarlicOS on RG35XX - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-replacement-buttons/",
+        "kind": "Guide",
+        "title": "RG35xx Replacement Buttons Install Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-batocera-guide/",
+        "kind": "Guide",
+        "title": "RG35xx Batocera Lite and Koriki Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-starter-guide/",
+        "kind": "Guide",
+        "title": "RG35xx Starter Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-themes/",
+        "kind": "Guide",
+        "title": "RG35xx Themes Installation Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-ports/",
+        "kind": "Guide",
+        "title": "RG35xx Ports Installation Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-custom-firmware-guide/",
+        "kind": "Guide",
+        "title": "RG35xx Custom Firmware Guide - Retro Handheld Guides"
       }
     ]
   },
@@ -1437,6 +2429,38 @@
         "source": "dd",
         "url": "https://retrododo.com/anbernic-rg556-review/",
         "score": 8.2
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg556.2445/",
+        "kind": "Review",
+        "title": "Anbernic RG556 Review | GBAtemp.net",
+        "score": 8.3
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg556-review/",
+        "kind": "Review",
+        "title": "Anbernic RG556 Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/03/28/anbernic-rg556-the-best-yet/",
+        "kind": "Review",
+        "title": "Anbernic RG556… The best yet!! – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/anbernic-rg556-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「ANBERNIC RG556」レビュー｜有機ELディスプレイ、Android 13 搭載機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg556-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG556 Setup Guide"
       }
     ]
   },
@@ -1464,6 +2488,48 @@
         "source": "te",
         "url": "https://www.timeextension.com/reviews/anbernic-rg35xx-h-third-times-a-charm",
         "score": 8
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg35xx-h-review/",
+        "kind": "Review",
+        "title": "Anbernic RG35XX H Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/02/04/anbernic-rg35xx-h-this-is-the-way-to-go/",
+        "kind": "Review",
+        "title": "Anbernic RG35XX H…. This is the way to go!! – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg35xx-h-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG35XX H Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rg35xx-h/",
+        "kind": "Guide",
+        "title": "RG35XX H - KNULLI Wiki"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-h-starter-guide/",
+        "kind": "Guide",
+        "title": "RG35XX H Starter Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg35xx-h-custom-firmware/",
+        "kind": "Guide",
+        "title": "RG35XX H Custom Firmware Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg35xx-h/",
+        "kind": "Guide",
+        "title": "RG35XX H - ROCKNIX Wiki"
       }
     ]
   },
@@ -1491,6 +2557,30 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg405v/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg405v-review/",
+        "kind": "Review",
+        "title": "Anbernic RG405V Review"
+      },
+      {
+        "source": "breeze",
+        "url": "https://www.youtube.com/watch?v=qMIQ8_KzdDc",
+        "kind": "Review",
+        "title": "World's Biggest Game Boy | Anbernic RG405V Review | Giant Vertical Retro Handheld"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/09/30/anbernic-rg405v-this-is-a-big-boy/",
+        "kind": "Review",
+        "title": "Anbernic RG405V….. This is a big boy!! – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg405m-rg405v-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG405M/RG405V Setup Guide"
       }
     ]
   },
@@ -1523,6 +2613,24 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg353ps/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg353ps-review/",
+        "kind": "Review",
+        "title": "Anbernic RG353PS Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/05/31/anbernic-rg353ps-review/",
+        "kind": "Review",
+        "title": "Anbernic RG353PS review. – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg353p-ps-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG353P/PS Setup Guide"
       }
     ]
   },
@@ -1550,6 +2658,49 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg405m/",
         "kind": "Review"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg405m.2223/",
+        "kind": "Review",
+        "title": "Anbernic RG405M Review | GBAtemp.net",
+        "score": 8.5
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg405m-five-month-review/",
+        "kind": "Review",
+        "title": "Anbernic RG405M - Five Month Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg405m-review/",
+        "kind": "Review",
+        "title": "Anbernic RG405M Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/04/26/anbernic-has-a-smash-hit-with-the-rg405m/",
+        "kind": "Review",
+        "title": "Anbernic has a smash hit with the RG405M!! – Something New Reviews"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg405m-gamma-os-install-guide/",
+        "kind": "Guide",
+        "title": "RG405M Gamma OS Install Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg405m-ps2-emulation-guide/",
+        "kind": "Guide",
+        "title": "RG405M PS2 Emulation Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg405m-starter-guide/",
+        "kind": "Guide",
+        "title": "RG405M Starter Guide - Retro Handheld Guides"
       }
     ]
   },
@@ -1577,6 +2728,24 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg35xx-2024-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg35xx-2024-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG35XX 2024 Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/anbernic/rg35xx-2024/",
+        "kind": "Guide",
+        "title": "RG35XX 2024 - KNULLI Wiki"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg35xx-2024/",
+        "kind": "Guide",
+        "title": "RG35XX 2024 - ROCKNIX Wiki"
       }
     ]
   },
@@ -1599,6 +2768,18 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg505/",
         "kind": "Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2022/12/26/anbernic-rg505-it-can-play-ps2/",
+        "kind": "Review",
+        "title": "Anbernic RG505…….. it can play PS2!!! – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg505-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG505 Setup Guide"
       }
     ]
   },
@@ -1621,6 +2802,96 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg353v/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/anbernic-rg353v-review/",
+        "kind": "Review",
+        "title": "ANBERNIC RG353V Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2022/11/03/anbernic-rg353v-review-is-it-worth-the-money/",
+        "kind": "Review",
+        "title": "Anbernic RG353V review…… Is it worth the money? – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg353v-vs-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG353V/VS Setup Guide"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/google-play-store-on-the-rg353v-rg353m-and-rg353p/",
+        "kind": "Guide",
+        "title": "How to Install Google Play on the RG353V, RG353M & RG353P"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353-gammaos-install-guide/",
+        "kind": "Guide",
+        "title": "RG353 GammaOS Install Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353-dreamcast-best-settings/",
+        "kind": "Guide",
+        "title": "RG353 Dreamcast Best Settings Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353v-button-replacement-guide/",
+        "kind": "Guide",
+        "title": "RG353V Shoulder Button Replacement Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353v-joystick-replacement-guide/",
+        "kind": "Guide",
+        "title": "RG353V Hall Sensor Joystick Replacement Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353-starters-guide/",
+        "kind": "Guide",
+        "title": "RG353 Starter Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353-cfw-install-guide/",
+        "kind": "Guide",
+        "title": "Installing Custom Firmware (CFW) on the RG353 - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/best-settings-rg353-psp/",
+        "kind": "Guide",
+        "title": "Best Settings for RG353 PSP Performance - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353-ports-and-portmaster/",
+        "kind": "Guide",
+        "title": "RG353 Ports and PortMaster - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353-custom-firmware-comparison/",
+        "kind": "Guide",
+        "title": "RG353 CFW Comparison Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/rg353-android-recommended-setup/",
+        "kind": "Guide",
+        "title": "RG353 Recommended Android Setup - Retro Handheld Guides"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg353pmvvs/",
+        "kind": "Guide",
+        "title": "RG353 [P/M/V/VS] - ROCKNIX Wiki"
       }
     ]
   },
@@ -1679,6 +2950,18 @@
       {
         "source": "wulff",
         "url": "https://www.youtube.com/watch?v=Gbfx6tgrkcI"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg552-setup-guide/",
+        "kind": "Guide",
+        "title": "Anbernic RG552 Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg552/",
+        "kind": "Guide",
+        "title": "RG552 - ROCKNIX Wiki"
       }
     ]
   },
@@ -1701,6 +2984,12 @@
         "source": "te",
         "url": "https://www.timeextension.com/reviews/the-anbernic-r351v-offers-a-real-game-boy-vibe",
         "score": null
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/anbernic/rg351pmv/",
+        "kind": "Guide",
+        "title": "RG351 [P/M/V] - ROCKNIX Wiki"
       }
     ]
   },
@@ -1723,6 +3012,56 @@
         "source": "te",
         "url": "https://www.timeextension.com/reviews/trimui-smart-pro-great-design-shame-about-the-d-pad",
         "score": 6
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/trimui-smart-pro-review/",
+        "kind": "Review",
+        "title": "TrimUI Smart Pro Review"
+      },
+      {
+        "source": "resolve",
+        "url": "https://retroresolve.com/reviews/at-50-the-trimui-smart-pro-is-a-must-have-retro-handheld/",
+        "kind": "Review",
+        "title": "At $50, the TrimUI Smart Pro Is a Must-Have Retro Handheld – RetroResolve",
+        "score": 9
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/11/04/trimui-smart-pro-review/",
+        "kind": "Review",
+        "title": "Trimui Smart Pro review. – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/trimui-smart-pro-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「TRIMUI SMART PRO」レビュー｜斬新な LEDライト演出、PS Vita風デザイン│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/trimui/smart-pro/",
+        "kind": "Guide",
+        "title": "Smart Pro - KNULLI Wiki"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/trimui-smart-pro-custom-firmware/",
+        "kind": "Guide",
+        "title": "TrimUI Smart Pro Custom Firmware Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/trimui-smart-pro-setup-guide/",
+        "kind": "Guide",
+        "title": "TrimUI Smart Pro Setup Guide"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/trimui-smart-pro-setup-guide/",
+        "kind": "Guide",
+        "title": "TrimUI Smart Pro Setup Guide - Retro Handheld Guides"
       }
     ]
   },
@@ -1745,6 +3084,30 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/rh-reviews-the-trimui-smart/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/trimui-smart-review/",
+        "kind": "Review",
+        "title": "TrimUI Smart Review"
+      },
+      {
+        "source": "resolve",
+        "url": "https://retroresolve.com/reviews/trimui-smart/",
+        "kind": "Review",
+        "title": "TRIMUI Smart Hands-on Review: Small Console, Big Heart – RetroResolve"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2022/10/14/trimui-smart-retro-gaming-handheld-review/",
+        "kind": "Review",
+        "title": "TRIMUI SMART retro gaming handheld review. – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/trimui-smart-setup-guide/",
+        "kind": "Guide",
+        "title": "TrimUI Smart Setup Guide"
       }
     ]
   },
@@ -1821,6 +3184,31 @@
         "source": "hgc",
         "url": "https://handheldgamingcommunity.com/brick/",
         "score": 8.5
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2025/01/11/trimui-brick-review/",
+        "kind": "Review",
+        "title": "TRIMUI Brick Review. – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/trimui-brick-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「Trimui Brick」レビュー｜小型軽量＆斬新なLEDライト演出の縦型モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/trimui-brick-setup-guide/",
+        "kind": "Guide",
+        "title": "TrimUI Brick Setup Guide"
+      },
+      {
+        "source": "knulli",
+        "url": "https://knulli.org/devices/trimui/brick/",
+        "kind": "Guide",
+        "title": "Brick - KNULLI Wiki"
       }
     ]
   },
@@ -1847,6 +3235,19 @@
       {
         "source": "rgc",
         "url": "https://www.youtube.com/watch?v=GdhAu1Lqhco"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2025/10/18/trimui-brick-hammer-more-of-the-same-but-better/",
+        "kind": "Review",
+        "title": "Trimui Brick Hammer…. More of the same but better!! – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/trimui-brick-hammer-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「Trimui Brick Hammer」レビュー｜金属筐体に進化したプレミアムモデル│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -1879,6 +3280,19 @@
         "source": "sdhq",
         "url": "https://steamdeckhq.com/news/trimui-smart-pro-s-review/",
         "score": 8
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/trimui-smart-pro-s-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「TRIMUI Smart Pro S」レビュー｜新カラバリ追加＆改良されたアップグレード版│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/trimui-smart-pro-s-setup-guide/",
+        "kind": "Guide",
+        "title": "TrimUI Smart Pro S Setup Guide"
       }
     ]
   },
@@ -1945,6 +3359,36 @@
         "source": "te",
         "url": "https://www.timeextension.com/reviews/miyoo-a30-a-game-boy-micro-like-device-with-some-rough-edges",
         "score": 6
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/miyoo-a30-review/",
+        "kind": "Review",
+        "title": "Miyoo A30 Review"
+      },
+      {
+        "source": "breeze",
+        "url": "https://www.youtube.com/watch?v=YccB8ji83Lc",
+        "kind": "Review",
+        "title": "Miyoo A30 Review | An Underrated Gem!"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/miyoo-a30-setup-guide/",
+        "kind": "Guide",
+        "title": "Miyoo A30 Setup Guide"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/miyoo-a30-setup-guide/",
+        "kind": "Guide",
+        "title": "Miyoo A30 Setup Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/miyoo-a30-custom-firmware-guide/",
+        "kind": "Guide",
+        "title": "Miyoo A30 Custom Firmware Guide - Retro Handheld Guides"
       }
     ]
   },
@@ -1997,6 +3441,27 @@
       {
         "source": "snr",
         "url": "https://somethingnewreviews.wordpress.com/2025/07/17/miyoo-flip-v2-review/"
+      },
+      {
+        "source": "hgc",
+        "url": "https://handheldgamingcommunity.com/miyoo-flip-v2-review-second-time-is-the-charm/",
+        "kind": "Review",
+        "title": "Miyoo Flip V2 Review: Second Time is the Charm? - Handheld Gaming Community",
+        "score": 8.8
+      },
+      {
+        "source": "hgc",
+        "url": "https://handheldgamingcommunity.com/miyooflipv2/",
+        "kind": "Review",
+        "title": "Miyoo Flip V2 Review: The Pocket-Sized Revival of Clamshell Gaming - Handheld Gaming Community",
+        "score": 8.8
+      },
+      {
+        "source": "tsa",
+        "url": "https://www.thesixthaxis.com/2025/07/04/miyoo-flip-v2-review-a-dose-of-handheld-nintendo-nostalgia/",
+        "kind": "Review",
+        "title": "Miyoo Flip V2 Review - A dose of handheld Nintendo nostalgia | TheSixthAxis",
+        "score": 8
       }
     ]
   },
@@ -2033,6 +3498,26 @@
         "source": "sdhq",
         "url": "https://steamdeckhq.com/news/miyoo-mini-flip-review/",
         "score": 7
+      },
+      {
+        "source": "hgc",
+        "url": "https://handheldgamingcommunity.com/miyoo-mini-flip-review/",
+        "kind": "Review",
+        "title": "Miyoo Mini Flip Review: The Mighty Mini - Handheld Gaming Community",
+        "score": 8.7
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/miyoo-mini-flip-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「Miyoo Mini Flip」レビュー｜小型クラムシェル＆高携帯性モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/miyoo-mini-flip-setup-guide/",
+        "kind": "Guide",
+        "title": "Miyoo Mini Flip Setup Guide (OnionOS)"
       }
     ],
     "checked": "2026-12-28T22:37:47.983Z"
@@ -2065,6 +3550,25 @@
         "source": "droix",
         "url": "https://droix.net/blogs/mangmi-pocket-max-review/",
         "score": 9
+      },
+      {
+        "source": "phawx",
+        "url": "https://www.youtube.com/watch?v=QElwUv3lV4A",
+        "kind": "Review",
+        "title": "My Current Favorite Android Handheld - Mangmi Pocket Max Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/mangmi-pocket-max-review/",
+        "kind": "Review",
+        "title": "【レビュー】MANGMI Pocket Max｜着脱式ボタン＆144Hz対応OLEDのAndroidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/mangmi-pocket-max-setup-guide/",
+        "kind": "Guide",
+        "title": "Mangmi Pocket Max Setup Guide"
       }
     ]
   },
@@ -2096,6 +3600,31 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=Jg7wzfQ-RfU"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/mangmi-air-y-pro-review/",
+        "kind": "Review",
+        "title": "MANGMI Air Y Pro Review: Who Is It For?"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/mangmi-air-y-review/",
+        "kind": "Review",
+        "title": "【レビュー】MANGMI AIR Y｜Snapdragon 662搭載の縦型Androidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/mangmi-air-y-pro-setup-guide/",
+        "kind": "Guide",
+        "title": "Mangmi Air Y Pro Setup Guide"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/mangmi-air-y-setup-guide/",
+        "kind": "Guide",
+        "title": "Mangmi Air Y Setup Guide"
       }
     ]
   },
@@ -2139,6 +3668,12 @@
         "source": "te",
         "url": "https://www.timeextension.com/reviews/powkiddy-rgb20s-cheap-design-impressive-performance",
         "score": 7
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/powkiddy-rgb20s-review/",
+        "kind": "Review",
+        "title": "Powkiddy RGB20S Review"
       }
     ]
   },
@@ -2164,6 +3699,18 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=F3ekmUNNKHk"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/05/30/powkiddy-x28-android-gaming-handheld/",
+        "kind": "Review",
+        "title": "Powkiddy X28 Android gaming handheld. – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-x28-setup-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy X28 Setup Guide"
       }
     ]
   },
@@ -2186,6 +3733,24 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/powkiddy-x55-preview/",
         "kind": "Preview"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/powkiddy-x55-review/",
+        "kind": "Review",
+        "title": "Powkiddy X55 Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/04/22/powkiddy-x55-comes-out-of-nowhere-but-is-it-too-late/",
+        "kind": "Review",
+        "title": "Powkiddy X55 comes out of nowhere….. but is it too late? – Something New Reviews"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/powkiddy/x55/",
+        "kind": "Guide",
+        "title": "X55 - ROCKNIX Wiki"
       }
     ]
   },
@@ -2208,6 +3773,12 @@
         "source": "dd",
         "url": "https://retrododo.com/powkiddy-rgb10max3-pro-review/",
         "score": null
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/powkiddy/rgb10-max-3-pro/",
+        "kind": "Guide",
+        "title": "RGB10 Max 3 Pro - ROCKNIX Wiki"
       }
     ]
   },
@@ -2240,6 +3811,36 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/the-powkiddy-rgb30-a-preview/",
         "kind": "Preview"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/powkiddy-rgb30-review/",
+        "kind": "Review",
+        "title": "Powkiddy RGB30 Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/11/04/powkiddy-rgb30-review/",
+        "kind": "Review",
+        "title": "Powkiddy RGB30 Review. – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-rgb30-setup-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy RGB30 Setup Guide"
+      },
+      {
+        "source": "rhg",
+        "url": "https://retrohandheldguides.com/powkiddy-rgb30-cfw-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy RGB30 CFW Guide - Retro Handheld Guides"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/powkiddy/rgb30/",
+        "kind": "Guide",
+        "title": "RGB30 - ROCKNIX Wiki"
       }
     ]
   },
@@ -2262,6 +3863,30 @@
         "source": "dd",
         "url": "https://retrododo.com/powkiddy-rgb20sx-review/",
         "score": 5.8
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/powkiddy-rgb20sx-review/",
+        "kind": "Review",
+        "title": "Powkiddy RGB20SX Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/05/06/powkiddy-rgb20sx-review/",
+        "kind": "Review",
+        "title": "Powkiddy RGB20SX Review. – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-rgb20sx-setup-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy RGB20SX Setup Guide (ArkOS)"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/powkiddy/rgb20sx/",
+        "kind": "Guide",
+        "title": "RGB20SX - ROCKNIX Wiki"
       }
     ]
   },
@@ -2289,6 +3914,18 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/powkiddy-v10-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/powkiddy-v10-review/",
+        "kind": "Review",
+        "title": "Powkiddy V10 Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-v10-setup-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy V10 Setup Guide (ArkOS)"
       }
     ]
   },
@@ -2311,6 +3948,18 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/powkiddy-rgb10x-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-rgb10x-setup-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy RGB10X Setup Guide (ArkOS)"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/powkiddy/rgb10x/",
+        "kind": "Guide",
+        "title": "RGB10X - ROCKNIX Wiki"
       }
     ]
   },
@@ -2332,6 +3981,30 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=lZ2JDIhw3sQ"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/powkiddy-rgb20-pro-review/",
+        "kind": "Review",
+        "title": "Powkiddy RGB20 Pro Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2024/11/29/powkiddy-rgb20-pro-review/",
+        "kind": "Review",
+        "title": "Powkiddy RGB20 Pro Review. – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-rgb20-pro-setup-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy RGB20 Pro Setup Guide"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/powkiddy/rgb20-pro/",
+        "kind": "Guide",
+        "title": "RGB20 Pro - ROCKNIX Wiki"
       }
     ]
   },
@@ -2354,6 +4027,24 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/powkiddy-v20-review/",
         "kind": "Review"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/powkiddy-v20-review/",
+        "kind": "Review",
+        "title": "Powkiddy V20 Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2025/04/27/powkiddy-v20-review/",
+        "kind": "Review",
+        "title": "Powkiddy V20 Review. – Something New Reviews"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/powkiddy-v20-setup-guide/",
+        "kind": "Guide",
+        "title": "Powkiddy V20 Setup Guide"
       }
     ]
   },
@@ -2375,6 +4066,12 @@
       {
         "source": "c4g",
         "url": "https://www.youtube.com/watch?v=RlxuN7kDrVY"
+      },
+      {
+        "source": "mlp",
+        "url": "https://www.youtube.com/watch?v=N7iKfIYVHpo",
+        "kind": "Review",
+        "title": "This NEW Retro Emulation Handheld Got What It DESERVED! Powkiddy X70 Review!"
       }
     ]
   },
@@ -2402,6 +4099,25 @@
         "source": "gr",
         "url": "https://www.gamesradar.com/hardware/handhelds/magicx-zero-40-review/",
         "score": 8
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2025/09/08/magicx-zero-40-review-a-focused-nintendo-ds-emulator/",
+        "kind": "Review",
+        "title": "MagicX Zero 40 Review. A Focused Nintendo DS Emulator!! – Something New Reviews"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/magicx-zero-40-review/",
+        "kind": "Review",
+        "title": "中華ゲーム機「MagicX Zero 40」レビュー｜縦型画面・特化型 Androidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/magicx-zero-40-setup-guide/",
+        "kind": "Guide",
+        "title": "MagicX Zero 40 Setup Guide"
       }
     ]
   },
@@ -2423,6 +4139,13 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=qY0i01zr_BE"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/magicx-one-35-review/",
+        "kind": "Review",
+        "title": "【レビュー】MagicX One 35｜縦・横画面に対応する革新デザインの Androidゲーム機│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -2465,6 +4188,12 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=8p3OhX9wK50"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/magicx/xu-mini-m/",
+        "kind": "Guide",
+        "title": "XU Mini M - ROCKNIX Wiki"
       }
     ]
   },
@@ -2490,6 +4219,18 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=JpFBWeKRW_M"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/magicx-xu10-review/",
+        "kind": "Review",
+        "title": "Magicx XU10 Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2023/11/25/powkiddy-magicx-xu10-just-not-a-powkiddy/",
+        "kind": "Review",
+        "title": "Powkiddy Magic XU10…. Just not a Powkiddy!! – Something New Reviews"
       }
     ]
   },
@@ -2527,6 +4268,33 @@
         "source": "ac",
         "url": "https://www.androidcentral.com/gaming/ayaneo-pocket-micro-review",
         "score": 7
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/ayaneo-pocket-micro.2555/",
+        "kind": "Review",
+        "title": "AYANEO Pocket MICRO Review | GBAtemp.net",
+        "score": 8.5
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/ayaneo-pocket-micro-review/",
+        "kind": "Review",
+        "title": "Ayaneo Pocket Micro Review"
+      },
+      {
+        "source": "tr",
+        "url": "https://www.techradar.com/gaming/ayaneo-pocket-micro-review",
+        "kind": "Review",
+        "title": "Ayaneo Pocket Micro review: a tiny Android tablet ideal for emulation | TechRadar",
+        "score": 8
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-micro-review/",
+        "kind": "Review",
+        "title": "Androidゲーム機「AYANEO Pocket MICRO」レビュー｜ポケットサイズの実力モデル│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -2549,6 +4317,13 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/ayaneo-pocket-micro-classic-review/",
         "kind": "Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-micro-classic-review/",
+        "kind": "Review",
+        "title": "Androidゲーム機「AYANEO Pocket MICRO Classic」レビュー｜レトロデザインを極めたモデル│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -2581,6 +4356,19 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/ayaneo-pocket-dmg-review/",
         "kind": "Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-dmg-review/",
+        "kind": "Review",
+        "title": "Androidゲーム機「AYANEO Pocket DMG」レビュー｜縦型最高スペック、Snapdragon G3x Gen2搭載機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayaneo/pocket-dmg/",
+        "kind": "Guide",
+        "title": "AYANEO Pocket DMG - ROCKNIX Wiki"
       }
     ]
   },
@@ -2608,6 +4396,26 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/ayaneo-pocket-ace-review/",
         "kind": "Review"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/ayaneo-pocket-ace.2624/",
+        "kind": "Review",
+        "title": "AYANEO Pocket Ace Review | GBAtemp.net",
+        "score": 7.3
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-ace-review/",
+        "kind": "Review",
+        "title": "Androidゲーム機「AYANEO Pocket ACE」レビュー｜Snapdragon G3x Gen2搭載モデル│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayaneo/pocket-ace/",
+        "kind": "Guide",
+        "title": "AYANEO Pocket ACE - ROCKNIX Wiki"
       }
     ]
   },
@@ -2635,6 +4443,20 @@
         "source": "ac",
         "url": "https://www.androidcentral.com/gaming/ayaneo-pocket-s-review",
         "score": 8.5
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/ayaneo-pocket-s.2519/",
+        "kind": "Review",
+        "title": "AYANEO Pocket S Review | GBAtemp.net",
+        "score": 8
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-s-review/",
+        "kind": "Review",
+        "title": "Androidゲーム機「AYANEO Pocket S」レビュー｜Android 13、Snapdragon G3x Gen2搭載機│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -2660,6 +4482,12 @@
       {
         "source": "rgc",
         "url": "https://www.youtube.com/watch?v=WHiHmNlelpo"
+      },
+      {
+        "source": "rocknix",
+        "url": "https://rocknix.org/devices/ayaneo/pocket-evo/",
+        "kind": "Guide",
+        "title": "AYANEO Pocket EVO - ROCKNIX Wiki"
       }
     ]
   },
@@ -2692,6 +4520,26 @@
         "source": "sdhq",
         "url": "https://steamdeckhq.com/news/ayaneo-pocket-air-mini-review/",
         "score": 9
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/ayaneo-pocket-air-mini.2666/",
+        "kind": "Review",
+        "title": "AYANEO Pocket AIR Mini Review | GBAtemp.net",
+        "score": 8
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-air-mini-review/",
+        "kind": "Review",
+        "title": "【レビュー】AYANEO Pocket AIR Mini｜Helio G90T搭載の低価格エントリー Androidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/ayaneo-pocket-air-mini-setup-guide/",
+        "kind": "Guide",
+        "title": "Ayaneo Pocket Air Mini Setup Guide"
       }
     ],
     "checked": "2026-12-28T22:37:47.983Z"
@@ -2724,6 +4572,13 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=j141Yk-I7cY"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-vert-review/",
+        "kind": "Review",
+        "title": "【レビュー】AYANEO Pocket VERT｜超解像度ディスプレイ、ラグジュアリーデザインの Androidゲーム機│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -2750,6 +4605,13 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=jD2FlY_aHV0"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-s-mini-review/",
+        "kind": "Review",
+        "title": "【レビュー】AYANEO Pocket S Mini｜Snapdragon G3x Gen 2搭載の小型Androidゲーム機│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -2772,6 +4634,13 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/ayaneo-pocket-micro-2-review/",
         "kind": "Review"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/ayaneo-pocket-micro2-review/",
+        "kind": "Review",
+        "title": "【レビュー】AYANEO Pocket MICRO 2｜GBA向け3:2画面・Snapdragon 865クラス搭載のAndroidゲーム機│とんちき録",
+        "language": "ja"
       }
     ]
   },
@@ -2823,6 +4692,12 @@
       {
         "source": "td",
         "url": "https://www.youtube.com/watch?v=SJy7QQ6yfeE"
+      },
+      {
+        "source": "adin",
+        "url": "https://www.youtube.com/watch?v=LURD6S0o0-I",
+        "kind": "Review",
+        "title": "KINDA AWESOME: Ayaneo Konkr Pocket Advance Review"
       }
     ]
   },
@@ -2844,6 +4719,160 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=pHo85yEMcFE"
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/konkr-pocket-fit-review/",
+        "kind": "Review",
+        "title": "【レビュー】KONKR Pocket FIT｜Snapdragon G3 Gen 3搭載のAndroidゲーム機│とんちき録",
+        "language": "ja"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/guides/konkr-pocket-fit-setup-guide/",
+        "kind": "Guide",
+        "title": "KONKR Pocket FIT Setup Guide"
+      }
+    ]
+  },
+  {
+    "id": "analogue-pocket",
+    "brand": "Analogue",
+    "name": "Pocket",
+    "price": 239.99,
+    "stock": "Check store",
+    "screen": [
+      3.5
+    ],
+    "os": "Other",
+    "chip": "Dual FPGA",
+    "form": "Vertical",
+    "panel": "LCD",
+    "url": "https://store.analogue.co/products/analogue-pocket-black",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/analogue-pocket-worth-it-2024-re-review/"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/analogue-pocket-review/",
+        "kind": "Review",
+        "title": "Analogue Pocket Review: Incredible Screen, Small Niche"
+      }
+    ]
+  },
+  {
+    "id": "modretro-chromatic",
+    "brand": "ModRetro",
+    "name": "Chromatic",
+    "price": 149.99,
+    "stock": "Check store",
+    "screen": [
+      2.56
+    ],
+    "os": "Other",
+    "chip": "FPGA",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://modretro.com/products/chromatic-transparent",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/modretro-chromatic-is-so-close-to-the-real-thing-youd-think-nintendo-made-it",
+        "score": 8
+      },
+      {
+        "source": "tsa",
+        "url": "https://www.thesixthaxis.com/2025/05/14/modretro-chromatic-review-a-new-old-handheld-hero/",
+        "kind": "Review",
+        "title": "ModRetro Chromatic Review - A new old handheld hero | TheSixthAxis",
+        "score": 9
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/modretro-chromatic-review/",
+        "kind": "Review",
+        "title": "携帯ゲーム互換機「ModRetro Chromatic」レビュー｜ゲームボーイ・ゲームボーイカラー互換モデル│とんちき録",
+        "language": "ja"
+      }
+    ]
+  },
+  {
+    "id": "evercade-nexus",
+    "brand": "Evercade",
+    "name": "Nexus",
+    "price": 199.99,
+    "stock": "Check store",
+    "screen": [
+      5.89
+    ],
+    "os": "Other",
+    "chip": "Quad-core 1.5 GHz",
+    "form": "Horizontal",
+    "panel": "IPS",
+    "url": "https://evercade.co.uk/evercade-nexus/",
+    "reviews": [
+      {
+        "source": "rh",
+        "url": "https://retrohandhelds.gg/evercade-nexus-review/"
+      },
+      {
+        "source": "gr",
+        "url": "https://www.gamesradar.com/hardware/retro/evercade-nexus-review/",
+        "kind": "Review",
+        "title": "The Evercade Nexus is Blaze's best retro handheld yet, but I wouldn't compare the physical cartridge champion to similarly priced rivals | GamesRadar+",
+        "score": 9
+      },
+      {
+        "source": "tr",
+        "url": "https://www.techradar.com/gaming/evercade-nexus-review",
+        "kind": "Review",
+        "title": "Evercade Nexus review: smooth, vibrant retro gaming on the go | TechRadar",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "id": "hypermegatech-super-pocket",
+    "brand": "HyperMegaTech",
+    "name": "Super Pocket",
+    "price": 69.99,
+    "stock": "Check store",
+    "screen": [
+      2.8
+    ],
+    "os": "Other",
+    "chip": "Unknown",
+    "form": "Vertical",
+    "panel": "IPS",
+    "url": "https://www.hypermegatech.com/capcom-edition/",
+    "reviews": [
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/hypermegatech-super-pocket-a-wonderful-game-boy-style-retro-gift",
+        "score": 9
+      },
+      {
+        "source": "pg",
+        "url": "https://www.pocketgamer.com/hardware-reviews/super-pocket/",
+        "kind": "Review",
+        "title": "Super Pocket review - \"All the feel and charm of a timeless handheld console\" | Pocket Gamer",
+        "score": 9
+      },
+      {
+        "source": "resolve",
+        "url": "https://retroresolve.com/reviews/super-pocket-review/",
+        "kind": "Review",
+        "title": "The Super Pocket Is The Best Budget Handheld Going – RetroResolve",
+        "score": 7
+      },
+      {
+        "source": "tr",
+        "url": "https://www.techradar.com/gaming/super-pocket-review",
+        "kind": "Review",
+        "title": "Super Pocket review: portable perfection | TechRadar",
+        "score": 10
       }
     ]
   }
