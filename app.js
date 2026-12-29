@@ -1,7 +1,7 @@
 import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=3'
-import {historyFile,recordPrices,priceSeries} from './price-history.js'
+import {historyFile,recordPrices,priceSeries} from './price-history.js?v=2'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
@@ -612,11 +612,13 @@ function accessoryThumb(o){
     `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}</span>`
 }
 function storeOffers(rows,accessory=false){
-  return rows.length?`<div class="shop-list">${rows.map(o=>link(o.url,`
-    ${accessory?accessoryThumb(o):''}
-    <span><strong>${esc(o.name)}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small></span>
-    <span class="shop-stock">${icon(stockSymbols.get(o.stale?'Check store':o.stock)?.[0]||'CircleHelp',15)}${o.stale?'Check store':esc(o.stock)}</span>
-    ${consolePrice(o.price)}<span class="shop-visit">View ${icon('ArrowUpRight',14)}</span>`,'shop-offer')).join('')}</div>`:''
+  return rows.length?`<div class="shop-list">${rows.map(o=>{
+    const name=`<strong>${esc(o.name)}${accessory?' '+icon('ArrowUpRight',14):''}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small>`
+    const status=`<span class="shop-stock">${icon(stockSymbols.get(o.stale?'Check store':o.stock)?.[0]||'CircleHelp',15)}${o.stale?'Check store':esc(o.stock)}</span>${consolePrice(o.price)}`
+    if(accessory)return `<div class="shop-offer">${accessoryThumb(o)}${link(o.url,name,'accessory-link')}${status}
+      ${button('accessory-history','History','btn','Price history for '+o.name,`data-product="${esc(o.url)}"`)}</div>`
+    return link(o.url,`<span>${name}</span>${status}<span class="shop-visit">View ${icon('ArrowUpRight',14)}</span>`,'shop-offer')
+  }).join('')}</div>`:''
 }
 function storePanel(d){
   if(!d.shopping.length)return '<p class="hint">No listings for this handheld at your selected stores.</p>'
@@ -626,7 +628,7 @@ function storePanel(d){
 const accessoryStores=d=>d.shopping.filter(o=>o.firstParty&&o.url===d.url&&o.accessories?.length)
 const shopTabs={stores:'Stores',accessories:'Accessories',ebay:'eBay',history:'Price history'}
 const archives=new Map()
-let priceSeed,historyStore='',historyDays=0
+let priceSeed,historyStore='',historyDays=0,historyProduct=''
 async function loadHistory(d){
   if(!current.shopping){
     priceSeed??=fetch(asset('data/price-seed.json')).then(r=>r.json()).catch(()=>{priceSeed=null;return null})
@@ -680,18 +682,26 @@ async function historyPanel(panel,d){
   if(!panel.isConnected||panel.dataset.source!=='history')return
   const records=[record,recordPrices(null,d,current.shopping||{})]
   if(local)records.push(recordPrices(read('history.'+d.id,null),d,localShopping))
-  const available=priceSeries(d,records,stores(),disabledStores)
+  const products=accessoryStores(d).flatMap(o=>o.accessories)
+  const selected=products.find(a=>a.url===historyProduct)
+  if(!selected)historyProduct=''
+  const series=since=>priceSeries(d,records,stores(),disabledStores,since,historyProduct)
+  const available=series(0)
   if(!available.some(s=>s.url===historyStore))historyStore=''
-  const visible=priceSeries(d,records,stores(),disabledStores,historyDays?Date.now()-historyDays*86400000:0)
+  const visible=series(historyDays?Date.now()-historyDays*86400000:0)
     .map(s=>({...s,color:available.findIndex(a=>a.url===s.url)%6})).filter(s=>!historyStore||historyStore===s.url)
   const total=visible.reduce((n,s)=>n+s.points.length,0)
   const changes=visible.flatMap(s=>s.points.filter((p,i,a)=>!i||p[1]!==a[i-1][1]||p[2]!==a[i-1][2]).map(p=>[s,...p])).sort((a,b)=>b[1]-a[1])
   const focus=panel.querySelector('select:focus')?.name
-  panel.innerHTML=`<div class="trend-filters">
-    <select name="store" aria-label="Price history retailer">${option('','All retailers',historyStore)}${available.map(s=>option(s.url,s.name,historyStore)).join('')}</select>
+  panel.innerHTML=`${products.length?`<div class="trend-filters"><select name="product" aria-label="Price history product">
+      ${option('','Handheld · '+title(d),historyProduct)}
+      <optgroup label="Accessories">${products.map(a=>option(a.url,a.name,historyProduct)).join('')}</optgroup>
+    </select></div>`:''}
+    <div class="trend-filters">
+    ${selected?'':`<select name="store" aria-label="Price history retailer">${option('','All retailers',historyStore)}${available.map(s=>option(s.url,s.name,historyStore)).join('')}</select>`}
     <select name="days" aria-label="Price history period">${[0,7,30,90].map(n=>option(n,n?'Last '+n+' days':'All time',historyDays)).join('')}</select></div>
     ${failed?'<p class="hint">The archive is unavailable. Showing saved checks only.</p>':''}
-    ${total?`<h4>Starting prices · USD</h4>${trendGraph(visible)}
+    ${total?`<h4>${selected?esc(selected.name):'Starting prices'} · USD</h4>${trendGraph(visible)}
       <p class="hint">${total} price check${total===1?'':'s'} · Solid dots are in stock. Hollow dots show other stock statuses.</p>
       <div class="shop-list trend-table"><div><b>Retailer</b><b>Latest</b><b>Low</b><b>High</b></div>
         ${visible.map(s=>`<div><strong style="--key:var(--series${s.color})">${esc(s.name)}</strong><span>${money(s.last[1])}</span><span>${money(s.low)}</span><span>${money(s.high)}</span>
@@ -703,7 +713,8 @@ async function historyPanel(panel,d){
   panel.querySelectorAll('select').forEach(el=>{
     if(el.name===focus)el.focus({preventScroll:true})
     el.onchange=()=>{
-      if(el.name==='store')historyStore=el.value
+      if(el.name==='product'){historyProduct=el.value;historyStore=''}
+      else if(el.name==='store')historyStore=el.value
       else historyDays=Number(el.value)
       historyPanel(panel,d)
     }
@@ -779,7 +790,7 @@ function shopPanel(){
     <div class="shop-content"></div></section>`
 }
 function detail(id,tab='stores'){
-  if(id!==openId){historyStore='';historyDays=0}
+  if(id!==openId){historyStore='';historyDays=0;historyProduct=''}
   const d=get(id)
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
@@ -1202,6 +1213,17 @@ document.addEventListener('click',async e=>{
   if(pending)return
   if(!session&&['new-device','catalog-changes','edit-device','remove-device','hide','recover','export-devices','add-review','delete-review','toggle','add','edit','remove','delete','import','do-import','restore','defaults'].includes(act))return
   switch(act){
+    case 'accessory-history':{
+      const d=get(openId)
+      if(!d)return
+      historyProduct=el.dataset.product
+      historyStore=''
+      showShopTab(d,'history')
+      const tab=modal.querySelector('[data-action="shop-tab:history"]')
+      tab.focus({preventScroll:true})
+      tab.scrollIntoView({block:'nearest'})
+      break
+    }
     case 'shop-tab':if(Object.hasOwn(shopTabs,id)&&get(openId))showShopTab(get(openId),id);break
     case 'choose-stores':
       sourceTab='Shopping';modal.close()

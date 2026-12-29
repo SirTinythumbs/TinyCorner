@@ -59,3 +59,47 @@ test('backfilled observations belong to the catalog retailer and are chronologic
     assert.ok(points.every(([time,cents],i)=>cents>0&&(!i||time>points[i-1][0])))
   }
 })
+
+test('accessory prices stay separate by product and model and ignore duplicate or failed checks',()=>{
+  const device={...d,url:a+'products/rp6'}
+  const grip=a+'products/grip',bag=a+'products/bag'
+  const run=(previous,t,price,stock='In stock',failed=false)=>{
+    const data=feed(a,t)
+    data.failed=failed
+    const item={checked:new Date(t).toISOString(),stock,price}
+    data.items[d.id].accessories=[{...item,url:grip},{...item,url:bag,price:30},{...item,url:b+'products/grip'}]
+    return recordPrices(previous,device,{[a]:data})
+  }
+  const one=run(null,1,15)
+  const two=run(one,2,10,'Sold out')
+  const last=run(run(run(two,2,9),3,8,'In stock',true),4,12.50)
+  assert.deepEqual(Object.keys(last.accessories),[grip,bag])
+  assert.deepEqual(last.accessories[grip],[[1,1500,'In stock'],[2,1000,'Sold out'],[4,1250,'In stock']])
+  const series=(url,disabled=new Set(),since=0,model=device)=>priceSeries(model,[one,last],retailers,disabled,since,url)
+  const [row]=series(grip)
+  assert.deepEqual([row.low,row.high,row.points.length],[1250,1500,3])
+  assert.equal(series(grip,new Set(),3)[0].points.length,1)
+  assert.equal(series(bag)[0].last[1],3000)
+  assert.equal(series('')[0].last[1],14999)
+  assert.deepEqual(series(grip,new Set([a])),[])
+  assert.deepEqual(series(grip,new Set(),0,{...device,name:'Pocket 7'}),[])
+})
+
+test('existing archives gain the two original accessory checks once and keep new inventory checks',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'tinythumbs-extras-'))
+  t.after(()=>rm(root,{recursive:true,force:true}))
+  const device=JSON.parse(await readFile('data/devices.json')).find(d=>d.id==='retroid-pocket-6')
+  const url=new URL(device.url).origin+'/'
+  const seed=JSON.parse(await readFile('data/accessory-seed.json'))[device.id]
+  const product=Object.keys(seed.accessories)[0]
+  const prior={model:deviceKey(device),stores:{[url]:[[1,24400,'In stock']]}}
+  const time=seed.accessories[product].at(-1)[0]+3600000
+  const offer={model:prior.model,checked:new Date(time).toISOString(),price:244,stock:'In stock',url:device.url}
+  offer.accessories=[{...offer,url:product,price:12}]
+  const tick=()=>saveHistory([device],{[url]:{items:{[device.id]:offer}}},{[device.id]:prior},root)
+  await tick()
+  await tick()
+  const record=JSON.parse(await readFile(join(root,historyFile(device))))
+  assert.equal(record.stores[url].length,2)
+  assert.deepEqual(record.accessories[product],[...seed.accessories[product],[time,1200,'In stock']])
+})
