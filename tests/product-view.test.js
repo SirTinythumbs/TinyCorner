@@ -2,7 +2,23 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {storeSnapshot} from '../scripts/shopping.js'
 import {priceDrop,annotatePrices} from '../price-history.js'
-import {variantListings,variantPhoto} from '../assets/product-view.js'
+import {variantListings,variantPhoto,syncPreview} from '../assets/product-view.js'
+
+test('gallery highlights all matching configurations while a direct choice stays specific',()=>{
+  const buttons=['black','white','black'].map((photoUrl,i)=>({
+    dataset:{photoUrl,key:String(i)},setAttribute(attr,value){this[attr]=value},
+    closest:()=>({getBoundingClientRect:()=>({top:0,bottom:300})}),
+    getBoundingClientRect:()=>({top:20,bottom:65})
+  }))
+  function pressed(variantState){
+    syncPreview({variantState,querySelectorAll:()=>buttons})
+    return buttons.filter(b=>b['aria-pressed']==='true').map(b=>b.dataset.key)
+  }
+  assert.deepEqual(pressed({photo:'black'}),['0','2'])
+  assert.deepEqual(pressed({selected:'2'}),['2'])
+  assert.deepEqual(pressed({photo:'specs'}),[])
+  assert.deepEqual(pressed({}),[])
+})
 
 const root='https://www.goretroid.com/',image='https://cdn.shopify.com/s/files/black.jpg'
 const d={id:'rp6',name:'Pocket 6',brand:'Retroid',url:root+'products/rp6'}
