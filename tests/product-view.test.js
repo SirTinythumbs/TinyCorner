@@ -2,7 +2,24 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {storeSnapshot} from '../scripts/shopping.js'
 import {priceDrop,annotatePrices} from '../price-history.js'
-import {variantListings,variantPhoto,syncPreview} from '../assets/product-view.js'
+import {variantListings,variantPhoto,syncPreview,selectedOffer} from '../assets/product-view.js'
+
+test('detail price and availability follow exact configurations even with a shared image or no photo',()=>{
+  const url='https://shop.example/products/test'
+  const store={name:'Store',url,firstParty:true,images:['https://shop.example/black.jpg'],options:[
+    {id:'1',name:'Black',image:0,price:249,stock:'In stock'},
+    {id:'2',name:'Black',image:0,price:299,stock:'Sold out'},
+    {id:'3',name:'Red',price:279,stock:'Pre-order'}]}
+  const device={shopping:[store],price:249,stock:'In stock'}
+  const state={url,selected:url+'?variant=2|Black'}
+  assert.deepEqual(selectedOffer(device,state),{price:299,stock:'Sold out',description:'Black · Store'})
+  assert.equal(selectedOffer(device,{...state,onlyStock:true}),device)
+  assert.equal(selectedOffer(device,{photo:store.images[0]}),device)
+  assert.equal(selectedOffer(device,{url,selected:url+'?variant=3|Red'}).stock,'Pre-order')
+  store.stale=true
+  assert.equal(selectedOffer(device,state).stock,'Check store')
+  assert.equal(selectedOffer(device,{...state,url:'other'}),device)
+})
 
 test('gallery highlights all matching configurations while a direct choice stays specific',()=>{
   const buttons=['black','white','black'].map((photoUrl,i)=>({

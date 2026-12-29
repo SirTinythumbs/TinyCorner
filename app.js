@@ -2,7 +2,7 @@ import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=3'
-import {mountGallery,variantListings,renderVariants} from './assets/product-view.js?v=4'
+import {mountGallery,variantListings,renderVariants,selectedOffer} from './assets/product-view.js?v=5'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
@@ -812,6 +812,7 @@ function detail(id,tab='stores'){
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
+  <div class="detail-offer" role="status" aria-atomic="true"></div>
   <div class="detail-rating">${ratingBreakdown(d)}<span class="muted">${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span>${compareBtn(id)}</div>
   <dl>${[['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   ${!d.managed?link(d.url,(d.announcement?'Announcement':storeName(d))+icon('ArrowUpRight',16),'btn primary'):''}
@@ -823,7 +824,15 @@ function detail(id,tab='stores'){
   <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div></div>`,'detail',id)
   const panel=modal.querySelector('.shop-content')
   panel.variantState=variantState
+  panel.updateOffer=()=>{
+    const offer=selectedOffer(d,panel.variantState)
+    const summary=modal.querySelector('.detail-offer')
+    summary.innerHTML=consolePrice(offer.price)+
+      `<span>${esc(offer.description||'Starting price')}<span class="sr-only"> · ${esc(offer.stock)}</span></span>`
+    modal.querySelector('.property-main .badge').outerHTML=badge(offer)
+  }
   mountGallery(modal.querySelector('.art.big'),d,title(d),selectedImage,{icon,esc,panel})
+  panel.updateOffer()
   initShop(d,tab)
 }
 function reviewForm(id){

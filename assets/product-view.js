@@ -11,7 +11,28 @@ export function variantPhoto(offer,v){
   return safeUrl(Number.isInteger(v.image)?offer.images?.[v.image]:v.preview)
 }
 
+function variantURL(offer,v){
+  const url=new URL(v.url||offer.url)
+  if(/^\d+$/.test(v.id))url.searchParams.set('variant',v.id)
+  return url.href
+}
+
+export function selectedOffer(d,state={}){
+  const {selected,photo,url,onlyStock}=state
+  if(!selected&&!photo)return d
+  const offer=url?d.shopping.find(o=>o.url===url):d.shopping.find(o=>o.firstParty&&o.images?.length)
+  if(!offer?.options)return d
+  const matches=offer.options.filter(v=>
+    (!onlyStock||(!offer.stale&&v.stock==='In stock'))&&
+    (selected?variantURL(offer,v)+'|'+v.name===selected:variantPhoto(offer,v)===photo))
+  if(matches.length!==1)return d
+  const v=matches[0]
+  return {price:v.price,stock:offer.stale?'Check store':v.stock,
+    description:v.name+' · '+offer.name+(offer.stale?' · Last known price':'')}
+}
+
 export function syncPreview(panel){
+  panel.updateOffer?.()
   const {selected,photo}=panel.variantState
   let first
   for(const button of panel.querySelectorAll('.variant-preview')){
@@ -33,8 +54,19 @@ export function mountGallery(art,d,label,selected,{icon,esc,panel}){
   const original=d.shopping.find(o=>o.firstParty&&o.images?.length)
   const images=original?.images.map(safeUrl).filter(Boolean)||[]
   const previews=d.shopping.flatMap(o=>(o.options||[]).map(v=>variantPhoto(o,v))).filter(Boolean)
-  if(!images.length&&!previews.length)return
   const state=panel.variantState??={url:'',onlyStock:false}
+  function select(key){
+    state.selected=key
+    state.photo=null
+    syncPreview(panel)
+  }
+  if(!images.length&&!previews.length){
+    panel.previewVariant=(src,name,key)=>{
+      select(key)
+      art.scrollIntoView({block:'nearest'})
+    }
+    return
+  }
   const gallery=document.createElement('section')
   gallery.className='product-gallery'
   gallery.setAttribute('aria-label',label+' product photos')
@@ -103,10 +135,16 @@ export function mountGallery(art,d,label,selected,{icon,esc,panel}){
     if(strip.contains(e.target))strip.children[index].focus({preventScroll:true})
   }
   panel.previewVariant=(src,name,key)=>{
-    state.selected=key
-    state.photo=null
-    syncPreview(panel)
-    show(images.indexOf(src),src,name)
+    select(key)
+    if(src)show(images.indexOf(src),src,name)
+    else{
+      main.hidden=true
+      delete main.dataset.src
+      art.hidden=count.hidden=false
+      count.textContent='No variant photo'
+      index=-1
+      for(const b of strip.children)b.setAttribute('aria-pressed','false')
+    }
     const bounds=stage.getBoundingClientRect()
     if(bounds.top<gallery.closest('dialog').getBoundingClientRect().top+40||bounds.bottom>window.innerHeight){
       gallery.scrollIntoView({block:'start'})
@@ -114,7 +152,8 @@ export function mountGallery(art,d,label,selected,{icon,esc,panel}){
   }
   if(selected&&(images.includes(selected)||previews.includes(selected)))show(images.indexOf(selected),selected)
   else{
-    state.selected=state.photo=null
+    state.photo=null
+    if(selected)state.selected=null
     if(images.length)show(0)
     else main.hidden=count.hidden=true
   }
@@ -149,19 +188,17 @@ export function renderVariants(panel,d,{esc,price,link,option,stamp,icon}){
       <p class="variant-summary" role="status">${rows.length} of ${offer.options.length} options · ${status} ${stamp(offer.checked)}</p>
       ${rows.length?`<div class="shop-list variant-list">${rows.map(v=>{
         const src=variantPhoto(offer,v)
-        const url=new URL(v.url||offer.url)
-        if(/^\d+$/.test(v.id))url.searchParams.set('variant',v.id)
+        const url=variantURL(offer,v)
         const info=`<span><strong>${esc(v.name)}</strong><small>${offer.stale?'Check store':esc(v.stock)}</small></span>
           <b>${price(v.price)}</b>`
         const arrow=icon('ArrowUpRight',16)
-        if(offer.accessory)return link(url.href,info+arrow,'variant-row')
-        const storeLink=link(url.href,`<span class="sr-only">View ${esc(v.name)} at ${esc(offer.name)}</span>${arrow}`,'variant-store square')
-        if(!src)return `<div class="variant-row"><div class="variant-missing"><small>No photo</small>${info}</div>${storeLink}</div>`
-        const key=url.href+'|'+v.name
+        if(offer.accessory)return link(url,info+arrow,'variant-row')
+        const storeLink=link(url,`<span class="sr-only">View ${esc(v.name)} at ${esc(offer.name)}</span>${arrow}`,'variant-store square')
+        const key=url+'|'+v.name
         return `<div class="variant-row">
           <button type="button" class="variant-preview" data-key="${esc(key)}" data-photo-url="${esc(src)}"
             title="Preview this colorway">
-            <img loading="lazy" referrerpolicy="no-referrer" src="${esc(sized(src,96))}" alt="">
+            ${src?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(sized(src,96))}" alt="">`:'<small>No photo</small>'}
             <span class="sr-only">Preview </span>${info}
           </button>
           ${storeLink}
@@ -173,7 +210,7 @@ export function renderVariants(panel,d,{esc,price,link,option,stamp,icon}){
     for(const img of panel.querySelectorAll('.variant-row img'))img.onerror=()=>img.remove()
     syncPreview(panel)
   }
-  panel.querySelector('select').onchange=e=>{state.url=e.target.value;draw()}
+  panel.querySelector('select').onchange=e=>{state.url=e.target.value;state.selected=null;draw()}
   panel.querySelector('input').onchange=e=>{state.onlyStock=e.target.checked;draw()}
   draw()
 }

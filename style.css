@@ -415,7 +415,9 @@ dialog.properties{width:min(1110px,96%)}
 .variant-row{display:flex;align-items:center;font-size:14px}
 a.variant-row,.variant-preview,.variant-missing{gap:10px;padding:10px 12px}
 .variant-preview,.variant-missing{flex:1;text-align:left;display:flex;align-items:center;min-width:0}
-.variant-missing>small{width:44px;text-align:center}
+.variant-preview>small{width:44px;text-align:center}
+.detail-offer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;row-gap:4px;margin:8px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.detail-offer .console-price{font-weight:700;font-size:14px}
 .variant-store.square{display:grid;place-items:center;width:36px;height:36px;flex:none;margin-right:8px}
 .variant-row:nth-child(even){background:var(--bg2)}
 .variant-row:hover,.variant-row:focus-within{background:var(--hover)}
