@@ -25,6 +25,12 @@ test('standalone consoles use the same masked, proportional thumbnails as handhe
 test('observations have store destinations and age out without inventing live stock',()=>{
   for(const d of catalog){
     const offer=priceFor(d)
+    if(['home-polymega-pm01','home-retrousb-avs'].includes(d.id)){
+      assert.equal(offer.price,null)
+      assert.deepEqual(offer.shopping,[])
+      assert.equal(new URL(d.resaleGuide).hostname,'www.pricecharting.com')
+      continue
+    }
     assert.ok(offer.price>0)
     assert.ok(offer.shopping.every(o=>new URL(o.url).protocol==='https:'&&o.configuration))
     assert.equal(priceFor(d,stores.map(s=>s.url)).shopping.length,0)

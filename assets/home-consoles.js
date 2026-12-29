@@ -1,4 +1,4 @@
-import {homeInventory,ayaneoStore,steamMachineUrl,steamStore} from './home-stock.js'
+import {homeInventory,ayaneoStore,steamMachineUrl,steamStore} from './home-stock.js?v=2'
 import {normalize,safeUrl,aggregate,isGuide} from '../lib.js'
 
 const video=(publisher,id,label='Video review')=>({publisher,label,url:'https://www.youtube.com/watch?v='+id})
@@ -75,7 +75,72 @@ export const systems=[
     'The flip-up screen can act as a second Windows display while you play on a TV. Check the configuration for included memory and storage.',[
       video('ETA PRIME','1bClmEQPRqQ','Video · Flip screen and game tests'),
       video('TechCravers','t5l2iAoIKZs','Video review · Games and emulation')
-    ])
+    ]),
+  {id:'home-analogue-3d',brand:'Analogue',name:'3D',form:'Home console',retro:true,
+    year:2025,os:'3D OS',chip:'Altera Cyclone 10 LP FPGA',gpu:'4K HDMI',
+    url:'https://store.analogue.co/products/analogue-3d-black',
+    description:'Plays original Nintendo 64 cartridges from all regions. Four controller ports support original N64 pads. The controller is sold separately.',
+    photoCredit:'Analogue',photoSource:'https://www.analogue.co/3d',
+    reviews:[article('TechRadar','https://www.techradar.com/gaming/analogue-3d-review'),
+      video('Modern Vintage Gamer','4rUF8vkL6_U')]},
+  {id:'home-analogue-duo',brand:'Analogue',name:'Duo',form:'Home console',retro:true,
+    year:2023,os:'Analogue OS',chip:'FPGA',gpu:'1080p HDMI',
+    url:'https://store.analogue.co/products/analogue-duo-black',
+    description:'The HuCard slot and built-in CD drive play PC Engine and TurboGrafx games, including Super CD-ROM² titles.',
+    photoCredit:'Engadget',photoSource:'https://www.engadget.com/analogue-duo-review-a-second-chance-for-an-underappreciated-console-130056763.html',
+    reviews:[article('GamesRadar+','https://www.gamesradar.com/analogue-duo-review/'),
+      video('Rozetked','kgnQseAaG94','Video review · Russian')]},
+  {id:'home-atari-2600-plus',brand:'Atari',name:'2600+',form:'Home console',retro:true,
+    year:2023,os:'Atari firmware',chip:'Rockchip RK3128',gpu:'HDMI',
+    url:'https://atari.com/products/atari-2600-plus',
+    description:'Plays compatible Atari 2600 and 7800 cartridges over HDMI. The bundle includes a wired CX40+ joystick and a 10-in-1 cartridge.',
+    photoCredit:'ActiGamer',photoSource:'https://www.actigamer.pt/noticias/atari-2600-presta-homenagem-a-consola-pioneira-dos-anos-80/',
+    reviews:[article('TechRadar','https://www.techradar.com/gaming/consoles-pc/atari-2600-review-comfy-beeps-and-boops-in-an-irresistible-package'),
+      video('Dan Wood','-22KiX2REeI')]},
+  {id:'home-atari-7800-plus',brand:'Atari',name:'7800+',form:'Home console',retro:true,
+    year:2024,os:'Atari firmware',chip:'Rockchip RK3128',gpu:'HDMI',
+    url:'https://atari.com/products/atari-7800',
+    description:'Supports compatible Atari 7800 and 2600 cartridges. The box includes a wireless CX78+ gamepad and Bentley Bear’s Crystal Quest.',
+    photoCredit:'AtariAge',photoSource:'https://store.atariage.com/products/atari-7800-console-gamepad',
+    reviews:[article('TechRadar','https://www.techradar.com/gaming/gaming-accessories/atari-7800-plus-review'),
+      video('Modern Vintage Gamer','NuXS8mayF1Q')]},
+  {id:'home-hyperkin-retron-5',brand:'Hyperkin',name:'RetroN 5',form:'Home console',retro:true,
+    year:2014,os:'Android',chip:'Rockchip RK3066',gpu:'720p HDMI',
+    url:'https://wholesale.hyperkin.com/products/hyperkin-retron-5-console-black',
+    description:'Five slots accept cartridges from the NES, Famicom, SNES, Genesis and Game Boy families. Save states let you resume between sessions.',
+    photoCredit:'Hyperkin via eBay',photoSource:'https://www.ebay.com/itm/226932471006',
+    reviews:[article('GameGrin','https://www.gamegrin.com/articles/is-the-hyperkin-retron-5-worth-picking-up'),
+      video('GameSpot','53Ccj8yQ3l8')]},
+  {id:'home-evercade-vs-r',brand:'Evercade',name:'VS-R',form:'Home console',retro:true,
+    year:2024,os:'Evercade OS',chip:'Quad-core ARM',gpu:'1080p HDMI',
+    url:'https://songbird-productions.com/product/evercade-vs-r/',
+    description:'Two cartridge slots hold Evercade collections. Four USB ports support local multiplayer in compatible games.',
+    photoCredit:'Funstock USA',photoSource:'https://funstockusa.com/products/evercade-vs-r-tomb-raider-collection-bundle-with-controller-charcoal-grey',
+    reviews:[article('Retro Gamer Randomness','https://www.retrogamerrandomness.com/2024/12/hardware-review-evercade-vs-r.html'),
+      video('RNG Plays','Ir4CzooKqX4')]},
+  {id:'home-polymega-pm01',brand:'Polymega',name:'Base Unit (PM01)',form:'Home console',retro:true,
+    year:2021,os:'Polymega OS',chip:'Intel x86',gpu:'1080p HDMI',
+    url:'https://polymega.com/products/polymega%C2%AE-base-unit-wireless-controller',
+    resaleGuide:'https://www.pricecharting.com/game/polymega/polymega-base-unit',
+    description:'The original PM01 plays discs from systems including PlayStation, Saturn and Sega CD. Cartridge support requires separate Element Modules.',
+    photoCredit:'Game Gadget',photoSource:'https://www.gamegadget.jp/product/846',
+    reviews:[article('Time Extension','https://www.timeextension.com/reviews/polymega-now-with-n64-support-but-is-it-still-worth-a-look-in-2024'),
+      video('Gamester81','JK6plCGEiog')]},
+  {id:'home-atari-vcs-base',brand:'Atari',name:'VCS Base',form:'Home console',retro:true,
+    year:2021,os:'Atari OS',chip:'AMD Ryzen Embedded R1606G',gpu:'Radeon Vega 3',
+    url:'https://atari.com/products/atari-vcs-base',
+    description:'A living-room PC with Atari OS and a PC mode for other operating systems. The Base package is console only.',
+    photoCredit:'Atari',photoSource:'https://atari.com/products/atari-vcs-base',
+    reviews:[article('TechRadar','https://www.techradar.com/reviews/atari-vcs'),
+      video('Gamers Nexus','uQ_tZ5o8_fg')]},
+  {id:'home-retrousb-avs',brand:'retroUSB',name:'AVS',form:'Home console',retro:true,
+    year:2016,os:'AVS firmware',chip:'FPGA',gpu:'720p HDMI',
+    url:'https://www.retrousb.com/AVS',
+    resaleGuide:'https://www.pricecharting.com/game/nes/retro-usb-avs',
+    description:'Plays original NES and Famicom cartridges over HDMI and has four controller ports. Production ended in 2025.',
+    photoCredit:'retroUSB',photoSource:'https://www.retrousb.com/AVS',
+    reviews:[article('Nintendo Life','https://www.nintendolife.com/news/2016/09/hardware_retrousb_avs_review'),
+      video('John Hancock','rk65s_WDPzk')]}
 ]
 
 // Home edits share the signed catalog file with handhelds, keyed by stable ID.
@@ -100,7 +165,7 @@ export function homeCatalog(catalog,sources=[],stories=[],{feeds={},stores=[stea
     const reviews=new Map()
     const name=new RegExp('\\b'+d.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replaceAll(' ','\\s*')+'\\b','i')
     // Generic console names also occur in game reviews. Use curated hardware coverage.
-    const fresh=d.launchPrice?[]:stories.filter(a=>name.test(a.title)&&/\breview\b|hands.on|performance test/i.test(a.title)&&
+    const fresh=d.launchPrice||d.retro?[]:stories.filter(a=>name.test(a.title)&&/\breview\b|hands.on|performance test/i.test(a.title)&&
       !/\b(case|stand|skin|accessory|accessories) review\b/i.test(a.title))
       .map(a=>({...a,publisher:sources.find(s=>s.id===a.source)?.name}))
     const manual=personal.filter(r=>r.device===d.id).map(r=>({...r,publisher:sources.find(s=>s.id===r.source)?.name}))
@@ -139,7 +204,7 @@ export function homeGroups(devices,groups){
   return options
 }
 
-export const homePhoto=d=>d.home&&!d.image&&systems.some(model=>model.id===d.id)?'assets/devices/'+d.id+(d.id==='home-steam-machine'?'.jpg':'.png'):''
+export const homePhoto=d=>d.home&&!d.image&&systems.some(model=>model.id===d.id)?'assets/devices/'+d.id+(d.retro?'-photo.webp':d.id==='home-steam-machine'?'.jpg':'.png'):''
 export const homeArt=d=>!homePhoto(d)?'':' home-art'+(d.id==='home-steam-machine'?' steam-art':d.launchPrice?' reference-art':'')
 export function inventoryNote(d,{stamp,price}){
   if(d.launchPrice&&!d.shopping.length)return 'US launch · '+d.year+' · '+price(d.launchPrice)

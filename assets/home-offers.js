@@ -1,5 +1,5 @@
 import {compareOffers} from '../shopping.js'
-import {ayaneoStore,steamStore} from './home-stock.js'
+import {ayaneoStore,steamStore} from './home-stock.js?v=2'
 
 // Manual US observations are separate from automatic inventory and price history.
 export const observed='2026-12-29T20:10:00Z'
@@ -9,12 +9,23 @@ const gamestop='https://www.gamestop.com/'
 export const consoleStores=[
   {url:sony,name:'PlayStation Direct'},
   {url:microsoft,name:'Microsoft Store'},
-  {url:gamestop,name:'GameStop'}
+  {url:gamestop,name:'GameStop'},
+  {url:'https://store.analogue.co/',name:'Analogue Store'},
+  {url:'https://atari.com/',name:'Atari'},
+  {url:'https://videogametrader.com/',name:'Video Game Trader'},
+  {url:'https://songbird-productions.com/',name:'Songbird Productions'}
 ].map(s=>({...s,manualOnly:true}))
 
 const gs=gamestop+'consoles-hardware/'
 const series=gs+'xbox-series-x%7Cs/consoles/products/'
 const listings={
+  'home-analogue-3d':[[269.99,'Black · Console only','https://store.analogue.co/products/analogue-3d-black']],
+  'home-analogue-duo':[[249.99,'USA · Black','https://store.analogue.co/products/analogue-duo-black']],
+  'home-atari-2600-plus':[[129.99,'CX40+ joystick · 10-in-1','https://atari.com/products/atari-2600-plus']],
+  'home-atari-7800-plus':[[129.99,'Wireless CX78+ gamepad','https://atari.com/products/atari-7800']],
+  'home-hyperkin-retron-5':[[179.99,'New · Black','https://videogametrader.com/collections/sega-new-website/products/hyperkin-retron-5-retro-video-gaming-system-black-new']],
+  'home-evercade-vs-r':[[149.95,'Tomb Raider bundle','https://songbird-productions.com/product/evercade-vs-r/','Sold out']],
+  'home-atari-vcs-base':[[139.99,'Onyx · Console only','https://atari.com/products/atari-vcs-base','Sold out']],
   'home-ps4-pro':[
     [249.99,'Pre-owned · 1 TB',gs+'playstation-4/consoles/products/sony-playstation-4-pro-1tb-console---black/134407.html']
   ],
@@ -55,7 +66,7 @@ export function withConsoleOffers(d,stores,disabled,now=Date.now()){
       shopping.splice(index,1)
     }
     const age=now-Date.parse(observed)
-    shopping.push({name:store.name,configuration,url,price,firstParty:root!==gamestop,lastSoldOut:status==='Sold out',
+    shopping.push({name:store.name,configuration,url,price,firstParty:![gamestop,'https://videogametrader.com/','https://songbird-productions.com/'].includes(root),lastSoldOut:status==='Sold out',
       stock:age>86400000?'Check store':status,checked:observed,snapshot:true,stale:age>7*86400000})
   }
   // A confirmed sellout shouldn't displace an alternative with local availability.

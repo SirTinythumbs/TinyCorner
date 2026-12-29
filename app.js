@@ -1,7 +1,7 @@
-import {homeModels,homeCatalog,homeMatches,homeText,homeGroups,homePhoto,homeArt,inventoryNote} from './assets/home-consoles.js?v=7'
-import {steamStore} from './assets/home-stock.js'
-import {consoleStores,observed,withConsoleOffers} from './assets/home-offers.js?v=2'
-import {homeMasks,homeAsset} from './assets/home-masks.js?v=3'
+import {homeModels,homeCatalog,homeMatches,homeText,homeGroups,homePhoto,homeArt,inventoryNote} from './assets/home-consoles.js?v=8'
+import {steamStore} from './assets/home-stock.js?v=2'
+import {consoleStores,observed,withConsoleOffers} from './assets/home-offers.js?v=3'
+import {homeMasks,homeAsset} from './assets/home-masks.js?v=4'
 import {contactPage} from './assets/contact.js?v=5'
 import {topics,infoMarkup} from './info.js?v=photos7-catalog91-dual4'
 import {directory,appLink,catalogs,catalogLink,gaftLink,appSymbols,appResults,mediaKey,dualStories,matchesText} from './assets/companions.js?v=4'
@@ -297,7 +297,7 @@ async function editInfo(key){
 }
 const infoVersions=new WeakMap()
 async function infoPage(main){
-  const [fallback,credits,homeCredits]=await Promise.all([defaultAbout,creditsData,fetch(asset('assets/home-photos.json')).then(r=>r.json()).catch(()=>[])])
+  const [fallback,credits,homeCredits]=await Promise.all([defaultAbout,creditsData,fetch(asset('assets/home-photos.json?v=4')).then(r=>r.json()).catch(()=>[])])
   const texts=topics.map(t=>changes[t.key]??t.text??fallback??'Could not load the About text. Reload the site and try again.')
   const version=JSON.stringify([Boolean(session),texts,gaft.checked])
   if(infoVersions.get(main)===version&&main.querySelector('.manual'))return
@@ -344,7 +344,7 @@ function hero(name,subtitle,query=null,kind='handhelds'){
 const views=frontViews({...photos,...homeMasks},path=>asset(path.startsWith('assets/devices/home-')?homeAsset(path):path))
 const maskedHome=d=>homePhoto(d)&&homeMasks[d.id]&&!d.form.startsWith('Dock')
 function photo(d,detail=false){
-  if(homePhoto(d)&&(detail||!maskedHome(d)))return `<img class="device home-photo" alt="${esc(title(d))}" src="${esc(homePhoto(d))}">`
+  if(homePhoto(d)&&((detail&&!d.retro)||!maskedHome(d)))return `<img class="device home-photo" alt="${esc(title(d))}" src="${esc(homePhoto(d))}">`
   if(safeUrl(d.image))return `<img class="device custom-photo" referrerpolicy="no-referrer" alt="${esc(title(d))}" src="${esc(d.image)}">`
   return views[d.id]?.render(esc(title(d)))??`<div class="device placeholder" role="img" aria-label="${esc(title(d))}">${sprite('Gamepad2')}</div>`
 }
@@ -923,13 +923,15 @@ function detail(id,tab='stores',bookmark=null,home=false){
   const variantState=continuing?modal.querySelector('.shop-content')?.variantState:pinned?.restore?.state
   if(!continuing){historyStore='';historyDays=0;historyProduct=''}
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(r.publisher||sourcesById(r.source)?.name)}</strong><small>${esc([r.kind||(r.url.includes('youtube.com')?'Video':'Review'),({ja:'Japanese',it:'Italian',pl:'Polish',fr:'French'})[r.language],r.title].filter(Boolean).join(' · '))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
-  dialog(`<div class="property-grid"><div class="property-main"><div class="art big${homeArt(d)}" ${artStyle(d)}>${badge(d)}${photo(d,true)}</div><div class="pad">
+  const frame=d.retro&&maskedHome(d)?{id:d.id}:d
+  dialog(`<div class="property-grid"><div class="property-main"><div class="art big${homeArt(frame)}" ${artStyle(frame)}>${badge(d)}${photo(d,true)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
   <div class="detail-offer" role="status" aria-atomic="true"></div>
   <div class="detail-rating">${ratingBreakdown(d)}<span class="muted">${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span>${compareBtn(id)}</div>
   ${d.home?`<p class="home-description">${esc(d.description)}</p>`:''}
   <dl>${specs.map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-  ${d.photoSource&&!d.image?link(d.photoSource,d.id==='home-xbox-one-x'?'Photo by Evan-Amos · Public domain':'Image from '+esc(d.brand),'text photo-credit'):''}
+  ${d.photoSource&&!d.image?link(d.photoSource,d.id==='home-xbox-one-x'?'Photo by Evan-Amos · Public domain':'Image from '+esc(d.photoCredit||d.brand),'text photo-credit'):''}
+  ${d.resaleGuide?link(d.resaleGuide,'Resale price guide · PriceCharting','text photo-credit'):''}
   ${d.home&&byId[id]?button('open:'+id,'Open handheld properties','text'):''}
   ${!d.home&&!d.managed?link(d.url,(d.announcement?'Announcement':storeName(d))+icon('ArrowUpRight',16),'btn primary'):''}
   ${session&&(!d.home||!byId[id])?`<div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+(d.home?'Edit console':'Edit handheld'),'text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>`:''}

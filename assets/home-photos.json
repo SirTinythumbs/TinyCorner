@@ -84,5 +84,95 @@
     "orig": "https://cdn.ayaneo.com/ayaneo/article/2025/08/29/98f2f202508291625458037.jpeg",
     "credit": "AYANEO",
     "approved": true
+  },
+  {
+    "id": "home-analogue-3d",
+    "name": "Analogue 3D",
+    "source": "https://www.analogue.co/3d",
+    "orig": "https://images.analogue.co/black1.adb08097ec45031eac7a4037babb798f.jpg?s=e54e6504888817a76ac330b80e39d2c2",
+    "credit": "Analogue",
+    "batch": "retro",
+    "approved": true,
+    "note": "Black · Four controller ports"
+  },
+  {
+    "id": "home-analogue-duo",
+    "name": "Analogue Duo",
+    "source": "https://www.engadget.com/analogue-duo-review-a-second-chance-for-an-underappreciated-console-130056763.html",
+    "orig": "https://s.yimg.com/ny/api/res/1.2/GswBkWybZoLGrigcw6tcxg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTI0MDA7aD0xMzUw/https%3A/s.yimg.com/os/creatr-uploaded-images/2024-04/01d7a190-fcd0-11ee-83ee-6a0e76010653",
+    "credit": "Engadget",
+    "batch": "retro",
+    "approved": true,
+    "note": "USA model · HuCard inserted"
+  },
+  {
+    "id": "home-atari-2600-plus",
+    "name": "Atari 2600+",
+    "source": "https://www.actigamer.pt/noticias/atari-2600-presta-homenagem-a-consola-pioneira-dos-anos-80/",
+    "orig": "https://www.actigamer.pt/cnt/uploads/I23P001Atari2600.jpg",
+    "credit": "ActiGamer",
+    "batch": "retro",
+    "approved": true,
+    "note": "Woodgrain · Original 2600+ design"
+  },
+  {
+    "id": "home-atari-7800-plus",
+    "name": "Atari 7800+",
+    "source": "https://store.atariage.com/products/atari-7800-console-gamepad",
+    "orig": "https://store.atariage.com/cdn/shop/files/BrandFocus7800_1.jpg?v=1738269513&width=1445",
+    "credit": "AtariAge",
+    "batch": "retro",
+    "approved": true,
+    "note": "Rainbow stripe · Black case"
+  },
+  {
+    "id": "home-hyperkin-retron-5",
+    "name": "Hyperkin RetroN 5",
+    "source": "https://www.ebay.com/itm/226932471006",
+    "orig": "https://i.ebayimg.com/images/g/Y~QAAOSw~fZhXkD2/s-l1200.jpg",
+    "credit": "Hyperkin via eBay",
+    "batch": "retro",
+    "approved": true,
+    "note": "Black · Five cartridge slots"
+  },
+  {
+    "id": "home-evercade-vs-r",
+    "name": "Evercade VS-R",
+    "source": "https://funstockusa.com/products/evercade-vs-r-tomb-raider-collection-bundle-with-controller-charcoal-grey",
+    "orig": "https://funstockusa.com/cdn/shop/files/EVERCADEVS-R_STARTERPACK_1500x1500_2.png?v=1769781866&width=1200",
+    "credit": "Funstock USA",
+    "batch": "retro",
+    "approved": true,
+    "note": "Charcoal · Cartridge door open"
+  },
+  {
+    "id": "home-polymega-pm01",
+    "name": "Polymega Base Unit (PM01)",
+    "source": "https://www.gamegadget.jp/product/846",
+    "orig": "https://www.gamegadget.jp/data/gamegadget/product/20211231_933f23.jpg",
+    "credit": "Game Gadget",
+    "batch": "retro",
+    "approved": true,
+    "note": "Original PM01 with wireless controller"
+  },
+  {
+    "id": "home-atari-vcs-base",
+    "name": "Atari VCS Base",
+    "source": "https://atari.com/products/atari-vcs-base",
+    "orig": "https://atari.com/cdn/shop/products/Atari_VCS_Onyx_Product_Quarter_c5e0099f-3356-4e5e-9512-d40429af0ef8.jpg?v=1656999476&width=1445",
+    "credit": "Atari",
+    "batch": "retro",
+    "approved": true,
+    "note": "Onyx · Console only"
+  },
+  {
+    "id": "home-retrousb-avs",
+    "name": "retroUSB AVS",
+    "source": "https://www.retrousb.com/AVS",
+    "orig": "https://www.retrousb.com/images/AVS_product.png",
+    "credit": "retroUSB",
+    "batch": "retro",
+    "approved": true,
+    "note": "NES and Famicom cartridge system"
   }
 ]

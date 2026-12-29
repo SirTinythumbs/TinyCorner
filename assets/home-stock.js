@@ -32,7 +32,7 @@ export function homeInventory(d,feeds,stores,disabled,now=Date.now()){
     if(d.manual&&!stores.some(s=>s.url===root)&&(d.price||d.stock!=='Check store')){
       return {...empty,price:d.price,stock:d.stock,status:'Owner update · '+new Date(d.checked).toLocaleDateString()}
     }
-    if(d.launchPrice)return {...empty,stock:'Untracked'}
+    if(d.launchPrice||d.retro)return {...empty,stock:'Untracked'}
     if(!stores.some(s=>s.url===root)||disabled.has(root))return {...empty,status:'Store disabled'}
     return {...empty,status:feed?.failed?'Check failed':feed?.checked?'Listing unavailable':'Awaiting check'}
   }

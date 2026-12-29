@@ -17,10 +17,10 @@ const home=homeCatalog([win],[],[],{feeds,now:Date.parse(checked)})
 const search=fields=>home.filter(catalogFilter(searchCriteria(new Map(Object.entries({terms:'',scope:'consoles',...fields}))),homeText,homeMatches))
 
 test('each home device has local artwork and direct review links',async()=>{
-  assert.equal(home.length,12)
+  assert.equal(home.length,21)
   for(const d of home){
     const ext=d.id===win.id?'webp':d.brand==='Valve'?'jpg':'png'
-    await access(new URL('../assets/devices/'+d.id+'.'+ext,import.meta.url))
+    if(!d.retro)await access(new URL('../assets/devices/'+d.id+'.'+ext,import.meta.url))
     if(d.id!==win.id)await access(new URL('../assets/devices/'+d.id+'-photo.webp',import.meta.url))
     assert.ok(d.reviews.length>=2)
     assert.equal(new Set(d.reviews.map(r=>r.url)).size,d.reviews.length)
@@ -34,15 +34,15 @@ test('home filters combine and include high budgets with no upper limit by defau
   assert.equal(search({terms:'steam machine','Operating system':'SteamOS'})[0].brand,'Valve')
   assert.deepEqual(search({terms:'ryzen',Brand:'AYANEO',Budget:'750',Availability:'Sold out'}).map(d=>d.name),['AM02'])
   assert.equal(search({terms:'Steam Machine',Budget:'1000'}).length,0)
-  assert.equal(search({'Screen layout':'TV / monitor'}).length,10)
+  assert.equal(search({'Screen layout':'TV / monitor'}).length,19)
   assert.equal(search({'Form factor':'Dockable PC',Availability:'Backorder'})[0].price,win.price)
 })
 
 test('one WIN600 counts once across sections and follows catalog removal',()=>{
   const rows={catalog:[win],home,handhelds:[win],consoles:search({terms:'win600'})}
-  assert.deepEqual(resultCounts('all',rows),[1,12])
+  assert.deepEqual(resultCounts('all',rows),[1,21])
   assert.deepEqual(resultCounts('handhelds',rows),[1,1])
-  assert.deepEqual(resultCounts('consoles',rows),[1,12])
+  assert.deepEqual(resultCounts('consoles',rows),[1,21])
   assert.equal(homeCatalog([]).some(d=>d.id===win.id),false)
 })
 
