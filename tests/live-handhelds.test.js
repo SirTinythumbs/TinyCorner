@@ -37,3 +37,15 @@ test('comparisons require two remaining devices and editors always defer',()=>{
   assert.equal(catalogView('comparison',null,{},['first']),'dismiss')
   assert.equal(catalogView('',null,{},[]),'defer')
 })
+
+test('public revisions keep about.txt edits and blank files without private fields',async()=>{
+  const base={edits:[],removed:[],sources:[],reviews:[]}
+  for(const state of [base,{...base,about:'Welcome!\n🎮'},{...base,about:''}]){
+    let catalog
+    await cacheCatalog({...state,ticket:'private'},'revision',async(method,path,data)=>{
+      if(method==='GET')return []
+      catalog=data.catalog
+    })
+    assert.deepEqual(catalog,state)
+  }
+})

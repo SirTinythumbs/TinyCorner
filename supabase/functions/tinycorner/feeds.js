@@ -13,7 +13,7 @@ function publisherURL(raw) {
 async function readPage(raw,signal,redirects=3){
   const url=publisherURL(raw)
   const res=await fetch(url,{redirect:'manual',signal,credentials:'omit',
-    headers:{'User-Agent':'TinyThumbs/1.0 (https://github.com/SirTinythumbs/TinyCorner)'}})
+    headers:{'User-Agent':'Tinythumbs/1.0 (https://github.com/SirTinythumbs/TinyCorner)'}})
   if(!res.ok){
     await res.body?.cancel()
     const to=res.headers.get('location')

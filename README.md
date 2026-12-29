@@ -2,21 +2,28 @@
 
 A little corner of the web to see things about handhelds.
 
-[Open TinyThumbs](https://tinythumbs.blog/) on GitHub Pages. The site publishes from the root of `main`.
+[Open Tinythumbs](https://tinythumbs.blog/) on GitHub Pages. The site publishes from the root of `main`.
 
 ## Publishing from the website
 
 Visitors can browse, filter, compare and bookmark. Only the repository owner's GitHub account can enter the site editor. GitHub enforces repository write permissions on each API request. People separately granted GitHub write access can still modify the repository outside this site.
 
-1. Open [TinyThumbs admin](https://admin.tinythumbs.blog/) and choose **Sign in with GitHub**. Only SirTinythumbs can open the editor. The public site has no login.
+1. Open [Tinythumbs admin](https://admin.tinythumbs.blog/) and choose **Sign in with GitHub**. Only SirTinythumbs can open the editor. The public site has no login.
 2. Use **Add handheld**, open a device to edit or remove it, or open **Sources** to manage publishers. The pencil above the catalog opens the restore and export controls.
-3. Use **Sign out** when finished. A tab can resume its editor session for up to four hours.
+3. Open **Info** from the desktop or Start menu, select **About**, and choose **Edit About** to change the public note. **Publish changes** saves plain text in the shared catalog. Visitors can read and download it. [data/about.txt](data/about.txt) supplies the initial text until the first edit.
+4. Use **Sign out** when finished. A tab can resume its editor session for up to four hours.
 
 The Supabase Edge Function in [supabase/functions/tinycorner](supabase/functions/tinycorner/index.js) handles the GitHub OAuth code exchange and checks the numeric owner and repository IDs. The browser verifies OAuth state and uses PKCE. Only a temporary editor session ID is saved in session storage. GitHub credentials remain on the server in Supabase Vault via [the service-only RPC](supabase/oauth.sql).
 
 [TinyCornerAdmin](https://github.com/SirTinythumbs/TinyCornerAdmin) hosts the static sign-in page. It loads this repository's shared app, assets and public data. The only GitHub OAuth callback is `https://admin.tinythumbs.blog/`. Keep the GitHub App installed only on **SirTinythumbs/TinyCorner**. The Edge Function checks the admin origin, OAuth identity and editor session in place of Supabase JWT verification. Local previews are read-only.
 
 Each successful save commits [data/overrides.json](data/overrides.json) to main and triggers Pages and the refresh job. The site checks the GitHub account ID, repository ID and access before opening the editor. Saves include the current file SHA to prevent stale edits. Reload and sign in again if GitHub reports a conflict. Allow time for the public deployment and cache refresh. Previous browser-only edits are never automatically uploaded.
+
+## Apps and companions
+
+The Dual Screen directory uses [data/apps.json](data/apps.json) for the names, categories, repositories and descriptions. Run `node scripts/app-media.js` to rebuild the local artwork and release cache. The scheduled GitHub job runs the same script every three hours and publishes `app-media.json` to the updates branch. It requires no AI service or additional API key.
+
+The importer checks public GitHub READMEs and repository trees for logos, Android launcher icons and screenshots. Each cached image includes its source URL. Failed lookups preserve previous artwork. Apps without a readable image use their category icon. Short release tags come from the latest GitHub release. The project list and written descriptions remain curated.
 
 ## Chipset comparisons
 
@@ -34,9 +41,9 @@ For direct searches of the [Geekbench Browser API](https://www.geekbench.com/api
 
 ## Running locally
 
-A local retro handheld catalog and community reader. Run `node server.js` with Node.js 22 or later and open [TinyThumbs](http://127.0.0.1:4317/). There are no dependencies to install. The server listens on the loopback interface only. Use `node server.js --port 4320` to change ports. Stop it with Ctrl+C.
+A local retro handheld catalog and community reader. Run `node server.js` with Node.js 22 or later and open [Tinythumbs](http://127.0.0.1:4317/). There are no dependencies to install. The server listens on the loopback interface only. Use `node server.js --port 4320` to change ports. Stop it with Ctrl+C.
 
-On Windows, double-click `Start TinyThumbs.cmd` to start the local server. Keep the window open while using the site. The browser stores your settings separately for each browser profile and address, including port.
+On Windows, double-click `Start Tinythumbs.cmd` to start the local server. Keep the window open while using the site. The browser stores your settings separately for each browser profile and address, including port.
 
 ## Using the site
 

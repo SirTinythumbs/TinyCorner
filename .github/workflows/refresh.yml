@@ -10,6 +10,8 @@ on:
       - 'lib.js'
       - 'benchmarks.js'
       - 'data/devices.json'
+      - 'data/apps.json'
+      - 'data/app-media.json'
       - 'data/overrides.json'
       - '.github/workflows/refresh.yml'
 permissions:
@@ -29,10 +31,17 @@ jobs:
       - name: Check catalog and restore the previous snapshot
         run: |
           node --test
+          cp data/app-media.json app-media.json
           if git ls-remote --exit-code origin refs/heads/updates; then
             git fetch --depth=1 origin refs/heads/updates
             git show FETCH_HEAD:latest.json > latest.json
+            if git cat-file -e FETCH_HEAD:app-media.json; then
+              git show FETCH_HEAD:app-media.json > app-media.json
+            fi
           fi
+      - name: Refresh app artwork and release tags
+        run: node scripts/app-media.js app-media.json
+        continue-on-error: true
       - run: node scripts/refresh.js
         env:
           GEEKBENCH_API_KEY: ${{ secrets.GEEKBENCH_API_KEY }}
@@ -45,7 +54,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/feed-index"
           git read-tree --empty
-          git add -f latest.json
+          git add -f latest.json app-media.json
           tree=$(git write-tree)
           parent=()
           if git rev-parse --verify -q FETCH_HEAD && git ls-remote --exit-code origin refs/heads/updates; then

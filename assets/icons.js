@@ -8,6 +8,7 @@
  * controls without an exact match. Colors inherit from the interface.
  */
 const sheet={
+  DualScreen:'3fff 2001 2001 2001 2001 2001 3fff 0 0 3fff 2001 2001 2001 2001 2001 3fff',
   Gamepad2:'f03c 10fc2 20001 24009 2a015 24009 20001 20781 20841 21021 11022 e01c',
   Radio:'3ffc 4002 8001 8001 8001 8001 8001 8001 8001 8002 9ffc a000 4000',
   Rows2:'3fe 401 401 401 401 401 3c01 4401 4401 4401 43fe 4040 4040 4040 3f80',
@@ -27,7 +28,7 @@ const sheet={
   Plus:'ffe 1001 1001 1001 1041 1041 11f1 1041 1041 1001 1001 1001 ffe',
   X:'ffe 1001 1001 1209 1111 10a1 1041 10a1 1111 1209 1001 1001 ffe',
   Globe:'7f0 194c 2222 2222 4411 4411 4411 7fff 4411 4411 4411 2222 2222 194c 7f0',
-  Moon:'70 48 24 22 22 11 11 11 21 c021 b8c2 8702 4004 2008 1810 7e0',
+  Moon:'70 78 3c 3e 3e 1f 1f 1f 3f c03f f8fe fffe 7ffc 3ff8 1ff0 7e0',
   Sun:'420 240 2004 13c8 420 8811 500a 1008 1008 500a 8811 420 13c8 2004 240 420',
   Trash2:'70 7ff 0 3fe 401 401 401 401 401 401 401 401 401 202 1fc',
   BookOpen:'1ff0 2008 2804 2804 19e4 804 804 984 804 804 9fe 801 401 3fe',
@@ -50,21 +51,38 @@ sheet.ChevronUp=sheet.ChevronDown.split(' ').reverse().join(' ')
 sheet.Upload=sheet.Download.split(' ').reverse().join(' ')
 sheet.Laptop=sheet.Monitor
 sheet.StockUnavailable=sheet.X
+// Window controls use the frame and marks from the PIXX close button.
+sheet.Close=sheet.X.split(' ').slice(3,10).map(row=>(parseInt(row,16)&0xff8).toString(16)).join(' ')
+sheet.Maximize=sheet.X.split(' ').map((row,i)=>i<2||i===12?'1fff':'1001').join(' ')
+sheet.Minimize='0 0 0 0 0 0 0 0 0 0 0 1ff8 1ff8'
+// Separate the PIXX window frame into four corners, reversed for restore.
+sheet.Expand='3e1f 3e1f 3003 3003 3003 0 0 0 0 3003 3003 3003 3e1f 3e1f'
+sheet.Shrink='618 618 618 3e1f 3e1f 0 0 0 0 3e1f 3e1f 618 618 618'
+sheet.Info='3c0 c30 1008 2184 2184 2004 2384 2184 2184 2184 23c4 1008 c30 3c0'
+// Closed right-facing transport arrow for the Start button.
+sheet.Play='c00 b00 8c0 830 80c 803 803 80c 830 8c0 b00 c00'
 
 // Combine adjacent filled pixels into horizontal runs once, not per card.
-function outline(pattern){
+function bitmap(pattern){
   const rows=pattern.split(' ').map(row=>parseInt(row,16).toString(2))
   const width=Math.max(...rows.map(row=>row.length))
   const top=Math.floor((18-rows.length)/2)
   const left=Math.floor((18-width)/2)
+  const pixels=Array.from({length:18},()=>Array(18).fill(0))
+  rows.forEach((row,i)=>row.padStart(width,'0').split('').forEach((bit,x)=>{
+    pixels[i+top][x+left]=Number(bit)
+  }))
+  return pixels
+}
+function outline(rows,layer=1){
   return rows.map((row,i)=>{
-    const bits=row.padStart(width,'0')
+    const bits=row.map(value=>Number(value===layer)).join('')
     return Array.from(bits.matchAll(/1+/g),({index,0:run})=>
-      'M'+(left+index)+' '+(i+top)+'h'+run.length+'v1h-'+run.length+'z'
+      'M'+index+' '+i+'h'+run.length+'v1h-'+run.length+'z'
     ).join('')
   }).join('')
 }
-const paths=new Map(Object.entries(sheet).map(([key,pattern])=>[key,outline(pattern)]))
+const paths=new Map(Object.entries(sheet).map(([key,pattern])=>[key,outline(bitmap(pattern))]))
 
 export function icon(name,size=18){
   const path=paths.get(name)??paths.get('CircleHelp')
@@ -72,3 +90,46 @@ export function icon(name,size=18){
   const box=side===16&&name!=='Star'?'1 1 16 16':'0 0 18 18'
   return `<svg class="icon" width="${side}" height="${side}" viewBox="${box}" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg>`
 }
+
+// Paint the enclosed pixels of the same PIXX outlines for desktop shortcuts.
+// Each row stays aligned with the original artwork on its 18-pixel grid.
+const paints={
+  DualScreen:['#9ee9ff','#419ed8'],
+  Gamepad2:['#edeff9','#9699b7'],Rows2:['#79dafa','#406fc5'],
+  Radio:['#8ff1c6','#3daf93'],Library:['#ffe372','#ee962d'],
+  Bookmark:['#ff93ac','#d84b76'],Monitor:['#86ddff','#5b90e8'],
+  LayoutGrid:['#ff6153','#71ce61','#539cff','#ffca46'],
+  Search:['#98e1ff','#428cce'],CalendarDays:['#fdfdfd','#ff866f'],
+  Newspaper:['#fff','#a0b9e6'],Info:['#9ce4ff','#508dda'],Play:['#68e9a5','#15966a']
+}
+function paint(name){
+  const pixels=bitmap(sheet[name])
+  const queue=[]
+  function outside(x,y){
+    if(pixels[y]?.[x]!==0)return
+    pixels[y][x]=-1
+    queue.push([x,y])
+  }
+  for(let i=0;i<18;i++){outside(0,i);outside(17,i);outside(i,0);outside(i,17)}
+  for(const [x,y] of queue){outside(x-1,y);outside(x+1,y);outside(x,y-1);outside(x,y+1)}
+  const colors=['#16142b',...paints[name],'#fff','#ff4871']
+  for(let y=1;y<17;y++)for(let x=1;x<17;x++){
+    if(pixels[y][x]!==0)continue
+    if(name==='LayoutGrid')pixels[y][x]=2+Number(x>=9)+2*Number(y>=9)
+    else if(name==='CalendarDays')pixels[y][x]=y<7?3:2
+    else if(pixels[y][x+1]===1||pixels[y+1][x]===1)pixels[y][x]=3
+    else if(pixels[y][x-1]===1||pixels[y-1][x]===1)pixels[y][x]=4
+    else pixels[y][x]=2
+  }
+  if(name==='Gamepad2'){
+    pixels[7][3]=1
+    pixels[7][14]=5
+  }
+  if(name==='Newspaper'){
+    for(const y of [8,10,12])pixels[y].fill(3,5,y===12?10:13)
+  }
+  const layers=colors.map((color,i)=>`<path fill="${color}" d="${outline(pixels,i+1)}"/>`)
+  return `<svg class="sprite" viewBox="0 0 18 18" aria-hidden="true">${layers.join('')}</svg>`
+}
+const sprites=new Map(Object.keys(paints).map(name=>[name,paint(name)]))
+export const sprite=name=>sprites.get(name)??icon(name)

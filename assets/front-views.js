@@ -74,7 +74,7 @@ export function frontViews(){
   return Object.fromEntries(Object.entries(views).map(([id,[width,...faces]])=>{
     const height=faces.reduce((sum,[h])=>sum+h,0)
     const planes=faces.map(([h,radius,...points])=>({
-      h,radius,transform:project(points,width,h)
+      h,radius,points:[...points],transform:project(points,width,h)
     }))
     return [id,{width,height,planes}]
   }))

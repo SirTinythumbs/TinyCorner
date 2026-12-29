@@ -5,26 +5,22 @@
   <meta name="referrer" content="strict-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action https://github.com; object-src 'none'; img-src 'self' https: data:; connect-src 'self' https://raw.githubusercontent.com https://oarsrcmxwwdxeawkiidq.supabase.co">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#110d1d">
-  <title>TinyThumbs · Handheld Explorinator</title>
+  <meta name="theme-color" content="#7e007b">
+  <title>Tinythumbs · Handheld Explorinator</title>
   <meta name="description" content="Compare retro handhelds, track availability and reviews, and discover dual-screen apps and community news.">
-  <link rel="icon" href="assets/tiny.svg?v=purple">
+  <link rel="icon" href="assets/gamepad.svg">
   <link rel="preload" href="assets/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/dogicapixel.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/dogicapixelbold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=dogica4">
-  <script type="module" src="app.js?v=dogica4"></script>
+  <link rel="stylesheet" href="style.css?v=w64m">
+  <script type="module" src="app.js?v=w64m"></script>
 </head>
 <body>
-<header><div class="wrap top">
-  <a class="logo" href="#handhelds"><img alt="" src="assets/tiny.svg?v=purple" width="41" height="41"><span>Tiny<b>Thumbs</b></span></a>
-  <nav></nav>
-  <div class="account-tools"><div class="tools"></div></div>
-</div></header>
-<main id="main"><div class="wrap loading" role="status">Loading handhelds…</div></main>
-<footer><div class="wrap"><span>TinyThumbs</span> <span id="fresh"></span><a href="#sources">Sources</a>
-  <span>Icons adapted from <a href="https://www.figma.com/community/file/1014923690342423320/pixel-icon-pack">PIXX</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div></footer>
-<div id="tray"></div>
+<div id="workspace">
+  <main id="main"><div class="loading" role="status">Loading handhelds…</div></main>
+  <span id="fresh"></span>
+  <div id="tray"></div>
+</div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status"></div>
 </body>

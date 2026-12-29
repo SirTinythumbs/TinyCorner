@@ -58,4 +58,4 @@ const server=http.createServer(async(req,res)=>{
     res.end(body)
   }catch{res.writeHead(404).end()}
 })
-server.listen(port,'127.0.0.1',()=>console.log('TinyThumbs is ready at http://127.0.0.1:'+port))
+server.listen(port,'127.0.0.1',()=>console.log('Tinythumbs is ready at http://127.0.0.1:'+port))

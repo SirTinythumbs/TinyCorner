@@ -10,7 +10,7 @@ export async function download(raw, redirects=3) {
   const response=await new Promise((resolve,reject)=>{
     const req=https.get(url,{
       agent:false,family:4,lookup:(_host,_opts,done)=>done(null,address,4),
-      headers:{'User-Agent':'TinyThumbs/1.0 (personal handheld catalog)','Accept-Encoding':'identity'},
+      headers:{'User-Agent':'Tinythumbs/1.0 (personal handheld catalog)','Accept-Encoding':'identity'},
       signal:AbortSignal.timeout(12000)
     },resolve)
     req.on('error',reject)

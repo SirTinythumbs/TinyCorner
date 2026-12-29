@@ -2,7 +2,7 @@ import {benchmarks,benchmarkKey as key,inferChip} from '../benchmarks.js'
 
 const root='https://innoreviews.com'
 const browser='https://browser.geekbench.com/api/v1/'
-const agent='TinyThumbs/1.0 (https://github.com/SirTinythumbs/TinyCorner)'
+const agent='Tinythumbs/1.0 (https://github.com/SirTinythumbs/TinyCorner)'
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const positive=n=>Number.isSafeInteger(n)&&n>0&&n<1_000_000
 const day=86400000

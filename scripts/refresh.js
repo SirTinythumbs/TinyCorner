@@ -29,7 +29,7 @@ for(const s of publishers){
 const extra=new Map((prev.extra||[]).filter(d=>isNewListing(d,base)).map(d=>[deviceKey(d),d]))
 const now=new Date().toISOString()
 async function load(url){
-  const r=await fetch(url,{signal:AbortSignal.timeout(18000),headers:{'User-Agent':'TinyThumbs/1.0 (https://github.com/SirTinythumbs/TinyCorner)'}})
+  const r=await fetch(url,{signal:AbortSignal.timeout(18000),headers:{'User-Agent':'Tinythumbs/1.0 (https://github.com/SirTinythumbs/TinyCorner)'}})
   if(!r.ok)throw Error('HTTP '+r.status)
   return r.text()
 }
