@@ -363,13 +363,6 @@
       "active": true
     },
     {
-      "id": "tomshwit",
-      "url": "https://www.tomshw.it/",
-      "feed": "https://www.tomshw.it/feed/videogioco",
-      "name": "Tom’s Hardware Italia",
-      "active": true
-    },
-    {
       "id": "cbloq",
       "url": "https://www.creativebloq.com/",
       "feed": "https://www.creativebloq.com/feeds.xml",
