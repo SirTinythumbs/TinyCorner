@@ -19,6 +19,31 @@ The Supabase Edge Function in [supabase/functions/tinycorner](supabase/functions
 
 Each successful save commits [data/overrides.json](data/overrides.json) to main and triggers Pages and the refresh job. The site checks the GitHub account ID, repository ID and access before opening the editor. Saves include the current file SHA to prevent stale edits. Reload and sign in again if GitHub reports a conflict. Allow time for the public deployment and cache refresh. Previous browser-only edits are never automatically uploaded.
 
+## Shopping
+
+Open a handheld to compare store offers. **Sources → Shopping** controls the stores included in catalog prices, availability filters and comparisons. Switches are saved in this browser. The first offer prioritizes in-stock models, then lower prices within each availability group. Prices are starting prices before shipping and taxes. Configurations can vary.
+
+In the owner editor, **Sources → Shopping → Add store** accepts an HTTPS storefront homepage. Use the trash button to remove a store for everyone. The shared list supports up to 32 stores, including the defaults. Removing a manufacturer from shopping leaves its device announcements enabled.
+
+The three-hour inventory job also runs after an admin save on main. New retailers need a public Shopify-style USD catalog (`/cart.js` for currency and `/products.json` for variants). Checks scan up to four pages of 250 products per store. Partial checks are labeled. Exact product links take precedence for identification. Cross-store matches require a recognizable brand and model, so some listings may be missed. On failure the last known prices stay dated and are excluded from current catalog prices.
+
+For rollout, deploy the updated TinyCorner Edge Function with the existing owner authentication settings and refresh the shared script and stylesheet versions in TinyCornerAdmin. No new tables or secrets are needed.
+
+### Marketplace tabs
+
+**Stores** separates manufacturer offers, third-party offers, and model searches. Walmart, Amazon, AliExpress, GameStop and Best Buy open search results. These five links can be hidden in Sources and never influence stock or price filters.
+
+**Price history** tracks each retailer's starting USD price and stock status. The low and high include only in-stock offers in the selected period. The chart omits disabled stores and shows gaps longer than six hours. Search links, sold listings and eBay results never enter the history. No external valuation API or credentials are needed.
+
+Each inventory run restores the previous `history/` directory from the updates branch and appends time, cents and stock for each fresh offer. Failed checks and repeated timestamps add no data. Each device has a separate JSON archive loaded when the tab opens. [The initial history](data/price-seed.json) contains 2,112 timestamped primary-store observations for 88 catalog devices from the first 24 TinyCorner inventory snapshots. The local preview records additional checks in the browser only.
+
+**eBay** shows up to five matching USD console listings in US Best Match order. No marketplace credentials or provider responses belong in the public updates branch.
+
+For live eBay results, apply [market-cache.sql](supabase/market-cache.sql) and deploy [market](supabase/functions/market/index.js) as a public read-only Edge Function with gateway JWT verification off. Include its relative dependencies. It accepts only catalog lookups, restricts browser origins, and uses service-only cache access. The first lookup after three hours refreshes that model. The local server also supports these environment variables for testing.
+
+* After [eBay production approval](https://developer.ebay.com/api-docs/buy/buy-requirements.html), set server secrets `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`.
+* For local eBay sandbox testing, run the server with `EBAY_ENV=sandbox`, `EBAY_SANDBOX_CLIENT_ID` (App ID) and `EBAY_SANDBOX_CLIENT_SECRET` (Cert ID) in its environment. The hosted function only uses production credentials. Sandbox results are test data and may be empty. The Sold listings button opens a separate eBay search for completed sales.
+
 ## Apps and companions
 
 The Dual Screen directory uses [data/apps.json](data/apps.json) for the names, categories, repositories and descriptions. Run `node scripts/app-media.js` to rebuild the local artwork and release cache. The scheduled GitHub job runs the same script every three hours and publishes `app-media.json` to the updates branch. It requires no AI service or additional API key.

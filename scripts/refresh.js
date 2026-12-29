@@ -1,8 +1,11 @@
 // Produce the static Pages feed. A failed publisher leaves its last good copy intact.
 import {readFile,writeFile} from 'node:fs/promises'
-import {defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList} from '../lib.js'
+import {defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList,retailerList} from '../lib.js'
 import {parseFeed,offers,readScore,discover} from './parse.js'
 import {download} from './download.js'
+import {defaultStores,makers} from '../shopping.js'
+import {loadStore,storeSnapshot} from './shopping.js'
+import {saveHistory} from './price-history.js'
 import {inferChip,withChip} from '../benchmarks.js'
 import {refreshBenchmarks,productChip} from './benchmarks.js'
 
@@ -57,11 +60,13 @@ async function refreshPublisher(s){
   }catch{console.warn('Feed unavailable',s.id)}
 }
 for(let i=0;i<publishers.length;i+=4)await Promise.all(publishers.slice(i,i+4).map(refreshPublisher))
-const makers=['www.goretroid.com','www.ayntec.com','anbernic.com','www.trimuistore.com','powkiddy.com','mangmi.com','shop.ayaneo.com','shop.magicx.team']
-for(const host of new Set(base.map(d=>new URL(d.url).hostname).filter(h=>makers.includes(h)||['www.keepretro.com','www.whatgeek.com','www.litnxt.com'].includes(h)))){
+const stores=retailerList(shared.retailers??defaultStores)
+const feeds=new Map()
+async function inventory({url:root}){
+  const host=new URL(root).hostname
   try{
-    const data=JSON.parse(await load('https://'+host+'/products.json?limit=250'))
-    if(makers.includes(host)){
+    const data=await loadStore(root,load)
+    if(Object.hasOwn(makers,host)){
       for(const p of data.products){
         if(!/^[a-z0-9-]+$/.test(p.handle)||!p.variants?.length)continue
         const url='https://'+host+'/products/'+p.handle
@@ -84,19 +89,24 @@ for(const host of new Set(base.map(d=>new URL(d.url).hostname).filter(h=>makers.
     }
     const rows=[...base,...extra.values()].filter(d=>new URL(d.url).hostname===host)
     Object.assign(stock,offers(data,rows))
+    feeds.set(root,{partial:data.partial,products:data.products.map(({handle,title,variants})=>({handle,title,variants}))})
   }catch(e){console.warn(host,e.message)}
-  await new Promise(resolve=>setTimeout(resolve,2200))
 }
+// Shopping preferences do not disable automatic manufacturer announcements.
+const inventoryStores=[...stores,...defaultStores.filter(s=>Object.hasOwn(makers,new URL(s.url).hostname)&&!stores.some(r=>r.url===s.url))]
+for(let i=0;i<inventoryStores.length;i+=4)await Promise.all(inventoryStores.slice(i,i+4).map(inventory))
 if(!Object.values(checks).includes(now))console.warn('No feeds refreshed. Preserving matching snapshots.')
 for(const id of Object.keys(stock))if(!base.some(d=>d.id===id)&&![...extra.values()].some(d=>d.id===id))delete stock[id]
 const catalog=combine(base,[...extra.values()],shared.edits,shared.removed)
   .filter(d=>!d.source||publishers.some(s=>s.id===d.source))
   .map(d=>withChip(d,chipHints))
+const shopping=Object.fromEntries(stores.map(({url})=>[url,storeSnapshot(url,feeds.get(url),catalog,prev.shopping?.[url],now)]))
+await saveHistory(catalog,shopping,await read('data/price-seed.json'))
 let benchmarks=prev.benchmarks||{}
 try{
   benchmarks=await refreshBenchmarks(catalog,benchmarks)
   console.log('Benchmark cache:',Object.keys(benchmarks).length,'entries')
 }catch{console.warn('Benchmark refresh failed. Keeping previous results.')}
-await writeFile('latest.json',JSON.stringify({news,stock,ratings,checks,addresses,extra:[...extra.values()],benchmarks,chipHints,updated:now})+'\n')
+await writeFile('latest.json',JSON.stringify({news,stock,shopping,ratings,checks,addresses,extra:[...extra.values()],benchmarks,chipHints,updated:now})+'\n')
 console.log('Refreshed',Object.values(checks).filter(t=>t===now).length,'feeds and',Object.keys(stock).length,'offers.',extra.size,'new handhelds tracked.')
 

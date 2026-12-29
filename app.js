@@ -1,11 +1,13 @@
 import {topics,infoMarkup} from './info.js'
+import {defaultStores,shoppingRows,searchStores,storeSearch} from './shopping.js?v=2'
+import {historyFile,recordPrices,priceSeries} from './price-history.js'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=w64m'
 import {frontViews} from './assets/front-views.js?v=w64h'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
+import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=history1'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -56,8 +58,14 @@ let current=read('latest',{})
 let devices=[],byId={},hiddenDevices=[]
 let session=null, pending=false
 let changes, sources, personal
+let sourceTab='Publishers'
+const disabledStores=new Set(read('disabledStores',[]))
+const stores=()=>changes.retailers??defaultStores
+let localShopping=local?read('localShopping',{}):{}
+const shoppingData=()=>({...current.shopping,...localShopping})
 function applyShared(data){
   changes={edits:data.edits,removed:data.removed}
+  if(data.retailers)changes.retailers=retailerList(data.retailers)
   for(const {key} of topics)if(typeof data[key]==='string')changes[key]=data[key]
   sources=sourceList(data.sources??defaults)
   personal=data.reviews??[]
@@ -178,7 +186,13 @@ function rebuild(){
       if(ids.has(r.source))links.set(r.url,{...r,score:r.score??ratings[r.url]?.score})
     }
     const reviews=[...links.values()]
-    return {...info(d),reviews,...aggregate(reviews)}
+    const original=info(d)
+    const shopping=shoppingRows(original,stores(),disabledStores,shoppingData())
+    const best=shopping[0]
+    const managed=[...defaultStores,...stores()].some(s=>d.url.startsWith(s.url+'products/'))
+    const pricing=best?{price:best.stale?null:best.price,stock:best.stale?'Check store':best.stock}:
+      managed?{price:null,stock:'Check store'}:{}
+    return {...original,...pricing,shopping,managed,reviews,...aggregate(reviews)}
   })
 }
 const get=id=>catalog.find(d=>d.id===id)
@@ -496,7 +510,7 @@ function tray(){
 function dialog(html,view='',id=null,section=''){
   openId=id
   modal.dataset.view=view
-  modal.className=view==='comparison'?'wide':''
+  modal.className=view==='comparison'?'wide':view==='detail'?'properties':''
   const file=view==='info-edit'
   const caption=file?'Info — Edit '+esc(section):view==='comparison'?'Comparison':view==='detail'?'Handheld properties':'Tinythumbs'
   modal.innerHTML=`<div class="titlebar">${sprite(file?'Newspaper':view==='comparison'?'Rows2':'Gamepad2')}<strong>${caption}</strong>${button('close',icon('Close'),'square close','Close')}</div>`+html
@@ -583,23 +597,178 @@ function comparison(){
   dialog(`<div class="pad"><h2 id="dialogTitle">Compare handhelds</h2><div class="scroller"><table><thead><tr><th></th>${items.map(d=>`<th>${photo(d)}${button('open:'+d.id,esc(title(d)),'text')}</th>`).join('')}</tr></thead><tbody>
   ${row('Price',d=>consolePrice(d.price))}${row('Availability',badge)}${row('Rating',ratingBreakdown)}
   ${row('Screen',d=>display(d)+' '+d.panel)}${row('OS',d=>d.os)}${row('Form',d=>d.form)}${row('Chipset<br>'+button('chart','Benchmarks'+icon('ChevronDown',14),'text'),d=>esc(d.chip))}
-  ${row('Store',d=>link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div>
+  ${row('Store',d=>d.shopping.length?link(d.shopping[0].url,esc(d.shopping[0].name)+icon('ArrowUpRight',14),'text'):d.managed?'—':link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div>
   <section class="bench" tabindex="-1" aria-labelledby="chip-title">${benchmarkChart(items)}</section></div>`,'comparison')
 }
-function detail(id){
+function storeOffers(rows){
+  return rows.length?`<div class="shop-list">${rows.map(o=>link(o.url,`
+    <span><strong>${esc(o.name)}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small></span>
+    <span class="shop-stock">${icon(stockSymbols.get(o.stale?'Check store':o.stock)?.[0]||'CircleHelp',15)}${o.stale?'Check store':esc(o.stock)}</span>
+    ${consolePrice(o.price)}<span class="shop-visit">View ${icon('ArrowUpRight',14)}</span>`,'shop-offer')).join('')}</div>`:''
+}
+function storePanel(d){
+  const direct=d.shopping.filter(o=>o.firstParty),other=d.shopping.filter(o=>!o.firstParty)
+  const search=searchStores.filter(s=>!disabledStores.has(s.url))
+  return `<h4>First party</h4>
+    ${storeOffers(direct)||'<p class="hint">No direct offer from your selected stores.</p>'}
+    <h4>Third-party retailers</h4>
+    ${storeOffers(other)}
+    ${search.length?`<div class="shop-list">${search.map(s=>link(storeSearch(s,d),`<strong>${s.name}</strong><span>Search ${icon('ArrowUpRight',14)}</span>`,'shop-search')).join('')}</div>`:
+      other.length?'':'<p class="hint">No other stores available. Try Choose stores.</p>'}
+    <p class="hint">Starting prices in USD before tax and shipping. Search links open retailer results without a verified price or stock check.</p>`
+}
+const shopTabs={stores:'Stores',ebay:'eBay',history:'Price history'}
+const archives=new Map()
+let priceSeed,historyStore='',historyDays=0
+async function loadHistory(d){
+  if(!current.shopping){
+    priceSeed??=fetch(asset('data/price-seed.json')).then(r=>r.json()).catch(()=>{priceSeed=null;return null})
+    const seed=await priceSeed
+    return {record:seed?.[d.id],failed:!seed}
+  }
+  const path=historyFile(d)
+  const cached=archives.get(path)
+  if(cached?.revision===current.updated)return cached.result
+  const result=fetch(snapshotUrl.replace('latest.json',path),{cache:'no-store',signal:AbortSignal.timeout(9000)})
+    .then(async r=>{
+      if(r.status===404)return {}
+      if(!r.ok)throw Error()
+      return {record:await r.json()}
+    }).catch(()=>{archives.delete(path);return {failed:true}})
+  archives.set(path,{revision:current.updated,result})
+  return result
+}
+const stamp=time=>new Date(time).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})
+const money=cents=>cents==null?'—':price(cents/100)
+function trendGraph(series){
+  const points=series.flatMap(s=>s.points)
+  const times=points.map(p=>p[0]),values=points.map(p=>p[1])
+  const start=Math.min(...times),end=Math.max(...times)
+  const low=Math.min(...values),high=Math.max(...values)
+  const target=Math.max(100,(high-low)/4)
+  const magnitude=10**Math.floor(Math.log10(target))
+  const step=[1,2,2.5,5,10].find(n=>n*magnitude>=target)*magnitude
+  const bottom=Math.max(0,Math.floor((low-step*.1)/step)*step)
+  const top=Math.ceil((high+step*.1)/step)*step
+  const x=t=>start===end?234:73+310*(t-start)/(end-start)
+  const y=c=>146-128*(c-bottom)/(top-bottom)
+  const label=t=>new Date(t).toLocaleString(undefined,end-start<86400000?
+    {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}:{month:'short',day:'numeric',year:'numeric'})
+  return `<div class="trend-plot"><svg viewBox="0 0 400 178" role="img" aria-label="USD price history by retailer. Hollow points indicate unavailable or advance orders.">
+    ${Array.from({length:1+(top-bottom)/step},(_,i)=>{
+      const n=bottom+i*step
+      return `<text x="66" y="${y(n)+4}" text-anchor="end">${money(n)}</text><path d="M73 ${y(n)}H383" stroke="var(--line)" stroke-dasharray="3 3"/>`
+    }).join('')}
+    <text x="73" y="169">${label(start)}</text>${end!==start?`<text x="383" y="169" text-anchor="end">${label(end)}</text>`:''}
+    ${series.map(s=>`<g style="color:var(--series${s.color})">${s.points.map(([t,c,status],i)=>{
+      const prev=s.points[i-1],available=status==='In stock'
+      const segment=prev&&t-prev[0]<=6*3600000?`<path d="M${x(prev[0])} ${y(prev[1])}H${x(t)}V${y(c)}" fill="none" stroke="currentColor" stroke-width="2" ${prev[2]==='In stock'?'':'stroke-dasharray="4 3"'}/>`:''
+      return segment+`<circle cx="${x(t)}" cy="${y(c)}" r="3.5" stroke="currentColor" stroke-width="1.7" fill="${available?'currentColor':'var(--soft)'}"><title>${esc(s.name)} · ${stamp(t)} · ${money(c)} · ${esc(status)}</title></circle>`
+    }).join('')}</g>`).join('')}
+  </svg></div>`
+}
+async function historyPanel(panel,d){
+  if(!panel.children.length)panel.innerHTML='<p class="hint">Loading price history…</p>'
+  const {record,failed}=await loadHistory(d)
+  if(!panel.isConnected||panel.dataset.source!=='history')return
+  const records=[record,recordPrices(null,d,current.shopping||{})]
+  if(local)records.push(recordPrices(read('history.'+d.id,null),d,localShopping))
+  const available=priceSeries(d,records,stores(),disabledStores)
+  if(!available.some(s=>s.url===historyStore))historyStore=''
+  const visible=priceSeries(d,records,stores(),disabledStores,historyDays?Date.now()-historyDays*86400000:0)
+    .map(s=>({...s,color:available.findIndex(a=>a.url===s.url)%6})).filter(s=>!historyStore||historyStore===s.url)
+  const total=visible.reduce((n,s)=>n+s.points.length,0)
+  const changes=visible.flatMap(s=>s.points.filter((p,i,a)=>!i||p[1]!==a[i-1][1]||p[2]!==a[i-1][2]).map(p=>[s,...p])).sort((a,b)=>b[1]-a[1])
+  const focus=panel.querySelector('select:focus')?.name
+  panel.innerHTML=`<div class="trend-filters">
+    <select name="store" aria-label="Price history retailer">${option('','All retailers',historyStore)}${available.map(s=>option(s.url,s.name,historyStore)).join('')}</select>
+    <select name="days" aria-label="Price history period">${[0,7,30,90].map(n=>option(n,n?'Last '+n+' days':'All time',historyDays)).join('')}</select></div>
+    ${failed?'<p class="hint">The archive is unavailable. Showing saved checks only.</p>':''}
+    ${total?`<h4>Starting prices · USD</h4>${trendGraph(visible)}
+      <p class="hint">${total} price check${total===1?'':'s'} · Solid dots are in stock. Hollow dots show other stock statuses.</p>
+      <div class="shop-list trend-table"><div><b>Retailer</b><b>Latest</b><b>Low</b><b>High</b></div>
+        ${visible.map(s=>`<div><strong style="--key:var(--series${s.color})">${esc(s.name)}</strong><span>${money(s.last[1])}</span><span>${money(s.low)}</span><span>${money(s.high)}</span>
+          <small>${esc(s.last[2])} · ${stamp(s.last[0])}</small></div>`).join('')}</div>
+      <p class="hint">Low and high use in-stock offers only. These are retailer asking prices before shipping and tax. Configurations may vary.</p>
+      <details><summary>Price and stock changes</summary>
+        ${changes.map(([s,t,c,status])=>`<div class="trend-change"><span>${esc(s.name)} · ${esc(status)}<small>${stamp(t)}</small></span><b>${money(c)}</b></div>`).join('')}
+      </details>`:`<p class="hint">No recorded prices for this selection. History starts with the first successful inventory check. Search-only stores and eBay listings are excluded.</p>`}`
+  panel.querySelectorAll('select').forEach(el=>{
+    if(el.name===focus)el.focus({preventScroll:true})
+    el.onchange=()=>{
+      if(el.name==='store')historyStore=el.value
+      else historyDays=Number(el.value)
+      historyPanel(panel,d)
+    }
+  })
+}
+const marketRequests=new Map()
+function marketLookup(d,source){
+  const query=new URLSearchParams({source,id:d.id,model:deviceKey(d)})
+  const key=query.toString(),cached=marketRequests.get(key)
+  if(cached?.expires>Date.now())return cached.promise
+  const base=local?'/api/market':'https://oarsrcmxwwdxeawkiidq.supabase.co/functions/v1/market'
+  const record={expires:Date.now()+30000}
+  record.promise=fetch(base+'?'+query,{headers:local?{'X-Tinythumbs':'1'}:{},credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(16000)})
+    .then(async r=>{
+      if(!r.ok)throw Error()
+      const result=await r.json()
+      if(result.status==='ok')record.expires=Date.now()+300000
+      return result
+    }).catch(()=>({status:'error'}))
+  marketRequests.set(key,record)
+  return record.promise
+}
+function marketPanel(d,source,result){
+  const q=encodeURIComponent(title(d))
+  const target='https://www.ebay.com/sch/i.html?_sacat=139971&_nkw='+q
+  const note=!result?'Checking…':result.status==='unconfigured'?'Live data is not connected.':
+    result.status!=='ok'?'Lookup unavailable. Try again shortly.':''
+  const listings=result?.items||[]
+  const rows=`<h4>${result?.sandbox?'Sandbox · Test listings':'Top 5 · Best Match'}</h4>`+(listings.length?`<div class="shop-list">${listings.slice(0,5).map((o,i)=>
+    link(o.url,`<b>${i+1}</b><span>${esc(o.title)}<small>${esc(o.condition)}</small></span>${consolePrice(o.price)}${icon('ArrowUpRight',14)}`,'market-item')).join('')}</div>`:
+    note?'':'<p class="hint">No matching console listings found.</p>')
+  return rows+`<p class="hint" role="status">${note||'Checked '+esc(new Date(result.checked).toLocaleString())}</p>`+
+    `<div class="row market-links">${link(target,'Search '+shopTabs[source]+icon('ArrowUpRight',14),'btn')}
+      ${link(target+'&LH_Sold=1&LH_Complete=1','Sold listings'+icon('ArrowUpRight',14),'btn')}</div>`
+}
+function showShopTab(d,source){
+  const panel=modal.querySelector('.shop-content')
+  modal.querySelectorAll('[data-action^="shop-tab:"]').forEach(b=>{
+    const selected=b.dataset.action==='shop-tab:'+source
+    b.setAttribute('aria-pressed',String(selected))
+    b.classList.toggle('selected',selected)
+  })
+  panel.dataset.source=source
+  if(source==='stores'){panel.innerHTML=storePanel(d);return}
+  if(source==='history'){panel.replaceChildren();historyPanel(panel,d);return}
+  panel.innerHTML=marketPanel(d,source)
+  marketLookup(d,source).then(result=>{
+    if(panel.isConnected&&panel.dataset.source===source)panel.innerHTML=marketPanel(d,source,result)
+  })
+}
+function shopPanel(){
+  return `<section class="shopping pad" aria-label="Shopping">
+    <div class="heading"><h3>${icon('Cart',18)} Shopping</h3>${button('choose-stores','Choose stores','text')}</div>
+    <div class="shop-tabs tabs" role="group" aria-label="Shopping views">${Object.entries(shopTabs).map(([key,label])=>button('shop-tab:'+key,label,'btn')).join('')}</div>
+    <div class="shop-content"></div></section>`
+}
+function detail(id,tab='stores'){
+  if(id!==openId){historyStore='';historyDays=0}
   const d=get(id)
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
-  dialog(`<div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
+  dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
-  <div class="detail-rating">${ratingBreakdown(d)}<span class="muted">${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span></div>
+  <div class="detail-rating">${ratingBreakdown(d)}<span class="muted">${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span>${compareBtn(id)}</div>
   <dl>${[['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-  <div class="row buy">${link(d.url,(d.price?'From '+consolePrice(d.price)+' · ':'')+storeName(d)+icon('ArrowUpRight',16),'btn primary')}${compareBtn(id)}</div>
-  <p class="hint">${d.manual?'Catalog update · Saved':d.announcement?'Announcement · Published':offers[id]?'Store updated':'Store snapshot from'} ${date(d.checked)}. ${d.announcement?'Specifications are pending confirmation.':'USD prices and availability vary by configuration and region.'}</p>
+  ${!d.managed?link(d.url,(d.announcement?'Announcement':storeName(d))+icon('ArrowUpRight',16),'btn primary'):''}
   ${session?`<div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+'Edit handheld','text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>`:''}
+  </div></div>${shopPanel()}<div class="property-reviews pad">
   <div class="heading"><h3>Reviews &amp; guides</h3>${session?button('add-review:'+id,icon('Plus',15)+'Add review','text'):''}</div>
   <p class="hint">${d.count?'Average of numeric ratings on a 10-point scale. Each scored link counts once.':'No numeric ratings from your enabled sources.'} ${button('rating:'+id,'Refresh scores','text')}</p>
   <div class="reviews">${d.reviews.map(item).join('')}</div>
-  <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div>`,'detail',id)
+  <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div></div>`,'detail',id)
+  showShopTab(d,tab)
 }
 function reviewForm(id){
   if(!active().length){toast('Enable a source before adding a review.');return}
@@ -671,8 +840,37 @@ function community(main){
   <div class="news">${a.map(item=>link(item.url,`<div class="story-icon">${icon(({Announcements:'Radio',Features:'Cpu',Reviews:'Star',Guides:'BookOpen'})[item.category]||'Newspaper',22)}</div>
   <div><small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small><h3>${esc(item.title)}</h3></div><span class="tag">${item.category}</span>${icon('ArrowUpRight',18)}`,'story')).join('')||empty('No stories here','Try another topic or enable a source with a feed.','<a class="text" href="#sources">Sources</a>')}</div></div>`
 }
+function shoppingSources(){
+  const list=[...stores(),...searchStores],data=shoppingData()
+  const count=list.filter(s=>!disabledStores.has(s.url)).length
+  return `<div class="bar"><h2>${count} of ${list.length} stores enabled</h2>
+    <div class="right">${count<list.length?button('all-stores','Enable all','btn'):''}
+    ${session?button('add-store',icon('Plus')+'Add store','btn primary'):''}</div></div>
+    <div class="news">${list.map(({url,name},i)=>{
+      const feed=data[url],on=!disabledStores.has(url)
+      const total=Object.keys(feed?.items||{}).length
+      const status=list[i].path?'Search link':feed?.failed?'Check failed':feed?.checked?(feed.partial?'Partial · ':'Checked ')+date(feed.checked):'Awaiting inventory check'
+      return `<div class="source"><div class="story-icon">${icon('Cart',21)}</div>
+        <div class="source-name">${link(url,esc(name)+icon('ArrowUpRight',14))}<small>${esc(new URL(url).hostname)}${feed?.items?' · '+total+' matches':''}</small></div>
+        <small class="status">${status}</small><div class="row">
+          ${button('store-toggle:'+i,'','switch','Include '+name,`role="switch" aria-checked="${on}"`)}
+          ${session&&!list[i].path?button('remove-store:'+i,icon('Trash2',17),'square','Remove '+name+' for everyone'):''}
+        </div></div>`
+    }).join('')||empty('No shopping sources','No stores are listed yet.')}</div>
+    <div class="source-foot"><p>Switches only affect prices and availability in this browser. Inventory updates every three hours.${session?' Adding or removing a store changes the list for everyone.':''}</p></div></div>`
+}
+function storeForm(){
+  dialog(`<form class="pad" id="store-form"><h2 id="dialogTitle">Add shopping source</h2>
+    <label>Store name<input required maxlength="65" name="name" placeholder="Store name"></label>
+    <label>Store homepage<input type="url" required name="url" placeholder="https://example.com/"></label>
+    <p class="hint">Use a Shopify store with a public USD catalog. The next inventory check matches handhelds automatically. This adds the store for everyone.</p>
+    <div class="row end">${button('close','Cancel','btn')}<button class="btn primary">Add store</button></div></form>`)
+}
 function sourcePage(main){
-  main.innerHTML=hero('Sources',session?'Manage the publishers that contribute to reviews, scores, and community news.':'Publishers and channels that contribute to reviews, scores, and community news.')+`<div class="wrap section source-wrap">
+  const top=hero('Sources',sourceTab==='Shopping'?'Choose which stores and retail searches appear on handhelds.':'Publishers and channels that contribute to reviews, scores, and community news.')+
+    '<div class="wrap section source-wrap">'+panels(['Publishers','Shopping'],sourceTab,'source-tab',{Publishers:'Library',Shopping:'Cart'})
+  if(sourceTab==='Shopping'){main.innerHTML=top+shoppingSources();return}
+  main.innerHTML=top+`
   <div class="bar"><h2>${active().length} of ${sources.length} enabled</h2><div class="right">${button('refresh',icon('RefreshCw',16)+(refreshing?'Checking…':'Refresh'),'btn','',refreshing?'disabled':'')}${session?button('add',icon('Plus')+'Add source','btn primary'):''}</div></div>
   <div class="news">${sources.map(s=>{
     const n=devices.flatMap(d=>d.reviews).concat(personal).filter(r=>r.source===s.id).length
@@ -783,7 +981,7 @@ function updateReadingView(){
   const focus=document.activeElement
   const action=focus?.dataset.action,href=focus?.getAttribute('href')
   if(view==='comparison')comparison()
-  else detail(openId)
+  else detail(openId,modal.querySelector('.shop-content')?.dataset.source)
   for(const b of modal.querySelectorAll('.rated'))if(expanded.has(b.dataset.action))toggleScores(b)
   modal.scrollTop=top
   if(left)modal.querySelector('.scroller').scrollLeft=left
@@ -801,7 +999,7 @@ function updatePage(){
 }
 function inventoryStatus(){
   let latest=Date.parse(initial)
-  for(const offer of Object.values(offers)){
+  for(const offer of [...Object.values(offers),...Object.values(shoppingData())]){
     const checked=Date.parse(offer?.checked)
     if(checked>latest)latest=checked
   }
@@ -827,27 +1025,31 @@ let checkingStores=false
 async function stock(){
   if(!local||checkingStores)return
   checkingStores=true
-  const stores=unique(devices.map(storeName))
   const checked=read('storeChecks',{})
-  const pending=stores.filter(h=>!checked[h]||Date.now()-checked[h]>3600000)
-  for(const [index,h] of pending.entries()){
-    if(index)await new Promise(resolve=>setTimeout(resolve,12000))
+  const pending=stores().filter(s=>!checked[s.url]||Date.now()-checked[s.url]>3600000)
+  async function check({url}){
     try{
-      const data=await api('stock',h)
-      if(!Object.keys(data).length)continue
-      const changed=Object.entries(data).some(([id,v])=>get(id)?.price!==v.price||get(id)?.stock!==v.stock)
-      Object.assign(offers,data);checked[h]=Date.now()
-      save('stock',offers); save('storeChecks',checked)
-      inventoryStatus()
-      if(changed)updatePage()
-      else rebuild()
-    }catch{ /* Keep the dated store snapshot if this shop is unavailable. */ }
+      const data=await api('stock',new URL(url).hostname)
+      Object.assign(offers,data.stock)
+      localShopping[url]=data.shopping
+      for(const id of Object.keys(data.shopping.items)){
+        if(!byId[id])continue
+        const key='history.'+id
+        save(key,recordPrices(read(key,null),byId[id],{[url]:data.shopping}))
+      }
+      checked[url]=Date.now()
+    }catch{localShopping[url]={...localShopping[url],failed:true}}
+  }
+  for(let i=0;i<pending.length;i+=3){
+    await Promise.all(pending.slice(i,i+3).map(check))
+    save('localShopping',localShopping);save('stock',offers);save('storeChecks',checked)
+    inventoryStatus();updatePage()
   }
   checkingStores=false
 }
 
 function deviceForm(id){
-  const d=get(id)||{screen:[],stock:'Check store',form:'Unknown',os:'Unknown',panel:'Unknown'}
+  const d=byId[id]?info(byId[id]):{screen:[],stock:'Check store',form:'Unknown',os:'Unknown',panel:'Unknown'}
   const field=(name,label,value,attributes='')=>`<label>${label}<input name="${name}" value="${esc(value)}" ${attributes}></label>`
   const pick=(name,label,choices)=>`<label>${label}<select name="${name}">${unique([...choices,d[name]]).map(v=>option(v,v,d[name])).join('')}</select></label>`
   const inches='type="number" step="0.01" min="0.1" max="30"'
@@ -909,6 +1111,12 @@ document.addEventListener('submit',async e=>{
   }
   const url=safeUrl(fields.get('url'))
   if(!url)return toast('Enter a public HTTPS address.')
+  if(form.id==='store-form'){
+    try{changes.retailers=retailerList([...stores(),{url,name:fields.get('name')}])}
+    catch(error){return toast(error.message)}
+    await publish('Add shopping source')
+    return
+  }
   if(form.id==='device-form')return submitDevice(form,url)
   if(form.id==='source-form'){
     const name=fields.get('name').trim(),old=sourcesById(form.dataset.id)
@@ -969,6 +1177,35 @@ document.addEventListener('click',async e=>{
   if(pending)return
   if(!session&&['new-device','catalog-changes','edit-device','remove-device','hide','recover','export-devices','add-review','delete-review','toggle','add','edit','remove','delete','import','do-import','restore','defaults'].includes(act))return
   switch(act){
+    case 'shop-tab':if(Object.hasOwn(shopTabs,id)&&get(openId))showShopTab(get(openId),id);break
+    case 'choose-stores':
+      sourceTab='Shopping';modal.close()
+      location.hash='sources';desktop.route();desktop.app('sources')?.render();break
+    case 'source-tab':
+      sourceTab=id;desktop.app('sources')?.render();break
+    case 'all-stores':
+    case 'store-toggle':{
+      if(act==='all-stores')disabledStores.clear()
+      else{
+        const url=[...stores(),...searchStores][id]?.url
+        if(!url)return
+        if(disabledStores.has(url))disabledStores.delete(url)
+        else disabledStores.add(url)
+      }
+      save('disabledStores',[...disabledStores]);updatePage()
+      if(id)document.querySelector(`[data-action="store-toggle:${id}"]`)?.focus({preventScroll:true})
+      break
+    }
+    case 'add-store':if(session)storeForm();break
+    case 'remove-store':
+      if(session&&stores()[id])confirmChange('Remove '+stores()[id].name+'?', 'This removes the shopping source and its offers for everyone.','drop-store:'+id,'Remove store')
+      break
+    case 'drop-store':
+      if(session&&stores()[id]){
+        changes.retailers=stores().filter((_,i)=>i!==Number(id))
+        await publish('Remove shopping source')
+      }
+      break
     case 'edit-info':if(session)editInfo(id);break
     case 'login':if(!session){modal.close();await signIn()}break
     case 'logout':await signOut();break
@@ -1094,6 +1331,7 @@ async function checkLive(initialRequest){
     if(!session){
       // Older live-cache rows omit the text, even when Pages already has it.
       const data={...next}
+      if(row)data.retailers??=shared.retailers
       if(row)for(const {key} of topics)data[key]??=shared[key]
       applyShared(data)
       if(!active().some(s=>s.id===newsSource))newsSource=''

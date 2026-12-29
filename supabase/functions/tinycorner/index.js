@@ -1,5 +1,6 @@
 // Supabase OAuth broker. GitHub secrets never enter the public Pages application.
 import {cacheCatalog} from './cache.js'
+import {retailerList} from '../../../lib.js'
 const site='https://admin.tinythumbs.blog/'
 const origin=new URL(site).origin
 const repo='/repos/SirTinythumbs/TinyCorner', file=repo+'/contents/data/overrides.json'
@@ -40,6 +41,9 @@ async function readCatalog(token){
   return {sha:data.sha,state:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.content),c=>c.charCodeAt(0))))}
 }
 function encode(state){
+  if(state?.retailers!==undefined){
+    try{state.retailers=retailerList(state.retailers)}catch(e){fail(400,e.message)}
+  }
   if(!state||!['edits','removed','sources','reviews'].every(k=>Array.isArray(state[k])))fail(400,'Invalid catalog.')
   for(const key of ['about','assetSources','aiDisclaimer']){
     if(key in state&&(typeof state[key]!=='string'||state[key].length>20000))fail(400,'Invalid Info text. Use up to 20,000 characters per section.')

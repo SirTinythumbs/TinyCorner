@@ -2,20 +2,35 @@ import http from 'node:http'
 import {download} from './scripts/download.js'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
-import {safeUrl} from './lib.js'
+import {safeUrl,deviceKey} from './lib.js'
+import {marketClient} from './supabase/functions/market/providers.js'
 import {parseFeed, discover, offers, readScore} from './scripts/parse.js'
+import {loadStore,storeSnapshot} from './scripts/shopping.js'
 
 const data = JSON.parse(await readFile(new URL('./data/devices.json',import.meta.url)))
 const port=Number(process.env.PORT || (process.argv.includes('--port') ? process.argv[process.argv.indexOf('--port')+1] : 4317))
 const hosts=new Set(data.map(d=>new URL(d.url).hostname))
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
 const cache=new Map()
+const market=marketClient(name=>process.env[name],fetch,{sandbox:process.env.EBAY_ENV==='sandbox'})
 async function api(path,params){
+  if(path==='/api/market'){
+    const source=params.get('source')
+    const device=data.find(d=>d.id===params.get('id')&&deviceKey(d)===params.get('model'))
+    if(!device||!market.configured(source))return {status:'unconfigured'}
+    return market.lookup(source,device,data)
+  }
   if(path==='/api/stock'){
     const host=params.get('host')
     if(!hosts.has(host))throw Error('Unknown store')
-    const {body}=await download('https://'+host+'/products.json?limit=250')
-    return offers(JSON.parse(body),data.filter(d=>new URL(d.url).hostname===host))
+    const url='https://'+host+'/'
+    const feed=await loadStore(url,async path=>{
+      const r=await fetch(path,{signal:AbortSignal.timeout(12000)})
+      if(!r.ok)throw Error('No store data')
+      return r.text()
+    })
+    return {stock:offers(feed,data.filter(d=>new URL(d.url).hostname===host)),
+      shopping:storeSnapshot(url,feed,data,null,new Date().toISOString())}
   }
   if(!['/api/feed','/api/rating'].includes(path))throw Error('Unknown request')
   let {body,url}=await download(params.get('url'))
@@ -49,7 +64,7 @@ const server=http.createServer(async(req,res)=>{
     return
   }
   if(path==='/')path='/index.html'
-  if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|style\.css)$/.test(path) || !types[extname(path)]){
+  if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|info\.js|shopping\.js|price-history\.js|style\.css)$/.test(path) || !types[extname(path)]){
     res.writeHead(404).end();return
   }
   try{

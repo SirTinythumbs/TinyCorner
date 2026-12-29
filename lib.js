@@ -17,6 +17,20 @@ export const safeUrl = str => {
   return ''
 }
 export const normalize = str => str.toLowerCase().replace(/[^a-z0-9]+/g,'')
+// A shopping source is a storefront, never an arbitrary request URL.
+export function retailerList(list){
+  if(!Array.isArray(list)||list.length>32)throw Error('Use up to 32 stores.')
+  const seen=new Set()
+  return list.map(item=>{
+    const url=safeUrl(item?.url), name=typeof item?.name==='string'?item.name.trim():''
+    if(!name||name.length>65||!url||url!==new URL(url).origin+'/')throw Error('Enter a store name and its HTTPS homepage.')
+    const host=new URL(url).hostname.replace(/^www\./,'')
+    if(!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)||host.endsWith('.local'))throw Error('Use a public store domain.')
+    if(seen.has(host))throw Error('That store is already listed.')
+    seen.add(host)
+    return {name,url}
+  })
+}
 export function aggregate(reviews) {
   const values = reviews.filter(r=>Number.isFinite(r.score))
   return {count:values.length, score:values.length?Math.round(10*values.reduce((sum,r)=>sum+r.score,0)/values.length)/10:null}

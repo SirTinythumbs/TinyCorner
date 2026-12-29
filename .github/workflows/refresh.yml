@@ -8,6 +8,9 @@ on:
     paths:
       - 'scripts/**'
       - 'lib.js'
+      - 'shopping.js'
+      - 'price-history.js'
+      - 'data/price-seed.json'
       - 'benchmarks.js'
       - 'data/devices.json'
       - 'data/apps.json'
@@ -35,6 +38,9 @@ jobs:
           if git ls-remote --exit-code origin refs/heads/updates; then
             git fetch --depth=1 origin refs/heads/updates
             git show FETCH_HEAD:latest.json > latest.json
+            if git cat-file -e FETCH_HEAD:history; then
+              git restore --source=FETCH_HEAD --worktree -- history/
+            fi
             if git cat-file -e FETCH_HEAD:app-media.json; then
               git show FETCH_HEAD:app-media.json > app-media.json
             fi
@@ -54,7 +60,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/feed-index"
           git read-tree --empty
-          git add -f latest.json app-media.json
+          git add -f latest.json app-media.json history/
           tree=$(git write-tree)
           parent=()
           if git rev-parse --verify -q FETCH_HEAD && git ls-remote --exit-code origin refs/heads/updates; then

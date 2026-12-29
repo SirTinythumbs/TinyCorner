@@ -67,6 +67,17 @@ test('the owner is checked again on save',async t=>{
   assert.equal(writes.length,0)
 })
 
+test('owner can publish shopping stores and remove the last store',async t=>{
+  const result={content:{sha:'b'.repeat(40)}}
+  const {call,writes}=setup(t,{access_token:'mock'},owner,repo,file,owner,repo,owner,repo,result,owner,repo,result)
+  const {ticket}=await (await call(auth)).json()
+  const save=retailers=>call({action:'save',ticket,sha:file.sha,state:{...state,retailers}})
+  assert.equal((await save([{name:'Invalid',url:'http://localhost'}])).status,400)
+  const list=[{name:'Store',url:'https://store.example.org/'}]
+  assert.equal((await save(list)).status,200)
+  assert.equal((await save([])).status,200)
+  assert.deepEqual(writes.map(w=>JSON.parse(Buffer.from(w.content,'base64')).retailers),[list,[]])
+})
 for(const key of ['about','assetSources','aiDisclaimer'])test(key+' accepts text alongside the catalog and rejects invalid data',async t=>{
   const {call,writes}=setup(t,{access_token:'mock'},owner,repo,file,owner,repo,owner,repo,owner,repo,{content:{sha:'b'.repeat(40)}})
   const {ticket}=await (await call(auth)).json()
