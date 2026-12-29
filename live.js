@@ -24,3 +24,18 @@ export function preferredFeed(source,snapshot,original,live){
     return {feed:address,items:preview.items,checked:preview.checked}
   if(checked&&snapshot.news?.[id])return {feed:address,items:snapshot.news[id],checked}
 }
+
+// A reading view can update in place. Editors and confirmation prompts must
+// retain the exact values the user is working with.
+export function catalogView(view,deviceId,byId,comparison){
+  if(view==='detail')return byId[deviceId]?'detail':'dismiss'
+  if(view==='comparison')return comparison.length>=2?'comparison':'dismiss'
+  return 'defer'
+}
+
+// Keep personal bookmarks intact if a device is later restored.
+export function visibleBookmarks(saved,byId){
+  let count=0
+  for(const id of saved)if(Object.hasOwn(byId,id))count++
+  return count
+}

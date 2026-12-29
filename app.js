@@ -1,5 +1,5 @@
 import {connect,startLogin} from './publisher.js?v=oauth3'
-import {readLive,preferredFeed} from './live.js'
+import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
@@ -167,7 +167,7 @@ function header(){
   $('#account').innerHTML=button(session?'logout':'login',session?'Sign out':'GitHub login','text')
   document.documentElement.dataset.theme=theme
   $('nav').innerHTML=navItems.map(([id,g,label])=>`<a href="#${id}" ${id===page?'aria-current="page"':''}>${icon(g,19)}${label}</a>`).join('')
-  $('.tools').innerHTML=`<a class="saved ${page==='saved'?'selected':''}" href="#saved">${icon('Bookmark',19)}<span>Saved</span><b>${saved.size}</b></a><i></i>${button('theme',icon(theme==='dark'?'Sun':'Moon',20),'square','Use '+(theme==='dark'?'light':'dark')+' theme')}`
+  $('.tools').innerHTML=`<a class="saved ${page==='saved'?'selected':''}" href="#saved">${icon('Bookmark',19)}<span>Saved</span><b>${visibleBookmarks(saved,byId)}</b></a><i></i>${button('theme',icon(theme==='dark'?'Sun':'Moon',20),'square','Use '+(theme==='dark'?'light':'dark')+' theme')}`
 }
 const sparks=`<svg class="sparks" viewBox="0 0 38 38" aria-hidden="true"><path fill="#ffda77" d="M14 4h4v7h4v4h6v4h-6v4h-4v7h-4v-7h-4v-4H4v-4h6v-4h4zM30 0h3v4h4v3h-4v4h-3V7h-4V4h4z"/><path fill="#ffafa0" d="M28 26h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/></svg>`
 function hero(name,subtitle,search=false){
@@ -271,7 +271,7 @@ function results(){
   const data=filterItems()
   $('#count').innerHTML=`${data.length} handheld${data.length===1?'':'s'}`
   $('#grid').className='cards '+view
-  $('#grid').innerHTML=data.map(card).join('')||(page==='saved'&&!saved.size?empty('Your list is empty','Select the bookmark on any handheld to save it here.','<a class="btn" href="#handhelds">Browse handhelds</a>'):empty('No matching handhelds','Try a different search or remove some filters.',button('reset','Clear search and filters','btn')))
+  $('#grid').innerHTML=data.map(card).join('')||(page==='saved'&&!visibleBookmarks(saved,byId)?empty('Your list is empty','Select the bookmark on any handheld to save it here.','<a class="btn" href="#handhelds">Browse handhelds</a>'):empty('No matching handhelds','Try a different search or remove some filters.',button('reset','Clear search and filters','btn')))
   for(let mode of ['grid','list'])$('.modes [data-action="'+mode+'"]').setAttribute('aria-pressed',mode===view)
   $('#chips').innerHTML=Object.entries(filters).flatMap(([g,vals])=>vals.map(v=>button('chip:'+g+':'+esc(v),esc(v)+icon('X',13),'chip','Remove '+v))).join('')
   $('.search').classList.toggle('filled',!!query)
@@ -284,23 +284,23 @@ function tray(){
   $('#tray').innerHTML=compare.length?`<div class="tray"><strong>${compare.length} / 3</strong>${compare.map(id=>button('compare:'+id,photo(get(id))+icon('X',14),'mini','Remove '+title(get(id)))).join('')}
   ${button('clear-compare','Clear','text')}${button('show-compare','Compare '+icon('ArrowRight',16),'btn primary','',compare.length<2?'disabled title="Select at least two devices"':'')}</div>`:''
 }
-function dialog(html,wide=false){
-  modal.className=wide?'wide':''
+function dialog(html,view='',id=null){
+  openId=id
+  modal.dataset.view=view
+  modal.className=view==='comparison'?'wide':''
   modal.innerHTML=button('close',icon('X',20),'square close','Close')+html
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
 }
 function comparison(){
-  openId=null
   const items=compare.map(get)
   const row=(heading,fn)=>`<tr><th scope="row">${heading}</th>${items.map(d=>`<td>${fn(d)}</td>`).join('')}</tr>`
   dialog(`<div class="pad"><h2 id="dialogTitle">Compare handhelds</h2><div class="scroller"><table><thead><tr><th></th>${items.map(d=>`<th>${photo(d)}${button('open:'+d.id,esc(title(d)),'text')}</th>`).join('')}</tr></thead><tbody>
   ${row('Price',d=>price(d.price))}${row('Availability',badge)}${row('Rating',d=>(stars(d)||'Unscored')+(d.count?' · '+d.count+' rated':''))}
   ${row('Screen',d=>display(d)+' '+d.panel)}${row('OS',d=>d.os)}${row('Form',d=>d.form)}${row('Chipset',d=>esc(d.chip))}
-  ${row('Store',d=>link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div></div>`,true)
+  ${row('Store',d=>link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div></div>`,'comparison')
 }
 function detail(id){
-  openId=id
   const d=get(id)
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="art big ${tint(d)}">${badge(d)}${photo(d)}</div><div class="pad">
@@ -313,7 +313,7 @@ function detail(id){
   <div class="heading"><h3>Reviews &amp; guides</h3>${session?button('add-review:'+id,icon('Plus',15)+'Add review','text'):''}</div>
   <p class="hint">${d.count?'Average of numeric ratings on a 10-point scale. Each scored link counts once.':'No numeric ratings from your enabled sources.'} ${button('rating:'+id,'Refresh scores','text')}</p>
   <div class="reviews">${d.reviews.map(item).join('')}</div>
-  <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div>`)
+  <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div>`,'detail',id)
 }
 function reviewForm(id){
   if(!active().length){toast('Enable a source before adding a review.');return}
@@ -444,8 +444,33 @@ async function syncSource(s){
     save('publishedFeeds',feeds)
   }
 }
+function readingView(){
+  return catalogView(modal.dataset.view,openId,byId,compare)
+}
+function updateReadingView(){
+  if(!modal.open)return
+  const view=readingView()
+  if(view==='defer')return
+  if(view==='dismiss'){
+    modal.close()
+    toast('A handheld you were viewing is no longer listed.')
+    return
+  }
+  const top=modal.scrollTop,left=modal.querySelector('.scroller')?.scrollLeft
+  const focus=document.activeElement
+  const action=focus?.dataset.action,href=focus?.getAttribute('href')
+  if(view==='comparison')comparison()
+  else detail(openId)
+  modal.scrollTop=top
+  if(left)modal.querySelector('.scroller').scrollLeft=left
+  const target=[...modal.querySelectorAll('button,a')].find(el=>
+    (action&&el.dataset.action===action)||(href&&el.getAttribute('href')===href))
+  const restoreFocus=target||modal.querySelector('.close')
+  restoreFocus.focus({preventScroll:true})
+}
 function updatePage(){
   rebuild()
+  $('.saved b').textContent=visibleBookmarks(saved,byId)
   if(page==='community')community()
   else if(page==='sources')sourcePage()
   else if(page==='dual')dual()
@@ -459,7 +484,7 @@ function updatePage(){
     }
   }
   tray()
-  if(modal.open&&byId[openId]&&$('#dialogTitle')?.textContent===title(byId[openId]))detail(openId)
+  updateReadingView()
 }
 async function refresh(explicit=false){
   if(refreshing)return
@@ -738,23 +763,27 @@ refresh();stock()
 setInterval(()=>{if(!document.hidden){refresh();stock()}},900000)
 // Filter unchanged revisions on the server. During the publication window,
 // stale Pages data must not undo a recent save, including a source removal.
+const deferLive=()=>pending||(modal.open&&readingView()==='defer')
 async function checkLive(initialRequest){
   if(local||checkingLive||(!initialRequest&&document.hidden))return
   checkingLive=true
   try{
     const row=await (initialRequest||readLive(live?.revision).catch(()=>null))
-    if(pending||modal.open)return
+    if(deferLive())return
     let next=row?.catalog
     if(!row){
       if(live&&Date.now()-Date.parse(live.published_at)<1800000)return
       if(session||Date.now()-lastStaticCheck<120000)return
       lastStaticCheck=Date.now()
       const r=await fetch('data/overrides.json',{cache:'no-store',signal:AbortSignal.timeout(6000)})
-      if(!r.ok||pending||modal.open||session)return
+      if(!r.ok||deferLive()||session)return
       next=await r.json()
-      if(pending||modal.open||session)return
+      if(deferLive()||session)return
       if(!live&&JSON.stringify(next)===JSON.stringify(shared))return
     }
+    // Device-only revisions can update the catalog without rereading feeds.
+    const previousFeeds=live?.feeds
+    const previousSources=sources
     // Editors keep their GitHub file SHA and draft. They still see fresh stories.
     if(!session){
       applyShared(next)
@@ -765,7 +794,10 @@ async function checkLive(initialRequest){
       }
     }
     live=row||null
-    await Promise.all(active().map(syncSource))
+    if(!previousFeeds||JSON.stringify(previousSources)!==JSON.stringify(sources)||
+      JSON.stringify(previousFeeds)!==JSON.stringify(live?.feeds)){
+      await Promise.all(active().map(syncSource))
+    }
     updatePage()
   }catch{ /* The static catalog and scheduled feed remain available offline. */ }
   finally{checkingLive=false}
