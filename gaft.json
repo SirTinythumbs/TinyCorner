@@ -1,0 +1,3743 @@
+{
+  "checked": "2026-12-29T19:51:11.762Z",
+  "gaftChecked": "2026-12-29T19:51:11.762Z",
+  "entries": [
+    {
+      "slug": "elden-ds",
+      "name": "Elden DS",
+      "type": "Games",
+      "repo": "Hargels/elden-DS",
+      "date": "2026-12-28",
+      "desc": "souls like · action rpg · switch · port · map",
+      "tags": "souls like action rpg switch port map",
+      "preview": "https://raw.githubusercontent.com/Hargels/elden-DS/main/images/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "slay-the-spire-2-dual-screen",
+      "name": "Slay the Spire 2 — Dual Screen",
+      "type": "Games",
+      "repo": "ilhamagustiawan/sts2-dualscreen",
+      "date": "2026-12-27",
+      "desc": "slay the spire · map · touch controls · steam · port",
+      "tags": "slay the spire map touch controls steam port",
+      "preview": "https://raw.githubusercontent.com/ilhamagustiawan/sts2-dualscreen/main/docs/images/thor.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "void-stranger-twinport",
+      "name": "Void Stranger (Twinport)",
+      "type": "Games",
+      "repo": "twinportgames/twinport-voidstranger",
+      "date": "2026-12-25",
+      "desc": "pc · port · controller · offline",
+      "tags": "pc port controller offline",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/void-stranger-twinport/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "zeroranger-twinport",
+      "name": "ZeroRanger (Twinport)",
+      "type": "Games",
+      "repo": "twinportgames/twinport-zeroranger",
+      "date": "2026-12-25",
+      "desc": "pc · port · controller · offline",
+      "tags": "pc port controller offline",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "ufo50-twinport",
+      "name": "UFO 50 (Twinport)",
+      "type": "Games",
+      "repo": "twinportgames/twinport-ufo50",
+      "date": "2026-12-25",
+      "desc": "pc · port · controller · offline",
+      "tags": "pc port controller offline",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "sisyphus",
+      "name": "Sisyphus",
+      "type": "App",
+      "repo": "twinportgames/twinport-sisyphus",
+      "date": "2026-12-24",
+      "desc": "Solve PuzzleScript puzzles up top and keep undo, restart and notes within reach below.",
+      "tags": "notes offline controller touch controls",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/sisyphus/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "isat-android",
+      "name": "ISAT-android",
+      "type": "Games",
+      "repo": "jvdwijk/ISAT-android",
+      "date": "2026-12-23",
+      "desc": "rpg maker · rpg · touch controls · map · achievements",
+      "tags": "rpg maker rpg touch controls map achievements",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/isat-android/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "chronicletwo-dual-screen",
+      "name": "ChronicleTwo Dual Screen (Dark Chronicle / Dark Cloud 2)",
+      "type": "Games",
+      "repo": "SirTobyGirl/Chronicle2-Dual-Screen",
+      "date": "2026-12-23",
+      "desc": "ps2 · action rpg · jrpg · port · online",
+      "tags": "ps2 action rpg jrpg port online",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/chronicletwo-dual-screen/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "omori-dual-space",
+      "name": "Omori Dual Space",
+      "type": "Games",
+      "repo": "jvdwijk/Omori-Dual-Space",
+      "date": "2026-12-23",
+      "desc": "rpg maker · rpg · touch controls · map · achievements",
+      "tags": "rpg maker rpg touch controls map achievements",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/omori-dual-space/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "paint-splash",
+      "name": "Paint Splash",
+      "type": "Games",
+      "repo": "SomeComputerGuy/paintsplash",
+      "date": "2026-12-18",
+      "desc": "paper mario · rpg · wii u · recomp",
+      "tags": "paper mario rpg wii u recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/paint-splash/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "voimathor",
+      "name": "Voimathor",
+      "type": "Utility",
+      "repo": "azijnwater/Voimathor",
+      "date": "2026-12-18",
+      "desc": "Build a bottom-screen panel with the system controls you use most.",
+      "tags": "dual screen customization battery system utility dashboard",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/voimathor/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "torchlight-rekindled",
+      "name": "Torchlight Rekindled",
+      "type": "Games",
+      "repo": "GreenSwampDweller/torchlight-rekindled",
+      "date": "2026-12-17",
+      "desc": "action rpg · android · port · xbox 360 · map",
+      "tags": "action rpg android port xbox 360 map",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/torchlight-rekindled/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "boxxy",
+      "name": "Boxxy",
+      "type": "Emulator",
+      "repo": "boxxy-emu/boxxy",
+      "date": "2026-12-13",
+      "desc": "Run original Xbox games on Android with support for the Thor’s two displays.",
+      "tags": "xbox android dual screen online controller",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "dsnes",
+      "name": "DSnes",
+      "type": "Companion",
+      "repo": "zhelon/DSnes",
+      "date": "2026-12-13",
+      "desc": "Follow live maps and game stats while playing supported SNES titles.",
+      "tags": "snes retro hud maps donkey kong",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/dsnes/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "re2ds",
+      "name": "Resident Evil 2",
+      "type": "Games",
+      "repo": "RetroWave64/re2-recomp",
+      "date": "2026-12-11",
+      "desc": "resident evil · recomp · port · dual screen · touch controls",
+      "tags": "resident evil recomp port dual screen touch controls",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/re2ds/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "dragon-ball-z-infinite-world-budokai-4",
+      "name": "Dragon Ball Z: Infinite World and Budokai 4",
+      "type": "Games",
+      "repo": "aynthor-recomps/dragon-ball-z-infinite-world",
+      "date": "2026-12-10",
+      "desc": "dragon ball z · ps2 · fighting · port · dual screen",
+      "tags": "dragon ball z ps2 fighting port dual screen",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "emergence-native",
+      "name": "Emergence Native",
+      "type": "Games",
+      "repo": "Oxide-Shift/EmergenceNative",
+      "date": "2026-12-08",
+      "desc": "gears of war · xbox 360 · recomp · shooter · achievements",
+      "tags": "gears of war xbox 360 recomp shooter achievements",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/emergence-native/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "might-and-magic-7-duo",
+      "name": "Might and Magic 7 Duo",
+      "type": "Games",
+      "repo": "yakalmighty/Might-and-Magic-7-Duo",
+      "date": "2026-12-07",
+      "desc": "might and magic · rpg · port · dual screen",
+      "tags": "might and magic rpg port dual screen",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/might-and-magic-7-duo/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "openff3-enhanced",
+      "name": "OpenFF3 Enhanced",
+      "type": "Games",
+      "repo": "ausnick2001/OpenFF3-Enhanced",
+      "date": "2026-12-07",
+      "desc": "final fantasy · jrpg · port · recomp · dual screen",
+      "tags": "final fantasy jrpg port recomp dual screen",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "re3-recomp",
+      "name": "re3-recomp",
+      "type": "Games",
+      "repo": "RetroWave64/re3-recomp",
+      "date": "2026-12-07",
+      "desc": "resident evil · survival horror · port · map · touch controls",
+      "tags": "resident evil survival horror port map touch controls",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/re3-recomp/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "twicebaked",
+      "name": "TwiceBaked",
+      "type": "Games",
+      "repo": "minic00pers/TwiceBaked",
+      "date": "2026-12-07",
+      "desc": "roguelike · dual screen · steam · android · mod",
+      "tags": "roguelike dual screen steam android mod",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "atmarecomp",
+      "name": "AtmaRecomp",
+      "type": "Games",
+      "repo": "GeigeeTech/AtmaRecomp",
+      "date": "2026-12-05",
+      "desc": "final fantasy · jrpg · recomp · android · dual screen",
+      "tags": "final fantasy jrpg recomp android dual screen",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "super-smash-bros-brawl",
+      "name": "Super Smash Bros. Brawl",
+      "type": "Games",
+      "repo": "RenaeTheRaven/BrawlRecompiled-Android",
+      "date": "2026-12-05",
+      "desc": "fighting · recomp · dual screen · hud · mod",
+      "tags": "fighting recomp dual screen hud mod",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thor-raider",
+      "name": "Thor Raider",
+      "type": "Games",
+      "repo": "NiceKaleido/Thor-Raider-1-3",
+      "date": "2026-12-04",
+      "desc": "tomb raider · port · dual screen · map · steam",
+      "tags": "tomb raider port dual screen map steam",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/thor-raider/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "omorids",
+      "name": "OmoriDS",
+      "type": "Games",
+      "repo": "Plus-Cloud/OmoriDS",
+      "date": "2026-12-03",
+      "desc": "rpg · android · dual screen · steam · touch controls",
+      "tags": "rpg android dual screen steam touch controls",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/omorids/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "earthbound-ds",
+      "name": "Earthbound DS",
+      "type": "Games",
+      "repo": "dylosama/EarthboundDS",
+      "date": "2026-12-02",
+      "desc": "snes · rpg · map · touch controls · retro",
+      "tags": "snes rpg map touch controls retro",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "gravity-rush-2",
+      "name": "Gravity Rush 2",
+      "type": "Games",
+      "repo": "gabew100/GR2port-android",
+      "date": "2026-12-02",
+      "desc": "port · action rpg · map · controller",
+      "tags": "port action rpg map controller",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/gravity-rush-2/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thor-xiv-companion",
+      "name": "Thor XIV Companion",
+      "type": "Companion",
+      "repo": "PhyroPhyro/thor-xiv-companion",
+      "date": "2026-12-01",
+      "desc": "Keep your Final Fantasy XIV hotbar, map and chat on the touchscreen over your local network.",
+      "tags": "final fantasy map hud touch controls chat",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thortracker",
+      "name": "ThorTracker",
+      "type": "App",
+      "repo": "esko997/thortracker",
+      "date": "2026-12-01",
+      "desc": "Write chiptunes and shape instruments with the controller and touchscreen.",
+      "tags": "music controller touch controls android retro",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "hakux-ds",
+      "name": "hakuX DS",
+      "type": "Emulator",
+      "repo": "iosue-iulianus/hakux-ds",
+      "date": "2026-11-30",
+      "desc": "Pick plays on the touchscreen in ESPN NFL 2K5 with this unofficial Xbox emulator fork.",
+      "tags": "xbox nfl 2k5 sports touch controls hud",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/hakux-ds/preview.webp",
+      "verified": "2026-12-29T19:30:36.429Z"
+    },
+    {
+      "slug": "nova-hd-reborn",
+      "name": "N.O.V.A. HD Reborn",
+      "type": "Games",
+      "repo": "Retro-Recomp/N.O.V.A.-HD-Reborn",
+      "date": "2026-11-30",
+      "desc": "fps · shooter · port · controller · android",
+      "tags": "fps shooter port controller android",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/nova-hd-reborn/preview.webp",
+      "unavailable": true,
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "smz3-universe",
+      "name": "SMZ3 Universe",
+      "type": "Games",
+      "repo": "doctor-utsugi/smz3-universe",
+      "date": "2026-11-29",
+      "desc": "randomizer · zelda · metroid · snes · online",
+      "tags": "randomizer zelda metroid snes online",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/smz3-universe/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "flycast-dual-screen",
+      "name": "Flycast Dual Screen",
+      "type": "Emulator",
+      "repo": "ItsRetroPup/flycast",
+      "date": "2026-11-28",
+      "desc": "See the Dreamcast VMU display while the game fills the top screen.",
+      "tags": "dreamcast retro",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/flycast-dual-screen/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "gameplay",
+      "name": "Gameplay",
+      "type": "App",
+      "repo": "intercontinentalmassacre/Gameplay",
+      "date": "2026-11-26",
+      "desc": "Use the lower display as a touchpad for compatible PC and itch.io games.",
+      "tags": "itch io pc gamepad",
+      "preview": "https://github.com/user-attachments/assets/9dda553b-d0d0-40d0-80a0-05c2506df88f",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "retrods",
+      "name": "RetroDS",
+      "type": "Emulator",
+      "repo": "iosue-iulianus/retro-ds",
+      "date": "2026-11-26",
+      "desc": "Keep a map or menu open alongside supported SNES and PlayStation games.",
+      "tags": "snes ps1 map retro",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/retrods/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "racit",
+      "name": "RACiT (Ratchet & Clank: A Crack in Time)",
+      "type": "Games",
+      "repo": "HighDrexler/RACiT",
+      "date": "2026-11-25",
+      "desc": "ratchet and clank · ps3 · action adventure · recomp",
+      "tags": "ratchet and clank ps3 action adventure recomp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thor-reader",
+      "name": "Thor Reader",
+      "type": "App",
+      "repo": "dylosama/ThorReader",
+      "date": "2026-11-25",
+      "desc": "Open books and comics across both panels like facing pages.",
+      "tags": "reader comics",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "fightnight3ogx",
+      "name": "FightNight3OGX",
+      "type": "Games",
+      "repo": "Oxide-Shift/FightNight3OGX",
+      "date": "2026-11-24",
+      "desc": "fight night · fighting · recomp",
+      "tags": "fight night fighting recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/fightnight3ogx/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "dark-souls-ii-scholar-of-the-first-sin",
+      "name": "Dark Souls II: Scholar of the First Sin",
+      "type": "Games",
+      "repo": "Lazaer-YZY/ds2-sotfs-recomp",
+      "date": "2026-11-23",
+      "desc": "dark souls · souls like · action rpg · port",
+      "tags": "dark souls souls like action rpg port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "ff8recomp",
+      "name": "FF8Recomp",
+      "type": "Games",
+      "repo": "bhuiyah/ff8-recomp-android",
+      "date": "2026-11-23",
+      "desc": "final fantasy · ff8 · jrpg · recomp",
+      "tags": "final fantasy ff8 jrpg recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/ff8recomp/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "minecraft",
+      "name": "ShulkDS",
+      "type": "Games",
+      "repo": "NaiSenshin/ShulkDS",
+      "date": "2026-11-23",
+      "desc": "minecraft · sandbox · survival · map",
+      "tags": "minecraft sandbox survival map",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/minecraft/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thorsport",
+      "name": "ThorSport",
+      "type": "App",
+      "repo": "CHINW3/ThorSport",
+      "date": "2026-11-23",
+      "desc": "Turn the lower display into a live scoreboard with standings.",
+      "tags": "sports scores",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/thorsport/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "dragon-ball-z-buus-fury",
+      "name": "Dragon Ball Z: Buu’s Fury",
+      "type": "Games",
+      "repo": "erpiopio/BuusFury-Thor",
+      "date": "2026-11-22",
+      "desc": "dragon ball z · action rpg · gba · port",
+      "tags": "dragon ball z action rpg gba port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/dragon-ball-z-buus-fury/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "faster-than-light-dual-screen-edition",
+      "name": "FTLDS",
+      "type": "Games",
+      "repo": "mrmushrooms11/FTLDS",
+      "date": "2026-11-21",
+      "desc": "faster than light · roguelike · strategy · port",
+      "tags": "faster than light roguelike strategy port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/faster-than-light-dual-screen-edition/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thor-command-panel",
+      "name": "Thor Command Panel",
+      "type": "Utility",
+      "repo": "BrianJr03/command-panel",
+      "date": "2026-11-19",
+      "desc": "Replace the Thor’s standard assistant with a customizable control panel.",
+      "tags": "customization dashboard system utility",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "drillpod",
+      "name": "DrillPod",
+      "type": "Games",
+      "repo": "AliasGprime/drillpod",
+      "date": "2026-11-18",
+      "desc": "motherload · simulation · launcher · touch controls",
+      "tags": "motherload simulation launcher touch controls",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/drillpod/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "knight-of-lodis-recomp",
+      "name": "Knight of Lodis Recomp",
+      "type": "Games",
+      "repo": "lucdubois/KnightOfLodisRecomp",
+      "date": "2026-11-18",
+      "desc": "tactics ogre · gba · strategy · recomp",
+      "tags": "tactics ogre gba strategy recomp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "soh-dual-screen-rando",
+      "name": "SoH Dual Screen Rando",
+      "type": "Games",
+      "repo": "Dizax-git/Shipwright-Android-Dual-Screen-Bleeding-Edge",
+      "date": "2026-11-18",
+      "desc": "zelda · n64 · randomizer",
+      "tags": "zelda n64 randomizer",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/soh-dual-screen-rando/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "dragon-ball-z-the-legacy-of-goku-ii",
+      "name": "Dragon Ball Z: The Legacy of Goku II",
+      "type": "Games",
+      "repo": "erpiopio/Legacy-of-Goku-II-Android",
+      "date": "2026-11-17",
+      "desc": "dragon ball z · action rpg · gba · port",
+      "tags": "dragon ball z action rpg gba port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/dragon-ball-z-the-legacy-of-goku-ii/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "giraffic",
+      "name": "Giraffic",
+      "type": "App",
+      "repo": "",
+      "date": "2026-11-17",
+      "desc": "Read comics across both displays and turn pages with the controller.",
+      "tags": "comics reader controller"
+    },
+    {
+      "slug": "stardual-valley",
+      "name": "Stardual Valley",
+      "type": "Companion",
+      "repo": "",
+      "date": "2026-11-17",
+      "desc": "Check your Stardew Valley inventory, farm and stats while you play.",
+      "tags": "stardew valley mod farming",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/stardual-valley/preview.webp"
+    },
+    {
+      "slug": "theme-hospital-ds-for-thor",
+      "name": "Theme Hospital DS for Thor",
+      "type": "Games",
+      "repo": "mrmushrooms11/themehospitalthor",
+      "date": "2026-11-17",
+      "desc": "theme hospital · simulation · port",
+      "tags": "theme hospital simulation port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/theme-hospital-ds-for-thor/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "ff9recomp",
+      "name": "FF9Recomp",
+      "type": "Games",
+      "repo": "bhuiyah/ff9-recomp-android",
+      "date": "2026-11-17",
+      "desc": "final fantasy · ff9 · jrpg · recomp",
+      "tags": "final fantasy ff9 jrpg recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/ff9recomp/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "fnvds",
+      "name": "FNVDS",
+      "type": "Companion",
+      "repo": "EdJones01/FNVDS",
+      "date": "2026-11-17",
+      "desc": "Use the lower panel as an interactive Pip-Boy in Fallout New Vegas.",
+      "tags": "fallout new vegas pip boy",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/fnvds/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "game-twin",
+      "name": "Game Twin",
+      "type": "Companion",
+      "repo": "alpha-minus/game-twin",
+      "date": "2026-11-14",
+      "desc": "Keep maps, achievements and walkthroughs handy even when you’re offline.",
+      "tags": "guides walkthrough offline",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "terraria-dual-screen-companion",
+      "name": "Terraria Dual Screen Companion",
+      "type": "Companion",
+      "repo": "Skifchara/terraria-dualscreen-companion",
+      "date": "2026-11-13",
+      "desc": "Use touch controls on a live companion display for Terraria.",
+      "tags": "terraria sandbox survival",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/terraria-dual-screen-companion/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thor-ffix",
+      "name": "Thor FF IX",
+      "type": "Companion",
+      "repo": "harmssi/thor-ffix",
+      "date": "2026-11-13",
+      "desc": "Check the status of your Final Fantasy IX party at a glance.",
+      "tags": "final fantasy ff9 jrpg hud",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/thor-ffix/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "caesar-iii-thor",
+      "name": "Caesar III Thor",
+      "type": "Games",
+      "repo": "simonbrtrnd/augustus-thor",
+      "date": "2026-11-12",
+      "desc": "caesar iii · city builder · strategy · port",
+      "tags": "caesar iii city builder strategy port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/caesar-iii-thor/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "ff7recomp",
+      "name": "FF7Recomp",
+      "type": "Games",
+      "repo": "bhuiyah/ff7-recomp-android",
+      "date": "2026-11-10",
+      "desc": "final fantasy · ff7 · jrpg · recomp",
+      "tags": "final fantasy ff7 jrpg recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/ff7recomp/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thor-pip-boy",
+      "name": "Thor Pip-Boy",
+      "type": "Companion",
+      "repo": "harmssi/thor-pipboy",
+      "date": "2026-11-10",
+      "desc": "Connect a live Pip-Boy to Fallout 4 on the second display.",
+      "tags": "fallout pip boy hud",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "heroes-of-might-and-magic-iii",
+      "name": "Heroes of Might and Magic III",
+      "type": "Games",
+      "repo": "harmssi/thor-heroes3",
+      "date": "2026-11-09",
+      "desc": "heroes of might and magic · strategy · rts · port",
+      "tags": "heroes of might and magic strategy rts port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "kknd2-krossfire",
+      "name": "KKND2 Krossfire",
+      "type": "Games",
+      "repo": "harmssi/thor-kknd2",
+      "date": "2026-11-09",
+      "desc": "kknd · rts · strategy · port",
+      "tags": "kknd rts strategy port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thor-edition-for-d3",
+      "name": "Thor Edition for D3",
+      "type": "Games",
+      "repo": "harmssi/thor-d3",
+      "date": "2026-11-08",
+      "desc": "diablo · action rpg · port",
+      "tags": "diablo action rpg port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "donkey-kong-64-recompiled-android-ds",
+      "name": "Donkey Kong 64: Recompiled — Android & Dual Screen",
+      "type": "Games",
+      "repo": "Bownz/Donkey-Kong-64-Recompiled-Android-DS",
+      "date": "2026-11-06",
+      "desc": "donkey kong · platformer · n64 · recomp",
+      "tags": "donkey kong platformer n64 recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/donkey-kong-64-recompiled-android-ds/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "skyrimse-dualscreen",
+      "name": "SkyrimSE-DualScreen",
+      "type": "Companion",
+      "repo": "Plus-Cloud/SkyrimSE-DualScreen",
+      "date": "2026-11-06",
+      "desc": "Add a live companion panel to the Steam edition of Skyrim Special Edition.",
+      "tags": "the elder scrolls skyrim rpg",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/skyrimse-dualscreen/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thor-aok",
+      "name": "Thor AoK",
+      "type": "Games",
+      "repo": "harmssi/thor-aok",
+      "date": "2026-11-06",
+      "desc": "age of empires · rts · strategy · port",
+      "tags": "age of empires rts strategy port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thor-ra2",
+      "name": "Thor RA2",
+      "type": "Games",
+      "repo": "harmssi/thor-ra2",
+      "date": "2026-11-06",
+      "desc": "command and conquer · red alert · rts · port",
+      "tags": "command and conquer red alert rts port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "delphis",
+      "name": "Delphis",
+      "type": "Companion",
+      "repo": "HiramRG/Delphis",
+      "date": "2026-11-06",
+      "desc": "Map a controller in Dolphin and see a live guide to your button assignments.",
+      "tags": "dolphin touch controls hud",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/delphis/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thor-d2",
+      "name": "Thor D2",
+      "type": "Games",
+      "repo": "harmssi/thor-d2",
+      "date": "2026-11-05",
+      "desc": "diablo · action rpg · port",
+      "tags": "diablo action rpg port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "totk-native",
+      "name": "TotK Native",
+      "type": "Games",
+      "repo": "AurelioB/totk-android",
+      "date": "2026-11-05",
+      "desc": "zelda · tears of the kingdom · switch · port",
+      "tags": "zelda tears of the kingdom switch port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/totk-native/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "sa-companion",
+      "name": "SA Companion",
+      "type": "Companion",
+      "repo": "Gamersmood/SA-Companion",
+      "date": "2026-11-04",
+      "desc": "Track GTA San Andreas stats on a PDA-style display.",
+      "tags": "gta san andreas hud pda",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/sa-companion/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thor-halflife",
+      "name": "Thor Half-Life",
+      "type": "Games",
+      "repo": "harmssi/thor-halflife",
+      "date": "2026-11-04",
+      "desc": "half life · fps · hud · port",
+      "tags": "half life fps hud port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "dragon-age-origins-recomp-android-duo",
+      "name": "Dragon Age: Origins Recomp Android Duo",
+      "type": "Games",
+      "repo": "mabencs/Dragon-Age-Origins-Recomp-Android-Duo",
+      "date": "2026-11-03",
+      "desc": "dragon age · rpg · recomp",
+      "tags": "dragon age rpg recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/dragon-age-origins-recomp-android-duo/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "pokemon-platinum",
+      "name": "Pokémon Platinum",
+      "type": "Games",
+      "repo": "SilasMayes/pokeplatinum-thor",
+      "date": "2026-11-02",
+      "desc": "pokemon · ds · port",
+      "tags": "pokemon ds port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/pokemon-platinum/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thor-conquer",
+      "name": "Thor Conquer",
+      "type": "Games",
+      "repo": "harmssi/thor-conquer",
+      "date": "2026-11-02",
+      "desc": "command and conquer · rts · strategy · port",
+      "tags": "command and conquer rts strategy port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "bloodborne-thor-companion",
+      "name": "Bloodborne · Thor Companion",
+      "type": "Games",
+      "repo": "emerytech/Bloodborne-Android",
+      "date": "2026-11-01",
+      "desc": "bloodborne · souls like · action rpg · port",
+      "tags": "bloodborne souls like action rpg port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "better-dual-screen-assistant",
+      "name": "Better Dual Screen Assistant",
+      "type": "Utility",
+      "repo": "stormpanda/better-dual-screen-assistant",
+      "date": "2026-11-01",
+      "desc": "customization · launcher · system utility",
+      "tags": "customization launcher system utility",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/better-dual-screen-assistant/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thor-back-button-hero",
+      "name": "Thor Back Button Hero",
+      "type": "Utility",
+      "repo": "denissteinhorst/thor-back-button-hero",
+      "date": "2026-10-31",
+      "desc": "Choose actions for the Thor’s rear buttons.",
+      "tags": "customization buttons system utility",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "armadalive",
+      "name": "ArmadaLive",
+      "type": "Companion",
+      "repo": "FabianZettl/armadalive",
+      "date": "2026-10-30",
+      "desc": "Keep the current game and system shortcuts on a shared dashboard.",
+      "tags": "hud",
+      "preview": "https://raw.githubusercontent.com/FabianZettl/armadalive/refs/heads/master/docs/images/apps.png",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "fallout-2-ce-mobile-dual-screen",
+      "name": "Fallout 2 CE Mobile + Dual Screen",
+      "type": "Games",
+      "repo": "sirbilliams/Fallout2Ce-Dualscreen-Android",
+      "date": "2026-10-30",
+      "desc": "fallout · rpg · pip boy · port",
+      "tags": "fallout rpg pip boy port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/fallout-2-ce-mobile-dual-screen/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "zeewolf-style-helicopter-game",
+      "name": "Zeewolf-style Helicopter Game",
+      "type": "Games",
+      "repo": "",
+      "date": "2026-10-29",
+      "desc": "zeewolf · shooter · retro",
+      "tags": "zeewolf shooter retro"
+    },
+    {
+      "slug": "walkthor",
+      "name": "WalkThor",
+      "type": "Launcher",
+      "repo": "nerf-herder-29/WalkThor",
+      "date": "2026-10-27",
+      "desc": "Browse games, open guides and jump into play from a controller-friendly home screen.",
+      "tags": "walkthor launcher guides controller shortcuts",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/walkthor/preview.webp",
+      "unavailable": true,
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "gba-ds",
+      "name": "GBA DS",
+      "type": "Emulator",
+      "repo": "kyannon/gba-ds",
+      "date": "2026-10-26",
+      "desc": "Move maps and status indicators to the lower display in supported Game Boy Advance games.",
+      "tags": "gba",
+      "preview": "https://raw.githubusercontent.com/kyannon/gba-ds/main/docs/fusion.png",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "openfusion-pocket",
+      "name": "OpenFusion:Pocket",
+      "type": "Games",
+      "repo": "rsigristc/OpenFusion-Pocket",
+      "date": "2026-10-26",
+      "desc": "fusionfall · mmo · port",
+      "tags": "fusionfall mmo port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/openfusion-pocket/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "wiids",
+      "name": "WiiDS",
+      "type": "Games",
+      "repo": "Maddex712/WiiDS",
+      "date": "2026-10-23",
+      "desc": "wii · motion controls",
+      "tags": "wii motion controls",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/wiids/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "ffxii-thor-companion",
+      "name": "FFXII Thor Companion",
+      "type": "Companion",
+      "repo": "Cybranfox/ffxii-thor-companion",
+      "date": "2026-10-23",
+      "desc": "Consult the map, gambits and License Board in Final Fantasy XII The Zodiac Age.",
+      "tags": "final fantasy ff12 jrpg hud",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "multishot",
+      "name": "MultiShot",
+      "type": "Utility",
+      "repo": "mkaflowski/MultiShot",
+      "date": "2026-10-22",
+      "desc": "Capture both displays from a floating screenshot button.",
+      "tags": "screenshot",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "sephiria-companion",
+      "name": "Sephiria Companion",
+      "type": "Companion",
+      "repo": "SibiryakovSA/SephiriaCompanion",
+      "date": "2026-10-21",
+      "desc": "Follow the floor map and check your backpack while playing Sephiria on PC.",
+      "tags": "sephiria rpg hud",
+      "preview": "https://raw.githubusercontent.com/SibiryakovSA/SephiriaCompanion/codex/initial-import/docs/screenshots/hud.png",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "square-ds",
+      "name": "SquareDS",
+      "type": "App",
+      "repo": "srBenjamin1/SquareDS",
+      "date": "2026-10-21",
+      "desc": "Control Spotify Premium and YouTube Music from an unofficial two-screen client.",
+      "tags": "music spotify streaming",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/square-ds/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "rerac-for-android-dual-screen-mod",
+      "name": "ReRAC for Android — Dual-Screen Mod",
+      "type": "Emulator",
+      "repo": "HighDrexler/rerac-Android-APK-and-Ayn-Thor-Dual-Screen-Mod-Beta-",
+      "date": "2026-10-19",
+      "desc": "Adapt the original Ratchet & Clank for two displays on Android.",
+      "tags": "ratchet and clank ps2 platformer mod",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "gba-duo",
+      "name": "GBA Duo",
+      "type": "Companion",
+      "repo": "khumam/gba-duo",
+      "date": "2026-10-16",
+      "desc": "Customize a live dashboard for Game Boy, Game Boy Color and Game Boy Advance games.",
+      "tags": "gba gbc",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/gba-duo/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thor-rts",
+      "name": "Thor RTS",
+      "type": "Games",
+      "repo": "ROM-HackZ/generals-zero-hour-ayn-thor",
+      "date": "2026-10-15",
+      "desc": "command and conquer · generals · rts · port",
+      "tags": "command and conquer generals rts port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/thor-rts/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "zelda-wind-waker-hd",
+      "name": "The Legend of Zelda: The Wind Waker HD",
+      "type": "Games",
+      "repo": "GreenNaugahyde/ZeldaWWHDRecompAndroid",
+      "date": "2026-10-15",
+      "desc": "zelda · wind waker · wii u · port",
+      "tags": "zelda wind waker wii u port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "ds-forever",
+      "name": "DS Forever",
+      "type": "Companion",
+      "repo": "Jreese702/DS-Forever",
+      "date": "2026-10-14",
+      "desc": "Use a controller with a World of Warcraft Forever companion during local or streamed play.",
+      "tags": "world of warcraft mmo hud",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "grand-theft-companion",
+      "name": "Grand Theft Companion",
+      "type": "Companion",
+      "repo": "BrianJr03/GrandTheftCompanion",
+      "date": "2026-10-12",
+      "desc": "Monitor live stats for GTA IV and V without covering the game.",
+      "tags": "gta hud map",
+      "preview": "https://raw.githubusercontent.com/BrianJr03/GrandTheftCompanion/refs/heads/main/assets/screenshot_v.png",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "pt-for-android",
+      "name": "P.T. for Android",
+      "type": "Games",
+      "repo": "StoneColdOS/pt-pc",
+      "date": "2026-10-11",
+      "desc": "pt · silent hill · horror · port",
+      "tags": "pt silent hill horror port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/pt-for-android/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "thordirstat",
+      "name": "ThorDirStat",
+      "type": "App",
+      "repo": "ajhockey88/ThorDirStat",
+      "date": "2026-10-11",
+      "desc": "Find the files and folders taking up the most space on your Thor.",
+      "tags": "storage disk usage system utility",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/thordirstat/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thor-speedrunsplits",
+      "name": "Thor-SpeedrunSplits",
+      "type": "Companion",
+      "repo": "JonJon2005/Thor-SpeedrunSplits",
+      "date": "2026-10-09",
+      "desc": "Track split times on a Thor or Pocket Duo while your run stays in view.",
+      "tags": "speedrunning timer",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/thor-speedrunsplits/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "ayn-thor-wow-launcher",
+      "name": "WoW Forever for Android",
+      "type": "Launcher",
+      "repo": "jaredgei/wow-forever-android",
+      "date": "2026-10-09",
+      "desc": "Launch World of Warcraft Classic, Retail or Forever on the Thor.",
+      "tags": "world of warcraft mmo launcher",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "mhp3rd-companion",
+      "name": "MHP3rd Companion",
+      "type": "Companion",
+      "repo": "waillio-pers/MHP3ThorCompanion",
+      "date": "2026-10-09",
+      "desc": "Look up Monster Hunter Portable 3rd reference data offline.",
+      "tags": "monster hunter psp offline",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/mhp3rd-companion/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "pokedaisy",
+      "name": "PokeDaisy",
+      "type": "Emulator",
+      "repo": "lidor30/pokedaisy",
+      "date": "2026-10-07",
+      "desc": "Play Game Boy through DS titles with live tools for supported Pokémon games and ROM hacks.",
+      "tags": "pokemon gb gba ds",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/pokedaisy/preview.webp",
+      "unavailable": true,
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "cinderbox-ds",
+      "name": "Thor Dual Screen for Cinderbox",
+      "type": "Games",
+      "repo": "hung-eggie-do-covergo/stardew-thor-dual-screen",
+      "date": "2026-10-06",
+      "desc": "stardew valley · mod · farming",
+      "tags": "stardew valley mod farming",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/cinderbox-ds/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "pixel-guide",
+      "name": "Pixel Guide",
+      "type": "Companion",
+      "repo": "rexmont/Pixel-Guide-Android",
+      "date": "2026-10-04",
+      "desc": "Open a PDF manual, map or web guide alongside your game.",
+      "tags": "guides walkthrough maps offline",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/pixel-guide/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "pokemmo-companion",
+      "name": "PokeMMO Companion",
+      "type": "Companion",
+      "repo": "PokeMMOCompanion/pokemmo-companion",
+      "date": "2026-10-03",
+      "desc": "Watch for PokeMMO events and show alerts on the second screen.",
+      "tags": "pokemon mmo alerts",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/pokemmo-companion/preview.webp",
+      "unavailable": true,
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "ppsspp-duo",
+      "name": "PPSSPP Duo",
+      "type": "Emulator",
+      "repo": "mkaflowski/PPSSPP-Duo",
+      "date": "2026-10-03",
+      "desc": "psp · touch controls",
+      "tags": "psp touch controls",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/ppsspp-duo/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "padport",
+      "name": "PadPort",
+      "type": "Emulator",
+      "repo": "mkaflowski/PadPort",
+      "date": "2026-10-02",
+      "desc": "Play RPG Maker titles with touch and gamepad controls, including custom layouts for select games.",
+      "tags": "rpg maker rpg touch controls",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/padport/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thorstream",
+      "name": "ThorStream",
+      "type": "App",
+      "repo": "ajhockey88/ajhockey88.github.io",
+      "date": "2026-09-29",
+      "desc": "Watch Twitch on one display and follow chat on the other.",
+      "tags": "streaming twitch chat",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "wayfinder",
+      "name": "Wayfinder",
+      "type": "Utility",
+      "repo": "Thor-Wayfinder/thor-wayfinder",
+      "date": "2026-09-29",
+      "desc": "Move apps between displays and choose which one receives controller input.",
+      "tags": "launcher customization window management",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/wayfinder/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "jesty-thor-fix",
+      "name": "Jesty Thor Fix",
+      "type": "Utility",
+      "repo": "JestyLabs/Jesty-Thor-Fix",
+      "date": "2026-09-28",
+      "desc": "Manage the Thor’s lower panel and power it down when you only need one display.",
+      "tags": "battery system utility customization",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "eden-duo",
+      "name": "Eden Duo",
+      "type": "Emulator",
+      "repo": "igawa6/eden-duo",
+      "date": "2026-09-27",
+      "desc": "switch",
+      "tags": "switch",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/eden-duo/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "selaco",
+      "name": "Selaco",
+      "type": "Games",
+      "repo": "danillogical/GZSelaco-android",
+      "date": "2026-09-27",
+      "desc": "selaco · fps · boomer shooter · port",
+      "tags": "selaco fps boomer shooter port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/selaco/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "sleepmanager",
+      "name": "SleepManager",
+      "type": "Utility",
+      "repo": "Baggio94/SleepManager",
+      "date": "2026-09-27",
+      "desc": "Manage Android sleep and wake behavior to reduce standby battery use.",
+      "tags": "battery system utility",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "showdown-ds",
+      "name": "Showdown!",
+      "type": "Companion",
+      "repo": "castdrian/showdown-ds",
+      "date": "2026-09-26",
+      "desc": "Battle, review replays and manage Pokémon Showdown teams across both screens.",
+      "tags": "pokemon competitive",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/showdown-ds/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "pixel-navigator",
+      "name": "Pixel Navigator",
+      "type": "Companion",
+      "repo": "ChimeraGaming/PixelNavigator",
+      "date": "2026-09-26",
+      "desc": "Track your position on maps for supported emulated games.",
+      "tags": "pokemon rom hacks maps walkthrough",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/pixel-navigator/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "pokemon-emerald-companion",
+      "name": "Pokémon Emerald Companion",
+      "type": "Companion",
+      "repo": "pazukishin/PokeEmeraldThorCompanion",
+      "date": "2026-09-26",
+      "desc": "Follow live Pokémon Emerald data from RetroArch on the lower screen.",
+      "tags": "pokemon gba hud map",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/pokemon-emerald-companion/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "zomboidds",
+      "name": "ZomboidDS",
+      "type": "Companion",
+      "repo": "Space001000/ZomboidDS",
+      "date": "2026-09-26",
+      "desc": "Use a second display with Project Zomboid Build 42 through Zomdroid.",
+      "tags": "project zomboid survival map",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/zomboidds/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "tomba-2",
+      "name": "Tomba! 2 Recompiled Dual Screen",
+      "type": "Games",
+      "repo": "igawa6/Tomba2RecompDS",
+      "date": "2026-09-12",
+      "desc": "tomba · platformer · ps1 · recomp",
+      "tags": "tomba platformer ps1 recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/tomba-2/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "companion",
+      "name": "ChronoDuo",
+      "type": "Games",
+      "repo": "kalenjohnson/chrono-duo",
+      "date": "2026-09-08",
+      "desc": "chrono trigger · jrpg",
+      "tags": "chrono trigger jrpg",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "dualscreen-launcher",
+      "name": "DualScreen Launcher",
+      "type": "Launcher",
+      "repo": "JoeCorrell/DualScreen-Launcher",
+      "date": "2026-09-07",
+      "desc": "Launch supported PC and Switch titles with dual-screen settings and mods.",
+      "tags": "launcher mod",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "digimon-world-2003",
+      "name": "Digimon World 2003 Dual Screen",
+      "type": "Games",
+      "repo": "rsigristc/DW3-DS-Android",
+      "date": "2026-09-05",
+      "desc": "digimon · jrpg · ps2",
+      "tags": "digimon jrpg ps2",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/digimon-world-2003/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "bluejay",
+      "name": "Bluejay",
+      "type": "App",
+      "repo": "tsutsen/bluejay",
+      "date": "2026-09-05",
+      "desc": "Watch YouTube or Twitch up top and keep media controls below.",
+      "tags": "streaming video music",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/bluejay/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "metroid-prime-hunters",
+      "name": "Metroid Prime Hunters",
+      "type": "Games",
+      "repo": "aabrole/HuntersRecomp",
+      "date": "2026-09-05",
+      "desc": "metroid · fps · ds · port",
+      "tags": "metroid fps ds port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "zedex",
+      "name": "Zedex",
+      "type": "Emulator",
+      "repo": "dimitriuz/zedex",
+      "date": "2026-09-01",
+      "desc": "Keep the ZX Spectrum display clear by moving menus and controls below.",
+      "tags": "zx spectrum retro",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/zedex/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "ctr",
+      "name": "Crash Team Racing: CTR-DS",
+      "type": "Games",
+      "repo": "igawa6/ctr-native-android",
+      "date": "2026-08-31",
+      "desc": "crash bandicoot · racing · ps1 · port",
+      "tags": "crash bandicoot racing ps1 port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "stardew",
+      "name": "Stardew Valley · Thor mods",
+      "type": "Games",
+      "repo": "JoeCorrell/AYN-Thor-Dualscreen-Mods",
+      "date": "2026-08-29",
+      "desc": "stardew valley · farming · simulation · map",
+      "tags": "stardew valley farming simulation map",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "eden-ds",
+      "name": "Eden DS",
+      "type": "Emulator",
+      "repo": "JoeCorrell/Eden-DS",
+      "date": "2026-08-29",
+      "desc": "Try an Android fork of Eden with a separate companion display.",
+      "tags": "switch zelda",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/eden-ds/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "silksong",
+      "name": "Hollow Knight: Silksong",
+      "type": "Games",
+      "repo": "jakobkhansen/SilksongAndroid",
+      "date": "2026-08-29",
+      "desc": "hollow knight · silksong · metroidvania · platformer",
+      "tags": "hollow knight silksong metroidvania platformer",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/silksong/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "dualsouls",
+      "name": "Hollow Knight: Dual Souls",
+      "type": "Games",
+      "repo": "igawa6/dualsouls",
+      "date": "2026-08-29",
+      "desc": "hollow knight · metroidvania · platformer · port",
+      "tags": "hollow knight metroidvania platformer port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/dualsouls/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "golden-eye-007",
+      "name": "GoldenEye 007",
+      "type": "Games",
+      "repo": "jeffory/GoldenEye-Recomp",
+      "date": "2026-08-11",
+      "desc": "goldeneye 007 · fps · n64 · port",
+      "tags": "goldeneye 007 fps n64 port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/golden-eye-007/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "harvest-moon",
+      "name": "Harvest Moon 64",
+      "type": "Games",
+      "repo": "igawa6/HarvestMoon64Recomp",
+      "date": "2026-08-11",
+      "desc": "harvest moon · farming · simulation · n64",
+      "tags": "harvest moon farming simulation n64",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/harvest-moon/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "kanto-gear",
+      "name": "Kanto Gear",
+      "type": "Games",
+      "repo": "AverageConsumer/kanto-gear",
+      "date": "2026-08-11",
+      "desc": "pokemon · gen 1 · map",
+      "tags": "pokemon gen 1 map",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/kanto-gear/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "super-metroid",
+      "name": "Super Metroid Android",
+      "type": "Games",
+      "repo": "Raekwon1603/super_metroid-android",
+      "date": "2026-08-02",
+      "desc": "metroid · metroidvania · snes · port",
+      "tags": "metroid metroidvania snes port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/super-metroid/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "balatro",
+      "name": "Balatro Dual Screen",
+      "type": "Games",
+      "repo": "rosbean/balatro-dualscreen",
+      "date": "2026-08-02",
+      "desc": "balatro · card game · roguelike",
+      "tags": "balatro card game roguelike",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/balatro/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "zelda-minish-cap",
+      "name": "The Legend of Zelda: The Minish Cap",
+      "type": "Games",
+      "repo": "samyost1/tmc-android",
+      "date": "2026-08-01",
+      "desc": "zelda · minish cap · gba · port",
+      "tags": "zelda minish cap gba port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/zelda-minish-cap/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "morrowind",
+      "name": "OpenMW-DS",
+      "type": "Games",
+      "repo": "Josh-Daniels/OpenMW-DS",
+      "date": "2026-07-27",
+      "desc": "the elder scrolls · morrowind · openmw · rpg",
+      "tags": "the elder scrolls morrowind openmw rpg",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/morrowind/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "dusklught-ds",
+      "name": "The Legend of Zelda: Twilight Princess dualscreen",
+      "type": "Games",
+      "repo": "igawa6/dusklight",
+      "date": "2026-07-27",
+      "desc": "zelda · action adventure · port",
+      "tags": "zelda action adventure port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "zelda-link-to-the-past",
+      "name": "The Legend of Zelda: A Link to the Past",
+      "type": "Games",
+      "repo": "samyost1/zelda3-android",
+      "date": "2026-07-10",
+      "desc": "zelda · a link to the past · snes · port",
+      "tags": "zelda a link to the past snes port",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/zelda-link-to-the-past/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "megingiard",
+      "name": "Megingiard",
+      "type": "Companion",
+      "repo": "stormpanda/megingiard",
+      "date": "2026-06-19",
+      "desc": "Set up a virtual keyboard, mouse, gamepad or mirrored display below your game.",
+      "tags": "customization macros touch controls",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "thornotes",
+      "name": "ThorNotes",
+      "type": "Companion",
+      "repo": "xade93/thornote",
+      "date": "2026-06-19",
+      "desc": "Jot down puzzle clues, passwords and reminders without leaving a game.",
+      "tags": "notes offline",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/thornotes/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "banjo-kazooie",
+      "name": "Banjo - Kazooie",
+      "type": "Games",
+      "repo": "AurelioB/BanjoRecomp-Android",
+      "date": "2026-06-16",
+      "desc": "banjo kazooie · platformer · n64 · recomp",
+      "tags": "banjo kazooie platformer n64 recomp",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/banjo-kazooie/preview.webp",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "doom",
+      "name": "DOOM (1993)",
+      "type": "Games",
+      "repo": "andreyvelsk/com.mobilerpgpack.phone",
+      "date": "2026-06-16",
+      "desc": "doom · fps · boomer shooter · port",
+      "tags": "doom fps boomer shooter port",
+      "verified": "2026-12-29T19:34:55.018Z"
+    },
+    {
+      "slug": "dualscreendex",
+      "name": "Pokemon game + DualScreenDex",
+      "type": "Companion",
+      "repo": "enrique-paulino/DualScreenDex",
+      "date": "2026-06-15",
+      "desc": "Identify the Pokémon on screen and look up its stats and weaknesses.",
+      "tags": "pokemon pokedex map",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "skyrim",
+      "name": "The Elder Scrolls V: Skyrim + companion app",
+      "type": "Companion",
+      "repo": "andreyvelsk/SkyrimWebMonitor",
+      "date": "2026-06-15",
+      "desc": "Monitor your Skyrim character and map on a separate display.",
+      "tags": "the elder scrolls skyrim rpg map",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "civilization-6",
+      "name": "Civilization 6 + Civilopedia app",
+      "type": "Companion",
+      "repo": "",
+      "date": "2026-06-15",
+      "desc": "Pair Civilization VI with an offline Civilopedia for quick reference.",
+      "tags": "civilization strategy",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/civilization-6/preview.webp"
+    },
+    {
+      "slug": "thortranslate",
+      "name": "ThorLens",
+      "type": "Companion",
+      "repo": "magiobus/thortranslate",
+      "date": "2026-06-15",
+      "desc": "Translate unfamiliar text and get explanations from game screenshots.",
+      "tags": "translation ai ocr",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/thortranslate/preview.webp",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "emulnk",
+      "name": "Emulnk",
+      "type": "Emulator",
+      "repo": "EmuLnk/emulnk",
+      "date": "2026-06-15",
+      "desc": "dashboard · customization",
+      "tags": "dashboard customization",
+      "verified": "2026-12-29T19:30:01.350Z"
+    },
+    {
+      "slug": "fallout-4",
+      "name": "Fallout 4 + Pipboy App",
+      "type": "Companion",
+      "repo": "",
+      "date": "2026-06-15",
+      "desc": "Pair Fallout 4 with the official Pip-Boy companion on a second screen.",
+      "tags": "fallout pip boy map"
+    }
+  ],
+  "feeds": {
+    "codm": {
+      "checked": "2026-12-29T19:51:11.762Z",
+      "entries": [
+        {
+          "name": "eden duo companions",
+          "repo": "igawa6/eden-duo-companions",
+          "games": [
+            "Animal Crossing: New Horizons",
+            "The Binding of Isaac: Afterbirth+/Repentance",
+            "Castlevania: Belmont’s Curse",
+            "Chained Echoes",
+            "Crash Team Racing Nitro-Fueled",
+            "Cult of the Lamb",
+            "Dave The Diver",
+            "Diablo III: Eternal Collection",
+            "Digimon Story Time Stranger",
+            "DRAGON BALL: Sparking! ZERO",
+            "Dragon Quest III HD-2D Remake",
+            "FANTASY LIFE i: The Girl Who Steals Time",
+            "Farming Simulator: Nintendo Switch Edition",
+            "Final Fantasy Resonance",
+            "Fire Emblem: Three Houses",
+            "Fire Emblem Engage",
+            "Hades II",
+            "Kirby's Return to Dream Land Deluxe",
+            "Kirby and the Forgotten Land",
+            "Mario Kart 8 Deluxe",
+            "Mario & Luigi: Brothership",
+            "Super Mario Bros. Wonder",
+            "Super Mario Odyssey",
+            "Metroid Dread",
+            "Metroid Prime Remastered",
+            "Monster Sanctuary",
+            "My Time at Sandrock",
+            "Octopath Traveler 0",
+            "Persona 3 Portable",
+            "Persona 5 Royal",
+            "Pokémon Brilliant Diamond, Shining Pearl, Luminescent Platinum",
+            "Pokémon Sword & Shield",
+            "Pokémon Legends: Arceus",
+            "Pokémon Legends: Z-A",
+            "Pokémon Mystery Dungeon: Rescue Team DX",
+            "Resident Evil 4",
+            "Star Ocean: The Second Story R",
+            "VA-11 Hall-A: Cyberpunk Bartender Action",
+            "Xenoblade Chronicles 3",
+            "Xenoblade Chronicles X: Definitive Edition",
+            "Yoru Tomosu",
+            "The Legend of Zelda: Link's Awakening",
+            "The Legend of Zelda: Echoes of Wisdom",
+            "The Legend of Zelda: Skyward Sword HD",
+            "The Legend of Zelda: Breath of the Wild",
+            "The Legend of Zelda: Tears of the Kingdom"
+          ],
+          "tags": "NewHorizonsDS BOI-DS Belmonts-DS ChainedEchoes-DS CTRNF-DS CultOfTheLamb DaveTheDiver-DS Diablo3EC-DS TimeStranger-DS SparkingZERO-DS DragonQuest3-DS FANTASY LIFE i FarmingSim-DS FFResonance-DS ThreeHousesDS FEEngageDS HadesII-DS Dreamland-DS ForgottenLand-DS MarioKart8DeluxeDS Brothership-DS SMBWonder-DS Odyssey-DS MetroidDreadDS MetroidPrime-DS MonsterSanctuary Sandrock-DS OT0-DS P3P-DS Persona5RoyalDS BDSP-DS SwSh-DS LegendsArceus-DS LegendsZA-DS Mystery Dungeon RE4-DS StarOcean2R-DS VA-11 Hall-A DS Xenoblade3-DS XenobladeX-DS YoruTomosu-DS Links Awakening DS EchoesOfWisdom-DS SkywardSword-DS BOTW-DS TOTK-DS",
+          "type": "Companion",
+          "desc": "Second-screen add-ons for 46 games, including Animal Crossing: New Horizons and The Binding of Isaac: Afterbirth+/Repentance.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Balatro Dual Screen",
+          "repo": "rosbean/balatro-dualscreen",
+          "games": [
+            "Balatro"
+          ],
+          "tags": "Balatro Dual Screen",
+          "type": "Games",
+          "desc": "For Balatro.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "DroidDeck Companions",
+          "repo": "TheCDJohnson/DroidDeck-Companions",
+          "games": [
+            "BALL x PIT",
+            "Megabonk",
+            "Queen's Domain"
+          ],
+          "tags": "BALLxPITT-Companion Megabonk-Companion QueensDomain-Companion",
+          "type": "Companion",
+          "desc": "Second-screen add-ons for 3 games, including BALL x PIT and Megabonk.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "BanjoRecomp Android",
+          "repo": "AurelioB/BanjoRecomp-Android",
+          "games": [
+            "Banjo-Kazooie"
+          ],
+          "tags": "BanjoRecomp Android",
+          "type": "Games",
+          "desc": "For Banjo-Kazooie.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Bloodborne-Android",
+          "repo": "ducvd89/Bloodborne-Android",
+          "games": [
+            "Bloodborne"
+          ],
+          "tags": "Bloodborne-Android",
+          "type": "Games",
+          "desc": "For Bloodborne.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "TwiceBaked",
+          "repo": "minic00pers/TwiceBaked",
+          "games": [
+            "Brotato"
+          ],
+          "tags": "TwiceBaked",
+          "type": "Games",
+          "desc": "For Brotato.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Augustus-Thor",
+          "repo": "simonbrtrnd/augustus-thor",
+          "games": [
+            "Caesar III"
+          ],
+          "tags": "Augustus-Thor",
+          "type": "Games",
+          "desc": "For Caesar III.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "cairn-android",
+          "repo": "saardude/cairn-android",
+          "games": [
+            "Cairn"
+          ],
+          "tags": "cairn-android",
+          "type": "Games",
+          "desc": "For Cairn.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "ChronoDuo",
+          "repo": "kalenjohnson/chrono-duo",
+          "games": [
+            "Chrono Trigger"
+          ],
+          "tags": "ChronoDuo",
+          "type": "Games",
+          "desc": "For Chrono Trigger.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "CTR-DS",
+          "repo": "igawa6/ctr-native-android",
+          "games": [
+            "Crash Team Racing"
+          ],
+          "tags": "CTR-DS",
+          "type": "Games",
+          "desc": "For Crash Team Racing.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Chronicle-Dual-Screen",
+          "repo": "SirTobyGirl/Chronicle-Dual-Screen",
+          "games": [
+            "Dark Cloud"
+          ],
+          "tags": "Chronicle-Dual-Screen",
+          "type": "Games",
+          "desc": "For Dark Cloud.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Chronicle2-Dual-Screen",
+          "repo": "SirTobyGirl/Chronicle2-Dual-Screen",
+          "games": [
+            "Dark Cloud 2"
+          ],
+          "tags": "Chronicle2-Dual-Screen",
+          "type": "Games",
+          "desc": "For Dark Cloud 2.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "DS2-SOTFS-Recomp",
+          "repo": "Lazaer-YZY/ds2-sotfs-recomp",
+          "games": [
+            "Dark Souls II: Scholar of the First Sin"
+          ],
+          "tags": "DS2-SOTFS-Recomp",
+          "type": "Games",
+          "desc": "For Dark Souls II: Scholar of the First Sin.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "DS3-recomp",
+          "repo": "Lazaer-YZY/ds3-recomp",
+          "games": [
+            "Dark Souls III"
+          ],
+          "tags": "DS3-recomp",
+          "type": "Games",
+          "desc": "For Dark Souls III.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Thor-D2",
+          "repo": "harmssi/thor-d2",
+          "games": [
+            "Diablo II: Lord of Destruction"
+          ],
+          "tags": "Thor-D2",
+          "type": "Games",
+          "desc": "For Diablo II: Lord of Destruction.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "DW3-DS",
+          "repo": "rsigristc/DW3-DS-Android",
+          "games": [
+            "Digimon World (2003)"
+          ],
+          "tags": "DW3-DS",
+          "type": "Games",
+          "desc": "For Digimon World (2003).",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "DK64-Recompiled-DS",
+          "repo": "Bownz/Donkey-Kong-64-Recompiled-Android-DS",
+          "games": [
+            "Donkey Kong 64"
+          ],
+          "tags": "DK64-Recompiled-DS",
+          "type": "Games",
+          "desc": "For Donkey Kong 64.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "alpine releases",
+          "repo": "AlpineBuilds/alpine-releases",
+          "games": [
+            "Donkey Kong Bananza",
+            "Fire Emblem: Fortune's Weave",
+            "Mario Kart World",
+            "Pokémon Pokopia",
+            "Splatoon Raiders",
+            "Star Fox Zero",
+            "The Legend of Zelda: Ocarina of Time (Remake)"
+          ],
+          "tags": "Bananza-DS FEFortunesWeaveDS MarioKaerWorld-DS Pokopia-DS SplatoonRaiders-DS SF0-DS OOTR-DS",
+          "type": "Companion",
+          "desc": "Second-screen add-ons for 7 games, including Donkey Kong Bananza and Fire Emblem: Fortune's Weave.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "DAO-Duo",
+          "repo": "mabencs/Dragon-Age-Origins-Recomp-Android-Duo",
+          "games": [
+            "Dragon Age: Origins"
+          ],
+          "tags": "DAO-Duo",
+          "type": "Games",
+          "desc": "For Dragon Age: Origins.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "LegacyTrilogy-Thor",
+          "repo": "erpiopio/LegacyTrilogy-Thor",
+          "games": [
+            "Dragon Ball Z: Legacy of Goku Trilogy"
+          ],
+          "tags": "LegacyTrilogy-Thor",
+          "type": "Games",
+          "desc": "For Dragon Ball Z: Legacy of Goku Trilogy.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "EarthboundDS",
+          "repo": "dylosama/EarthboundDS",
+          "games": [
+            "Earthbound"
+          ],
+          "tags": "EarthboundDS",
+          "type": "Games",
+          "desc": "For Earthbound.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "OpenMW-DS",
+          "repo": "Josh-Daniels/OpenMW-DS",
+          "games": [
+            "The Elder Scrolls III: Morrowind"
+          ],
+          "tags": "OpenMW-DS",
+          "type": "Games",
+          "desc": "For The Elder Scrolls III: Morrowind.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Skyrim Web Monitor",
+          "repo": "andreyvelsk/SkyrimWebMonitor",
+          "games": [
+            "The Elder Scrolls V: Skyrim"
+          ],
+          "tags": "Skyrim Web Monitor",
+          "type": "Games",
+          "desc": "For The Elder Scrolls V: Skyrim.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Fallout2Ce-DS",
+          "repo": "sirbilliams/Fallout2Ce-Dualscreen-Android",
+          "games": [
+            "Fallout 2"
+          ],
+          "tags": "Fallout2Ce-DS",
+          "type": "Games",
+          "desc": "For Fallout 2.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Fallout Pip-Boy",
+          "url": "https://www.nexusmods.com/fallout4/mods/67428",
+          "games": [
+            "Fallout 4 (GOG Game of the Year Edition)"
+          ],
+          "tags": "Fallout Pip-Boy",
+          "type": "Companion",
+          "desc": "For Fallout 4 (GOG Game of the Year Edition)."
+        },
+        {
+          "name": "FTLDS",
+          "repo": "mrmushrooms11/FTLDS",
+          "games": [
+            "FTL: Faster Than Light"
+          ],
+          "tags": "FTLDS",
+          "type": "Games",
+          "desc": "For FTL: Faster Than Light.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Mistria-Journal-Thor",
+          "repo": "Mr-Lucid-01/mistria-journal-thor",
+          "games": [
+            "Fields of Mistria"
+          ],
+          "tags": "Mistria-Journal-Thor",
+          "type": "Companion",
+          "desc": "For Fields of Mistria.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "FightNight3OGX",
+          "repo": "Oxide-Shift/FightNight3OGX",
+          "games": [
+            "Fight Night Round 3"
+          ],
+          "tags": "FightNight3OGX",
+          "type": "Games",
+          "desc": "For Fight Night Round 3.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "OpenFF3-Enhanced",
+          "repo": "ausnick2001/OpenFF3-Enhanced",
+          "games": [
+            "Final Fantasy III (3D Remake)"
+          ],
+          "tags": "OpenFF3-Enhanced",
+          "type": "Games",
+          "desc": "For Final Fantasy III (3D Remake).",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "AltmaRecomp",
+          "repo": "GeigeeTech/AtmaRecomp",
+          "games": [
+            "Final Fantasy VI"
+          ],
+          "tags": "AltmaRecomp",
+          "type": "Games",
+          "desc": "For Final Fantasy VI.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "FF7-Recomp-Android",
+          "repo": "bhuiyah/ff7-recomp-android",
+          "games": [
+            "Final Fantasy VII"
+          ],
+          "tags": "FF7-Recomp-Android",
+          "type": "Games",
+          "desc": "For Final Fantasy VII.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "FF8-Recomp-Android",
+          "repo": "bhuiyah/ff8-recomp-android",
+          "games": [
+            "Final Fantasy VIII"
+          ],
+          "tags": "FF8-Recomp-Android",
+          "type": "Games",
+          "desc": "For Final Fantasy VIII.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "FF9-Recomp-Android",
+          "repo": "bhuiyah/ff9-recomp-android",
+          "games": [
+            "Final Fantasy IX"
+          ],
+          "tags": "FF9-Recomp-Android",
+          "type": "Games",
+          "desc": "For Final Fantasy IX.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "FFX-Dual",
+          "repo": "CHADALAK1/FFX-Dual",
+          "games": [
+            "Final Fantasy X"
+          ],
+          "tags": "FFX-Dual",
+          "type": "Games",
+          "desc": "For Final Fantasy X.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "FF13-lr-recomp",
+          "repo": "Lazaer-YZY/ff13-lr-recomp",
+          "games": [
+            "Lightning Returns: Final Fantasy XIII"
+          ],
+          "tags": "FF13-lr-recomp",
+          "type": "Games",
+          "desc": "For Lightning Returns: Final Fantasy XIII.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "thor-xiv-companion",
+          "repo": "PhyroPhyro/thor-xiv-companion",
+          "games": [
+            "Final Fantasy XIV"
+          ],
+          "tags": "thor-xiv-companion",
+          "type": "Companion",
+          "desc": "For Final Fantasy XIV.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "OpenFusion-Pocket",
+          "repo": "rsigristc/OpenFusion-Pocket",
+          "games": [
+            "FusionFall"
+          ],
+          "tags": "OpenFusion-Pocket",
+          "type": "Games",
+          "desc": "For FusionFall.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "SA-Companion",
+          "repo": "Gamersmood/SA-Companion",
+          "games": [
+            "Grand Theft Auto: San Andreas"
+          ],
+          "tags": "SA-Companion",
+          "type": "Companion",
+          "desc": "For Grand Theft Auto: San Andreas.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "GrandTheftCompanion",
+          "repo": "BrianJr03/GrandTheftCompanion",
+          "games": [
+            "Grand Theft Auto IV & V"
+          ],
+          "tags": "GrandTheftCompanion",
+          "type": "Companion",
+          "desc": "For Grand Theft Auto IV & V.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "GR2port-android",
+          "repo": "gabew100/GR2port-android",
+          "games": [
+            "Gravity Rush 2"
+          ],
+          "tags": "GR2port-android",
+          "type": "Games",
+          "desc": "For Gravity Rush 2.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Thor-HalfLife",
+          "repo": "harmssi/thor-halflife",
+          "games": [
+            "Half-Life"
+          ],
+          "tags": "Thor-HalfLife",
+          "type": "Games",
+          "desc": "For Half-Life.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Harvest Moon 64 Recomp",
+          "repo": "igawa6/HarvestMoon64Recomp",
+          "games": [
+            "Harvest Moon 64"
+          ],
+          "tags": "Harvest Moon 64 Recomp",
+          "type": "Games",
+          "desc": "For Harvest Moon 64.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "HK: Dual Souls",
+          "repo": "igawa6/dualsouls",
+          "games": [
+            "Hollow Knight"
+          ],
+          "tags": "HK: Dual Souls",
+          "type": "Games",
+          "desc": "For Hollow Knight.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Silksong Android",
+          "repo": "jakobkhansen/SilksongAndroid",
+          "games": [
+            "Hollow Knight: Silksong"
+          ],
+          "tags": "Silksong Android",
+          "type": "Games",
+          "desc": "For Hollow Knight: Silksong.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "ISAT-android",
+          "repo": "jvdwijk/ISAT-android",
+          "games": [
+            "In Stars and Time"
+          ],
+          "tags": "ISAT-android",
+          "type": "Games",
+          "desc": "For In Stars and Time.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Warp-Star-Native",
+          "repo": "Jreese702/Warp-Star-Native",
+          "games": [
+            "Kirby Air Riders"
+          ],
+          "tags": "Warp-Star-Native",
+          "type": "Games",
+          "desc": "For Kirby Air Riders.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "LostOdysseyRecomp",
+          "repo": "freefrank/LostOdysseyRecomp",
+          "games": [
+            "Lost Odyssey"
+          ],
+          "tags": "LostOdysseyRecomp",
+          "type": "Games",
+          "desc": "For Lost Odyssey.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "WiiDS",
+          "repo": "Maddex712/WiiDS",
+          "games": [
+            "Mario Kart Wii",
+            "New Super Mario Bros. Wii",
+            "Super Mario Sunshine",
+            "Super Mario Galaxy"
+          ],
+          "tags": "MarioKartWii-DS NSMB-DS SMSunshine-DS SMG-DS",
+          "type": "Companion",
+          "desc": "Second-screen add-ons for 4 games, including Mario Kart Wii and New Super Mario Bros. Wii.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Paper-Cut",
+          "repo": "LLCOOLT/paper-cut",
+          "games": [
+            "Paper Mario: The Thousand-Year Door"
+          ],
+          "tags": "Paper-Cut",
+          "type": "Games",
+          "desc": "For Paper Mario: The Thousand-Year Door.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Paint Splash",
+          "repo": "SomeComputerGuy/paintsplash",
+          "games": [
+            "Paper Mario: Color Splash"
+          ],
+          "tags": "Paint Splash",
+          "type": "Games",
+          "desc": "For Paper Mario: Color Splash.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "BrawlRecompiled-Android",
+          "repo": "RenaeTheRaven/BrawlRecompiled-Android",
+          "games": [
+            "Super Smash Bros. Brawl"
+          ],
+          "tags": "BrawlRecompiled-Android",
+          "type": "Games",
+          "desc": "For Super Smash Bros. Brawl.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "SSMBU-DS",
+          "repo": "elliott-groves/peanuts-native",
+          "games": [
+            "Super Smash Bros. Ultimate"
+          ],
+          "tags": "SSMBU-DS",
+          "type": "Games",
+          "desc": "For Super Smash Bros. Ultimate.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Super Metroid Android",
+          "repo": "Raekwon1603/super_metroid-android",
+          "games": [
+            "Super Metroid"
+          ],
+          "tags": "Super Metroid Android",
+          "type": "Games",
+          "desc": "For Super Metroid.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "AM2R-Autopatcher",
+          "repo": "am2r-android/AM2R-Autopatcher-Android",
+          "games": [
+            "Metroid II: Return of Samus (AM2R)"
+          ],
+          "tags": "AM2R-Autopatcher",
+          "type": "Games",
+          "desc": "For Metroid II: Return of Samus (AM2R).",
+          "verified": "2026-12-29T19:34:55.018Z",
+          "movedTo": "PatchDev-AM2ARM/AM2R-Autopatcher-Android"
+        },
+        {
+          "name": "metroid-zm-recomp",
+          "repo": "kalasyan/metroid-zm-recomp",
+          "games": [
+            "Metroid: Zero Mission"
+          ],
+          "tags": "metroid-zm-recomp",
+          "type": "Games",
+          "desc": "For Metroid: Zero Mission.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "metroid-fs-recomp",
+          "repo": "kalasyan/metroid-fs-recomp",
+          "games": [
+            "Metroid Fusion"
+          ],
+          "tags": "metroid-fs-recomp",
+          "type": "Games",
+          "desc": "For Metroid Fusion.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "HuntersRecomp",
+          "repo": "aabrole/HuntersRecomp",
+          "games": [
+            "Metroid Prime Hunters"
+          ],
+          "tags": "HuntersRecomp",
+          "type": "Games",
+          "desc": "For Metroid Prime Hunters.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "prime-recomp",
+          "repo": "linkfromhyrule/prime-recomp",
+          "games": [
+            "Metroid Prime Trilogy"
+          ],
+          "tags": "prime-recomp",
+          "type": "Games",
+          "desc": "For Metroid Prime Trilogy.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "JourneyMap Web Map",
+          "url": "https://modrinth.com/mod/journeymap-web-map",
+          "games": [
+            "Minecraft Java Edition"
+          ],
+          "tags": "JourneyMap Web Map",
+          "type": "Companion",
+          "desc": "For Minecraft Java Edition."
+        },
+        {
+          "name": "Minecraft Second Screen",
+          "repo": "exojosh/AynThorSecondScreen",
+          "games": [
+            "Minecraft Java Edition"
+          ],
+          "tags": "Minecraft Second Screen",
+          "type": "Games",
+          "desc": "For Minecraft Java Edition.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "ShulkDS",
+          "repo": "NaiSenshin/ShulkDS",
+          "games": [
+            "Minecraft: Java Edition"
+          ],
+          "tags": "ShulkDS",
+          "type": "Games",
+          "desc": "For Minecraft: Java Edition.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "OmoriDS",
+          "repo": "Plus-Cloud/OmoriDS",
+          "games": [
+            "Omori"
+          ],
+          "tags": "OmoriDS",
+          "type": "Games",
+          "desc": "For Omori.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Omori Dual Space",
+          "repo": "jvdwijk/Omori-Dual-Space",
+          "games": [
+            "Omori"
+          ],
+          "tags": "Omori Dual Space",
+          "type": "Games",
+          "desc": "For Omori.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "P3Reload-DS",
+          "repo": "HighDrexler/Persona-3-Reload-for-Android-W-Dual-Screen-mod",
+          "games": [
+            "Persona 3 Reload"
+          ],
+          "tags": "P3Reload-DS",
+          "type": "Games",
+          "desc": "For Persona 3 Reload.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Kanto Gear",
+          "repo": "AverageConsumer/kanto-gear",
+          "games": [
+            "Pokémon Red, Blue, Yellow, Gold, Silver, FireRed, LeafGreen, Emerald"
+          ],
+          "tags": "Kanto Gear",
+          "type": "Games",
+          "desc": "For Pokémon Red, Blue, Yellow, Gold, Silver, FireRed, LeafGreen, Emerald.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "PokeDaisy",
+          "url": "https://gitlab.com/pokedaisy/pokedaisy",
+          "games": [
+            "Pokémon Red/Blue/Yellow, Gold/Silver/Crystal, FireRed/LeafGreen, Emerald/Ruby/Sapphire, HeartGold/SoulSilver, Platinum/Diamond/Pearl, Black/White, Black 2/White2, X/Y, Omega Ruby/Alpha Sapphire, Sun/Moon, Ultra Sun/Moon"
+          ],
+          "tags": "PokeDaisy",
+          "type": "Games",
+          "desc": "For Pokémon Red/Blue/Yellow, Gold/Silver/Crystal, FireRed/LeafGreen, Emerald/Ruby/Sapphire, HeartGold/SoulSilver, Platinum/Diamond/Pearl, Black/White, Black 2/White2, X/Y, Omega Ruby/Alpha Sapphire, Sun/Moon, Ultra Sun/Moon."
+        },
+        {
+          "name": "PokeEmerald-DS",
+          "repo": "Goldoire/pokeemerald-dualscreen",
+          "games": [
+            "Pokémon Emerald"
+          ],
+          "tags": "PokeEmerald-DS",
+          "type": "Games",
+          "desc": "For Pokémon Emerald.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Showdown-DS",
+          "repo": "castdrian/showdown-ds",
+          "games": [
+            "Pokémon Showdown"
+          ],
+          "tags": "Showdown-DS",
+          "type": "Games",
+          "desc": "For Pokémon Showdown.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "ZomboidDS",
+          "repo": "Space001000/ZomboidDS",
+          "games": [
+            "Project Zomboid"
+          ],
+          "tags": "ZomboidDS",
+          "type": "Games",
+          "desc": "For Project Zomboid.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "PT-PC",
+          "repo": "StoneColdOS/pt-pc",
+          "games": [
+            "P.T."
+          ],
+          "tags": "PT-PC",
+          "type": "Games",
+          "desc": "For P.T..",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "ReRAC-DS",
+          "repo": "HighDrexler/rerac-Android-APK-and-Ayn-Thor-Dual-Screen-Mod-Beta-",
+          "games": [
+            "Ratchet & Clank"
+          ],
+          "tags": "ReRAC-DS",
+          "type": "Games",
+          "desc": "For Ratchet & Clank.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "RACiT",
+          "repo": "HighDrexler/RACiT",
+          "games": [
+            "Ratchet & Clank Future: A Crack in Time"
+          ],
+          "tags": "RACiT",
+          "type": "Games",
+          "desc": "For Ratchet & Clank Future: A Crack in Time.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "RE2-recomp",
+          "repo": "RetroWave64/re2-recomp",
+          "games": [
+            "Resident Evil 2"
+          ],
+          "tags": "RE2-recomp",
+          "type": "Games",
+          "desc": "For Resident Evil 2.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "RE3-recomp",
+          "repo": "RetroWave64/re3-recomp",
+          "games": [
+            "Resident Evil 3: Nemesis"
+          ],
+          "tags": "RE3-recomp",
+          "type": "Games",
+          "desc": "For Resident Evil 3: Nemesis.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Road Trip Recomp",
+          "repo": "silentsudin/RoadTripAdventure-recomp",
+          "games": [
+            "Road Trip"
+          ],
+          "tags": "Road Trip Recomp",
+          "type": "Games",
+          "desc": "For Road Trip.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "SephiriaCompanion",
+          "repo": "SibiryakovSA/SephiriaCompanion",
+          "games": [
+            "Sephiria"
+          ],
+          "tags": "SephiriaCompanion",
+          "type": "Companion",
+          "desc": "For Sephiria.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Shadow-of-the-Colossus-Android-Port",
+          "repo": "GhostScitSMT/Shadow-of-the-Colossus-Android-Port",
+          "games": [
+            "Shadow of the Colossus"
+          ],
+          "tags": "Shadow-of-the-Colossus-Android-Port",
+          "type": "Games",
+          "desc": "For Shadow of the Colossus.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "sts2-dualscreen",
+          "repo": "ilhamagustiawan/sts2-dualscreen",
+          "games": [
+            "Slay the Spire 2"
+          ],
+          "tags": "sts2-dualscreen",
+          "type": "Games",
+          "desc": "For Slay the Spire 2.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Stardew-Thor-DS",
+          "repo": "hung-eggie-do-covergo/stardew-thor-dual-screen",
+          "games": [
+            "Stardew Valley"
+          ],
+          "tags": "Stardew-Thor-DS",
+          "type": "Games",
+          "desc": "For Stardew Valley.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Stardual Valley",
+          "url": "https://www.nexusmods.com/stardewvalley/mods/55498",
+          "games": [
+            "Stardew Valley"
+          ],
+          "tags": "Stardual Valley",
+          "type": "Games",
+          "desc": "For Stardew Valley."
+        },
+        {
+          "name": "KnightOfLodisRecomp",
+          "repo": "lucdubois/KnightOfLodisRecomp",
+          "games": [
+            "Tactics Ogre: The Knight of Lodis"
+          ],
+          "tags": "KnightOfLodisRecomp",
+          "type": "Games",
+          "desc": "For Tactics Ogre: The Knight of Lodis.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "ThemeHospitalThor",
+          "repo": "mrmushrooms11/themehospitalthor",
+          "games": [
+            "Theme Hospital"
+          ],
+          "tags": "ThemeHospitalThor",
+          "type": "Games",
+          "desc": "For Theme Hospital.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Terraria-DS-Companion",
+          "repo": "Skifchara/terraria-dualscreen-companion",
+          "games": [
+            "Terraria (Android)"
+          ],
+          "tags": "Terraria-DS-Companion",
+          "type": "Companion",
+          "desc": "For Terraria (Android).",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "torchlight-rekindled",
+          "repo": "GreenSwampDweller/torchlight-rekindled",
+          "games": [
+            "Torchlight"
+          ],
+          "tags": "torchlight-rekindled",
+          "type": "Games",
+          "desc": "For Torchlight.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Thor-Raider-1-3",
+          "repo": "NiceKaleido/Thor-Raider-1-3",
+          "games": [
+            "Tomb Raider I–III"
+          ],
+          "tags": "Thor-Raider-1-3",
+          "type": "Games",
+          "desc": "For Tomb Raider I–III.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Tomba2RecompDS",
+          "repo": "igawa6/Tomba2RecompDS",
+          "games": [
+            "Tomba! 2: The Evil Swine Return"
+          ],
+          "tags": "Tomba2RecompDS",
+          "type": "Games",
+          "desc": "For Tomba! 2: The Evil Swine Return.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Ayn-Thor-WoW-Launcher",
+          "repo": "wyattabuntjer/AYN-Thor-WoW-Launcher",
+          "games": [
+            "World of Warcraft: Classic, Retail, & Forever"
+          ],
+          "tags": "Ayn-Thor-WoW-Launcher",
+          "type": "Launcher",
+          "desc": "For World of Warcraft: Classic, Retail, & Forever.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "DS-Forever",
+          "repo": "Jreese702/DS-Forever",
+          "games": [
+            "World of Warcraft: Forever"
+          ],
+          "tags": "DS-Forever",
+          "type": "Games",
+          "desc": "For World of Warcraft: Forever.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Zelda 3 Android Dual Screen",
+          "repo": "samyost1/zelda3-android",
+          "games": [
+            "The Legend of Zelda: A Link to the Past"
+          ],
+          "tags": "Zelda 3 Android Dual Screen",
+          "type": "Games",
+          "desc": "For The Legend of Zelda: A Link to the Past.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Oracles-Decomp",
+          "repo": "kirby-letsgo/oracles-decomp",
+          "games": [
+            "The Legend of Zelda: Oracle of Ages / Oracle of Seasons"
+          ],
+          "tags": "Oracles-Decomp",
+          "type": "Games",
+          "desc": "For The Legend of Zelda: Oracle of Ages / Oracle of Seasons.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "The Minish Cap Android",
+          "repo": "samyost1/tmc-android",
+          "games": [
+            "The Legend of Zelda: The Minish Cap"
+          ],
+          "tags": "The Minish Cap Android",
+          "type": "Games",
+          "desc": "For The Legend of Zelda: The Minish Cap.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "ZeldaWWHDRecomp",
+          "repo": "ZeldaWWHDRecomp/ZeldaWWHDRecomp",
+          "games": [
+            "The Legend of Zelda: The Wind Waker HD"
+          ],
+          "tags": "ZeldaWWHDRecomp",
+          "type": "Games",
+          "desc": "For The Legend of Zelda: The Wind Waker HD.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Dusklight Dual Screen",
+          "repo": "igawa6/dusklight",
+          "games": [
+            "The Legend of Zelda: Twilight Princess"
+          ],
+          "tags": "Dusklight Dual Screen",
+          "type": "Games",
+          "desc": "For The Legend of Zelda: Twilight Princess.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "DualScreenDex",
+          "repo": "enrique-paulino/DualScreenDex",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "DualDex",
+          "repo": "Darkaxt/DualScreenDex",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Explore a fork of DualScreenDex with additional Pokémon tools.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Pokétch",
+          "url": "https://christt105.itch.io/poketch",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Keep Pokétch utilities available on the second screen."
+        },
+        {
+          "name": "PKForge",
+          "repo": "sofianeelhor/PKForge",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Organize Pokémon and edit saves on Android.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Fanmake Pokémon Maps",
+          "repo": "ChimeraGaming/FanmakePokemonMaps_Android",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Follow your position on maps for supported Pokémon fan games.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Pixel Navigator",
+          "repo": "ChimeraGaming/PixelNavigator",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "GBA-DS",
+          "repo": "kyannon/gba-ds",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "EmuLnk",
+          "repo": "EmuLnk/emulnk",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Megingiard",
+          "repo": "stormpanda/megingiard",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Heimdall",
+          "repo": "mastercook777/Heimdall-AYN-Thor-Assistant",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Customize the lower display with hotkeys, maps and guides.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Hermit Browser",
+          "url": "https://play.google.com/store/apps/details?id=com.chimbori.hermitcrab",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Keep a lightweight web app or game guide on the other display."
+        },
+        {
+          "name": "Game Twin",
+          "repo": "alpha-minus/game-twin",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Thor Wayfinder",
+          "repo": "Thor-Wayfinder/thor-wayfinder",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2026-12-29T19:30:01.350Z"
+        }
+      ]
+    },
+    "thor": {
+      "checked": "2026-12-29T19:51:11.762Z",
+      "entries": [
+        {
+          "name": "Azahar",
+          "repo": "azahar-emu/azahar",
+          "type": "Emulator",
+          "desc": "3DS emulator in the AYN Thor setup guide.",
+          "tags": "3DS",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Cemu",
+          "repo": "SapphireRhodonite/Cemu",
+          "type": "Emulator",
+          "desc": "Wii U emulator in the AYN Thor setup guide.",
+          "tags": "Wii U",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Dolphin",
+          "url": "https://dolphin-emu.org/download",
+          "type": "Emulator",
+          "desc": "GameCube / Wii emulator in the AYN Thor setup guide.",
+          "tags": "GameCube / Wii"
+        },
+        {
+          "name": "DuckStation",
+          "repo": "stenzek/duckstation",
+          "type": "Emulator",
+          "desc": "PS1 emulator in the AYN Thor setup guide.",
+          "tags": "PS1",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Eden",
+          "url": "https://git.eden-emu.dev/eden-emu/eden",
+          "type": "Emulator",
+          "desc": "Switch emulator in the AYN Thor setup guide.",
+          "tags": "Switch"
+        },
+        {
+          "name": "EmuCoreV",
+          "repo": "sashkinbro/EmuCoreV",
+          "type": "Emulator",
+          "desc": "PS Vita emulator in the AYN Thor setup guide.",
+          "tags": "PS Vita",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "melonDS",
+          "repo": "rafaelvcaetano/melonDS-android",
+          "type": "Emulator",
+          "desc": "DS emulator in the AYN Thor setup guide.",
+          "tags": "DS",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "NetherSX2 Classic",
+          "repo": "Trixarian/NetherSX2-classic",
+          "type": "Emulator",
+          "desc": "PS2 emulator in the AYN Thor setup guide.",
+          "tags": "PS2",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "PPSSPP",
+          "url": "https://www.ppsspp.org/download",
+          "type": "Emulator",
+          "desc": "PSP emulator in the AYN Thor setup guide.",
+          "tags": "PSP"
+        },
+        {
+          "name": "RetroArch",
+          "url": "https://buildbot.libretro.com/stable",
+          "type": "Emulator",
+          "desc": "Multi emulator in the AYN Thor setup guide.",
+          "tags": "Multi"
+        },
+        {
+          "name": "RPCSX",
+          "repo": "RPCSX/rpcsx-ui-android",
+          "type": "Emulator",
+          "desc": "PS3 emulator in the AYN Thor setup guide.",
+          "tags": "PS3",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Vita3K",
+          "repo": "Vita3K/Vita3K-Android",
+          "type": "Emulator",
+          "desc": "PS Vita emulator in the AYN Thor setup guide.",
+          "tags": "PS Vita",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "X360 Mobile",
+          "repo": "Ashnar2602/X360-Mobile---OFFICIAL",
+          "type": "Emulator",
+          "desc": "Xbox 360 emulator in the AYN Thor setup guide.",
+          "tags": "Xbox 360",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Cocoon",
+          "repo": "inssekt/CocoonFE",
+          "type": "Launcher",
+          "desc": "Dual-screen launcher for the AYN Thor setup.",
+          "tags": "Dual-screen launcher",
+          "verified": "2026-12-29T19:34:55.018Z",
+          "movedTo": "KansoMirai/CocoonFE"
+        },
+        {
+          "name": "Argosy Launcher",
+          "repo": "rommapp/argosy-launcher",
+          "type": "Launcher",
+          "desc": "RomM client launcher for the AYN Thor setup.",
+          "tags": "RomM client launcher",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "GameNative",
+          "repo": "utkarshdalal/GameNative",
+          "type": "App",
+          "desc": "PC games (Steam/Epic/GOG) for the AYN Thor setup.",
+          "tags": "PC games (Steam/Epic/GOG)",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "GameHub Lite",
+          "repo": "Producdevity/gamehub-lite",
+          "type": "App",
+          "desc": "PC games for the AYN Thor setup.",
+          "tags": "PC games",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Steam Shortcut Generator",
+          "repo": "NaviVani-dev/Steam-Shortcut-Generator",
+          "type": "Utility",
+          "desc": "Steam shortcuts for frontends for the AYN Thor setup.",
+          "tags": "Steam shortcuts for frontends",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "O2P Tweaks",
+          "repo": "FeralAI/o2ptweaks.app",
+          "type": "Utility",
+          "desc": "AYN device tweaks for the AYN Thor setup.",
+          "tags": "AYN device tweaks",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "AdrenoToolsDrivers",
+          "repo": "K11MCH1/AdrenoToolsDrivers",
+          "type": "Utility",
+          "desc": "GPU drivers for the AYN Thor setup.",
+          "tags": "GPU drivers",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Obtainium",
+          "repo": "ImranR98/Obtainium",
+          "type": "Utility",
+          "desc": "App updater for the AYN Thor setup.",
+          "tags": "App updater",
+          "verified": "2026-12-29T19:34:55.018Z"
+        }
+      ]
+    },
+    "recomps": {
+      "checked": "2026-12-29T19:51:11.762Z",
+      "entries": [
+        {
+          "name": "The Legend of Zelda: The Minish Cap",
+          "repo": "samyost1/tmc-android",
+          "type": "Games",
+          "platform": "Game Boy Advance",
+          "features": "Map, quest status and touch inventory",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Map, quest status and touch inventory",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "The Legend of Zelda: Ocarina of Time",
+          "repo": "Dizax-git/Shipwright-Android-Dual-Screen-Bleeding-Edge",
+          "type": "Games",
+          "platform": "Nintendo 64",
+          "features": "Randomizer tracker",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Randomizer tracker",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "WiiDS (collection)",
+          "repo": "Maddex712/WiiDS",
+          "type": "Games",
+          "platform": "Wii",
+          "features": "A custom screen for each game",
+          "stage": "Ready to play",
+          "desc": "Lower screen · A custom screen for each game",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Lightning Returns: Final Fantasy XIII",
+          "repo": "Lazaer-YZY/ff13-lr-recomp",
+          "type": "Games",
+          "platform": "Xbox 360",
+          "features": "Active schema, ATB, enemy HP and weaknesses, area map",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Active schema, ATB, enemy HP and weaknesses, area map",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "AM2R",
+          "repo": "PatchDev-AM2ARM/AM2ARM",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Map, ammo and energy",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Map, ammo and energy",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Balatro",
+          "repo": "rosbean/balatro-dualscreen",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Hand, shop, packs and menus",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Hand, shop, packs and menus",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Caesar III",
+          "repo": "simonbrtrnd/augustus-thor",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Date, money, ratings, minimap and building",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Date, money, ratings, minimap and building",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Doom (UZDoom)",
+          "repo": "andreyvelsk/com.mobilerpgpack.phone",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Automap, status bar and screen swap",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Automap, status bar and screen swap",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "The Elder Scrolls III: Morrowind",
+          "repo": "Josh-Daniels/OpenMW-DS",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Status, inventory, magic, journal and minimap",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Status, inventory, magic, journal and minimap",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Fallout 2",
+          "repo": "sirbilliams/Fallout2Ce-Dualscreen-Android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Map, inventory, Pip-Boy, dialogue and barter",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Map, inventory, Pip-Boy, dialogue and barter",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Final Fantasy IX",
+          "repo": "bhuiyah/ff9-recomp-android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Party, location, enemy HP, world map and shortcuts",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Party, location, enemy HP, world map and shortcuts",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Final Fantasy VII",
+          "repo": "bhuiyah/ff7-recomp-android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Party, location, enemy HP, world map and shortcuts",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Party, location, enemy HP, world map and shortcuts",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Hollow Knight",
+          "repo": "igawa6/dualsouls",
+          "type": "Games",
+          "platform": "PC",
+          "features": "HUD, map, inventory, charms and dialogue",
+          "stage": "Ready to play",
+          "desc": "Lower screen · HUD, map, inventory, charms and dialogue",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Hollow Knight: Silksong",
+          "repo": "jakobkhansen/SilksongAndroid",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Interactive map, inventory, crests, tasks and journal",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Interactive map, inventory, crests, tasks and journal",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Jimmy Neutron vs Jimmy Negatron",
+          "repo": "sirbilliams/neutron2-Android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Companion panel",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Companion panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "NetHack",
+          "repo": "fancypantalons/Amphitere",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Configurable HUD and panels",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Configurable HUD and panels",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Omori",
+          "repo": "Plus-Cloud/OmoriDS",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Status, map, skills and bag",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Status, map, skills and bag",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Resident Evil 3 Nemesis",
+          "repo": "RetroWave64/re3-recomp",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Live tracker",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Live tracker",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "SpongeBob Employee of the Month",
+          "repo": "sirbilliams/SpongebobEOTM-Android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Inventory, map and touchpad",
+          "stage": "Ready to play",
+          "desc": "Lower screen · Inventory, map and touchpad",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Pokémon (generations 1 to 3)",
+          "repo": "bryanthaboi/gen1recomp",
+          "type": "Games",
+          "platform": "Game Boy",
+          "features": "Map, Pokédex and touch battles (Kanto Gear mod)",
+          "stage": "In progress",
+          "desc": "Lower screen · Map, Pokédex and touch battles (Kanto Gear mod)",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "The Legend of Zelda: Oracle of Ages and Seasons",
+          "repo": "kirby-letsgo/oracles-decomp",
+          "type": "Games",
+          "platform": "Game Boy Color",
+          "features": "Maps, inventory and guide",
+          "stage": "In progress",
+          "desc": "Lower screen · Maps, inventory and guide",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Dragon Ball Z: The Legacy of Goku Trilogy",
+          "repo": "erpiopio/LegacyTrilogy-Thor",
+          "type": "Games",
+          "platform": "Game Boy Advance",
+          "features": "Inventory, map, quests and status",
+          "stage": "In progress",
+          "desc": "Lower screen · Inventory, map, quests and status",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Pokémon Emerald",
+          "repo": "Goldoire/pokeemerald-dualscreen",
+          "type": "Games",
+          "platform": "Game Boy Advance",
+          "features": "Gen 4 style battle, party, bag and map",
+          "stage": "In progress",
+          "desc": "Lower screen · Gen 4 style battle, party, bag and map",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Tactics Ogre: The Knight of Lodis",
+          "repo": "lucdubois/KnightOfLodisRecomp",
+          "type": "Games",
+          "platform": "Game Boy Advance",
+          "features": "Unit, stats and inventory",
+          "stage": "In progress",
+          "desc": "Lower screen · Unit, stats and inventory",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Metroid Prime: Hunters",
+          "repo": "aabrole/HuntersRecomp",
+          "type": "Games",
+          "platform": "Nintendo DS",
+          "features": "Original touch screen",
+          "stage": "In progress",
+          "desc": "Lower screen · Original touch screen",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Pokémon Platinum",
+          "repo": "SilasMayes/pokeplatinum-thor",
+          "type": "Games",
+          "platform": "Nintendo DS",
+          "features": "Original bottom screen plus Gear panel",
+          "stage": "In progress",
+          "desc": "Lower screen · Original bottom screen plus Gear panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "The Legend of Zelda: A Link to the Past",
+          "repo": "samyost1/zelda3-android",
+          "type": "Games",
+          "platform": "Super Nintendo",
+          "features": "Map, dungeons and touch inventory",
+          "stage": "In progress",
+          "desc": "Lower screen · Map, dungeons and touch inventory",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Banjo-Kazooie",
+          "repo": "AurelioB/BanjoRecomp-Android",
+          "type": "Games",
+          "platform": "Nintendo 64",
+          "features": "Collectibles and completion percentage",
+          "stage": "In progress",
+          "desc": "Lower screen · Collectibles and completion percentage",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Donkey Kong 64",
+          "repo": "Bownz/Donkey-Kong-64-Recompiled-Android-DS",
+          "type": "Games",
+          "platform": "Nintendo 64",
+          "features": "Health, collectibles and move buttons",
+          "stage": "In progress",
+          "desc": "Lower screen · Health, collectibles and move buttons",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Harvest Moon 64",
+          "repo": "igawa6/HarvestMoon64Recomp",
+          "type": "Games",
+          "platform": "Nintendo 64",
+          "features": "Clock, calendar, money and tools",
+          "stage": "In progress",
+          "desc": "Lower screen · Clock, calendar, money and tools",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "The Legend of Zelda: Twilight Princess",
+          "repo": "igawa6/dusklight",
+          "type": "Games",
+          "platform": "GameCube",
+          "features": "Maps, inventory and Wii U style collection",
+          "stage": "In progress",
+          "desc": "Lower screen · Maps, inventory and Wii U style collection",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Paper Mario: The Thousand-Year Door",
+          "repo": "LLCOOLT/paper-cut",
+          "type": "Games",
+          "platform": "GameCube",
+          "features": "The game's full menus",
+          "stage": "In progress",
+          "desc": "Lower screen · The game's full menus",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Super Smash Bros. Brawl",
+          "repo": "RenaeTheRaven/BrawlRecompiled-Android",
+          "type": "Games",
+          "platform": "Wii",
+          "features": "Fight HUD",
+          "stage": "In progress",
+          "desc": "Lower screen · Fight HUD",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "The Legend of Zelda: The Wind Waker HD",
+          "repo": "GreenNaugahyde/ZeldaWWHDRecompAndroid",
+          "type": "Games",
+          "platform": "Wii U",
+          "features": "GamePad screen fitted to the panel",
+          "stage": "In progress",
+          "desc": "Lower screen · GamePad screen fitted to the panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Diablo III",
+          "repo": "harmssi/thor-d3",
+          "type": "Games",
+          "platform": "Nintendo Switch",
+          "features": "Touch panel: inventory, map, quests",
+          "stage": "In progress",
+          "desc": "Lower screen · Touch panel: inventory, map, quests",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "The Legend of Zelda: Tears of the Kingdom",
+          "repo": "AurelioB/totk-android",
+          "type": "Games",
+          "platform": "Nintendo Switch",
+          "features": "Status, map and inventory",
+          "stage": "In progress",
+          "desc": "Lower screen · Status, map and inventory",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Crash Team Racing",
+          "repo": "igawa6/ctr-native-android",
+          "type": "Games",
+          "platform": "PlayStation",
+          "features": "Track map, positions, items and speedometer",
+          "stage": "In progress",
+          "desc": "Lower screen · Track map, positions, items and speedometer",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Tomba! 2",
+          "repo": "igawa6/Tomba2RecompDS",
+          "type": "Games",
+          "platform": "PlayStation",
+          "features": "Items, events, status and guide",
+          "stage": "In progress",
+          "desc": "Lower screen · Items, events, status and guide",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Castlevania: Symphony of the Night",
+          "repo": "pettersdark/SymphonyRecomp-DUAL",
+          "type": "Games",
+          "platform": "PlayStation",
+          "features": "Map, equipment and relics",
+          "stage": "In progress",
+          "desc": "Lower screen · Map, equipment and relics",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Ratchet and Clank",
+          "repo": "HighDrexler/rerac-Android-APK-and-Ayn-Thor-Dual-Screen-Mod-Beta-",
+          "type": "Games",
+          "platform": "PlayStation 2",
+          "features": "Maps, menus, weapons and quick select",
+          "stage": "In progress",
+          "desc": "Lower screen · Maps, menus, weapons and quick select",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Road Trip Adventure",
+          "repo": "silentsudin/RoadTripAdventure-recomp",
+          "type": "Games",
+          "platform": "PlayStation 2",
+          "features": "Map, notebook, radio and lap times",
+          "stage": "In progress",
+          "desc": "Lower screen · Map, notebook, radio and lap times",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Dragon Ball Z: Infinite World",
+          "repo": "aynthor-recomps/dragon-ball-z-infinite-world",
+          "type": "Games",
+          "platform": "PlayStation 2",
+          "features": "Pause, cheats, skills and combos",
+          "stage": "In progress",
+          "desc": "Lower screen · Pause, cheats, skills and combos",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Bloodborne",
+          "repo": "ducvd89/Bloodborne-Android",
+          "type": "Games",
+          "platform": "PlayStation 4",
+          "features": "Map with position, lamps and items",
+          "stage": "In progress",
+          "desc": "Lower screen · Map with position, lamps and items",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "P.T. (Silent Hills)",
+          "repo": "StoneColdOS/pt-pc",
+          "type": "Games",
+          "platform": "PlayStation 4",
+          "features": "Clock and subtitles",
+          "stage": "In progress",
+          "desc": "Lower screen · Clock and subtitles",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Fight Night Round 3",
+          "repo": "Oxide-Shift/FightNight3OGX",
+          "type": "Games",
+          "platform": "Xbox",
+          "features": "Clock, health, damage, judges and touch corner work",
+          "stage": "In progress",
+          "desc": "Lower screen · Clock, health, damage, judges and touch corner work",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Halo: Combat Evolved",
+          "repo": "manbearpig955i/Halo-CE-Dual-Screen",
+          "type": "Games",
+          "platform": "Xbox",
+          "features": "Touch HUD, shields, ammo and radar",
+          "stage": "In progress",
+          "desc": "Lower screen · Touch HUD, shields, ammo and radar",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Dark Souls II: Scholar of the First Sin",
+          "repo": "Lazaer-YZY/ds2-sotfs-recomp",
+          "type": "Games",
+          "platform": "Xbox 360",
+          "features": "Health, stamina, equipment and souls",
+          "stage": "In progress",
+          "desc": "Lower screen · Health, stamina, equipment and souls",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Dragon Age: Origins",
+          "repo": "mabencs/Dragon-Age-Origins-Recomp-Android-Duo",
+          "type": "Games",
+          "platform": "Xbox 360",
+          "features": "Party, shortcuts, quests, map and codex",
+          "stage": "In progress",
+          "desc": "Lower screen · Party, shortcuts, quests, map and codex",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "GoldenEye 007",
+          "repo": "jeffory/GoldenEye-Recomp",
+          "type": "Games",
+          "platform": "Xbox 360",
+          "features": "Weapon and ammo menu",
+          "stage": "In progress",
+          "desc": "Lower screen · Weapon and ammo menu",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Grand Theft Auto V",
+          "repo": "marcm0de/FivePocket",
+          "type": "Games",
+          "platform": "Xbox 360",
+          "features": "Map, phone and controls",
+          "stage": "In progress",
+          "desc": "Lower screen · Map, phone and controls",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Age of Empires II",
+          "repo": "harmssi/thor-aok",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Command panel",
+          "stage": "In progress",
+          "desc": "Lower screen · Command panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Brotato",
+          "repo": "minic00pers/TwiceBaked",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Status panel",
+          "stage": "In progress",
+          "desc": "Lower screen · Status panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Command & Conquer: Generals Zero Hour",
+          "repo": "ROM-HackZ/generals-zero-hour-ayn-thor",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Command panel",
+          "stage": "In progress",
+          "desc": "Lower screen · Command panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Command & Conquer: Red Alert 2",
+          "repo": "harmssi/thor-ra2",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Command panel",
+          "stage": "In progress",
+          "desc": "Lower screen · Command panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Command & Conquer: Red Alert and Tiberian Dawn",
+          "repo": "harmssi/thor-conquer",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Touch command bar and radar",
+          "stage": "In progress",
+          "desc": "Lower screen · Touch command bar and radar",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Fallout 1",
+          "repo": "sirbilliams/Fallout1Ce-Dualscreen-Android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Map and combat panel",
+          "stage": "In progress",
+          "desc": "Lower screen · Map and combat panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Faster Than Light",
+          "repo": "mrmushrooms11/FTLDS",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Systems, crew, weapons and enemy ship",
+          "stage": "In progress",
+          "desc": "Lower screen · Systems, crew, weapons and enemy ship",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Final Fantasy III",
+          "repo": "ausnick2001/OpenFF3-Enhanced",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Party, minimap and battle menus",
+          "stage": "In progress",
+          "desc": "Lower screen · Party, minimap and battle menus",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Final Fantasy VI",
+          "repo": "GeigeeTech/AtmaRecomp",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Live party and save states",
+          "stage": "In progress",
+          "desc": "Lower screen · Live party and save states",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Final Fantasy VIII",
+          "repo": "bhuiyah/ff8-recomp-android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Party, GFs, junctions and world map",
+          "stage": "In progress",
+          "desc": "Lower screen · Party, GFs, junctions and world map",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Half-Life",
+          "repo": "harmssi/thor-halflife",
+          "type": "Games",
+          "platform": "PC",
+          "features": "HEV suit HUD, weapons and ammo",
+          "stage": "In progress",
+          "desc": "Lower screen · HEV suit HUD, weapons and ammo",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Heroes of Might and Magic III",
+          "repo": "harmssi/thor-heroes3",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Touch panel",
+          "stage": "In progress",
+          "desc": "Lower screen · Touch panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Jimmy Neutron Boy Genius",
+          "repo": "sirbilliams/neutron1-Android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Info-only panel",
+          "stage": "In progress",
+          "desc": "Lower screen · Info-only panel",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "KKND2 Krossfire",
+          "repo": "harmssi/thor-kknd2",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Build menu",
+          "stage": "In progress",
+          "desc": "Lower screen · Build menu",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Selaco",
+          "repo": "danillogical/GZSelaco-android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Codex, objectives and stats",
+          "stage": "In progress",
+          "desc": "Lower screen · Codex, objectives and stats",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Stardew Valley",
+          "repo": "Ekyso/Cinderbox",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Inventory, today, gifts and crafting",
+          "stage": "In progress",
+          "desc": "Lower screen · Inventory, today, gifts and crafting",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Theme Hospital",
+          "repo": "mrmushrooms11/themehospitalthor",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Building, staff and finances",
+          "stage": "In progress",
+          "desc": "Lower screen · Building, staff and finances",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Tomb Raider I-III Remastered",
+          "repo": "NiceKaleido/Thor-Raider-1-3",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Status, 3D inventory, map and saves",
+          "stage": "In progress",
+          "desc": "Lower screen · Status, 3D inventory, map and saves",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Wildermyth",
+          "repo": "hung-eggie-do-covergo/wildermyth-android",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Hero sheet, map and threats",
+          "stage": "In progress",
+          "desc": "Lower screen · Hero sheet, map and threats",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "FusionFall",
+          "repo": "rsigristc/OpenFusion-Pocket",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Map, nanos, missions and email",
+          "stage": "In progress",
+          "desc": "Lower screen · Map, nanos, missions and email",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Might and Magic VII",
+          "repo": "yakalmighty/Might-and-Magic-7-Duo",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Game panels",
+          "stage": "In progress",
+          "desc": "Lower screen · Game panels",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Minecraft",
+          "repo": "NaiSenshin/ShulkDS",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Minimap, inventory and crafting",
+          "stage": "In progress",
+          "desc": "Lower screen · Minimap, inventory and crafting",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Torchlight",
+          "repo": "GreenSwampDweller/torchlight-rekindled",
+          "type": "Games",
+          "platform": "PC",
+          "features": "Minimap only",
+          "stage": "In progress",
+          "desc": "Lower screen · Minimap only",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Pokémon Showdown",
+          "repo": "castdrian/showdown-ds",
+          "type": "Games",
+          "platform": "Android",
+          "features": "Moves, party and menu",
+          "stage": "In progress",
+          "desc": "Lower screen · Moves, party and menu",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Chrono Trigger",
+          "repo": "kalenjohnson/chrono-duo",
+          "type": "Games",
+          "platform": "Android",
+          "features": "Map, party and battle menu",
+          "stage": "In progress",
+          "desc": "Lower screen · Map, party and battle menu",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "GTA San Andreas",
+          "repo": "Gamersmood/SA-Companion",
+          "type": "Games",
+          "platform": "Android",
+          "features": "Map, health, money and weapons",
+          "stage": "In progress",
+          "desc": "Lower screen · Map, health, money and weapons",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "Terraria",
+          "repo": "Skifchara/terraria-dualscreen-companion",
+          "type": "Games",
+          "platform": "Android",
+          "features": "Inventory, crafting and map",
+          "stage": "In progress",
+          "desc": "Lower screen · Inventory, crafting and map",
+          "verified": "2026-12-29T19:30:01.350Z"
+        },
+        {
+          "name": "The Legend of Zelda: Ocarina of Time 3D",
+          "repo": "aynthor-recomps/ocarina-3d",
+          "type": "Games",
+          "desc": "Featured dual-screen project from Thor Recomps.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Pokémon HeartGold",
+          "repo": "aynthor-recomps/pokemon-heartgold",
+          "type": "Games",
+          "desc": "Featured dual-screen project from Thor Recomps.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "LittleBigPlanet PS Vita",
+          "repo": "aynthor-recomps/littlebigplanet-vita",
+          "type": "Games",
+          "desc": "Featured dual-screen project from Thor Recomps.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        },
+        {
+          "name": "Tearaway",
+          "repo": "aynthor-recomps/tearaway-vita",
+          "type": "Games",
+          "desc": "Featured dual-screen project from Thor Recomps.",
+          "verified": "2026-12-29T19:34:55.018Z"
+        }
+      ]
+    }
+  },
+  "failures": []
+}
