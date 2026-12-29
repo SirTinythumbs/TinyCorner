@@ -9,7 +9,7 @@ export const topics=[
 Dogica Pixel by Roberto Mocci and DM Sans by the DM Sans Project Authors are distributed under the [SIL Open Font License](https://openfontlicense.org/).
 
 ## App artwork
-App icons, logos and screenshots come from the linked projects.
+App thumbnails use project icons and screenshots from the linked projects and Games & Apps for Thor (GAFT). Tinythumbs supplies pixel illustrations when artwork is missing.
 
 ## Product photos
 Product images come from manufacturers, retailers and Retro Catalog. The Miyoo Flip V2 and Powkiddy V90S photos come from Something New Reviews. The Retroid Pocket Flip 2 photo comes from Tonchikiroku. We frame each handheld for comparison and preserve its proportions. Each image belongs to its respective owner.

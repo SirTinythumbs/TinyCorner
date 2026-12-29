@@ -295,16 +295,47 @@ input[type=checkbox]:checked+.icon{display:block;color:white}
 .tabs button{font-size:13px;height:34px}
 .repo{padding:6px;display:flex;flex-direction:column;container-type:inline-size}
 .repo-body{padding:13px 10px 10px;display:flex;flex:1;flex-direction:column}
-.app-title,.repo small{display:flex;align-items:center;gap:8px}
-.app-title .sprite{width:25px;height:25px}
+.repo small{display:flex;align-items:center;gap:8px}
+.repo-main{flex:1;display:flex;flex-direction:column}
+.repo-main:focus-visible{outline-offset:-2px}
+.repo h3,.story h3{overflow-wrap:anywhere}
+.app-credit,.directory-tools,.directory-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.app-credit{padding:0 10px 10px;overflow-wrap:anywhere}
+.app-credit a{min-width:0}
+.app-origins{display:flex;gap:5px 10px;flex-wrap:wrap}
+.app-origins a{font-size:12px}
+.supported-games{padding:0 10px 12px;color:var(--accent);font-size:13px}
+.supported-games p{max-height:140px;overflow:auto;padding:8px;background:var(--soft);box-shadow:var(--inset)}
+.repo-body .game-name{font-weight:650;color:var(--fg);margin:7px 0 0}
+.repo-body p{margin-bottom:2px}
+.dual-nav{flex-wrap:wrap}
+.dual-nav .tabs{margin:0}
+.directory-tools{margin:16px 0}
+.directory-tools .directory-search{margin:0;flex:1 1 250px;min-width:0;padding-right:10px}
+.directory-search:focus-within{outline:1px dotted var(--accent);outline-offset:2px}
+.directory-tools select{max-width:100%}
+.directory-meta{margin:0 0 12px;color:var(--muted);font-size:13px}
+.directory-meta strong{color:var(--fg)}
+.story-thumb{width:76px;height:56px;object-fit:contain;background:var(--tint);padding:3px;box-shadow:var(--inset);flex:none}
+.story p{color:var(--muted);margin-top:4px}
 .app-art img+.placeholder{display:none}
 .app-art .device{top:50%;height:79%;width:84%}
 .app-art .placeholder .sprite{width:65px;height:65px}
-.repo-body span{overflow-wrap:anywhere}
-.repo small,.repo span{color:var(--accent);font-weight:600;font-size:13px}
-.repo h3{margin-top:15px}
+.repo small{color:var(--accent);font-weight:600;font-size:13px}
+.repo-main .heading{padding:7px 9px 11px;color:var(--accent)}
+.repo-main h3{font-size:18px}
+.window[data-app=dual] .hero .wrap{display:flex;flex-wrap:wrap;gap:8px}
+.window[data-app=dual] .directory-tools{margin:10px 0}
+.window[data-app=dual] .tabs{margin-bottom:0}
+.window[data-app=dual] .directory-meta{margin:12px 0 9px}
+@media(max-width:580px){
+ .window[data-app=dual] .directory-tools select{flex:1 1 135px;padding-inline:8px}
+ .window[data-app=dual] .tabs .btn{padding-inline:9px}
+ .window[data-app=dual] .tabs{gap:6px}
+ .window[data-app=dual] .directory-tools{gap:6px}
+ .window[data-app=dual] .directory-meta{gap:4px}
+}
 h3{font-size:19px;letter-spacing:-.024em;line-height:1.2}
-.repo span{margin-top:auto}
 .news-filters,.source-foot{justify-content:space-between;gap:16px;flex-wrap:wrap}
 .news-filters{margin:24px 0 18px}
 .news-filters .tabs,.source-foot p{margin:0}
@@ -654,6 +685,8 @@ thead th{text-align:center;vertical-align:bottom}
  .source-name{grid-column:1}.source .row{grid-column:2;grid-row:1/3}
  .source .status{margin:0}
  .story .tag,.story-icon{display:none}
+ .story-thumb{width:52px;height:48px}
+ .directory-tools select{flex:auto}
  .story h3{font-size:15px}
  .pad{padding:15px}
  .buy .btn{height:auto;min-height:42px;font-size:12px}

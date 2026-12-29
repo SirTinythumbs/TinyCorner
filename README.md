@@ -44,11 +44,20 @@ For live eBay results, apply [market-cache.sql](supabase/market-cache.sql) and d
 * After [eBay production approval](https://developer.ebay.com/api-docs/buy/buy-requirements.html), set server secrets `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`.
 * For local eBay sandbox testing, run the server with `EBAY_ENV=sandbox`, `EBAY_SANDBOX_CLIENT_ID` (App ID) and `EBAY_SANDBOX_CLIENT_SECRET` (Cert ID) in its environment. The hosted function only uses production credentials. Sandbox results are test data and may be empty. The Sold listings button opens a separate eBay search for completed sales.
 
-## Apps and companions
+## Dual-screen apps and games
 
-The Dual Screen directory uses [data/apps.json](data/apps.json) for the names, categories, repositories and descriptions. Run `node scripts/app-media.js` to rebuild the local artwork and release cache. The scheduled GitHub job runs the same script every three hours and publishes `app-media.json` to the updates branch. It requires no AI service or additional API key.
+The existing GitHub Actions job runs the Node.js importer every three hours and publishes `gaft.json` and `app-media.json` on the updates branch. It needs no AI service or extra API key. The directory combines [featured projects](data/apps.json) with four sources.
 
-The importer checks public GitHub READMEs and repository trees for logos, Android launcher icons and screenshots. Each cached image includes its source URL. Failed lookups preserve previous artwork. Apps without a readable image use their category icon. Short release tags come from the latest GitHub release. The project list and written descriptions remain curated.
+- [Games & Apps for Thor](https://andreyvelsk.github.io/GAFT/) supplies dated projects, tags and previews. [Local notes](data/app-notes.json) provide descriptions by slug.
+- [Dual-Screen Games](https://github.com/codm2000/Dual-Screen-Games) supplies companion apps and game projects. A collection gets one card with a searchable list of supported games.
+- [AYN Thor Config](https://github.com/dreulavelle/ayn-thor-config) supplies emulator, launcher and utility recommendations. Some are general Android tools that work on the Thor.
+- [Thor Recomps](https://github.com/aynthor-recomps/aynthor-dualscreen-recomps) supplies games, platforms, second-screen features and the maintainers’ readiness assessments.
+
+Run `node scripts/dual-screen.js` to update [the local index](data/gaft.json). The importer reads public metadata and project links. It never installs the listed apps or executes code from the directories. Each source retains its previous snapshot if a request fails, a section disappears or the parsed count falls by more than 20%. The importer rechecks GitHub destinations daily and uses a directory guide or alternate project page for missing repositories.
+
+The directory normalizes GitHub repository paths, including release links, redirects, fragments and case differences. It also matches external links and known alternate names. A project can appear under several filters but has a single card in the combined results. Featured copy takes precedence. Separate forks retain their own entries. GAFT dates refer to directory listings. Other sources have no publication dates, so the importer records new discoveries from the second successful pull onward.
+
+To rebuild artwork, install the optional thumbnail dependency with `npm install --no-save --no-package-lock --ignore-scripts sharp@0.35.6`, then run `node scripts/app-media.js`. It makes WebP thumbnails from GAFT previews and public project artwork, records source URLs, and keeps cached images on failure. Featured projects also refresh their short GitHub release tags. Missing artwork uses pixel illustrations or initialed icons. Running the site and tests needs only Node.js.
 
 ## Chipset comparisons
 
@@ -79,8 +88,8 @@ Choose **Needs redo** to flag a photo and **Marked · Undo** to remove the flag.
 ## Using the site
 
 - **Handhelds** includes 177 listings from 37 brands. Type a name or chip, use the filters, switch between grid and list, or compare two or three devices. Press `/` to search. Bookmark devices to keep a shortlist.
-- **Dual Screen** lists the seven dual-screen devices in the catalog and links to nine GitHub projects. Consult each project’s documentation for model and firmware compatibility.
-- **Community** highlights announcements and features and lists the latest dated feed items. Select an outlet or topic to narrow the feed.
+- **Dual Screen** opens the searchable apps and games directory. Combine category and directory filters, sort by listing date or name, or switch to Handhelds for hardware comparisons. Games includes game-specific companions.
+- **Community** supports keyword, publisher and topic filters. Choose Dual Screen for relevant stories and dated listings. Select a directory to see its whole catalog, including undated entries.
 - **Sources** controls both the feed and the review links used for scoring. Add a public HTTPS website, RSS or Atom feed, or YouTube channel. A publisher without a detectable feed can still be used for reviews. Open a device and choose **Add review** to enter a direct URL and optional published score.
 - **Disable** a source to hide its stories and links without losing attached reviews. **Remove** also deletes manually attached reviews from that source. **Restore defaults** brings back the original sources and their bundled links while keeping custom sources.
 - **Export** downloads the source list and enabled settings as JSON. Importing replaces the public source list. Bookmarks, custom reviews and cached responses are stored separately and are excluded from that file.
