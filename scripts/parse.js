@@ -1,4 +1,11 @@
-import {safeUrl} from '../lib.js'
+import {defaults,safeUrl} from '../lib.js'
+
+// Only narrow the bundled general-interest feeds. A valid feed can have a
+// quiet week with no handheld stories, so filter after validating the XML.
+const generalFeeds=new Set(defaults.filter(s=>
+  ['gba','pg','stuff','tsa','nbc','snr','eta','mlp','pandory'].includes(s.id)
+).map(s=>s.feed))
+const handheldTopic=/handheld|hand-held|retro gaming|retroarch|emulat|anbernic|retroid|trimui|miyoo|powkiddy|magicx|mangmi|ayaneo|konkr|\bayn\b|\brg\s*\d|steam deck|rog (?:xbox )?ally|legion go|game boy|pocket (?:flip|duo|mini|classic|\d)|muos|knulli|rocknix/i
 
 const chars = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',ndash:'–',mdash:'—',hellip:'…'}
 function decode(s){
@@ -33,6 +40,16 @@ export function readScore(body) {
   for(const [,json] of body.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
     try{const score=getRating(JSON.parse(json));if(score!=null)return score}catch{}
   }
+  // Steam Deck HQ exposes its hardware verdict in the accessible star label.
+  const hardware=body.match(/class="hardware-review-score__stars"[^>]*aria-label="[^"]*equivalent to (\d+(?:\.\d+)?) out of 10 points"/)
+  if(hardware && +hardware[1]<=10)return +hardware[1]
+  // RetroResolve uses Jetpack review microdata. Avoid ambiguous multi-product lists.
+  const blocks=body.match(/<div class="wp-block-jetpack-rating-star"[^>]*itemprop="reviewRating"[^>]*>[\s\S]*?<\/div>/g)
+  if(blocks?.length===1){
+    const value=blocks[0].match(/itemprop="ratingValue"[^>]*content="(\d+(?:\.\d+)?)"/)?.[1]
+    const best=blocks[0].match(/itemprop="bestRating"[^>]*content="(\d+(?:\.\d+)?)"/)?.[1]
+    return getRating({reviewRating:{ratingValue:value,bestRating:best}})
+  }
   return null
 }
 export function parseFeed(xml,base){
@@ -51,7 +68,7 @@ export function parseFeed(xml,base){
     } catch {}
   }
   if(!items.length)throw Error('No dated entries with public HTTPS links found.')
-  return items
+  return generalFeeds.has(base)?items.filter(item=>handheldTopic.test(item.title)):items
 }
 export function discover(body,base) {
   if(/<(?:rss|feed|rdf:RDF)\b/i.test(body.slice(0,1400)))return base

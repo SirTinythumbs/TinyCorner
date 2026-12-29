@@ -48,6 +48,26 @@ test('uses the editorial rating instead of comments, star counts or subratings',
   assert.equal(readScore('<script type="application/ld+json">{"aggregateRating":{"ratingValue":2,"bestRating":5}}</script>'),null)
   assert.equal(readScore('10/10 display, no overall rating'),null)
 })
+test('hardware verdicts and Jetpack review blocks require an explicit scale',()=>{
+  const hardware='<div class="hardware-review-score__stars" role="img" aria-label="9 out of 10 stars, equivalent to 9 out of 10 points">'
+  const jetpack='<div class="wp-block-jetpack-rating-star" itemprop="reviewRating"><span itemprop="bestRating" content="5"></span><span itemprop="ratingValue" class="screen-reader-text" content="4.5"></span></div>'
+  assert.equal(readScore(hardware),9)
+  assert.equal(readScore(hardware.replace('9 out of 10 points','11 out of 10 points')),null)
+  assert.equal(readScore(hardware.replace('hardware-review-score__stars','user-rating')),null)
+  assert.equal(readScore(jetpack),9)
+  assert.equal(readScore(jetpack.replace('bestRating','other')),null)
+  assert.equal(readScore(jetpack.replace('reviewRating','aggregateRating')),null)
+  assert.equal(readScore(jetpack+jetpack),null)
+})
+test('general publisher feeds keep handheld stories without filtering unrelated custom feeds',()=>{
+  const feed=defaults.find(s=>s.id==='stuff').feed
+  const item=title=>`<item><title>${title}</title><link>https://www.stuff.tv/test/</link><pubDate>2026-12-20</pubDate></item>`
+  const other=item('Camera review')
+  const mixed=other+item('Retroid Pocket 6 review')
+  assert.deepEqual(parseFeed(mixed,feed).map(x=>x.title),['Retroid Pocket 6 review'])
+  assert.deepEqual(parseFeed(other,feed),[])
+  assert.equal(parseFeed(mixed,'https://example.org/feed/').length,2)
+})
 test('reads dated RSS and Atom items and discovers feeds',()=>{
   const url='https://sample.example/'
   const xml='<rss><channel><item><title><![CDATA[News &amp; views]]></title><link>/a</link><pubDate>2026-12-23</pubDate></item></channel></rss>'

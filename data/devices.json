@@ -31,6 +31,10 @@
         "source": "droix",
         "url": "https://droix.net/blogs/retroid-pocket-6-review/",
         "score": 9.2
+      },
+      {
+        "source": "rtd",
+        "url": "https://www.youtube.com/watch?v=7vZqMIX6O3o"
       }
     ]
   },
@@ -81,6 +85,16 @@
         "source": "droix",
         "url": "https://droix.net/blogs/ayn-thor-handheld-review/",
         "score": 9.2
+      },
+      {
+        "source": "pg",
+        "url": "https://www.pocketgamer.com/hardware-reviews/ayn-thor/",
+        "score": 10
+      },
+      {
+        "source": "sdhq",
+        "url": "https://steamdeckhq.com/news/ayn-thor-review/",
+        "score": 9
       }
     ]
   },
@@ -349,6 +363,23 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/mangmi-air-x-review/",
         "kind": "Review"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/mangmi-air-x.2656/",
+        "score": 9
+      },
+      {
+        "source": "adin",
+        "url": "https://www.youtube.com/watch?v=HBMYk6zE55g"
+      },
+      {
+        "source": "nbc",
+        "url": "https://www.notebookcheck.net/For-retro-Android-titles-and-triple-A-streaming-Hands-on-with-the-affordable-Mangmi-Air-X.1157948.0.html"
+      },
+      {
+        "source": "sdhq",
+        "url": "https://steamdeckhq.com/news/mangmi-air-x-review-a-stellar-budget-handheld/"
       }
     ]
   },
@@ -404,6 +435,10 @@
         "source": "te",
         "url": "https://www.timeextension.com/reviews/powkiddy-v90s-a-gba-sp-lookalike-that-wont-break-the-bank",
         "score": 7
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2025/07/07/powkiddy-v90s-review/"
       }
     ]
   },
@@ -465,6 +500,10 @@
       {
         "source": "rh",
         "url": "https://www.youtube.com/watch?v=pZvcj45zN8s"
+      },
+      {
+        "source": "dna",
+        "url": "https://www.youtube.com/watch?v=hJ1ltqJEUPI"
       }
     ]
   },
@@ -492,6 +531,10 @@
         "source": "droix",
         "url": "https://droix.net/blogs/retroid-pocket-flip-2-review/",
         "score": 8.8
+      },
+      {
+        "source": "tonchi",
+        "url": "https://tonchikiroku.com/retroid-pocket-flip2-review/"
       }
     ]
   },
@@ -550,6 +593,19 @@
         "source": "droix",
         "url": "https://droix.net/blogs/retroid-pocket-5-review/",
         "score": 9.6
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/retroid-pocket-5-review/"
+      },
+      {
+        "source": "tsa",
+        "url": "https://www.thesixthaxis.com/2025/03/20/retroid-pocket-5-review-one-of-the-best-gaming-handhelds-you-can-buy/",
+        "score": 9
+      },
+      {
+        "source": "eta",
+        "url": "https://www.youtube.com/watch?v=vBJDNGYabbE"
       }
     ]
   },
@@ -577,6 +633,11 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/retroid-pocket-4-pro-an-unhinged-untethered-but-pleasant-smelling-review/",
         "kind": "Review"
+      },
+      {
+        "source": "resolve",
+        "url": "https://retroresolve.com/reviews/retroid-pocket-4-pro-review-the-perfect-upgrade/",
+        "score": 9
       }
     ]
   },
@@ -660,6 +721,11 @@
         "source": "blog",
         "kind": "Setup guide",
         "url": "https://retrogamecorps.com/2025/03/03/linux-on-the-odin-2-rocknix-guide/"
+      },
+      {
+        "source": "tr",
+        "url": "https://www.techradar.com/gaming/ayn-odin-2-review",
+        "score": 10
       }
     ]
   },
@@ -1250,6 +1316,10 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg-cube-review/",
         "kind": "Review"
+      },
+      {
+        "source": "mlp",
+        "url": "https://www.youtube.com/watch?v=04cYsVUNFb0"
       }
     ]
   },
@@ -1282,6 +1352,16 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/anbernic-rg35xx-sp-review/",
         "kind": "Review"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg35xx-sp-retro-handheld.2498/",
+        "score": 8
+      },
+      {
+        "source": "gr",
+        "url": "https://www.gamesradar.com/hardware/handhelds/anbernic-rg35xxsp-review/",
+        "score": 8
       }
     ]
   },
@@ -1590,6 +1670,15 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/rh-reviews-the-anbernic-rg552/",
         "kind": "Review"
+      },
+      {
+        "source": "tr",
+        "url": "https://www.techradar.com/reviews/anbernic-rg552-review",
+        "score": 8
+      },
+      {
+        "source": "wulff",
+        "url": "https://www.youtube.com/watch?v=Gbfx6tgrkcI"
       }
     ]
   },
@@ -1723,6 +1812,15 @@
         "source": "blog",
         "kind": "Setup guide",
         "url": "https://retrogamecorps.com/2024/12/09/my-simple-trimui-brick-setup/"
+      },
+      {
+        "source": "joey",
+        "url": "https://www.joeysretrohandhelds.com/reviews/trimui-brick-review/"
+      },
+      {
+        "source": "hgc",
+        "url": "https://handheldgamingcommunity.com/brick/",
+        "score": 8.5
       }
     ]
   },
@@ -1776,6 +1874,11 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/trimui-smart-pro-s-review/",
         "kind": "Review"
+      },
+      {
+        "source": "sdhq",
+        "url": "https://steamdeckhq.com/news/trimui-smart-pro-s-review/",
+        "score": 8
       }
     ]
   },
@@ -1890,6 +1993,10 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/miyoo-flip-v2-review/",
         "kind": "Review"
+      },
+      {
+        "source": "snr",
+        "url": "https://somethingnewreviews.wordpress.com/2025/07/17/miyoo-flip-v2-review/"
       }
     ]
   },
@@ -1921,6 +2028,11 @@
       {
         "source": "rgc",
         "url": "https://www.youtube.com/watch?v=WYeC5WJv_zg"
+      },
+      {
+        "source": "sdhq",
+        "url": "https://steamdeckhq.com/news/miyoo-mini-flip-review/",
+        "score": 7
       }
     ],
     "checked": "2026-12-28T22:37:47.983Z"
@@ -2285,6 +2397,11 @@
         "source": "dd",
         "url": "https://retrododo.com/magicx-zero-40-review-a-single-screen-nintendo-ds/",
         "score": 6.8
+      },
+      {
+        "source": "gr",
+        "url": "https://www.gamesradar.com/hardware/handhelds/magicx-zero-40-review/",
+        "score": 8
       }
     ]
   },
@@ -2405,6 +2522,11 @@
         "source": "rh",
         "url": "https://retrohandhelds.gg/ayaneo-pocket-micro-review/",
         "kind": "Review"
+      },
+      {
+        "source": "ac",
+        "url": "https://www.androidcentral.com/gaming/ayaneo-pocket-micro-review",
+        "score": 7
       }
     ]
   },
@@ -2508,6 +2630,11 @@
         "source": "te",
         "url": "https://www.timeextension.com/reviews/ayaneo-pocket-s-premium-android-power-thats-perfect-for-emulation",
         "score": 8
+      },
+      {
+        "source": "ac",
+        "url": "https://www.androidcentral.com/gaming/ayaneo-pocket-s-review",
+        "score": 8.5
       }
     ]
   },
@@ -2559,6 +2686,11 @@
       {
         "source": "te",
         "url": "https://www.timeextension.com/reviews/ayaneo-pocket-air-mini-the-best-emulation-handheld-for-under-usd100",
+        "score": 9
+      },
+      {
+        "source": "sdhq",
+        "url": "https://steamdeckhq.com/news/ayaneo-pocket-air-mini-review/",
         "score": 9
       }
     ],
