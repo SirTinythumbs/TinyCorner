@@ -455,6 +455,22 @@
         "url": "https://rocknix.org/devices/ayn/odin3/",
         "kind": "Guide",
         "title": "Ayn Odin 3 - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/ayn-odin-3",
+        "kind": "Review",
+        "title": "AYN Odin 3 Review: Three Price Hikes and a Storage Downgrade",
+        "score": 9.4,
+        "originalScore": 4.7,
+        "scale": 5
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/ayn-odin-3-review/",
+        "kind": "Review",
+        "title": "AYN Odin 3 Review: The Android Handheld to Beat",
+        "score": 8.4
       }
     ]
   },
@@ -1074,6 +1090,15 @@
         "url": "https://rocknix.org/devices/ayn/odin2portal/",
         "kind": "Guide",
         "title": "Ayn Odin 2 Portal - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/ayn-odin-2-portal-pro",
+        "kind": "Review",
+        "title": "AYN Odin 2 Portal Pro Review: 7 Inches and UFS 4.0 for $399",
+        "score": 9.2,
+        "originalScore": 4.6,
+        "scale": 5
       }
     ]
   },
@@ -1589,6 +1614,23 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg-ds-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG DS Setup Guide"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg-ds",
+        "kind": "Review",
+        "title": "Anbernic RG DS Review: A $100 Dual-Screen Android Handheld",
+        "score": 7,
+        "originalScore": 3.5,
+        "scale": 5
+      },
+      {
+        "source": "telepolis",
+        "url": "https://www.telepolis.pl/artykuly/testy-sprzetu/anbernic-rg-ds-test-recenzja-opinie",
+        "kind": "Review",
+        "title": "Tęsknisz za Nintendo DS? Ta konsola jest dla Ciebie",
+        "language": "pl",
+        "score": 6.5
       }
     ]
   },
@@ -1759,6 +1801,24 @@
         "url": "https://rocknix.org/devices/anbernic/rg35xx-pro/",
         "kind": "Guide",
         "title": "RG35XX Pro - ROCKNIX Wiki"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/anbernic-rg35xx-pro",
+        "kind": "Review",
+        "title": "Anbernic RG35XX Pro Review: Still the $50 Budget Pick?",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "pnick",
+        "url": "https://www.pnicks-handhelds.com/post/anbernic-rg35xx-pro-short-term-review-en",
+        "kind": "Review",
+        "title": "🕹️ Anbernic RG35XX Pro Short-Term Review: A $50 Retro Gaming Marvel?",
+        "score": 6.96,
+        "originalScore": 48,
+        "scale": 69
       }
     ]
   },
@@ -1922,6 +1982,22 @@
         "url": "https://rocknix.org/devices/anbernic/rg-cubexx/",
         "kind": "Guide",
         "title": "RG CubeXX - ROCKNIX Wiki"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg-cubexx.2576/",
+        "kind": "Review",
+        "title": "Anbernic RG CubeXX Review",
+        "score": 8.2
+      },
+      {
+        "source": "pocg",
+        "url": "https://pocg.net/review/anbernic-rg-cubexx-review/",
+        "kind": "Review",
+        "title": "ANBERNIC RG CubeXX Review",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
       }
     ]
   },
@@ -1963,6 +2039,13 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg406v-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG406V Setup Guide"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg406v.2545/",
+        "kind": "Review",
+        "title": "Anbernic RG406V Review",
+        "score": 8.5
       }
     ]
   },
@@ -2581,6 +2664,13 @@
         "url": "https://www.joeysretrohandhelds.com/guides/anbernic-rg405m-rg405v-setup-guide/",
         "kind": "Guide",
         "title": "Anbernic RG405M/RG405V Setup Guide"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg405v.2375/",
+        "kind": "Review",
+        "title": "Anbernic RG405V Review",
+        "score": 7.9
       }
     ]
   },
@@ -2892,6 +2982,21 @@
         "url": "https://rocknix.org/devices/anbernic/rg353pmvvs/",
         "kind": "Guide",
         "title": "RG353 [P/M/V/VS] - ROCKNIX Wiki"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg353v.2132/",
+        "kind": "Review",
+        "title": "Anbernic RG353V Review",
+        "score": 7.5
+      },
+      {
+        "source": "julsa",
+        "url": "https://www.julsa.fr/anbernic-rg353v-test-avis-console-retro-portable/",
+        "kind": "Review",
+        "title": "Anbernic RG353V : test et avis d'une console rétro portable",
+        "language": "fr",
+        "score": 9
       }
     ]
   },
@@ -2990,6 +3095,22 @@
         "url": "https://rocknix.org/devices/anbernic/rg351pmv/",
         "kind": "Guide",
         "title": "RG351 [P/M/V] - ROCKNIX Wiki"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/anbernic-rg351v.1774/",
+        "kind": "Review",
+        "title": "Anbernic RG351V Review",
+        "score": 8
+      },
+      {
+        "source": "ubr",
+        "url": "https://www.ultrabookreview.com/47234-anbernic-rg351v-review/",
+        "kind": "Review",
+        "title": "Anbernic RG351V review - retro gaming for close to $100",
+        "score": 8.5,
+        "originalScore": 4.25,
+        "scale": 5
       }
     ]
   },
@@ -3108,6 +3229,15 @@
         "url": "https://www.joeysretrohandhelds.com/guides/trimui-smart-setup-guide/",
         "kind": "Guide",
         "title": "TrimUI Smart Setup Guide"
+      },
+      {
+        "source": "gtg",
+        "url": "https://geektogeekmedia.com/geekery/reviews/trimui-smart-retro-handheld-review/",
+        "kind": "Review",
+        "title": "The Trimui Smart is a Comfortable, Capable Handheld Held Back by its Tiny Screen",
+        "score": 7,
+        "originalScore": 3.5,
+        "scale": 5
       }
     ]
   },
@@ -3129,6 +3259,15 @@
       {
         "source": "rgc",
         "url": "https://www.youtube.com/watch?v=sifOcAqpQg8"
+      },
+      {
+        "source": "pnick",
+        "url": "https://www.pnicks-handhelds.com/post/trimui-model-s-short-term-review-en",
+        "kind": "Review",
+        "title": "TrimUI Model S Review: A Tiny Throwback That Packs Big Personality",
+        "score": 5.07,
+        "originalScore": 35,
+        "scale": 69
       }
     ]
   },
@@ -3248,6 +3387,15 @@
         "kind": "Review",
         "title": "中華ゲーム機「Trimui Brick Hammer」レビュー｜金属筐体に進化したプレミアムモデル│とんちき録",
         "language": "ja"
+      },
+      {
+        "source": "pnick",
+        "url": "https://www.pnicks-handhelds.com/post/trimui-brick-hammer-short-term-review-en",
+        "kind": "Review",
+        "title": "Is metal really better in a budget handheld? – TrimUI Brick Hammer – Short-Term Review🪨🎮",
+        "score": 7.97,
+        "originalScore": 55,
+        "scale": 69
       }
     ]
   },
@@ -3410,6 +3558,15 @@
       {
         "source": "rgc",
         "url": "https://www.youtube.com/watch?v=WdQNszCOejw"
+      },
+      {
+        "source": "pocketable",
+        "url": "https://www.pocketablegaming.com/articles/miyoo/miyoo-mini-v4-review",
+        "kind": "Review",
+        "title": "Miyoo Mini V4 Review",
+        "score": 7,
+        "originalScore": 3.5,
+        "scale": 5
       }
     ]
   },
@@ -3751,6 +3908,22 @@
         "url": "https://rocknix.org/devices/powkiddy/x55/",
         "kind": "Guide",
         "title": "X55 - ROCKNIX Wiki"
+      },
+      {
+        "source": "apctv",
+        "url": "https://androidpctv.com/powkiddy-x55-review/",
+        "kind": "Review",
+        "title": "POWKIDDY X55, Review: 5.5\" HD retro console with RK3566",
+        "score": 7.8
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/powkiddy-x55",
+        "kind": "Review",
+        "title": "Powkiddy X55 Review",
+        "score": 7.8,
+        "originalScore": 3.9,
+        "scale": 5
       }
     ]
   },
@@ -4146,6 +4319,15 @@
         "kind": "Review",
         "title": "【レビュー】MagicX One 35｜縦・横画面に対応する革新デザインの Androidゲーム機│とんちき録",
         "language": "ja"
+      },
+      {
+        "source": "tactician",
+        "url": "https://techtactician.com/magicx-one-35-hands-on-review/",
+        "kind": "Review",
+        "title": "MagicX One 35 Hands-On Review",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
       }
     ]
   },
@@ -4194,6 +4376,13 @@
         "url": "https://rocknix.org/devices/magicx/xu-mini-m/",
         "kind": "Guide",
         "title": "XU Mini M - ROCKNIX Wiki"
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/magicx-xu-mini-m-a-cute-but-misleading-emulation-handheld",
+        "kind": "Review",
+        "title": "Review: MagicX XU Mini M - A Cute (But Misleading) Emulation Handheld",
+        "score": 7
       }
     ]
   },
@@ -4324,6 +4513,14 @@
         "kind": "Review",
         "title": "Androidゲーム機「AYANEO Pocket MICRO Classic」レビュー｜レトロデザインを極めたモデル│とんちき録",
         "language": "ja"
+      },
+      {
+        "source": "tomshwit",
+        "url": "https://www.tomshw.it/videogioco/ayaneo-pocket-micro-classic-retrogaming-portatile-con-stile-test-recensione",
+        "kind": "Review",
+        "title": "AYANEO Pocket Micro Classic, retrogaming portatile con stile | Test & Recensione",
+        "language": "it",
+        "score": 8
       }
     ]
   },
@@ -4641,6 +4838,15 @@
         "kind": "Review",
         "title": "【レビュー】AYANEO Pocket MICRO 2｜GBA向け3:2画面・Snapdragon 865クラス搭載のAndroidゲーム機│とんちき録",
         "language": "ja"
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/ayaneo-pocket-micro-2",
+        "kind": "Review",
+        "title": "AYANEO Pocket Micro 2 Review",
+        "score": 8.8,
+        "originalScore": 4.4,
+        "scale": 5
       }
     ]
   },
@@ -4698,6 +4904,29 @@
         "url": "https://www.youtube.com/watch?v=LURD6S0o0-I",
         "kind": "Review",
         "title": "KINDA AWESOME: Ayaneo Konkr Pocket Advance Review"
+      },
+      {
+        "source": "dd",
+        "url": "https://retrododo.com/konkr-pocket-advance-review/",
+        "kind": "Review",
+        "title": "KONKR Pocket Advance Review: A Superb $89 Starter Android Handheld",
+        "score": 8.8
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/ayaneo-konkr-pocket-advance-the-nintendo-gba-perfected",
+        "kind": "Review",
+        "title": "Review: AYANEO KONKR Pocket Advance - The Nintendo GBA, Perfected",
+        "score": 9
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/ayaneo-konkr-pocket-advance",
+        "kind": "Review",
+        "title": "AYANEO KONKR Pocket Advance Review: The $89 Android GBA",
+        "score": 8.8,
+        "originalScore": 4.4,
+        "scale": 5
       }
     ]
   },
@@ -4732,6 +4961,20 @@
         "url": "https://www.joeysretrohandhelds.com/guides/konkr-pocket-fit-setup-guide/",
         "kind": "Guide",
         "title": "KONKR Pocket FIT Setup Guide"
+      },
+      {
+        "source": "te",
+        "url": "https://www.timeextension.com/reviews/konkr-pocket-fit-like-a-portable-ps2-but-even-better",
+        "kind": "Review",
+        "title": "Review: KONKR Pocket Fit - Like A Portable PS2, But Even Better",
+        "score": 8
+      },
+      {
+        "source": "junub",
+        "url": "https://junubgames.com/konkr-pocket-fit-review/",
+        "kind": "Review",
+        "title": "KONKR Pocket Fit Review: Brilliant Handheld, Broken Price",
+        "score": 7.8
       }
     ]
   },
@@ -4759,6 +5002,54 @@
         "url": "https://www.joeysretrohandhelds.com/reviews/analogue-pocket-review/",
         "kind": "Review",
         "title": "Analogue Pocket Review: Incredible Screen, Small Niche"
+      },
+      {
+        "source": "gba",
+        "url": "https://gbatemp.net/review/analogue-pocket-gb-gbc-and-gba-handheld-fpga-based-player.2081/",
+        "kind": "Review",
+        "title": "Analogue Pocket – GB, GBC and GBA handheld FPGA based player. Review",
+        "score": 9.3
+      },
+      {
+        "source": "cbloq",
+        "url": "https://www.creativebloq.com/reviews/analogue-pocket",
+        "kind": "Review",
+        "title": "Analogue Pocket review",
+        "score": 10,
+        "originalScore": 5,
+        "scale": 5
+      },
+      {
+        "source": "held",
+        "url": "https://heldgames.com/reviews/analogue-pocket",
+        "kind": "Review",
+        "title": "Analogue Pocket Review: The Best Game Boy Handheld Ever Made",
+        "score": 9.2,
+        "originalScore": 4.6,
+        "scale": 5
+      },
+      {
+        "source": "ptactics",
+        "url": "https://www.pockettactics.com/analogue-pocket-review",
+        "kind": "Review",
+        "title": "Analogue Pocket review - brick to the future",
+        "score": 8
+      },
+      {
+        "source": "tomsguide",
+        "url": "https://www.tomsguide.com/reviews/analogue-pocket-handheld",
+        "kind": "Review",
+        "title": "Analogue Pocket review: The best retro gaming handheld ever",
+        "score": 9,
+        "originalScore": 4.5,
+        "scale": 5
+      },
+      {
+        "source": "wired",
+        "url": "https://www.wired.com/review/analogue-pocket/",
+        "kind": "Review",
+        "title": "Analogue Pocket Review: The Best Way to Play Old Game Boy Cartridges",
+        "score": 8
       }
     ]
   },

@@ -36,8 +36,30 @@ export const defaults = [
   {id:'muos',name:'MustardOS (muOS)',url:'https://muos.dev/',feed:'https://github.com/MustardOS/release/releases.atom'},
   {id:'knulli',name:'KNULLI',url:'https://knulli.org/',feed:'https://github.com/knulli-cfw/knulli-linux/releases.atom'},
   {id:'rocknix',name:'ROCKNIX',url:'https://rocknix.org/',feed:'https://github.com/ROCKNIX/distribution/releases.atom'},
-  {id:'ac',name:'Android Central',url:'https://www.androidcentral.com/',feed:'https://www.androidcentral.com/feeds/tag/gaming-handhelds'}
+  {id:'ac',name:'Android Central',url:'https://www.androidcentral.com/',feed:'https://www.androidcentral.com/feeds/tag/gaming-handhelds'},
+  // Curated reviews only. Keep general news feeds out of Community.
+  {id:'held',name:'Held Games',url:'https://heldgames.com/',feed:''},
+  {id:'junub',name:'Junub Games',url:'https://junubgames.com/',feed:''},
+  {id:'telepolis',name:'Telepolis',url:'https://www.telepolis.pl/',feed:''},
+  {id:'pnick',name:'P’Nick’s Handhelds',url:'https://www.pnicks-handhelds.com/',feed:''},
+  {id:'pocg',name:'POCG',url:'https://pocg.net/',feed:''},
+  {id:'julsa',name:'Julsa',url:'https://www.julsa.fr/',feed:''},
+  {id:'ubr',name:'Ultrabookreview',url:'https://www.ultrabookreview.com/',feed:''},
+  {id:'gtg',name:'Geek to Geek Media',url:'https://geektogeekmedia.com/',feed:''},
+  {id:'pocketable',name:'Pocketable Gaming',url:'https://www.pocketablegaming.com/',feed:''},
+  {id:'apctv',name:'AndroidPCtv',url:'https://androidpctv.com/',feed:''},
+  {id:'tactician',name:'Tech Tactician',url:'https://techtactician.com/',feed:''},
+  {id:'tomshwit',name:'Tom’s Hardware Italia',url:'https://www.tomshw.it/',feed:''},
+  {id:'cbloq',name:'Creative Bloq',url:'https://www.creativebloq.com/',feed:''},
+  {id:'ptactics',name:'Pocket Tactics',url:'https://www.pockettactics.com/',feed:''},
+  {id:'tomsguide',name:'Tom’s Guide',url:'https://www.tomsguide.com/',feed:''},
+  {id:'wired',name:'WIRED',url:'https://www.wired.com/',feed:''}
 ].map(s=>({...s,active:true}))
+
+// Custom websites without an explicit feed still use automatic discovery.
+export function usesFeed(s){
+  return Boolean(s.feed)||!defaults.some(d=>!d.feed&&d.id===s.id&&d.url===s.url)
+}
 
 export const safeUrl = str => {
   try {

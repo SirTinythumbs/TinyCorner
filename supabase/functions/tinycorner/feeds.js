@@ -1,4 +1,4 @@
-import {defaults, safeUrl, sourceList} from '../../../lib.js'
+import {defaults, usesFeed, safeUrl, sourceList} from '../../../lib.js'
 import {discover, parseFeed} from '../../../scripts/parse.js'
 
 // Only fetch owner-selected HTTPS publishers. Check every redirect and discovered
@@ -42,7 +42,7 @@ export async function preview(source,read=readPage){
 export function planFeeds(catalog,existing={}){
   const feeds={},missing=[]
   for(const s of sourceList(catalog.sources??defaults)){
-    if(!s.active)continue
+    if(!s.active||!usesFeed(s))continue
     const address=s.feed||s.url
     if(defaults.some(d=>d.id===s.id&&d.feed===address))continue
     const old=existing[s.id]

@@ -1,6 +1,6 @@
 // Produce the static Pages feed. A failed publisher leaves its last good copy intact.
 import {readFile,writeFile} from 'node:fs/promises'
-import {withAutomaticReviews,defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList,retailerList} from '../lib.js'
+import {withAutomaticReviews,usesFeed,defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList,retailerList} from '../lib.js'
 import {parseFeed,offers,readScore,discover} from './parse.js'
 import {download} from './download.js'
 import {defaultStores,makers} from '../shopping.js'
@@ -14,6 +14,7 @@ const read=async path=>JSON.parse(await readFile(path,'utf8'))
 const shared=await read('data/overrides.json')
 const base=combine(await read('data/devices.json'),[],shared.edits,[])
 const publishers=sourceList(shared.sources??defaults).filter(s=>s.active)
+const feedsToRefresh=publishers.filter(usesFeed)
 const prev=await read('latest.json').catch(()=>({}))
 const news={}, checks={}, addresses={}, stock=prev.stock||{}, ratings=prev.ratings||{}
 const seed=await read('data/news.json')
@@ -22,7 +23,7 @@ for(const d of base){
   if(d.chip==='Unknown'&&withChip(d,prev.chipHints).chip!=='Unknown'&&prev.chipHints?.[d.id])
     chipHints[d.id]=prev.chipHints[d.id]
 }
-for(const s of publishers){
+for(const s of feedsToRefresh){
   addresses[s.id]=s.feed||s.url
   const bundled=defaults.find(d=>d.id===s.id)?.feed===addresses[s.id]
   if((prev.addresses?.[s.id]??(bundled?s.feed:null))===addresses[s.id]){
@@ -60,7 +61,7 @@ async function refreshPublisher(s){
     }
   }catch{console.warn('Feed unavailable',s.id)}
 }
-for(let i=0;i<publishers.length;i+=4)await Promise.all(publishers.slice(i,i+4).map(refreshPublisher))
+for(let i=0;i<feedsToRefresh.length;i+=4)await Promise.all(feedsToRefresh.slice(i,i+4).map(refreshPublisher))
 const stores=retailerList(shared.retailers??defaultStores)
 const feeds=new Map()
 async function inventory({url:root}){

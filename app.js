@@ -10,7 +10,7 @@ import {createFinder,catalogFilter} from './assets/find.js?v=2'
 import {frontViews} from './assets/front-views.js?v=w64h'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=coverage1'
+import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=scored36'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -176,8 +176,9 @@ const display=d=>d.screen.length?d.screen.map(x=>x+'″').join(' + '):'Unknown'
 const storeName=d=>new URL(d.url).hostname.replace('www.','')
 const info=d=>({checked:initial,...d,...(d.manual?{}:offers[d.id])})
 const active=()=>sources.filter(s=>s.active)
+const activeFeeds=()=>active().filter(usesFeed)
 function articles(){
-  return active().flatMap(s=>{
+  return activeFeeds().flatMap(s=>{
     const data=(feeds[s.id]?.address===(s.feed||s.url)?feeds[s.id]?.items:null)??(defaults.find(def=>def.id===s.id)?.feed===s.feed?seed[s.id]:null)??[]
     return data.map(a=>({...a,source:s.id,category:category(a.title)}))
   }).sort((a,b)=>b.date.localeCompare(a.date))
@@ -848,7 +849,7 @@ function detail(id,tab='stores',bookmark=null){
   const selectedImage=continuing?modal.querySelector('.gallery-main')?.dataset.src:pinned?.restore?.image
   const variantState=continuing?modal.querySelector('.shop-content')?.variantState:pinned?.restore?.state
   if(!continuing){historyStore='';historyDays=0;historyProduct=''}
-  const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc([r.kind||(r.url.includes('youtube.com')?'Video':'Review'),r.language==='ja'?'Japanese':'',r.title].filter(Boolean).join(' · '))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
+  const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc([r.kind||(r.url.includes('youtube.com')?'Video':'Review'),({ja:'Japanese',it:'Italian',pl:'Polish',fr:'French'})[r.language],r.title].filter(Boolean).join(' · '))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
   <div class="detail-offer" role="status" aria-atomic="true"></div>
@@ -950,7 +951,7 @@ function community(main){
     <div class="heading"><span>${icon(i?'Cpu':'Radio',17)} ${item.category}</span>${icon('ArrowUpRight')}</div>
     <h3>${esc(item.title)}</h3><small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small>`,'panel highlight')).join('')}</div>`:''}
   <div class="bar"><h2>Latest stories</h2><div class="right"><a href="#sources" class="text">Sources</a>${button('refresh',icon('RefreshCw',16)+(refreshing?'Checking…':'Refresh'),'btn','',refreshing?'disabled':'')}</div></div>
-  <div class="news-filters">${panels(['All','Announcements','Features','Reviews','Guides','Community'],topic,'topic')}<select id="publisher" aria-label="Filter by source"><option value="">All sources</option>${active().map(s=>option(s.id,s.name,newsSource)).join('')}</select></div>
+  <div class="news-filters">${panels(['All','Announcements','Features','Reviews','Guides','Community'],topic,'topic')}<select id="publisher" aria-label="Filter by source"><option value="">All sources</option>${activeFeeds().map(s=>option(s.id,s.name,newsSource)).join('')}</select></div>
   <div class="news">${a.map(item=>link(item.url,`<div class="story-icon">${icon(({Announcements:'Radio',Features:'Cpu',Reviews:'Star',Guides:'BookOpen'})[item.category]||'Newspaper',22)}</div>
   <div><small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small><h3>${esc(item.title)}</h3></div><span class="tag">${item.category}</span>${icon('ArrowUpRight',18)}`,'story')).join('')||empty('No stories here','Try another topic or enable a source with a feed.','<a class="text" href="#sources">Sources</a>')}</div></div>`
 }
@@ -1128,7 +1129,7 @@ async function refresh(explicit=false){
   refreshing=true
   if(explicit){updatePage();await checkLive()}
   const updated=await loadSnapshot()
-  const targets=active().filter(s=>explicit||updated||!feeds[s.id]?.checked||Date.now()-Date.parse(feeds[s.id].checked)>900000)
+  const targets=activeFeeds().filter(s=>explicit||updated||!feeds[s.id]?.checked||Date.now()-Date.parse(feeds[s.id].checked)>900000)
   const checks=await Promise.all(targets.map(syncSource))
   refreshing=false
   if(updated||targets.length||explicit)updatePage()
@@ -1479,7 +1480,7 @@ async function checkLive(initialRequest){
     live=row||null
     if(!previousFeeds||JSON.stringify(previousSources)!==JSON.stringify(sources)||
       JSON.stringify(previousFeeds)!==JSON.stringify(live?.feeds)){
-      await Promise.all(active().map(syncSource))
+      await Promise.all(activeFeeds().map(syncSource))
     }
     updatePage()
   }catch{ /* The static catalog and scheduled feed remain available offline. */ }
@@ -1488,7 +1489,7 @@ async function checkLive(initialRequest){
     if(!document.hidden&&!deferLive()&&(current.updated||!refreshing)){
       const updated=await watchInventory(stores(),live,current,loadSnapshot)
       if(updated){
-        await Promise.all(active().map(syncSource))
+        await Promise.all(activeFeeds().map(syncSource))
         inventoryStatus();updatePage()
       }
     }

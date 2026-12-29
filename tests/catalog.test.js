@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync, existsSync} from 'node:fs'
-import {aggregate, combine, defaults, sourceList, reviewMatch, category, safeUrl} from '../lib.js'
+import {aggregate, combine, defaults, usesFeed, sourceList, reviewMatch, category, safeUrl} from '../lib.js'
 import {readScore, discover, parseFeed, offers} from '../scripts/parse.js'
 
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url)))
@@ -113,4 +113,23 @@ test('Smart Pro setup guides stay with the correct revision',()=>{
   const setup=id=>read('devices').find(d=>d.id===id).reviews.filter(r=>r.url.endsWith('/trimui-smart-pro-setup-guide/'))
   assert.equal(setup('trimui-smart-pro').length,2)
   assert.equal(setup('trimui-smart-pro-s').length,0)
+})
+
+test('links-only publishers contribute scores without enabling general news',()=>{
+  const held=defaults.find(s=>s.id==='held')
+  assert.equal(usesFeed(held),false)
+  assert.equal(usesFeed({...held,feed:held.url+'feed/'}),true)
+  assert.equal(usesFeed({...held,id:'custom',url:'https://example.org/'}),true)
+  assert.equal(usesFeed(defaults.find(s=>s.id==='gba')),true)
+  const reviews=devices.find(d=>d.id==='ayn-odin-3').reviews
+  assert.equal(reviews.find(r=>r.source===held.id).score,9.4)
+})
+
+test('scores with original scales use the published overall rating normalized to ten',()=>{
+  const scaled=devices.flatMap(d=>d.reviews).filter(r=>r.originalScore!=null)
+  assert(scaled.some(r=>r.scale===69))
+  for(const r of scaled){
+    assert(r.scale>0 && r.originalScore>=0 && r.originalScore<=r.scale)
+    assert.equal(r.score,Math.round(1000*r.originalScore/r.scale)/100)
+  }
 })
