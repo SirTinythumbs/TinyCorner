@@ -7,36 +7,48 @@ import {marketClient} from './supabase/functions/market/providers.js'
 import {parseFeed, discover, offers, readScore} from './scripts/parse.js'
 import {loadStore,storeSnapshot} from './scripts/shopping.js'
 import {thumbnailReview} from './scripts/thumbnail-review.js'
+import {homeModels} from './assets/home-consoles.js'
+import {steamStore} from './assets/home-stock.js'
+import {steamSnapshot,addHomeOffers} from './scripts/home-inventory.js'
 
 const data = JSON.parse(await readFile(new URL('./data/devices.json',import.meta.url)))
 const {extra=[]}=JSON.parse(await readFile(new URL('./latest.json',import.meta.url)).catch(()=>'{}'))
 const {edits,removed}=JSON.parse(await readFile(new URL('./data/overrides.json',import.meta.url)))
+const systems=homeModels({edits,removed})
 const catalog=combine(data,extra.filter(d=>isNewListing(d,data)),edits,removed)
 const review=thumbnailReview(catalog.filter(d=>safeUrl(d.image)||data.some(item=>item.id===d.id)),
   new URL('./thumbnail-redo.json',import.meta.url))
 const port=Number(process.env.PORT || (process.argv.includes('--port') ? process.argv[process.argv.indexOf('--port')+1] : 4317))
 const hosts=new Set(data.map(d=>new URL(d.url).hostname))
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
+const types={'.png':'image/png','.jpg':'image/jpeg','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
 const cache=new Map()
 const market=marketClient(name=>process.env[name],fetch,{sandbox:process.env.EBAY_ENV==='sandbox'})
 async function api(path,params){
   if(path==='/api/market'){
     const source=params.get('source')
-    const device=data.find(d=>d.id===params.get('id')&&deviceKey(d)===params.get('model'))
+    const available=[...catalog,...systems]
+    const device=available.find(d=>d.id===params.get('id')&&deviceKey(d)===params.get('model'))
     if(!device||!market.configured(source))return {status:'unconfigured'}
-    return market.lookup(source,device,data)
+    return market.lookup(source,device,available)
   }
   if(path==='/api/stock'){
     const host=params.get('host')
-    if(!hosts.has(host))throw Error('Unknown store')
-    const url='https://'+host+'/'
-    const feed=await loadStore(url,async path=>{
+    const load=async path=>{
       const r=await fetch(path,{signal:AbortSignal.timeout(12000)})
       if(!r.ok)throw Error('No store data')
       return r.text()
-    })
+    }
+    const checked=new Date().toISOString()
+    if(host===new URL(steamStore.url).hostname){
+      const shopping=await steamSnapshot(load,null,checked,systems)
+      if(shopping.failed)throw Error('Steam inventory unavailable')
+      return {stock:{},shopping}
+    }
+    if(!hosts.has(host))throw Error('Unknown store')
+    const url='https://'+host+'/'
+    const feed=await loadStore(url,load)
     return {stock:offers(feed,data.filter(d=>new URL(d.url).hostname===host)),
-      shopping:storeSnapshot(url,feed,data,null,new Date().toISOString())}
+      shopping:addHomeOffers(url,feed,storeSnapshot(url,feed,catalog,null,checked),null,systems)}
   }
   if(!['/api/feed','/api/rating'].includes(path))throw Error('Unknown request')
   let {body,url}=await download(params.get('url'))

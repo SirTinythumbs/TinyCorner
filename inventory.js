@@ -9,6 +9,17 @@ export function newerSnapshot(next,current){
   return Boolean(next?.news&&Number.isFinite(after)&&(!Number.isFinite(before)||after>before))
 }
 
+// A rate-limited local preview must not hide a successful scheduled check.
+export function inventoryFeeds(published={},local={}){
+  const feeds={...published}
+  for(const [root,preview] of Object.entries(local)){
+    const live=published[root]
+    if(live?.checked&&!live.failed&&(preview.failed||Date.parse(live.checked)>Date.parse(preview.checked)))continue
+    feeds[root]=preview
+  }
+  return feeds
+}
+
 // The raw branch URL can lag by five minutes, even with cache:no-store.
 // Only resolve the branch while a store is missing or a recent save is ahead
 // of inventory (including removal and re-addition of the same store).

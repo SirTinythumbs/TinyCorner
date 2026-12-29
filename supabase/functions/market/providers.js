@@ -58,7 +58,7 @@ export function marketClient(env,request=fetch,{sandbox=false}={}){
       expires=Date.now()+Math.max(0,(token.expires_in||0)-90)*1000
     }
     // The default order is Best Match. Filter accessories before truncating.
-    const params=new URLSearchParams({q,category_ids:'139971',limit:'50'})
+    const params=new URLSearchParams({q,category_ids:device.form==='Mini PC'?'179':'139971',limit:'50'})
     const result=await json(ebay+'/buy/browse/v1/item_summary/search?'+params,
       {headers:{Authorization:authorization,'X-EBAY-C-MARKETPLACE-ID':'EBAY_US'}})
     return {...out,sandbox,items:ebayItems(result,device,catalog,sandbox)}

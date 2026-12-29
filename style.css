@@ -231,6 +231,11 @@ input[type=checkbox]:checked+.icon{display:block;color:white}
 .card:hover,.card:focus-within,.repo:hover,.highlight:hover{outline:1px solid var(--accent)}
 .art{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;height:clamp(140px,57cqi,200px);background:#ededf7;box-shadow:var(--inset)}
 .art:before{content:'';position:absolute;inset:3px;background:radial-gradient(#3d387d21 .7px,transparent .9px) 0 0/6px 6px}
+/* Keep the handheld dot grid legible on both light and dark console tiles. */
+.card .art[data-photo^="home-"]:before{
+  background-image:radial-gradient(#fff4 .75px,transparent 1px);
+  mix-blend-mode:difference
+}
 .device{display:block;filter:drop-shadow(2px 5px 2px #1d113a3b)}
 .device.custom-photo{object-fit:contain}
 .device.placeholder{display:grid;place-items:center}
@@ -824,6 +829,7 @@ thead th{text-align:center;vertical-align:bottom}
 .contact-form label{font-weight:600;min-width:0}
 .contact-form label span,.contact-form p{font-weight:400;color:var(--muted);font-size:13px}
 .contact-form :is(input,textarea,select){display:block;min-width:0;width:100%;margin-top:5px;box-shadow:var(--inset);background:var(--soft);color:var(--fg);padding:9px 10px;border:0;font:400 16px/1.4 Tahoma,sans-serif}
+.contact-form select{height:40px;padding-block:0;line-height:normal}
 .contact-form textarea{resize:vertical;min-height:90px}
 .contact-form #contact-hint{margin-top:-9px}
 .contact-actions button{height:38px}
@@ -845,3 +851,34 @@ thead th{text-align:center;vertical-align:bottom}
 .shot-list .square{position:absolute;right:4px;top:4px;width:29px;height:29px}
 .shot-error:empty,.shot-list:empty{display:none}
 .contact-form .shot-error{font-weight:700;color:var(--accent)}
+
+/* Home Consoles and the shared device finder */
+.home-photo{object-fit:contain;max-width:100%}
+.home-card .home-chip,.home-description,.photo-credit{font-size:13px;color:var(--muted);line-height:1.5}
+.home-card .home-chip{margin:0 0 12px;overflow-wrap:anywhere}
+.home-card .specs{margin-bottom:5px}
+.home-note{margin:16px 0}
+.photo-credit{display:inline-block;margin-top:8px}
+.home-art .home-photo{object-fit:contain;filter:drop-shadow(3px 7px 4px #0004)}
+.home-art.steam-art .home-photo{width:100%;height:100%;object-fit:cover;top:50%;filter:none}
+.home-art.big .home-photo:not(.steam-art *){height:113%;width:100%;top:50%}
+.home-art.big.steam-art{background:#1d1b23!important}
+.home-art.big.steam-art .home-photo{object-fit:contain}
+.home-art.reference-art:before{display:none}
+.home-art.reference-art .home-photo,.home-art.big.reference-art .home-photo{width:92%;height:90%;top:50%;filter:none}
+.finder .finder-scope{display:flex;align-items:center;white-space:nowrap;gap:12px}
+.finder .finder-scope select{flex:1}
+.finder-summary .finder-targets{display:flex;flex:none;gap:6px}
+.finder-targets .btn.primary{padding:0 9px;font-size:13px}
+.finder-targets .btn:disabled{opacity:.6}
+.window[data-app=search]:not(.maximized){height:min(642px,calc(100% - 20px));top:max(10px,calc(50% - 321px))}
+@media(max-width:1100px){.window-tabs a{padding-inline:8px;gap:4px;font-size:13px}}
+@media(max-width:900px){.window-tabs a{padding-inline:5px;font-size:12px}}
+@media(max-width:760px){.window-tabs a{padding-inline:2px;font-size:clamp(9px,2.2vw,11px);white-space:normal;line-height:1.05;text-align:center}}
+@media(max-width:540px){
+ .finder-summary{display:grid;gap:10px}
+ .finder-targets .btn.primary{flex:1;font-size:12px;line-height:1.15}
+ .home-card .price strong{font-size:13px}
+}
+@media(max-height:840px){.shortcuts{gap:8px;padding-block:10px}.shortcuts .sprite{width:38px;height:38px}}
+@media(max-height:680px){.shortcuts{gap:4px}.shortcuts .sprite{width:30px;height:30px}.shortcuts :is(a,button){gap:2px;font-size:11px}}

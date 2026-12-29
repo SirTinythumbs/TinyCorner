@@ -1,0 +1,88 @@
+[
+  {
+    "id": "home-ps4-pro",
+    "name": "PlayStation 4 Pro",
+    "source": "https://www.ionstore.nl/nl/playstation-4-pro-1tb-console-1tb.html",
+    "orig": "https://cdn.webshopapp.com/shops/272655/files/497100483/image.jpg",
+    "credit": "iON Store",
+    "approved": true
+  },
+  {
+    "id": "home-ps5",
+    "name": "PlayStation 5",
+    "source": "https://www.techradar.com/reviews/ps5",
+    "orig": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:0,cw:1920,ch:1080,q:80/HkdMToxijoHfz4JwUgfh3G.jpg",
+    "credit": "TechRadar"
+  },
+  {
+    "id": "home-ps5-pro",
+    "name": "PlayStation 5 Pro",
+    "source": "https://www.discoazul.co.uk/playstation-5-pro.html",
+    "orig": "https://www.discoazul.co.uk/uploads/media/images/consola-playstation-5-pro-2tb-12.jpg",
+    "credit": "DiscoAzul",
+    "approved": true
+  },
+  {
+    "id": "home-xbox-one-x",
+    "name": "Xbox One X",
+    "source": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-X-Console-Set.jpg",
+    "orig": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-X-Console-Set.jpg",
+    "credit": "Evan-Amos"
+  },
+  {
+    "id": "home-xbox-series-s",
+    "name": "Xbox Series S",
+    "source": "https://www.pawnamerica.com/Product/Microsoft_Xbox_Series_S_All_Digital_1883_512GB_Video_Game_Console_White_8206_23823038206",
+    "orig": "https://assets.pawnamerica.com/ProductImages/23823038206/c42e083e-222b-408a-a217-a35eaaca8d60.jpg",
+    "credit": "Pawn America",
+    "approved": true
+  },
+  {
+    "id": "home-xbox-series-x",
+    "name": "Xbox Series X",
+    "source": "https://www.pawnamerica.com/Product/Microsoft_Xbox_Series_X_1882_1TB_4K_Black_Body_Home_Video_Game_Console_5731_23223035731",
+    "orig": "https://assets.pawnamerica.com/ProductImages/fd6d6045-a106-4ed3-b2ff-89bdd2d12f23.JPG",
+    "credit": "Pawn America",
+    "approved": true
+  },
+  {
+    "id": "home-steam-machine",
+    "name": "Steam Machine",
+    "source": "https://www.lesnumeriques.com/console-de-jeu/steam-machine-valve-annonce-une-nouvelle-console-et-une-manette-pour-2026-n245344.html",
+    "orig": "https://cdn.lesnumeriques.com/optim/news/24/245344/d6c776b2-steam-machine-valve-annonce-une-nouvelle-console-et-manette-pour-2026__1200_678__5-174-3840-2187.jpg",
+    "credit": "Les Numériques",
+    "approved": true
+  },
+  {
+    "id": "home-am01",
+    "name": "AM01",
+    "source": "https://www.ayaneo.com/product/AYANEO-Retro-Mini-PC-AM01.html",
+    "orig": "https://cdn.ayaneo.com/ayaneo/img/product/AYANEO-Retro-Mini-PC/A02-01.png",
+    "credit": "AYANEO",
+    "approved": true
+  },
+  {
+    "id": "home-am02",
+    "name": "AM02",
+    "source": "https://ecommerce.datablitz.com.ph/products/ayaneo-retro-am02-amd-ryzen-7-8845hs-32gb-ram-1tb-ssd-windows-11-home-mini-gaming-pc-retro-metal",
+    "orig": "https://ecommerce.datablitz.com.ph/cdn/shop/files/746054-Product-0-I-638495250003805502_800x.jpg?v=1731641770",
+    "credit": "DataBlitz",
+    "approved": true
+  },
+  {
+    "id": "home-am03",
+    "name": "AM03",
+    "source": "https://shop.ayaneo.com/products/ayaneo-mini-pc-am03-i9-12900h",
+    "orig": "https://shop.ayaneo.com/cdn/shop/files/AYANEO_Mini_PC_AM03_1000x1000_0003_5-2.jpg?v=1767684041",
+    "credit": "AYANEO Store",
+    "approved": true
+  },
+  {
+    "id": "home-am01s",
+    "name": "AM01S",
+    "source": "https://ayaneo.com/article/893",
+    "orig": "https://cdn.ayaneo.com/ayaneo/article/2025/08/29/98f2f202508291625458037.jpeg",
+    "credit": "AYANEO",
+    "approved": true
+  }
+]

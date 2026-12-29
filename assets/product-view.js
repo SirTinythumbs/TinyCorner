@@ -32,11 +32,12 @@ export function readBookmarks(entries,oldIds=[],oldVariants={}){
   return saved
 }
 
-export function savedTiles(catalog,saved){
+export function savedTiles(catalog,saved,home=[]){
   const devices=new Map(catalog.map(d=>[d.id,d]))
+  const consoles=new Map(home.map(d=>[d.id,d]))
   const tiles=[]
   for(const [key,choice] of saved){
-    const device=devices.get(choice.id)
+    const device=(choice.home&&consoles.get(choice.id))||devices.get(choice.id)||consoles.get(choice.id)
     if(device)tiles.push({...savedDevice(device,choice),bookmark:choice,bookmarkKey:key})
   }
   return tiles

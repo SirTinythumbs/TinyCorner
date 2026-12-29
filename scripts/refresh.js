@@ -7,11 +7,15 @@ import {defaultStores,makers} from '../shopping.js'
 import {loadStore,storeSnapshot} from './shopping.js'
 import {accessories} from './accessories.js'
 import {saveHistory} from './price-history.js'
+import {steamSnapshot,addHomeOffers} from './home-inventory.js'
+import {steamStore} from '../assets/home-stock.js'
+import {homeModels} from '../assets/home-consoles.js'
 import {inferChip,withChip} from '../benchmarks.js'
 import {refreshBenchmarks,productChip} from './benchmarks.js'
 
 const read=async path=>JSON.parse(await readFile(path,'utf8'))
 const shared=await read('data/overrides.json')
+const systems=homeModels(shared)
 const base=combine(await read('data/devices.json'),[],shared.edits,[])
 const publishers=sourceList(shared.sources??defaults).filter(s=>s.active)
 const feedsToRefresh=publishers.filter(usesFeed)
@@ -53,7 +57,7 @@ async function refreshPublisher(s){
       extra.set(deviceKey(d),d)
     }
     for(const a of fresh){
-      if(!reviewMatch(a.title,[...base,...extra.values()])||ratings[a.url]||new URL(a.url).hostname!==new URL(s.url).hostname||s.url.includes('youtube.com'))continue
+      if(!reviewMatch(a.title,[...base,...extra.values(),...systems.filter(d=>!d.launchPrice)])||ratings[a.url]||new URL(a.url).hostname!==new URL(s.url).hostname||s.url.includes('youtube.com'))continue
       try{
         const score=a.score??readScore((await download(a.url)).body)
         if(score!=null)ratings[a.url]={score,checked:Date.now()}
@@ -61,8 +65,19 @@ async function refreshPublisher(s){
     }
   }catch{console.warn('Feed unavailable',s.id)}
 }
+// Curated hardware articles can be older than their publisher's RSS window.
+const reviewChecks={...prev.reviewChecks}
+const articles=systems.flatMap(d=>d.reviews).filter(r=>!r.url.includes('youtube.com')&&!ratings[r.url]&&
+  !(Date.parse(now)-Date.parse(reviewChecks[r.url])<86400000))
+for(let i=0;i<articles.length;i+=3)await Promise.all(articles.slice(i,i+3).map(async({url})=>{
+  reviewChecks[url]=now
+  try{
+    const score=readScore((await download(url)).body)
+    if(score!=null)ratings[url]={score,checked:Date.now()}
+  }catch{console.warn('No rating available for',url)}
+}))
 for(let i=0;i<feedsToRefresh.length;i+=4)await Promise.all(feedsToRefresh.slice(i,i+4).map(refreshPublisher))
-const stores=retailerList(shared.retailers??defaultStores)
+const stores=retailerList(shared.retailers??defaultStores).filter(s=>s.url!==steamStore.url)
 const feeds=new Map()
 async function inventory({url:root}){
   const host=new URL(root).hostname
@@ -80,7 +95,7 @@ async function inventory({url:root}){
         if(accessories.test(p.title))continue
         const model=announced(p.title,true)
         if(!model)continue
-        if(!isNewListing({...model,url},base))continue
+        if(!isNewListing({...model,url},[...base,...systems]))continue
         const previous=extra.get(deviceKey(model))||[...extra.values()].find(d=>d.url===url)
         if(previous)extra.delete(deviceKey(previous))
         const chip=productChip(p)||previous?.chip||'Unknown'
@@ -105,13 +120,20 @@ for(const id of Object.keys(stock))if(!base.some(d=>d.id===id)&&![...extra.value
 const catalog=combine(base,[...extra.values()],shared.edits,shared.removed)
   .filter(d=>!d.source||publishers.some(s=>s.id===d.source))
   .map(d=>withChip(d,chipHints))
-const shopping=Object.fromEntries(stores.map(({url})=>[url,storeSnapshot(url,feeds.get(url),catalog,prev.shopping?.[url],now)]))
-await saveHistory(catalog,shopping,await read('data/price-seed.json'))
+const shopping=Object.fromEntries(stores.map(({url})=>{
+  const feed=feeds.get(url),previous=prev.shopping?.[url]
+  const snapshot=storeSnapshot(url,feed,catalog,previous,now)
+  return [url,addHomeOffers(url,feed,snapshot,previous,systems)]
+}))
+const steam=await steamSnapshot(load,prev.shopping?.[steamStore.url],now,systems)
+shopping[steamStore.url]=steam
+if(steam.failed)console.warn('Steam Machine inventory check failed')
+await saveHistory([...catalog,...systems],shopping,await read('data/price-seed.json'))
 let benchmarks=prev.benchmarks||{}
 try{
-  benchmarks=await refreshBenchmarks(catalog,benchmarks)
+  benchmarks=await refreshBenchmarks([...catalog,...systems],benchmarks)
   console.log('Benchmark cache:',Object.keys(benchmarks).length,'entries')
 }catch{console.warn('Benchmark refresh failed. Keeping previous results.')}
-await writeFile('latest.json',JSON.stringify({news,stock,shopping,ratings,checks,addresses,extra:[...extra.values()].map(withAutomaticReviews),benchmarks,chipHints,updated:now})+'\n')
+await writeFile('latest.json',JSON.stringify({news,stock,shopping,ratings,reviewChecks,checks,addresses,extra:[...extra.values()].map(withAutomaticReviews),benchmarks,chipHints,updated:now})+'\n')
 console.log('Refreshed',Object.values(checks).filter(t=>t===now).length,'feeds and',Object.keys(stock).length,'offers.',extra.size,'new handhelds tracked.')
 

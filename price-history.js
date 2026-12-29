@@ -1,3 +1,4 @@
+import {trackedListing} from './assets/home-stock.js'
 import {deviceKey} from './lib.js'
 
 // Use a separate file per device so opening the catalog never downloads
@@ -30,7 +31,7 @@ export function annotatePrices(previous,d,feeds){
   const model=deviceKey(d)
   for(const [url,feed] of Object.entries(feeds)){
     const offer=feed?.items?.[d.id]
-    if(!offer||offer.model!==model||!offer.url.startsWith(url+'products/'))continue
+    if(!offer||offer.failed||offer.model!==model||!trackedListing(d,url,offer.url))continue
     const prior=!feed.failed&&previous?.model===model?previous:null
     offer.drop=priceDrop(prior?.stores?.[url],offer)
     for(const v of offer.options||[]){
@@ -58,7 +59,7 @@ export function recordPrices(previous,d,feeds){
   const variants=previous?.model===model?{...previous.variants}:{}
   for(const [url,feed] of Object.entries(feeds)){
     const offer=feed?.items?.[d.id]
-    if(feed?.failed||!offer||offer.model!==model||!offer.url?.startsWith(url+'products/'))continue
+    if(feed?.failed||!offer||offer.failed||offer.model!==model||!trackedListing(d,url,offer.url))continue
     const next=append(stores[url],offer)
     if(next)stores[url]=next
     for(const v of offer.options||[]){

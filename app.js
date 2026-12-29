@@ -1,18 +1,22 @@
+import {homeModels,homeCatalog,homeMatches,homeText,homeGroups,homePhoto,homeArt,inventoryNote} from './assets/home-consoles.js?v=7'
+import {steamStore} from './assets/home-stock.js'
+import {consoleStores,observed,withConsoleOffers} from './assets/home-offers.js?v=2'
+import {homeMasks,homeAsset} from './assets/home-masks.js?v=3'
 import {contactPage} from './assets/contact.js?v=5'
 import {topics,infoMarkup} from './info.js?v=photos7-catalog91-dual4'
 import {directory,appLink,catalogs,catalogLink,gaftLink,appSymbols,appResults,mediaKey,dualStories,matchesText} from './assets/companions.js?v=4'
-import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
+import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher,inventoryFeeds} from './inventory.js?v=2'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
-import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=4'
-import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles,savedThumbnail} from './assets/product-view.js?v=9'
+import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=5'
+import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles,savedThumbnail} from './assets/product-view.js?v=10'
 import {cardArtwork} from './assets/backdrops.js?v=photos6'
 import {icon,sprite} from './assets/icons.js?v=contact1'
 import {mountDesktop} from './assets/desktop.js?v=contact1'
-import {createFinder,catalogFilter} from './assets/find.js?v=2'
-import {frontViews} from './assets/front-views.js?v=photos7'
+import {createFinder,catalogFilter} from './assets/find.js?v=5'
+import {frontViews} from './assets/front-views.js?v=photos9home3'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community15'
+import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community16'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -71,8 +75,9 @@ let changes, sources, personal
 let sourceTab='Publishers'
 const disabledStores=new Set(read('disabledStores',[]))
 const stores=()=>changes.retailers??defaultStores
+const inventoryStores=()=>[...stores(),...[steamStore,...consoleStores].filter(extra=>!stores().some(s=>s.url===extra.url))]
 let localShopping=local?read('localShopping',{}):{}
-const shoppingData=()=>({...current.shopping,...localShopping})
+const shoppingData=()=>inventoryFeeds(current.shopping,localShopping)
 function applyShared(data){
   changes={edits:data.edits,removed:data.removed}
   if(data.retailers)changes.retailers=retailerList(data.retailers)
@@ -145,7 +150,6 @@ function rebuildDevices(){
   devices=all.filter(d=>!changes.removed.includes(d.id))
   devices.sort((a,b)=>Number(b.id.startsWith('custom-'))-Number(a.id.startsWith('custom-')))
   byId=Object.fromEntries(devices.map(d=>[d.id,d]))
-  compare=compare.filter(id=>byId[id])
   groupOptions.Brand=unique([...primaryBrands,...devices.map(d=>d.brand)])
   groupOptions.Chipset=unique(devices.map(d=>d.chip)).sort()
 }
@@ -169,7 +173,7 @@ const sourcesById=id=>sources.find(s=>s.id===id)
 
 let feeds=read('publishedFeeds',{}),offers=read('stock',{}),ratings=read('ratings',{})
 const saved=readBookmarks(read('bookmarks',null),read('saved',[]),read('savedVariants',{}))
-const savedCount=()=>visibleBookmarks(Array.from(saved.values(),entry=>entry.id),byId)
+const savedCount=()=>visibleBookmarks(Array.from(saved.values(),entry=>entry.id),allById)
 function storeBookmarks(){
   save('bookmarks',[...saved.values()])
   header()
@@ -190,14 +194,16 @@ function articles(){
     return data.map(a=>({...a,source:s.id,category:category(a.title)}))
   }).sort((a,b)=>b.date.localeCompare(a.date))
 }
-let catalog=[]
+let catalog=[],homeDevices=[],allById={}
 function rebuild(){
   rebuildDevices()
+  const stories=articles()
   const ids=new Set(active().map(s=>s.id)),found={}
-  for(const a of articles()){
+  for(const a of stories){
     const model=reviewMatch(a.title,devices)
     if(model)(found[model.id]??=[]).push(a)
   }
+  const inventory=shoppingData()
   catalog=devices.map(d=>{
     const links=new Map()
     for(const r of [...(found[d.id]||[]),...d.reviews,...personal.filter(p=>p.device===d.id)]){
@@ -205,17 +211,27 @@ function rebuild(){
     }
     const reviews=[...links.values()]
     const original=info(d)
-    const shopping=shoppingRows(original,stores(),disabledStores,shoppingData())
+    const shopping=shoppingRows(original,stores(),disabledStores,inventory)
     const best=shopping[0]
     const managed=[...defaultStores,...stores()].some(s=>d.url.startsWith(s.url+'products/'))
     const pricing=best?{price:best.stale?null:best.price,stock:best.stale?'Check store':best.stock}:
       managed?{price:null,stock:'Check store'}:{}
     return {...original,...pricing,shopping,managed,reviews,...aggregate(reviews)}
   })
+  const sellers=inventoryStores()
+  homeDevices=homeCatalog(catalog,sources,stories,{feeds:inventory,stores:sellers,disabled:disabledStores,personal,ratings,models:homeModels(changes)})
+    .map(d=>withConsoleOffers(d,sellers,disabledStores))
+  allById=Object.fromEntries([...homeDevices,...catalog].map(d=>[d.id,d]))
+  compare=compare.filter(id=>Object.hasOwn(allById,id))
 }
-const get=id=>catalog.find(d=>d.id===id)
+const get=id=>Object.hasOwn(allById,id)?allById[id]:undefined
+const homeDevice=id=>homeDevices.find(d=>d.id===id)
+const compareHome=new Set()
+const compared=id=>compareHome.has(id)?homeDevice(id)||get(id):get(id)
+const openDevice=()=>modal.dataset.view==='console'?homeDevice(openId):get(openId)
 const handheldsTitle='Handheld Explorinator'
-const navItems=[['handhelds','Gamepad2','Handhelds'],['dual','DualScreen','Dual Screen'],['community','Radio','Community'],['sources','Library','Sources'],['saved','Bookmark','Saved'],['contact','Mail','Contact Me']]
+const navItems=[['handhelds','Gamepad2','Handhelds'],['dual','DualScreen','Dual Screen'],['consoles','Monitor','Home Consoles'],['community','Radio','Community'],['sources','Library','Sources'],['saved','Bookmark','Saved'],['contact','Mail','Contact Me']]
+const consoles=()=>homeDevices
 function desktopSearch(q){
   const words=q.toLowerCase().split(/\s+/).map(normalize)
   const includes=value=>words.every(word=>normalize(value).includes(word))
@@ -225,20 +241,25 @@ function desktopSearch(q){
   const companions=apps.filter(a=>includes(a.name)).slice(0,2)
   const group=(label,rows)=>rows.length?'<small>'+label+'</small>'+rows.join(''):''
   return group('Handhelds',devices.map(d=>`<button data-device="${esc(d.id)}">${icon('Gamepad2')}<span>${esc(title(d))}</span></button>`))+
+    group('Home Consoles',consoles().filter(d=>includes(homeText(d))).map(d=>
+      `<button data-action="console:${esc(d.id)}">${icon('Monitor')}<span>${esc(title(d))}</span></button>`))+
     group('Apps',companions.map(app=>link(appLink(app),icon('DualScreen')+esc(app.name))))+
     group('Sources',publishers.map(s=>link(s.url,icon('Library')+esc(s.name))))+
     group('Community',news.map(a=>link(a.url,icon('Newspaper')+'<span>'+esc(a.title)+'</span>')))+
-    `<button data-all>${icon('Search')}<span>Search all handhelds for “${esc(q)}”</span></button>`
+    `<button data-all>${icon('Search')}<span>Search all devices for “${esc(q)}”</span></button>`
 }
 const desktop=mountDesktop({items:navItems,search:desktopSearch,onOpen:detail,createApp,read,save})
 function createApp(id,pane){
   if(id==='contact')return contactPage(pane,{hero,icon})
   if(id==='search')return createFinder(pane,{
-    groups:groupOptions,option,link,esc,publishers:()=>sources,
-    count:state=>[catalog.filter(catalogFilter(state,searchable,matches)).length,catalog.length],
-    show:state=>desktop.open('handhelds').search(state)
+    groups:groupOptions,home:consoles,option,link,esc,publishers:()=>sources,
+    count:state=>{
+      const home=consoles()
+      return {handhelds:catalog.filter(catalogFilter(state,searchable,matches)),consoles:home.filter(catalogFilter(state,homeText,homeMatches)),catalog,home}
+    },
+    show:(state,target)=>desktop.open(target).search(state)
   })
-  if(id==='handhelds'||id==='saved')return createCatalog(pane,id)
+  if(id==='handhelds'||id==='saved'||id==='consoles')return createCatalog(pane,id)
   if(id==='community'){topic='All';newsSource='';newsQuery=''}
   if(id==='dual'){appType='All';appQuery='';appSort='featured';appSource='';showHardware=false}
   const draw={community,dual,sources:sourcePage,info:infoPage}[id]
@@ -276,7 +297,7 @@ async function editInfo(key){
 }
 const infoVersions=new WeakMap()
 async function infoPage(main){
-  const [fallback,credits]=await Promise.all([defaultAbout,creditsData])
+  const [fallback,credits,homeCredits]=await Promise.all([defaultAbout,creditsData,fetch(asset('assets/home-photos.json')).then(r=>r.json()).catch(()=>[])])
   const texts=topics.map(t=>changes[t.key]??t.text??fallback??'Could not load the About text. Reload the site and try again.')
   const version=JSON.stringify([Boolean(session),texts,gaft.checked])
   if(infoVersions.get(main)===version&&main.querySelector('.manual'))return
@@ -294,6 +315,7 @@ async function infoPage(main){
         ${apps.map(app=>link(appLink(app),esc(app.name)+icon('ArrowUpRight',16),'text')).join('')}
       </details>
       <details><summary>Original product images ${icon('ChevronDown',16)}</summary>
+        ${consoles().filter(d=>d.id.startsWith('home-')).map(d=>link(homeCredits.find(row=>row.id===d.id)?.source||d.url,esc(title(d))+icon('ArrowUpRight',16),'text')).join('')}
         ${base.filter(d=>credits[d.id]).map(d=>link(credits[d.id],esc(title(d))+icon('ArrowUpRight',16),'text')).join('')}
       </details>`:''}
     </article>`).join('')}</div>`
@@ -313,14 +335,16 @@ function header(){
   $('.saved b').textContent=savedCount()
   $('.tools').innerHTML=button('theme',icon(theme==='dark'?'Sun':'Moon',20),'square','Use '+(theme==='dark'?'light':'dark')+' theme')
 }
-function hero(name,subtitle,query=null){
+function hero(name,subtitle,query=null,kind='handhelds'){
   const search=query!==null
   return `<section class="hero ${search?'':'short'}"><div class="wrap"><h1>${name}</h1><p${search?' class="sr-only"':''}>${subtitle}</p>
-  ${search?`<div class="search" role="search">${icon('Search',21)}<input class="catalog-search" aria-label="Search handhelds" autocomplete="off" placeholder="Search handhelds, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}<kbd>/</kbd>
+  ${search?`<div class="search" role="search">${icon('Search',21)}<input class="catalog-search" aria-label="Search ${kind}" autocomplete="off" placeholder="Search ${kind}, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}<kbd>/</kbd>
     ${button('advanced-search',icon('SlidersHorizontal',19),'square advanced-search','Advanced search')}</div>`:''}</div></section>`
 }
-const views=frontViews(photos,asset)
-function photo(d){
+const views=frontViews({...photos,...homeMasks},path=>asset(path.startsWith('assets/devices/home-')?homeAsset(path):path))
+const maskedHome=d=>homePhoto(d)&&homeMasks[d.id]&&!d.form.startsWith('Dock')
+function photo(d,detail=false){
+  if(homePhoto(d)&&(detail||!maskedHome(d)))return `<img class="device home-photo" alt="${esc(title(d))}" src="${esc(homePhoto(d))}">`
   if(safeUrl(d.image))return `<img class="device custom-photo" referrerpolicy="no-referrer" alt="${esc(title(d))}" src="${esc(d.image)}">`
   return views[d.id]?.render(esc(title(d)))??`<div class="device placeholder" role="img" aria-label="${esc(title(d))}">${sprite('Gamepad2')}</div>`
 }
@@ -330,11 +354,11 @@ function mark(id,selection){
   const active=saved.has(bookmarkKey(id,selection))
   const label=active?'Unsave ':'Save '
   const suffix=selection?.variant?' · '+(selection.label||selection.description):''
-  return button('save:'+id,icon(active?'BookmarkFilled':'Bookmark',17),'mark square '+(active?'selected':''),label+title(byId[id])+suffix,`aria-pressed="${active}"`)
+  return button('save:'+id,icon(active?'BookmarkFilled':'Bookmark',17),'mark square '+(active?'selected':''),label+title(get(id))+suffix,`aria-pressed="${active}"`)
 }
 const compareBtn=id=>button('compare:'+id,icon(compare.includes(id)?'Check':'Plus',16)+(compare.includes(id)?'Added':'Compare'),'compare btn '+(compare.includes(id)?'selected':''),'',`aria-pressed="${compare.includes(id)}"`)
 const artwork=cardArtwork(views)
-const artStyle=d=>`data-photo="${esc(d.id)}" style="${artwork(d.id,safeUrl(d.image))}"`
+const artStyle=d=>`data-photo="${esc(d.id)}" style="${d.photoSource&&!d.image?'background:white':artwork(d.id,homePhoto(d)||safeUrl(d.image))}"`
 const stockSymbols=new Map([
   ['In stock',  ['Cart','available','In Stock']],
   ['Backorder', ['Clock3','waiting','Backorder']],
@@ -397,14 +421,19 @@ function card(d){
   const thumbnail=src?`<img class="saved-thumb" data-model="${esc(d.id)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(title(d)+' · '+d.savedOffer.description)}" src="${esc(src)}">`:
     d.bookmark?.variant?modelPhoto(d):photo(d)
   const artwork=src?{id:d.bookmarkKey,image:src}:d
-  return `<article class="card" ${d.bookmarkKey?`data-bookmark="${esc(d.bookmarkKey)}"`: ''}>
-    <div class="art" ${artStyle(artwork)}>${stockIcon(d)}${mark(d.id,d.bookmark)}${thumbnail}</div>
+  const frame=maskedHome(artwork)?{id:d.id}:artwork
+  const listed=d.shopping[0]?.snapshot?d.shopping[0]:null
+  return `<article class="card${d.home?' home-card':''}" ${d.bookmarkKey?`data-bookmark="${esc(d.bookmarkKey)}"`: ''}>
+    <div class="art${homeArt(frame)}" ${artStyle(frame)}>${d.stock==='Untracked'?'':stockIcon(d)}${mark(d.id,d.bookmark)}${thumbnail}</div>
     <div class="body">
-      <div class="heading">${button('open:'+d.id,esc(title(d)),'device-link')}${stars(d)}</div>
-      <div class="specs"><span>${icon('Monitor',16)}${d.screen.length?d.screen[0]+'″ '+(d.panel==='Unknown'?'':esc(d.panel)):'Display TBD'}</span><i></i><span>${icon(d.os==='Windows'?'Laptop':'Smartphone',15)}${d.os}</span>${d.screen.length>1?`<i></i><span>${icon('DualScreen',15)}Dual</span>`:''}</div>
+      <div class="heading">${button((d.home?'console:':'open:')+d.id,esc(title(d)),'device-link')}${stars(d)}</div>
+      ${d.home?`<div class="specs"><span>${icon('Monitor',16)}${esc(d.form)}</span><i></i>${esc(d.os)}</div>
+      <div class="home-chip">${listed?esc(listed.configuration+' · '+listed.name):esc(d.chip)+' · '+d.reviews.length+' links'}</div>
+      ${listed?.stale?`<small>Last listed ${price(listed.price)} · ${date(listed.checked)}</small>`:''}`:
+      `<div class="specs"><span>${icon('Monitor',16)}${d.screen.length?d.screen[0]+'″ '+(d.panel==='Unknown'?'':esc(d.panel)):'Display TBD'}</span><i></i><span>${icon(d.os==='Windows'?'Laptop':'Smartphone',15)}${d.os}</span>${d.screen.length>1?`<i></i><span>${icon('DualScreen',15)}Dual</span>`:''}</div>`}
       ${d.savedOffer?`<div class="saved-config"><strong>${esc(d.savedOffer.description)}</strong><br>${d.savedOffer.missing?'Listing unavailable':esc(d.stock)}</div>`:''}
-      <div class="list-details">${esc(d.chip)} · ${d.form} · ${d.reviews.length} links</div>
-      <div class="price"><span><strong>${price(d.price)}</strong>${dropLabel(d.savedOffer||d.shopping[0],true)}</span>${compareBtn(d.id)}</div>
+      ${d.home?'':`<div class="list-details">${esc(d.chip)} · ${d.form} · ${d.reviews.length} links</div>`}
+      <div class="price"><span>${d.home&&d.price==null?'<strong title="Price unavailable" aria-label="Price unavailable">$---</strong>':`<strong>${price(d.price)}</strong>`}${dropLabel(d.savedOffer||d.shopping[0],true)}</span>${compareBtn(d.id)}</div>
     </div>
   </article>`
 }
@@ -423,8 +452,8 @@ const groupOptions={
 const groupKey={Brand:'brand',Availability:'stock','Form factor':'form','Operating system':'os','Display type':'panel',Chipset:'chip'}
 function matches(d,g,v){
   if(groupKey[g])return d[groupKey[g]]===v
-  if(g==='Screen layout')return d.screen.length===(v==='Dual screen'?2:1)
-  if(!d.screen.length&&['Screen layout','Screen size'].includes(g))return false
+  if(g==='Screen layout')return d.screen.length===({'Single screen':1,'Dual screen':2})[v]
+  if(!Object.hasOwn(groupOptions,g)||!d.screen.length&&['Screen layout','Screen size'].includes(g))return false
   if(g==='Review score')return v==='Unscored'?!d.count:d.count>0 && (v==='Any score'||d.score>=+v[0])
   return groupOptions[g][[3.5,4.5,5.5,6.5,Infinity].findIndex(n=>d.screen[0]<n)]===v
 }
@@ -434,16 +463,31 @@ function empty(message,sub,btn=''){return `<div class="empty">${icon('Gamepad2',
 // Handhelds and Saved share catalog data, but their controls belong to
 // separate windows. Scope selectors and handlers to each mounted pane.
 function createCatalog(main,page){
-  let query='',sort='Featured',view=read('view','grid'),filters={},range=[0,600],expanded=false
+  const home=page==='consoles',favorites=page==='saved'
+  const ceiling=home||favorites?1500:600
+  const viewKey=home?'homeView':'view'
+  const noun=home?'home device':favorites?'saved item':'handheld'
+  const match=(d,g,v)=>d.home?homeMatches(d,g,v):matches(d,g,v)
+  function groups(){
+    if(home)return homeGroups(homeDevices,groupOptions)
+    if(!favorites)return groupOptions
+    const options={...groupOptions}
+    for(const [label,values] of Object.entries(homeGroups(homeDevices,groupOptions))){
+      options[label]=unique([...(options[label]||[]),...values])
+    }
+    return options
+  }
+  let query='',sort='Featured',view=read(viewKey,'grid'),filters={},range=[0,ceiling],expanded=false
   const $=s=>main.querySelector(s)
   let savedRows
   function rows(){
-    if(page!=='saved')return catalog
-    return savedRows??=savedTiles(catalog,saved)
+    if(!favorites)return home?homeDevices:catalog
+    return savedRows??=savedTiles(catalog,saved,homeDevices)
   }
   function filterItems(){
-    const include=catalogFilter({query,range,filters},d=>searchable(d)+' '+(d.savedOffer?.description||''),matches)
+    const include=catalogFilter({query,range,filters,ceiling},d=>(d.home?homeText(d):searchable(d))+' '+(d.savedOffer?.description||''),match)
     return rows().filter(include).sort((a,b)=>({
+      'Newest release':(b.year||0)-(a.year||0),
       'New arrivals':Number(b.id.startsWith('auto-'))-Number(a.id.startsWith('auto-'))||((b.firstSeen||b.checked||'').localeCompare(a.firstSeen||a.checked||'')),
       'Price low to high':(a.price??Infinity)-(b.price??Infinity),
       'Price high to low':(b.price??0)-(a.price??0),
@@ -452,50 +496,52 @@ function createCatalog(main,page){
       'Name A–Z':title(a).localeCompare(title(b))
     })[sort]||0)
   }
-  const filterCount=()=>Object.values(filters).flat().length+Number(range[0]!==0||range[1]!==600)
+  const filterCount=()=>Object.values(filters).flat().length+Number(range[0]!==0||range[1]!==ceiling)
   function checks(group,values){
-    return `<div class="checklist">${values.map((val,i)=>`<label ${group==='Brand'&&i>=6&&!expanded?'hidden':''}><input type="checkbox" data-filter="${group}" value="${esc(val)}" ${filters[group]?.includes(val)?'checked':''}>${icon('Check',16)}<span>${esc(val)}</span><small>${rows().filter(d=>matches(d,group,val)).length}</small></label>`).join('')}</div>`
+    return `<div class="checklist">${values.map((val,i)=>`<label ${group==='Brand'&&i>=6&&!expanded?'hidden':''}><input type="checkbox" data-filter="${group}" value="${esc(val)}" ${filters[group]?.includes(val)?'checked':''}>${icon('Check',16)}<span>${esc(val)}</span><small>${rows().filter(d=>match(d,group,val)).length}</small></label>`).join('')}</div>`
   }
   function filterPanel(){
     const section=(label,html,open)=>`<details ${open?'open':''}><summary>${label}${icon('ChevronDown',16)}</summary>${html}</details>`
     return `<div class="filter-title">${icon('SlidersHorizontal',19)}<h2>Filters</h2>${button('reset','Reset all','text')}${button('close-filter',icon('X'),'mobile square','Close filters')}</div>
-    ${section('Price range',`<div class="range"><div></div>${range.map((v,i)=>`<input type="range" aria-label="${i?'Maximum':'Minimum'} price" min="0" max="600" step="5" value="${v}" data-index="${i}">`).join('')}</div><div class="range-labels"></div>`,true)}
-    ${Object.entries(groupOptions).map(([g,a],i)=>section(g,checks(g,a)+(g==='Brand'?button('expand',(expanded?'Show less':'Show all brands')+icon(expanded?'ChevronUp':'ChevronDown',14),'text more'):'') ,i<3||filters[g]?.length)).join('')}
+    ${section('Price range',`<div class="range"><div></div>${range.map((v,i)=>`<input type="range" aria-label="${i?'Maximum':'Minimum'} price" min="0" max="${ceiling}" step="5" value="${v}" data-index="${i}">`).join('')}</div><div class="range-labels"></div>`,true)}
+    ${Object.entries(groups()).map(([g,a],i)=>section(g,checks(g,a)+(g==='Brand'&&a.length>6?button('expand',(expanded?'Show less':'Show all brands')+icon(expanded?'ChevronUp':'ChevronDown',14),'text more'):'') ,i<3||filters[g]?.length)).join('')}
     ${button('close-filter','Show results','btn primary mobile done')}`
   }
   function rangeDisplay(){
     const r=$('.range')
     if(!r)return
-    r.style.setProperty('--min',range[0]/6+'%')
-    r.style.setProperty('--max',range[1]/6+'%')
-    $('.range-labels').innerHTML=`<span>$${range[0]}</span><span>$${range[1]}${range[1]===600?'+':''}</span>`
+    r.style.setProperty('--min',range[0]*100/ceiling+'%')
+    r.style.setProperty('--max',range[1]*100/ceiling+'%')
+    $('.range-labels').innerHTML=`<span>$${range[0]}</span><span>$${range[1]}${range[1]===ceiling?'+':''}</span>`
   }
   function renderCatalog(){
     savedRows=null
-    const favorites=page==='saved'
-    main.innerHTML=hero(favorites?'Saved Handhelds':handheldsTitle,favorites?'Your shortlist, saved on this browser.':'Discover, compare, and track retro gaming handhelds.',query)+`
+    const name=home?'Home Consoles':favorites?'Saved Devices':handheldsTitle
+    const subtitle=home?'Mini PCs, living-room consoles and dockable PCs.':favorites?'Your shortlist, saved on this browser.':'Discover, compare, and track retro gaming handhelds.'
+    const kind=home?'home consoles':favorites?'saved devices':'handhelds'
+    main.innerHTML=hero(name,subtitle,query,kind)+`
     <div class="wrap layout"><div class="shade" data-action="close-filter"></div><aside aria-label="Filters">${filterPanel()}</aside>
     <section class="results"><div class="bar"><h2 aria-live="polite" data-count></h2>${button('filters',icon('SlidersHorizontal')+'Filters','mobile btn')}
-    <div class="right">${favorites||!session?'':button('catalog-changes',icon('Pencil',16),'square manage-btn','Catalog changes')+button('new-device',icon('Plus',17)+'<span>Add handheld</span>','btn primary add-device','Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select class="catalog-sort" aria-label="Sort handhelds">${['Featured','New arrivals','Top rated','Most reviewed','Price low to high','Price high to low','Name A–Z'].map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>
+    <div class="right">${favorites||!session?'':button('catalog-changes'+(home?':home':''),icon('Pencil',16),'square manage-btn','Catalog changes')+button(home?'new-device:home':'new-device',icon('Plus',17)+'<span>Add '+(home?'console':'handheld')+'</span>','btn primary add-device',home?'Add console':'Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select class="catalog-sort" aria-label="Sort ${kind}">${['Featured',home?'Newest release':'New arrivals','Top rated','Most reviewed','Price low to high','Price high to low','Name A–Z'].map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>
     <div class="modes">${button('grid',icon('LayoutGrid',18),'square','Grid view')}${button('list',icon('List',19),'square','List view')}</div></div></div>
-    ${local&&!favorites&&location.protocol==='http:'?'<a class="text review-link" href="/thumbnails">'+icon('Search',16)+'Review thumbnails</a>':''}
-    <div data-chips></div><div data-grid></div></section></div>`
+    ${local&&!home&&!favorites&&location.protocol==='http:'?'<a class="text review-link" href="/thumbnails">'+icon('Search',16)+'Review thumbnails</a>':''}
+    <div data-chips></div><div data-grid></div>${home?'<p class="hint home-note">US prices are checked every three hours. $--- means no current price is available. Price filters use current offers only.</p>':''}</section></div>`
     rangeDisplay()
     results()
   }
   function results(){
     if(!$('[data-grid]'))return
     const data=filterItems()
-    $('[data-count]').innerHTML=`${data.length} ${page==='saved'?'saved item':'handheld'}${data.length===1?'':'s'}`
+    $('[data-count]').innerHTML=`${data.length} ${noun}${data.length===1?'':'s'}`
     $('[data-grid]').className='cards '+view
-    $('[data-grid]').innerHTML=data.map(card).join('')||(page==='saved'&&!savedCount()?empty('Your list is empty','Select the bookmark on any handheld to save it here.','<a class="btn" href="#handhelds">Browse handhelds</a>'):empty('No matching handhelds','Try a different search or remove some filters.',button('reset','Clear search and filters','btn')))
+    $('[data-grid]').innerHTML=data.map(card).join('')||(page==='saved'&&!savedCount()?empty('Your list is empty','Select the bookmark on any device to save it here.','<a class="btn" href="#handhelds">Browse handhelds</a>'):empty('No matching '+noun+'s','Try a different search or remove some filters.',button('reset','Clear search and filters','btn')))
     for(let mode of ['grid','list'])$('.modes [data-action="'+mode+'"]').setAttribute('aria-pressed',mode===view)
     $('[data-chips]').innerHTML=Object.entries(filters).flatMap(([g,vals])=>vals.map(v=>button('chip:'+g+':'+esc(v),esc(v)+icon('X',13),'chip','Remove '+v))).join('')
     $('.search').classList.toggle('filled',!!query)
-    $('.done').textContent='Show '+data.length+' handhelds'
+    $('.done').textContent='Show '+data.length+' '+noun+(data.length===1?'':'s')
     $('[data-action="filters"]').innerHTML=icon('SlidersHorizontal',16)+' Filters'+(filterCount()?' ('+filterCount()+')':'')
   }
-  function clear(){filters={};range=[0,600];query='';expanded=false}
+  function clear(){filters={};range=[0,ceiling];query='';expanded=false}
   main.addEventListener('input',e=>{
     const el=e.target
     if(el.matches('.catalog-search')){query=el.value;results()}
@@ -519,12 +565,12 @@ function createCatalog(main,page){
     if(!el||pending)return
     const [act,id]=el.dataset.action.split(':')
     switch(act){
-      case 'grid':case 'list':view=act;save('view',view);results();break
+      case 'grid':case 'list':view=act;save(viewKey,view);results();break
       case 'filters':document.body.classList.add('filter-open');$('.mobile.done').focus({preventScroll:true});break
       case 'close-filter':document.body.classList.remove('filter-open');break
       case 'reset':clear();renderCatalog();break
       case 'clear-search':query='';$('.catalog-search').value='';results();$('.catalog-search').focus();break
-      case 'advanced-search':desktop.open('search').start(query,filters,range);break
+      case 'advanced-search':desktop.open('search').start(query,filters,!home&&range[1]===ceiling?[range[0],600]:range,home?'consoles':'all');break
       case 'chip':filters[id]=filters[id].filter(v=>v!==el.dataset.action.split(':').slice(2).join(':'));renderCatalog();break
       case 'expand':expanded=!expanded;$('aside').innerHTML=filterPanel();rangeDisplay();break
     }
@@ -546,7 +592,7 @@ function createCatalog(main,page){
       clear()
       query=state.query
       filters=state.filters
-      range=state.range
+      range=[state.range[0],state.range[1]===(state.ceiling||600)?ceiling:state.range[1]]
       expanded=Boolean(filters.Brand)
       renderCatalog()
       main.scrollTop=0
@@ -562,10 +608,10 @@ function tray(){
 function dialog(html,view='',id=null,section=''){
   openId=id
   modal.dataset.view=view
-  modal.className=view==='comparison'?'wide':view==='detail'?'properties':''
+  modal.className=view==='comparison'?'wide':view==='detail'||view==='console'?'properties':''
   const file=view==='info-edit'
-  const caption=file?'Info — Edit '+esc(section):view==='comparison'?'Comparison':view==='detail'?'Handheld properties':'Tinythumbs'
-  modal.innerHTML=`<div class="titlebar">${sprite(file?'Newspaper':view==='comparison'?'Rows2':'Gamepad2')}<strong>${caption}</strong>${button('close',icon('Close'),'square close','Close')}</div>`+html
+  const caption=view==='console'?'Home console properties':file?'Info — Edit '+esc(section):view==='comparison'?'Comparison':view==='detail'?'Handheld properties':'Tinythumbs'
+  modal.innerHTML=`<div class="titlebar">${sprite(view==='console'?'Monitor':file?'Newspaper':view==='comparison'?'Rows2':'Gamepad2')}<strong>${caption}</strong>${button('close',icon('Close'),'square close','Close')}</div>`+html
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
 }
@@ -576,7 +622,7 @@ function ratingBreakdown(d){
     <button class="rated" type="button" data-action="rated:${esc(d.id)}" aria-expanded="false"
       aria-controls="scores-${esc(d.id)}" aria-label="${d.count} rated · ${esc(title(d))} sources">${d.count} rated ${icon('ChevronDown',13)}</button>
     <div class="score-links" id="scores-${esc(d.id)}" hidden>
-      ${rated.map(r=>link(r.url,`<span>${esc(sourcesById(r.source).name)}</span><b>${r.score}/10</b>${icon('ArrowUpRight',13)}`)).join('')}
+      ${rated.map(r=>link(r.url,`<span>${esc(r.publisher||sourcesById(r.source)?.name)}</span><b>${r.score}/10</b>${icon('ArrowUpRight',13)}`)).join('')}
       <small>Scores converted to a 10-point scale · ${d.score.toFixed(1)}/10 average</small>
     </div></div>`
 }
@@ -644,11 +690,14 @@ function benchmarkChart(items){
     ${runs.some(r=>metric==='wild'?r.wild:r.openUrl&&r.url===r.openUrl&&metric!=='gpu')?link('https://creativecommons.org/licenses/by/4.0/','InnoReviews · CC BY 4.0','text'):''}</p>`
 }
 function comparison(){
-  const items=compare.map(get)
+  const items=compare.map(compared)
+  const home=items.some(d=>d.home)
   const row=(heading,fn)=>`<tr><th scope="row">${heading}</th>${items.map(d=>`<td>${fn(d)}</td>`).join('')}</tr>`
-  dialog(`<div class="pad"><h2 id="dialogTitle">Compare handhelds</h2><div class="scroller"><table><thead><tr><th></th>${items.map(d=>`<th>${photo(d)}${button('open:'+d.id,esc(title(d)),'text')}</th>`).join('')}</tr></thead><tbody>
-  ${row('Price',d=>consolePrice(d.price))}${row('Availability',badge)}${row('Rating',ratingBreakdown)}
-  ${row('Screen',d=>display(d)+' '+d.panel)}${row('OS',d=>d.os)}${row('Form',d=>d.form)}${row('Chipset<br>'+button('chart','Benchmarks'+icon('ChevronDown',14),'text'),d=>esc(d.chip))}
+  dialog(`<div class="pad"><h2 id="dialogTitle">Compare ${home?'devices':'handhelds'}</h2><div class="scroller"><table><thead><tr><th></th>${items.map(d=>`<th>${photo(d)}${button((d.home?'console:':'open:')+d.id,esc(title(d)),'text')}</th>`).join('')}</tr></thead><tbody>
+  ${row('Price',d=>d.stock==='Untracked'?'Untracked':consolePrice(d.price))}
+  ${items.some(d=>d.launchPrice)?row('US launch',d=>d.launchPrice?d.year+' · '+price(d.launchPrice):'—'):''}${row('Availability',badge)}${row('Rating',ratingBreakdown)}
+  ${row('Screen',d=>d.home?esc(d.layout):display(d)+' '+d.panel)}${row('OS',d=>esc(d.os))}${row('Form',d=>esc(d.form))}${row('Chipset<br>'+button('chart','Benchmarks'+icon('ChevronDown',14),'text'),d=>esc(d.chip))}
+  ${home?row('Graphics',d=>esc(d.gpu||homeDevice(d.id)?.gpu||'—')):''}
   ${row('Store',d=>d.shopping.length?link(d.shopping[0].url,esc(d.shopping[0].name)+icon('ArrowUpRight',14),'text'):d.managed?'—':link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div>
   <section class="bench" tabindex="-1" aria-labelledby="chip-title">${benchmarkChart(items)}</section></div>`,'comparison')
 }
@@ -659,7 +708,7 @@ function accessoryThumb(o){
 }
 function storeOffers(rows,accessory=false){
   return rows.length?`<div class="shop-list">${rows.map(o=>{
-    const name=`<strong>${esc(o.name)}${accessory?' '+icon('ArrowUpRight',14):''}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small>${dropLabel(o)}`
+    const name=`<strong>${esc(o.name)}${accessory?' '+icon('ArrowUpRight',14):''}</strong>${o.snapshot?'<small>'+esc(o.configuration)+'</small>':''}<small>${o.stale?'Last known':o.snapshot?'Listed':'Checked'} · ${date(o.checked)}</small>${dropLabel(o)}`
     const status=`<span class="shop-stock">${icon(stockSymbols.get(o.stale?'Check store':o.stock)?.[0]||'CircleHelp',15)}${o.stale?'Check store':esc(o.stock)}</span>${consolePrice(o.price)}`
     if(accessory)return `<div class="shop-offer">${accessoryThumb(o)}${link(o.url,name,'accessory-link')}${status}
       ${button('accessory-history','History','btn','Price history for '+o.name,`data-product="${esc(o.url)}"`)}</div>`
@@ -667,7 +716,14 @@ function storeOffers(rows,accessory=false){
   }).join('')}</div>`:''
 }
 function storePanel(d,selection){
-  if(!d.shopping.length)return '<p class="hint">No listings for this handheld at your selected stores.</p>'
+  if(!d.shopping.length){
+    if(!d.home)return '<p class="hint">No listings for this handheld at your selected stores.</p>'
+    const note=d.stock==='Untracked'?'No live prices from your selected stores. Launch prices are for reference only.':
+      d.status==='Store disabled'?'The manufacturer is disabled in your shopping sources.':'No current listings from your selected stores.'
+    return `<h4>Manufacturer</h4><div class="shop-list">${link(d.url,
+      '<strong>'+esc(d.brand)+'</strong><span>Product page '+icon('ArrowUpRight',14)+'</span>','shop-search')}</div>
+      <p class="hint">${note}</p>`
+  }
   const offers=d.shopping.map(o=>selection?.variant&&o.url===selection.store?
     {...o,...selection,name:selection.description}:o)
   return listingGroups(offers).map(([label,rows])=>`<h4>${label}</h4>${storeOffers(rows)}`).join('')+
@@ -724,27 +780,35 @@ function trendGraph(series){
     }).join('')}</g>`).join('')}
   </svg></div>`
 }
-async function historyPanel(panel,d){
-  if(!panel.children.length)panel.innerHTML='<p class="hint">Loading price history…</p>'
+async function historyRecords(d){
   const {record,failed}=await loadHistory(d)
-  if(!panel.isConnected||panel.dataset.source!=='history')return
   const records=[record,recordPrices(null,d,current.shopping||{})]
   if(local)records.push(recordPrices(read('history.'+d.id,null),d,localShopping))
+  return {records,failed}
+}
+function historyChanges(series){
+  return series.flatMap(s=>s.points.filter((p,i,a)=>!i||p[1]!==a[i-1][1]||p[2]!==a[i-1][2])
+    .map(p=>[s,...p])).sort((a,b)=>b[1]-a[1])
+}
+async function historyPanel(panel,d){
+  if(!panel.children.length)panel.innerHTML='<p class="hint">Loading price history…</p>'
+  const {records,failed}=await historyRecords(d)
+  if(!panel.isConnected||panel.dataset.source!=='history')return
   const products=accessoryStores(d).flatMap(o=>o.accessories)
   const variant=panel.selection?.variant?panel.selection:null
   const active=historyProduct==='variant'?variant:null
   const selected=active||products.find(a=>a.url===historyProduct)
   if(!selected)historyProduct=''
-  const series=since=>priceSeries(d,records,stores(),disabledStores,since,active?'':historyProduct,active?.variant)
+  const series=since=>priceSeries(d,records,inventoryStores(),disabledStores,since,active?'':historyProduct,active?.variant)
   const available=series(0)
   if(!available.some(s=>s.url===historyStore))historyStore=''
   const visible=series(historyDays?Date.now()-historyDays*86400000:0)
     .map(s=>({...s,color:available.findIndex(a=>a.url===s.url)%6})).filter(s=>!historyStore||historyStore===s.url)
   const total=visible.reduce((n,s)=>n+s.points.length,0)
-  const changes=visible.flatMap(s=>s.points.filter((p,i,a)=>!i||p[1]!==a[i-1][1]||p[2]!==a[i-1][2]).map(p=>[s,...p])).sort((a,b)=>b[1]-a[1])
+  const changes=historyChanges(visible)
   const focus=panel.querySelector('select:focus')?.name
   panel.innerHTML=`${products.length||variant?`<div class="trend-filters"><select name="product" aria-label="Price history product">
-      ${option('','Handheld · '+title(d),historyProduct)}
+      ${option('',(d.home?'Device':'Handheld')+' · '+title(d),historyProduct)}
       ${variant?option('variant',variant.description,historyProduct):''}
       <optgroup label="Accessories">${products.map(a=>option(a.url,a.name,historyProduct)).join('')}</optgroup>
     </select></div>`:''}
@@ -792,7 +856,7 @@ function marketLookup(d,source){
 }
 function marketPanel(d,source,result){
   const q=encodeURIComponent(title(d))
-  const target='https://www.ebay.com/sch/i.html?_sacat=139971&_nkw='+q
+  const target='https://www.ebay.com/sch/i.html?_sacat='+(d.form==='Mini PC'?'179':'139971')+'&_nkw='+q
   const rows=`<h4>${result.sandbox?'Sandbox · Test listings':'Top 5 · Best Match'}</h4><div class="shop-list">${result.items.slice(0,5).map((o,i)=>
     link(o.url,`<b>${i+1}</b><span>${esc(o.title)}<small>${esc(o.condition)}</small></span>${consolePrice(o.price)}${icon('ArrowUpRight',14)}`,'market-item')).join('')}</div>`
   return rows+`<p class="hint" role="status">Checked ${esc(new Date(result.checked).toLocaleString())}</p>`+
@@ -847,26 +911,33 @@ function shopPanel(){
     <div class="shop-tabs tabs" role="group" aria-label="Shopping views">${Object.entries(shopTabs).map(([key,label])=>button('shop-tab:'+key,label,'btn')).join('')}</div>
     <div class="shop-content"></div></section>`
 }
-function detail(id,tab='stores',bookmark=null){
-  const d=get(id)
+function detail(id,tab='stores',bookmark=null,home=false){
+  const d=home?homeDevice(id):get(id)
+  if(!d)return
+  const specs=d.home?[['Screen layout',d.layout],['Operating system',d.os],['Chipset',d.chip],['Graphics',d.gpu],['Form factor',d.form],
+    ...(d.launchPrice?[['US launch',d.year+' · '+price(d.launchPrice)]]:[])]:
+    [['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]]
   const continuing=modal.open&&id===openId
   const pinned=!continuing&&bookmark?savedDevice(d,bookmark):null
   const selectedImage=continuing?modal.querySelector('.gallery-main')?.dataset.src:pinned?.restore?.image
   const variantState=continuing?modal.querySelector('.shop-content')?.variantState:pinned?.restore?.state
   if(!continuing){historyStore='';historyDays=0;historyProduct=''}
-  const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc([r.kind||(r.url.includes('youtube.com')?'Video':'Review'),({ja:'Japanese',it:'Italian',pl:'Polish',fr:'French'})[r.language],r.title].filter(Boolean).join(' · '))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
-  dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
+  const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(r.publisher||sourcesById(r.source)?.name)}</strong><small>${esc([r.kind||(r.url.includes('youtube.com')?'Video':'Review'),({ja:'Japanese',it:'Italian',pl:'Polish',fr:'French'})[r.language],r.title].filter(Boolean).join(' · '))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
+  dialog(`<div class="property-grid"><div class="property-main"><div class="art big${homeArt(d)}" ${artStyle(d)}>${badge(d)}${photo(d,true)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
   <div class="detail-offer" role="status" aria-atomic="true"></div>
   <div class="detail-rating">${ratingBreakdown(d)}<span class="muted">${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span>${compareBtn(id)}</div>
-  <dl>${[['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-  ${!d.managed?link(d.url,(d.announcement?'Announcement':storeName(d))+icon('ArrowUpRight',16),'btn primary'):''}
-  ${session?`<div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+'Edit handheld','text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>`:''}
+  ${d.home?`<p class="home-description">${esc(d.description)}</p>`:''}
+  <dl>${specs.map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  ${d.photoSource&&!d.image?link(d.photoSource,d.id==='home-xbox-one-x'?'Photo by Evan-Amos · Public domain':'Image from '+esc(d.brand),'text photo-credit'):''}
+  ${d.home&&byId[id]?button('open:'+id,'Open handheld properties','text'):''}
+  ${!d.home&&!d.managed?link(d.url,(d.announcement?'Announcement':storeName(d))+icon('ArrowUpRight',16),'btn primary'):''}
+  ${session&&(!d.home||!byId[id])?`<div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+(d.home?'Edit console':'Edit handheld'),'text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>`:''}
   </div></div>${shopPanel()}<div class="property-reviews pad">
   <div class="heading"><h3>Reviews &amp; guides</h3>${session?button('add-review:'+id,icon('Plus',15)+'Add review','text'):''}</div>
   <p class="hint">${d.count?'Average of numeric ratings on a 10-point scale. Each scored link counts once.':'No numeric ratings from your enabled sources.'} ${button('rating:'+id,'Refresh scores','text')}</p>
   <div class="reviews">${d.reviews.map(item).join('')}</div>
-  <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div></div>`,'detail',id)
+  <div class="row end"><a href="#sources" class="text">Sources</a>${!d.home&&d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div></div>`,d.home?'console':'detail',id)
   const panel=modal.querySelector('.shop-content')
   panel.variantState=variantState
   panel.updateOffer=()=>{
@@ -879,8 +950,11 @@ function detail(id,tab='stores',bookmark=null){
     panel.selection=offer
     modal.querySelector('.property-main .mark').outerHTML=mark(id,offer)
     const summary=modal.querySelector('.detail-offer')
-    summary.innerHTML=consolePrice(offer.price)+
-      `<span>${esc(offer.description||'Starting price')}<span class="sr-only"> · ${esc(offer.stock)}</span></span>`+
+    const listing=d.shopping[0]
+    const caption=offer.variant?offer.description:listing?.snapshot&&!listing.stale?
+      listing.name+' · '+listing.configuration+' · '+date(listing.checked):d.home?inventoryNote(d,{stamp,price}):'Starting price'
+    summary.innerHTML=(offer.stock==='Untracked'?'':consolePrice(offer.price))+
+      `<span>${esc(offer.stock==='Untracked'?'No current price tracked':caption)}<span class="sr-only"> · ${esc(offer.stock)}</span></span>`+
       dropLabel(offer.variant?offer:d.shopping[0])
     if(panel.dataset.source==='history')historyPanel(panel,d)
     if(panel.dataset.source==='stores')panel.innerHTML=storePanel(d,offer)
@@ -892,7 +966,7 @@ function detail(id,tab='stores',bookmark=null){
 }
 function reviewForm(id){
   if(!active().length){toast('Enable a source before adding a review.');return}
-  dialog(`<form id="review" class="pad" data-device="${id}"><h2 id="dialogTitle">Add a review</h2><p>${esc(title(byId[id]))}</p>
+  dialog(`<form id="review" class="pad" data-device="${id}"><h2 id="dialogTitle">Add a review</h2><p>${esc(title(get(id)))}</p>
   <label>Source<select name="source">${active().map(s=>option(s.id,s.name)).join('')}</select></label>
   <label>Review or video URL<input name="url" type="url" placeholder="https://…" required></label>
   <div class="row"><label>Published score<input type="number" min="0" step="any" name="score" placeholder="Optional"></label><label>Out of<input type="number" step="any" min="0.01" value="10" name="total" required></label></div>
@@ -1038,23 +1112,23 @@ function community(main){
   draw()
 }
 function shoppingSources(){
-  const list=stores(),data=shoppingData()
+  const list=inventoryStores(),data=shoppingData()
   const count=list.filter(s=>!disabledStores.has(s.url)).length
   return `<div class="bar"><h2>${count} of ${list.length} stores enabled</h2>
     <div class="right">${count<list.length?button('all-stores','Enable all','btn'):''}
     ${session?button('add-store',icon('Plus')+'Add store','btn primary'):''}</div></div>
-    <div class="news">${list.map(({url,name},i)=>{
+    <div class="news">${list.map(({url,name,manualOnly},i)=>{
       const feed=data[url],on=!disabledStores.has(url)
       const total=Object.keys(feed?.items||{}).length
-      const status=feed?.failed?'Check failed':feed?.checked?(feed.partial?'Partial · ':'Checked ')+date(feed.checked):'Awaiting inventory check'
+      const status=manualOnly?'Manually checked · '+date(observed):feed?.failed?'Check failed':feed?.checked?(feed.partial?'Partial · ':'Checked ')+date(feed.checked):'Awaiting inventory check'
       return `<div class="source"><div class="story-icon">${icon('Cart',21)}</div>
         <div class="source-name">${link(url,esc(name)+icon('ArrowUpRight',14))}<small>${esc(new URL(url).hostname)}${feed?.items?' · '+total+' matches':''}</small></div>
         <small class="status">${status}</small><div class="row">
           ${button('store-toggle:'+i,'','switch','Include '+name,`role="switch" aria-checked="${on}"`)}
-          ${session?button('remove-store:'+i,icon('Trash2',17),'square','Remove '+name+' for everyone'):''}
+          ${session&&!manualOnly&&url!==steamStore.url?button('remove-store:'+i,icon('Trash2',17),'square','Remove '+name+' for everyone'):''}
         </div></div>`
     }).join('')||empty('No shopping sources','No stores are listed yet.')}</div>
-    <div class="source-foot"><p>Switches only affect prices and availability in this browser. Inventory updates every three hours.${session?' Adding or removing a store changes the list for everyone.':''}</p></div></div>`
+    <div class="source-foot"><p>Switches only affect prices and availability in this browser. Automated feeds update every three hours. Manually checked prices show the date they were listed.${session?' Adding or removing a store changes the list for everyone.':''}</p></div></div>`
 }
 function storeForm(){
   dialog(`<form class="pad" id="store-form"><h2 id="dialogTitle">Add shopping source</h2>
@@ -1162,7 +1236,8 @@ async function syncSource(s){
   }
 }
 function readingView(){
-  return catalogView(modal.dataset.view,openId,byId,compare)
+  if(modal.dataset.view==='console')return homeDevice(openId)?'console':'dismiss'
+  return catalogView(modal.dataset.view,openId,allById,compare)
 }
 function updateReadingView(){
   if(!modal.open)return
@@ -1170,7 +1245,7 @@ function updateReadingView(){
   if(view==='defer')return
   if(view==='dismiss'){
     modal.close()
-    toast('A handheld you were viewing is no longer listed.')
+    toast('A device you were viewing is no longer listed.')
     return
   }
   const top=modal.scrollTop,left=modal.querySelector('.scroller')?.scrollLeft
@@ -1178,10 +1253,11 @@ function updateReadingView(){
   const focus=document.activeElement
   const action=focus?.dataset.action,href=focus?.getAttribute('href')
   if(view==='comparison')comparison()
-  else detail(openId,modal.querySelector('.shop-content')?.dataset.source)
+  else detail(openId,modal.querySelector('.shop-content')?.dataset.source,null,view==='console')
   for(const b of modal.querySelectorAll('.rated'))if(expanded.has(b.dataset.action))toggleScores(b)
   modal.scrollTop=top
-  if(left)modal.querySelector('.scroller').scrollLeft=left
+  const scroller=modal.querySelector('.scroller')
+  if(left&&scroller)scroller.scrollLeft=left
   const target=[...modal.querySelectorAll('button,a')].find(el=>
     (action&&el.dataset.action===action)||(href&&el.getAttribute('href')===href))
   const restoreFocus=target||modal.querySelector('.close')
@@ -1224,18 +1300,19 @@ async function stock(){
   if(!local||checkingStores)return
   checkingStores=true
   const checked=read('storeChecks',{})
-  const pending=stores().filter(s=>!checked[s.url]||Date.now()-checked[s.url]>3600000)
+  const pending=inventoryStores().filter(s=>!s.manualOnly&&(!checked[s.url]||Date.now()-checked[s.url]>3600000))
   async function check({url}){
     try{
       const data=await api('stock',new URL(url).hostname)
       Object.assign(offers,data.stock)
       localShopping[url]=data.shopping
       for(const id of Object.keys(data.shopping.items)){
-        if(!byId[id])continue
+        const model=byId[id]||homeDevice(id)
+        if(!model)continue
         const key='history.'+id
         const previous=read(key,null),feeds={[url]:data.shopping}
-        annotatePrices(previous,byId[id],feeds)
-        save(key,recordPrices(previous,byId[id],feeds))
+        annotatePrices(previous,model,feeds)
+        save(key,recordPrices(previous,model,feeds))
       }
       checked[url]=Date.now()
     }catch{localShopping[url]={...localShopping[url],failed:true}}
@@ -1248,7 +1325,27 @@ async function stock(){
   checkingStores=false
 }
 
-function deviceForm(id){
+function deviceForm(id,home=false){
+  if(home){
+    const d={form:'Home console',layout:'TV / monitor',os:'',stock:'Check store',...homeModels(changes).find(d=>d.id===id)}
+    const field=(key,label,attributes='')=>`<label>${label}<input name="${key}" value="${esc(d[key])}" ${attributes}></label>`
+    const pick=(key,label,choices)=>`<label>${label}<select name="${key}">${choices.map(v=>option(v,v,d[key])).join('')}</select></label>`
+    const priceAttrs='type="number" step="0.01" min="0.01" max="99999"'
+    dialog(`<form class="pad device-form" id="device-form" data-home="true" data-id="${id||''}">
+      <h2 id="dialogTitle">${id?'Edit':'Add'} home console</h2>
+      <p class="hint">Saving publishes this device for everyone. Supported stores supply live prices and stock.</p>
+      <div class="pair">${field('brand','Brand','required maxlength="32"')}${field('name','Model','required maxlength="60"')}</div>
+      ${field('url','Product URL','type="url" required')}
+      <div class="pair">${pick('form','Form factor',['Home console','Dockable PC','Mini PC'])}${pick('layout','Screen layout',['TV / monitor','Built-in + TV','Single screen'])}</div>
+      <div class="pair">${field('chip','Chipset','maxlength="70"')}${field('gpu','Graphics','maxlength="70"')}</div>
+      <div class="pair">${field('os','Operating system','maxlength="40"')}${field('image','Photo URL (optional)','type="url"')}</div>
+      <div class="pair">${field('year','Launch year','type="number" min="1970" max="2100"')}${field('launchPrice','US launch price',priceAttrs)}</div>
+      <div class="pair">${field('price','Manual price (USD)',priceAttrs)}${pick('stock','Availability',groupOptions.Availability)}</div>
+      <label>Description<textarea name="description" maxlength="1000" rows="3">${esc(d.description)}</textarea></label>
+      <div class="row end">${button(id?'console:'+id:'close','Cancel','btn')}<button class="btn primary">Save console</button></div>
+    </form>`)
+    return
+  }
   const d=byId[id]?info(byId[id]):{screen:[],stock:'Check store',form:'Unknown',os:'Unknown',panel:'Unknown'}
   const field=(name,label,value,attributes='')=>`<label>${label}<input name="${name}" value="${esc(value)}" ${attributes}></label>`
   const pick=(name,label,choices)=>`<label>${label}<select name="${name}">${unique([...choices,d[name]]).map(v=>option(v,v,d[name])).join('')}</select></label>`
@@ -1268,31 +1365,38 @@ function deviceForm(id){
     </form>`)
 }
 async function submitDevice(form,url){
-  const fields=new FormData(form),value=k=>fields.get(k).trim()
+  const fields=new FormData(form),value=k=>String(fields.get(k)??'').trim()
   const old=get(form.dataset.id)
   const name=value('name'),brand=value('brand'),chip=value('chip')||'Unknown'
   if(!name||!brand||!normalize(brand+name))return toast('Please enter a brand and model.')
   if(value('bottom')&&!value('screen'))return toast('Add the main screen size first.')
   if(value('image')&&!safeUrl(value('image')))return toast('Enter an HTTPS image URL.')
-  const match=[...devices,...hiddenDevices].find(d=>d.id!==old?.id&&deviceKey(d)===normalize(brand+name))
-  if(match)return toast('That model already exists. Check removed handhelds under Catalog changes.')
-  const id=old?.id||'custom-'+crypto.randomUUID()
+  const match=[...devices,...hiddenDevices,...homeModels({edits:changes.edits})].find(d=>d.id!==old?.id&&deviceKey(d)===normalize(brand+name))
+  if(match)return toast('That model already exists. Check removed devices under Catalog changes.')
+  const home=form.dataset.home==='true'
+  if(home&&value('launchPrice')&&!value('year'))return toast('Enter the year for the launch price.')
+  const id=old?.id||(home?'home-custom-':'custom-')+crypto.randomUUID()
   const d={id,name,brand,chip,image:safeUrl(value('image')),url,price:+value('price')||null,
     stock:value('stock'),os:value('os'),form:value('form'),panel:value('panel'),
     screen:[value('screen'),value('bottom')].filter(Boolean).map(Number),checked:new Date().toISOString(),manual:true,
     reviews:byId[id]?.reviews||[]}
+  if(home)Object.assign(d,{home:true,os:d.os||'Unknown',panel:'Unknown',layout:value('layout'),
+    gpu:value('gpu')||'Unknown',year:+value('year')||undefined,launchPrice:+value('launchPrice')||undefined,
+    description:value('description')})
   changes.edits=changes.edits.filter(item=>item.id!==id).concat(d)
-  if(!old)desktop.app('handhelds')?.reset()
-  await publish(old?'Edit a handheld':'Add a handheld')
+  if(!old)desktop.app(home?'consoles':'handhelds')?.reset()
+  await publish((old?'Edit':'Add')+(home?' a home console':' a handheld'))
 }
-function manage(){
-  const changed=changes.edits.filter(d=>!changes.removed.includes(d.id))
+function manage(home=false){
+  const noun=home?'console':'handheld'
+  const hidden=home?homeModels({edits:changes.edits}).filter(d=>changes.removed.includes(d.id)):hiddenDevices
+  const changed=changes.edits.filter(d=>Boolean(d.home)===home&&!changes.removed.includes(d.id))
   const rows=(items,action,label)=>items.map(d=>`<div class="change-row"><span>${esc(title(d))}</span>${button(action+':'+d.id,label,'text')}</div>`).join('')
   dialog(`<div class="pad"><h2 id="dialogTitle">Catalog changes</h2>
-    <p class="hint">Your changes publish to the shared catalog. Restore a removed handheld to make it visible to everyone again.</p>
-    <h3>Removed handhelds</h3>${rows(hiddenDevices,'recover','Restore')||'<p class="hint">None removed.</p>'}
+    <p class="hint">Your changes publish to the shared catalog. Restore a removed device to make it visible to everyone again.</p>
+    <h3>Removed ${noun}s</h3>${rows(hidden,'recover','Restore')||'<p class="hint">None removed.</p>'}
     <h3>Added or edited</h3>${rows(changed,'edit-device','Edit')||'<p class="hint">No personal edits yet.</p>'}
-    <div class="row end">${button('export-devices',icon('Download',16)+'Export changes','btn')}${button('new-device','Add handheld','primary btn')}</div>
+    <div class="row end">${button('export-devices',icon('Download',16)+'Export changes','btn')}${button(home?'new-device:home':'new-device','Add '+noun,'primary btn')}</div>
   </div>`)
 }
 
@@ -1344,7 +1448,7 @@ document.addEventListener('submit',async e=>{
     const score=raw===''?null:Math.round(1000*Number(raw)/total)/100
     const r={device,source,url,manual:true,score}
     personal.push(r)
-    if(await publish('Add a handheld review')){
+    if(await publish('Add a device review')){
       detail(device)
       if(score==null&&await rate(url))updatePage()
     }
@@ -1378,7 +1482,7 @@ document.addEventListener('click',async e=>{
   if(!session&&['new-device','catalog-changes','edit-device','remove-device','hide','recover','export-devices','add-review','delete-review','toggle','add','edit','remove','delete','import','do-import','restore','defaults'].includes(act))return
   switch(act){
     case 'accessory-history':{
-      const d=get(openId)
+      const d=openDevice()
       if(!d)return
       historyProduct=el.dataset.product
       historyStore=''
@@ -1388,7 +1492,7 @@ document.addEventListener('click',async e=>{
       tab.scrollIntoView({block:'nearest'})
       break
     }
-    case 'shop-tab':if(Object.hasOwn(shopTabs,id)&&get(openId))showShopTab(get(openId),id);break
+    case 'shop-tab':if(Object.hasOwn(shopTabs,id)&&openDevice())showShopTab(openDevice(),id);break
     case 'choose-stores':
       sourceTab='Shopping';modal.close()
       location.hash='sources';desktop.route();desktop.app('sources')?.render();break
@@ -1398,7 +1502,7 @@ document.addEventListener('click',async e=>{
     case 'store-toggle':{
       if(act==='all-stores')disabledStores.clear()
       else{
-        const url=stores()[id]?.url
+        const url=inventoryStores()[id]?.url
         if(!url)return
         if(disabledStores.has(url))disabledStores.delete(url)
         else disabledStores.add(url)
@@ -1420,26 +1524,35 @@ document.addEventListener('click',async e=>{
     case 'edit-info':if(session)editInfo(id);break
     case 'login':if(!session){modal.close();await signIn()}break
     case 'logout':await signOut();break
-    case 'new-device':deviceForm();break
-    case 'catalog-changes':manage();break
-    case 'edit-device':deviceForm(id);break
-    case 'remove-device':confirmChange('Remove '+title(get(id))+'?', 'This removes the handheld for all visitors, including after automatic updates. You can restore it in Catalog changes.','hide:'+id,'Remove handheld');break
+    case 'new-device':deviceForm(null,id==='home');break
+    case 'catalog-changes':manage(id==='home');break
+    case 'edit-device':deviceForm(id,Boolean(get(id)?.home));break
+    case 'remove-device':confirmChange('Remove '+title(get(id))+'?', 'This removes the device for all visitors, including after automatic updates. You can restore it in Catalog changes.','hide:'+id,'Remove device');break
     case 'hide':
       changes.removed.push(id)
-      if(await publish('Remove a handheld')){for(const [key,entry] of saved)if(entry.id===id)saved.delete(key);storeBookmarks()}
+      if(await publish('Remove a device')){for(const [key,entry] of saved)if(entry.id===id)saved.delete(key);storeBookmarks()}
       break
     case 'recover':
       changes.removed=changes.removed.filter(k=>k!==id)
-      desktop.app('handhelds')?.reset();await publish('Restore a handheld');break
+      desktop.app(id.startsWith('home-')?'consoles':'handhelds')?.reset();await publish('Restore a device');break
     case 'export-devices':exportSources(sharedState(),'overrides.json');break
     case 'theme':theme=theme==='dark'?'light':'dark';save('desktopTheme',theme);header();break
+    case 'console':{
+      const device=consoles().find(d=>d.id===id)
+      if(device){
+        if(el.closest('#start-menu'))desktop.open('consoles')
+        detail(id,'stores',saved.get(el.closest('[data-bookmark]')?.dataset.bookmark),true)
+      }
+      break
+    }
     case 'open':detail(id,'stores',saved.get(el.closest('[data-bookmark]')?.dataset.bookmark));break
     case 'save':{
       const selection=modal.contains(el)?modal.querySelector('.shop-content')?.selection:null
+      const home=el.closest('.home-card')||modal.contains(el)&&modal.dataset.view==='console'
       const bookmark=bookmarkVariant(get(id),selection)
       const key=el.closest('[data-bookmark]')?.dataset.bookmark||bookmarkKey(id,bookmark)
       if(!saved.delete(key)){
-        saved.set(key,{id,...bookmark})
+        saved.set(key,{id,...bookmark,...(home?{home:true}:{})})
         if(bookmark)toast('Saved '+bookmark.label)
       }
       storeBookmarks()
@@ -1451,8 +1564,12 @@ document.addEventListener('click',async e=>{
     }
     case 'compare':
       if(compare.includes(id))compare=compare.filter(k=>k!==id)
-      else if(compare.length===3)return toast('Choose up to three handhelds. Remove one to make room.')
-      else compare.push(id)
+      else if(compare.length===3)return toast('Choose up to three devices. Remove one to make room.')
+      else{
+        if(el.closest('.home-card')||modal.contains(el)&&modal.dataset.view==='console')compareHome.add(id)
+        else compareHome.delete(id)
+        compare.push(id)
+      }
       document.querySelectorAll('[data-action="compare:'+id+'"].compare').forEach(b=>b.outerHTML=compareBtn(id))
       tray();break
     case 'show-compare':metric='overall';comparison();break
@@ -1461,13 +1578,13 @@ document.addEventListener('click',async e=>{
     case 'metric':
       if(!Object.hasOwn(metrics,id))break
       metric=id
-      $('.bench').innerHTML=benchmarkChart(compare.map(get))
+      $('.bench').innerHTML=benchmarkChart(compare.map(compared))
       $('.bench [aria-pressed="true"]').focus({preventScroll:true})
       break
-    case 'clear-compare':compare=[];render();break
+    case 'clear-compare':compare=[];compareHome.clear();render();break
     case 'close':modal.close();break
     case 'rating':{
-      const links=get(id).reviews.filter(r=>!r.manual&&!isGuide(r)&&!r.url.includes('youtube.com'))
+      const links=(openDevice()||get(id)).reviews.filter(r=>!r.manual&&!isGuide(r)&&!r.url.includes('youtube.com'))
       if(!links.length)return toast('No web reviews to refresh.')
       el.disabled=true;el.textContent='Checking…'
       const scores=await Promise.all(links.map(r=>rate(r.url)))

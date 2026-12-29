@@ -1,3 +1,4 @@
+import {homeModels} from '../../../assets/home-consoles.js'
 import {marketClient} from './providers.js'
 import {combine,deviceKey} from '../../../lib.js'
 
@@ -15,7 +16,7 @@ async function devices(){
       read('https://tinythumbs.blog/data/overrides.json'),
       read('https://raw.githubusercontent.com/SirTinythumbs/TinyCorner/updates/latest.json').catch(()=>({}))
     ])
-    catalog=combine(base,latest.extra||[],shared.edits,shared.removed)
+    catalog=[...combine(base,latest.extra||[],shared.edits,shared.removed),...homeModels(shared)]
     validUntil=Date.now()+300000
   }
   return catalog

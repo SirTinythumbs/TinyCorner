@@ -192,6 +192,8 @@ export function withAutomaticReviews(device){
 }
 
 export function combine(base,automatic,edits,removed){
+  // The same overrides file also holds edits for the separate Home Consoles catalog.
+  edits=edits.filter(d=>!d.home)
   const hidden=new Set(removed),list=new Map()
   for(const d of [...base,...automatic.map(withAutomaticReviews),...edits])list.set(d.id,d)
   const names=new Set([...base,...edits].map(deviceKey))
