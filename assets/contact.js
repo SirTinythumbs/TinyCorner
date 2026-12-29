@@ -11,7 +11,7 @@ export async function submitContact({topic,subject,email,message,website},send=f
   if(website||!Object.hasOwn(topics,topic)||!subject.trim()||!message.trim()||
     subject.length>120||message.length>5000||email.length>254||/[\r\n]/.test(email+subject))return false
   const response=await send('https://formsubmit.co/ajax/'+recipient,{
-    method:'POST',credentials:'omit',signal:AbortSignal.timeout(75000),
+    method:'POST',credentials:'omit',signal:AbortSignal.timeout(120000),
     headers:{Accept:'application/json'},
     body:new URLSearchParams({
       _subject:'[Tinythumbs · '+topic+'] '+subject.trim(),
@@ -66,6 +66,7 @@ export function contactPage(pane,{hero,icon}){
     const fields=Array.from(form.elements).filter(el=>el.tagName!=='OUTPUT')
     for(const control of fields)control.disabled=true
     status.textContent='Sending…'
+    const slow=setTimeout(()=>{status.textContent='Still waiting for FormSubmit. Please keep this window open.'},12000)
     try{
       if(!await submitContact(payload))throw Error()
       form.reset()
@@ -76,6 +77,7 @@ export function contactPage(pane,{hero,icon}){
         'Email forwarding is awaiting activation. Please use the email address above for now.':
         'Delivery could not be confirmed. Your draft is still here. Try again or email the address above.'
     }finally{
+      clearTimeout(slow)
       for(const control of fields)control.disabled=false
     }
   }
