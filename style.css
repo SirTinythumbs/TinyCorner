@@ -286,6 +286,7 @@ thead th{text-align:center;vertical-align:bottom}
 .bench-label small{flex-shrink:0}
 .bench-track{height:9px;border-radius:8px;overflow:hidden;background:var(--border);margin:6px 0}
 .bench-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--purple),var(--violet))}
+.bench-source{gap:4px 17px}
 .bench-source a{font-size:12px;font-weight:550;gap:3px}
 .bench-note{padding-top:12px;line-height:1.55;border-top:1px solid var(--border)}
 @media(max-width:600px){
@@ -295,6 +296,11 @@ thead th{text-align:center;vertical-align:bottom}
   .bench-label{align-items:baseline}
   .bench-label b{display:block}
   .bench-label small{max-width:72px;text-align:right}
+}
+@media(max-width:425px){
+  .bench-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .bench-controls button{grid-column:span 2}
+  .bench-controls button:nth-child(n+4){grid-column:span 3}
 }
 :root[data-theme=light] .stars{color:#9a6100}
 :root[data-theme=light] .btn.compare{border-color:var(--border)}

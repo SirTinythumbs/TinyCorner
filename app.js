@@ -1,5 +1,5 @@
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
-import {benchmarks} from './benchmarks.js'
+import {benchmarks} from './benchmarks.js?v=gpu1'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
@@ -315,24 +315,53 @@ function toggleScores(el){
   panel.hidden=!panel.hidden
   el.setAttribute('aria-expanded',String(!panel.hidden))
 }
-const metrics={overall:'Overall',single:'Single-core',multi:'Multi-core'}
+const metrics={overall:'Overall',gpu:'GPU',cpu:'CPU',single:'Single-core',multi:'Multi-core'}
+const descriptions={
+  overall:'TinyThumbs index · 50% CPU, 50% GPU',
+  gpu:'Geekbench 6 Vulkan · GPU compute',
+  cpu:'Geekbench 6 · Combined CPU',
+  single:'Geekbench 6 CPU · Single-core',
+  multi:'Geekbench 6 CPU · Multi-core'
+}
+const points=value=>value.toLocaleString('en-US')
+function benchmarkLinks(run){
+  const source=(url,text)=>link(url,esc(text)+icon('ArrowUpRight',12),'text')
+  const sources=[]
+  if(metric==='overall'){
+    sources.push(source(run.url,'CPU '+points(run.cpu)+' · '+run.device))
+    if(run.gpuUrl)sources.push(source(run.gpuUrl,'GPU '+points(run.gpu)+' · '+run.gpuDevice))
+  }else if(metric==='gpu'){
+    if(run.gpuUrl)sources.push(source(run.gpuUrl,run.gpuName+' · '+run.gpuDevice))
+  }else{
+    sources.push(source(run.url,'Tested on '+run.device))
+  }
+  if(run.note&&metric!=='gpu')sources.push(`<span>${esc(run.note)}</span>`)
+  return sources.length?`<div class="bench-source">${sources.join('')}</div>`:''
+}
 let metric='overall'
 function benchmarkChart(items){
   const runs=items.flatMap(d=>benchmarks(d.chip).map(run=>({...run,model:title(d)})))
   const max=Math.max(0,...runs.map(run=>run[metric]||0))
-  return `<div class="bench-head"><div><h3 id="cpu-title">Chipset benchmarks</h3>
-    <span>Geekbench 6 CPU · Higher is better</span></div>
-    ${max?`<div class="bench-controls" role="group" aria-label="CPU metric">${Object.entries(metrics).map(([id,label])=>button('metric:'+id,label,'','',`aria-pressed="${metric===id}"`)).join('')}</div>`:''}</div>
+  const notes={
+    overall:'Overall gives equal weight to CPU and Vulkan GPU scores, using their geometric mean relative to the Snapdragon 865 (1,000 points). Both tests are required.',
+    gpu:'Vulkan measures GPU compute performance. Game frame rates also depend on drivers, cooling and emulator support.',
+    cpu:'CPU is the geometric mean of the single-core and multi-core results.',
+    single:'Single-core measures the performance of one CPU core.',
+    multi:'Multi-core measures performance across CPU cores working together.'
+  }
+  return `<div class="bench-head"><div><h3 id="chip-title">Chipset benchmarks</h3>
+    <span>${descriptions[metric]}</span></div>
+    <div class="bench-controls" role="group" aria-label="Benchmark metric">${Object.entries(metrics).map(([id,label])=>button('metric:'+id,label,'','',`aria-pressed="${metric===id}"`)).join('')}</div></div>
     <div class="bench-chart" aria-live="polite">${runs.map(run=>{
       const name=esc(run.model)+' · '+esc(run.name)
-      if(!run.url)return `<div class="bench-row"><div class="bench-label"><span>${name}</span><small>No verified result</small></div></div>`
       const score=run[metric]
+      if(!score)return `<div class="bench-row"><div class="bench-label"><span>${name}</span><small>${run.url?'No GPU result':'No verified result'}</small></div>${run.url?benchmarkLinks(run):''}</div>`
       return `<div class="bench-row"><div class="bench-label"><span><b>${esc(run.model)}</b> · ${esc(run.name)}</span>
-        <strong>${score.toLocaleString('en-US')}</strong></div>
+        <strong>${points(score)}</strong></div>
         <div class="bench-track" role="img" aria-label="${name} · ${metrics[metric]} ${score} points"><i style="width:${100*score/max}%"></i></div>
-        <div class="bench-source">${link(run.url,'Tested on '+esc(run.device)+icon('ArrowUpRight',12),'text')}${run.note?`<span>${esc(run.note)}</span>`:''}</div></div>`
+        ${benchmarkLinks(run)}</div>`
     }).join('')}</div>
-    ${max?'<p class="bench-note">Overall is the TinyThumbs CPU score, the rounded geometric mean of single-core and multi-core points. Each bar uses one linked test and scales to the highest result shown. Cooling and power settings affect results. GPU performance is excluded.</p>':'<p class="bench-note">These chipsets have no verified Geekbench 6 CPU runs in the catalog yet.</p>'}`
+    <p class="bench-note">${notes[metric]} ${max?'Higher is better. Bars scale to the highest result shown.':runs.some(r=>r.cpu)?'Choose CPU to compare available results.':'No verified Geekbench 6 runs for these chips yet.'}</p>`
 }
 function comparison(){
   const items=compare.map(get)
@@ -341,7 +370,7 @@ function comparison(){
   ${row('Price',d=>price(d.price))}${row('Availability',badge)}${row('Rating',ratingBreakdown)}
   ${row('Screen',d=>display(d)+' '+d.panel)}${row('OS',d=>d.os)}${row('Form',d=>d.form)}${row('Chipset<br>'+button('chart','Benchmarks ↓','text'),d=>esc(d.chip))}
   ${row('Store',d=>link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div>
-  <section class="bench" tabindex="-1" aria-labelledby="cpu-title">${benchmarkChart(items)}</section></div>`,'comparison')
+  <section class="bench" tabindex="-1" aria-labelledby="chip-title">${benchmarkChart(items)}</section></div>`,'comparison')
 }
 function detail(id){
   const d=get(id)

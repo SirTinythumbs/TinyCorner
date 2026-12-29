@@ -18,6 +18,12 @@ The Supabase Edge Function in [supabase/functions/tinycorner](supabase/functions
 
 Each successful save commits [data/overrides.json](data/overrides.json) to main and triggers Pages and the refresh job. The site checks the GitHub account ID, repository ID and access before opening the editor. Saves include the current file SHA to prevent stale edits. Reload and sign in again if GitHub reports a conflict. Allow time for the public deployment and cache refresh. Previous browser-only edits are never automatically uploaded.
 
+## Chipset comparisons
+
+The graph links to individual Geekbench 6 CPU and Vulkan compute runs. Each chipset uses a fixed reference run for each test, which can come from a different device. GPU results measure compute workloads. They do not predict a game's frame rate.
+
+The CPU score is the geometric mean of single-core and multi-core points. Overall weights CPU and GPU equally relative to the Retroid Pocket 5 with Snapdragon 865 ([CPU](https://browser.geekbench.com/v6/cpu/19546029), [GPU](https://browser.geekbench.com/v6/compute/5528147)). The formula is `round(1000 × sqrt((CPU / sqrt(1210 × 3525)) × (GPU / 3455)))`. Only the final result is rounded. Missing Vulkan tests leave Overall unscored while the CPU tabs remain available. Reference data lives in [benchmarks.js](benchmarks.js).
+
 ## Running locally
 
 A local retro handheld catalog and community reader. Run `node server.js` with Node.js 22 or later and open [TinyThumbs](http://127.0.0.1:4317/). There are no dependencies to install. The server listens on the loopback interface only. Use `node server.js --port 4320` to change ports. Stop it with Ctrl+C.
