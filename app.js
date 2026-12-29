@@ -1,4 +1,5 @@
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
+import {benchmarks} from './benchmarks.js'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
 const $=s=>document.querySelector(s)
@@ -298,20 +299,56 @@ function dialog(html,view='',id=null){
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
 }
+function ratingBreakdown(d){
+  if(!d.count)return '<span class="muted">Unscored</span>'
+  const rated=d.reviews.filter(r=>Number.isFinite(r.score))
+  return `<div class="rating-info">${stars(d)}
+    <button class="rated" type="button" data-action="rated:${esc(d.id)}" aria-expanded="false"
+      aria-controls="scores-${esc(d.id)}" aria-label="${d.count} rated · ${esc(title(d))} sources">${d.count} rated ${icon('ChevronDown',13)}</button>
+    <div class="score-links" id="scores-${esc(d.id)}" hidden>
+      ${rated.map(r=>link(r.url,`<span>${esc(sourcesById(r.source).name)}</span><b>${r.score}/10</b>${icon('ArrowUpRight',13)}`)).join('')}
+      <small>Scores converted to a 10-point scale · ${d.score.toFixed(1)}/10 average</small>
+    </div></div>`
+}
+function toggleScores(el){
+  const panel=document.getElementById(el.getAttribute('aria-controls'))
+  panel.hidden=!panel.hidden
+  el.setAttribute('aria-expanded',String(!panel.hidden))
+}
+const metrics={overall:'Overall',single:'Single-core',multi:'Multi-core'}
+let metric='overall'
+function benchmarkChart(items){
+  const runs=items.flatMap(d=>benchmarks(d.chip).map(run=>({...run,model:title(d)})))
+  const max=Math.max(0,...runs.map(run=>run[metric]||0))
+  return `<div class="bench-head"><div><h3 id="cpu-title">Chipset benchmarks</h3>
+    <span>Geekbench 6 CPU · Higher is better</span></div>
+    ${max?`<div class="bench-controls" role="group" aria-label="CPU metric">${Object.entries(metrics).map(([id,label])=>button('metric:'+id,label,'','',`aria-pressed="${metric===id}"`)).join('')}</div>`:''}</div>
+    <div class="bench-chart" aria-live="polite">${runs.map(run=>{
+      const name=esc(run.model)+' · '+esc(run.name)
+      if(!run.url)return `<div class="bench-row"><div class="bench-label"><span>${name}</span><small>No verified result</small></div></div>`
+      const score=run[metric]
+      return `<div class="bench-row"><div class="bench-label"><span><b>${esc(run.model)}</b> · ${esc(run.name)}</span>
+        <strong>${score.toLocaleString('en-US')}</strong></div>
+        <div class="bench-track" role="img" aria-label="${name} · ${metrics[metric]} ${score} points"><i style="width:${100*score/max}%"></i></div>
+        <div class="bench-source">${link(run.url,'Tested on '+esc(run.device)+icon('ArrowUpRight',12),'text')}${run.note?`<span>${esc(run.note)}</span>`:''}</div></div>`
+    }).join('')}</div>
+    ${max?'<p class="bench-note">Overall is the TinyThumbs CPU score, the rounded geometric mean of single-core and multi-core points. Each bar uses one linked test and scales to the highest result shown. Cooling and power settings affect results. GPU performance is excluded.</p>':'<p class="bench-note">These chipsets have no verified Geekbench 6 CPU runs in the catalog yet.</p>'}`
+}
 function comparison(){
   const items=compare.map(get)
   const row=(heading,fn)=>`<tr><th scope="row">${heading}</th>${items.map(d=>`<td>${fn(d)}</td>`).join('')}</tr>`
   dialog(`<div class="pad"><h2 id="dialogTitle">Compare handhelds</h2><div class="scroller"><table><thead><tr><th></th>${items.map(d=>`<th>${photo(d)}${button('open:'+d.id,esc(title(d)),'text')}</th>`).join('')}</tr></thead><tbody>
-  ${row('Price',d=>price(d.price))}${row('Availability',badge)}${row('Rating',d=>(stars(d)||'Unscored')+(d.count?' · '+d.count+' rated':''))}
-  ${row('Screen',d=>display(d)+' '+d.panel)}${row('OS',d=>d.os)}${row('Form',d=>d.form)}${row('Chipset',d=>esc(d.chip))}
-  ${row('Store',d=>link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div></div>`,'comparison')
+  ${row('Price',d=>price(d.price))}${row('Availability',badge)}${row('Rating',ratingBreakdown)}
+  ${row('Screen',d=>display(d)+' '+d.panel)}${row('OS',d=>d.os)}${row('Form',d=>d.form)}${row('Chipset<br>'+button('chart','Benchmarks ↓','text'),d=>esc(d.chip))}
+  ${row('Store',d=>link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div>
+  <section class="bench" tabindex="-1" aria-labelledby="cpu-title">${benchmarkChart(items)}</section></div>`,'comparison')
 }
 function detail(id){
   const d=get(id)
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="art big ${tint(d)}">${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
-  <div class="row">${stars(d)}<span class="muted">${d.count?d.count+' scored review'+(d.count===1?'':'s')+' · ':''}${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span></div>
+  <div class="detail-rating">${ratingBreakdown(d)}<span class="muted">${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span></div>
   <dl>${[['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <div class="row buy">${link(d.url,(d.price?'From '+price(d.price)+' · ':'')+storeName(d)+icon('ArrowUpRight',16),'btn primary')}${compareBtn(id)}</div>
   <p class="hint">${d.manual?'Catalog update · Saved':d.announcement?'Announcement · Published':offers[id]?'Store updated':'Store snapshot from'} ${date(d.checked)}. ${d.announcement?'Specifications are pending confirmation.':'USD prices and availability vary by configuration and region.'}</p>
@@ -463,10 +500,12 @@ function updateReadingView(){
     return
   }
   const top=modal.scrollTop,left=modal.querySelector('.scroller')?.scrollLeft
+  const expanded=new Set([...modal.querySelectorAll('.rated[aria-expanded="true"]')].map(b=>b.dataset.action))
   const focus=document.activeElement
   const action=focus?.dataset.action,href=focus?.getAttribute('href')
   if(view==='comparison')comparison()
   else detail(openId)
+  for(const b of modal.querySelectorAll('.rated'))if(expanded.has(b.dataset.action))toggleScores(b)
   modal.scrollTop=top
   if(left)modal.querySelector('.scroller').scrollLeft=left
   const target=[...modal.querySelectorAll('button,a')].find(el=>
@@ -700,7 +739,15 @@ document.addEventListener('click',async e=>{
       else compare.push(id)
       document.querySelectorAll('[data-action="compare:'+id+'"].compare').forEach(b=>b.outerHTML=compareBtn(id))
       tray();break
-    case 'show-compare':comparison();break
+    case 'show-compare':metric='overall';comparison();break
+    case 'rated':toggleScores(el);break
+    case 'chart':$('.bench').focus({preventScroll:true});$('.bench').scrollIntoView({block:'start'});break
+    case 'metric':
+      if(!Object.hasOwn(metrics,id))break
+      metric=id
+      $('.bench').innerHTML=benchmarkChart(compare.map(get))
+      $('.bench [aria-pressed="true"]').focus({preventScroll:true})
+      break
     case 'clear-compare':compare=[];render();break
     case 'close':modal.close();break
     case 'rating':{
