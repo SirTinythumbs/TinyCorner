@@ -1,6 +1,6 @@
 // Supabase OAuth broker. GitHub secrets never enter the public Pages application.
 import {cacheCatalog} from './cache.js'
-const site='https://tinythumbs.blog/'
+const site='https://admin.tinythumbs.blog/'
 const origin=new URL(site).origin
 const repo='/repos/SirTinythumbs/TinyCorner', file=repo+'/contents/data/overrides.json'
 const owner=20562923, repository=1515779035

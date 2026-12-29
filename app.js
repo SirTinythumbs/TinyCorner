@@ -1,4 +1,3 @@
-import {connect,startLogin} from './publisher.js?v=oauth4'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, reviewMatch, sourceList, isNewListing } from './lib.js'
 
@@ -29,8 +28,14 @@ function toast(s){
 function read(k,fallback){try{return JSON.parse(localStorage.getItem('tt.'+k))??fallback}catch{return fallback}}
 function save(k,v){try{localStorage.setItem('tt.'+k,JSON.stringify(v))}catch{toast('Browser storage is full or unavailable. Changes apply to this tab only.')}}
 const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+const admin=location.origin==='https://admin.tinythumbs.blog'
+const asset=path=>new URL(path,import.meta.url).href
+if(!admin){
+  // Drop any old tab-scoped editor credentials from before the domain split.
+  try{sessionStorage.removeItem('tinycorner.session');sessionStorage.removeItem('tinycorner.oauth')}catch{}
+}
 const firstLive=local?null:readLive().catch(()=>null)
-const [base,photos,seed,apps,shared]=await Promise.all(['devices','photos','news','apps','overrides'].map(n=>fetch('data/'+n+'.json',n==='overrides'?{cache:'no-store'}:{}).then(r=>r.json())))
+const [base,photos,seed,apps,shared]=await Promise.all(['devices','photos','news','apps','overrides'].map(n=>fetch(asset('data/'+n+'.json'),n==='overrides'?{cache:'no-store'}:{}).then(r=>r.json())))
 let live=null,checkingLive=false,lastStaticCheck=Date.now()
 const snapshotUrl='https://raw.githubusercontent.com/SirTinythumbs/TinyCorner/updates/latest.json'
 let current=read('latest',{})
@@ -72,9 +77,10 @@ async function publish(message){
   return true
 }
 async function signIn(resume=false){
-  if(pending||window.top!==window.self)return
+  if(!admin||pending||window.top!==window.self)return
   busy(true)
   try{
+    const {connect,startLogin}=await import('./publisher.js?v=admin1')
     if(!resume){await startLogin();return}
     const editor=await connect()
     if(!editor)return
@@ -87,7 +93,7 @@ async function signIn(resume=false){
   }catch(error){
     dialog(`<div class="pad"><h2 id="dialogTitle">GitHub sign-in</h2><p>${esc(error.message)}</p>
       <div class="row end">${button('close','Close','btn')}${button('login','Try again','btn primary')}</div></div>`)
-  }finally{busy(false)}
+  }finally{busy(false);$('#owner-login').disabled=false}
 }
 async function signOut(){
   const editor=session
@@ -164,7 +170,7 @@ function rebuild(){
 const get=id=>catalog.find(d=>d.id===id)
 const navItems=[['handhelds','Gamepad2','Handhelds'],['dual','Rows2','Dual Screen'],['community','Radio','Community'],['sources','Library','Sources']]
 function header(){
-  $('#account').innerHTML=button(session?'logout':'login',session?'Sign out':'GitHub login','text')
+  if(admin)$('#account').innerHTML=session?button('logout','Sign out','text'):''
   document.documentElement.dataset.theme=theme
   $('nav').innerHTML=navItems.map(([id,g,label])=>`<a href="#${id}" ${id===page?'aria-current="page"':''}>${icon(g,19)}${label}</a>`).join('')
   $('.tools').innerHTML=`<a class="saved ${page==='saved'?'selected':''}" href="#saved">${icon('Bookmark',19)}<span>Saved</span><b>${visibleBookmarks(saved,byId)}</b></a><i></i>${button('theme',icon(theme==='dark'?'Sun':'Moon',20),'square','Use '+(theme==='dark'?'light':'dark')+' theme')}`
@@ -176,10 +182,10 @@ function hero(name,subtitle,search=false){
 }
 function photo(d){
   if(safeUrl(d.image))return `<img class="device custom-photo" referrerpolicy="no-referrer" alt="${esc(title(d))}" src="${esc(d.image)}">`
-  if(!photos[d.id])return '<img class="device placeholder" src="assets/tiny.svg" alt="">'
+  if(!photos[d.id])return `<img class="device placeholder" src="${asset('assets/tiny.svg')}" alt="">`
   const [x,y,w,h,height,path]=photos[d.id]
   const mask='cut-'+d.id+'-'+ ++serial
-  return `<svg class="device" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${esc(title(d))}"><clipPath id="${mask}"><path d="${path}"/></clipPath><image width="360" height="${height}" href="assets/devices/${d.id}.webp" clip-path="url(#${mask})"/></svg>`
+  return `<svg class="device" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${esc(title(d))}"><clipPath id="${mask}"><path d="${path}"/></clipPath><image width="360" height="${height}" href="${asset('assets/devices/'+d.id+'.webp')}" clip-path="url(#${mask})"/></svg>`
 }
 let serial=0
 const badge=d=>`<span class="badge ${d.stock.split(' ')[0].toLowerCase()}">${d.stock}</span>`
@@ -743,6 +749,11 @@ document.addEventListener('keydown',e=>{
 })
 function render(){
   document.body.classList.toggle('owner',Boolean(session))
+  if(admin){
+    $('#access').hidden=Boolean(session)
+    $('#workspace').hidden=!session
+    if(!session)document.title='TinyThumbs · Owner sign-in'
+  }
   header();tray()
   if(page==='dual')dual()
   else if(page==='community')community()
@@ -757,7 +768,7 @@ function route(){
 }
 window.addEventListener('hashchange',route)
 rebuild();route()
-if(!local)signIn(true)
+if(admin)signIn(true)
 $('#fresh').textContent='Prices in USD · Inventory checked '+date(initial)
 refresh();stock()
 setInterval(()=>{if(!document.hidden){refresh();stock()}},900000)
@@ -775,7 +786,7 @@ async function checkLive(initialRequest){
       if(live&&Date.now()-Date.parse(live.published_at)<1800000)return
       if(session||Date.now()-lastStaticCheck<120000)return
       lastStaticCheck=Date.now()
-      const r=await fetch('data/overrides.json',{cache:'no-store',signal:AbortSignal.timeout(6000)})
+      const r=await fetch(asset('data/overrides.json'),{cache:'no-store',signal:AbortSignal.timeout(6000)})
       if(!r.ok||deferLive()||session)return
       next=await r.json()
       if(deferLive()||session)return
@@ -809,7 +820,7 @@ if(!local){
   window.addEventListener('online',()=>checkLive())
   modal.addEventListener('close',()=>{if(!pending)checkLive()})
 }
-window.addEventListener('pageshow',e=>{if(e.persisted&&!local&&!session)signIn(true)})
+window.addEventListener('pageshow',e=>{if(e.persisted&&admin&&!session)signIn(true)})
 window.addEventListener('pagehide',()=>{if(session){session=null;modal.close();render()}})
 
 

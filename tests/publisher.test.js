@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {handle} from '../supabase/functions/tinycorner/index.js'
 
 const owner={id:20562923}, repo={id:1515779035,owner,permissions:{push:true}}
-const site='https://tinythumbs.blog'
+const site='https://admin.tinythumbs.blog'
 const file={sha:'a'.repeat(40),content:btoa(JSON.stringify({edits:[],removed:[]}))}
 const state={edits:[],removed:[],reviews:[],sources:[{name:'🎮 日本'}]}
 function setup(t,...queue){
@@ -28,12 +28,12 @@ function setup(t,...queue){
   return {call,writes,sessions}
 }
 const auth={action:'login',code:'abcdefghij',verifier:'2'.repeat(64)}
-test('only the HTTPS site at the root domain can start an editor session',async()=>{
+test('only the HTTPS admin site can start an editor session',async()=>{
   const preflight=origin=>handle(new Request('https://example.org',{method:'OPTIONS',headers:{Origin:origin}}))
   const allowed=await preflight(site)
   assert.equal(allowed.status,204)
   assert.equal(allowed.headers.get('Access-Control-Allow-Origin'),site)
-  for(const other of ['http://tinythumbs.blog','https://www.tinythumbs.blog','https://sirtinythumbs.github.io'])
+  for(const other of ['https://tinythumbs.blog','http://admin.tinythumbs.blog','https://www.tinythumbs.blog','https://sirtinythumbs.github.io'])
     assert.equal((await preflight(other)).status,403)
 })
 test('visitors, invalid sessions, bad origins and other GitHub users cannot publish',async t=>{
@@ -41,6 +41,7 @@ test('visitors, invalid sessions, bad origins and other GitHub users cannot publ
   assert.equal((await call({action:'save'})).status,401)
   assert.equal((await call({action:'save',ticket:'a'.repeat(64)})).status,401)
   assert.equal((await call(auth,'https://example.org')).status,403)
+  assert.equal((await call(auth,'https://tinythumbs.blog')).status,403)
   assert.equal((await call(auth)).status,403)
   assert.equal(sessions.size,0)
   assert.equal(writes.length,0)

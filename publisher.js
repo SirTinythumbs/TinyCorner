@@ -1,5 +1,9 @@
 const service='https://oarsrcmxwwdxeawkiidq.supabase.co/functions/v1/tinycorner'
-const site='https://tinythumbs.blog/'
+const site='https://admin.tinythumbs.blog/'
+function requireAdmin(){
+  if(location.origin!==new URL(site).origin||window.top!==window.self)
+    throw Error('Open the admin site directly to sign in.')
+}
 const key='tinycorner.session', flowKey='tinycorner.oauth'
 const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')
 async function request(action,body={}){
@@ -14,8 +18,7 @@ async function request(action,body={}){
   return data
 }
 export async function startLogin(register=false){
-  if(window.top!==window.self)throw Error('Open TinyCorner directly to sign in.')
-  if(location.origin!==new URL(site).origin){location.assign(site+'?login=1');return}
+  requireAdmin()
   const {clientId,slug}=await request('client')
   const state=random(),verifier=random()
   if(register&&slug)return install(slug)
@@ -49,6 +52,7 @@ function install(slug){
   location.replace('https://github.com/apps/'+encodeURIComponent(slug)+'/installations/new')
 }
 export async function connect(){
+  requireAdmin()
   const params=new URLSearchParams(location.search)
   let result,ticket=sessionStorage.getItem(key)
   if(params.has('code')||params.has('error')){
