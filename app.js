@@ -1,4 +1,5 @@
 import {topics,infoMarkup} from './info.js'
+import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,searchStores,storeSearch} from './shopping.js?v=2'
 import {historyFile,recordPrices,priceSeries} from './price-history.js'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
@@ -53,7 +54,7 @@ const creditsData=fetch(asset('data/credits.json')).then(r=>r.json()).catch(()=>
 const defaultAbout=fetch(asset('data/about.txt')).then(r=>r.ok?r.text():null).catch(()=>null)
 const [base,photos,seed,apps,shared]=await Promise.all(['devices','photos','news','apps','overrides'].map(n=>fetch(asset('data/'+n+'.json'),n==='overrides'?{cache:'no-store'}:{}).then(r=>r.json())))
 let live=null,checkingLive=false,lastStaticCheck=Date.now()
-const snapshotUrl='https://raw.githubusercontent.com/SirTinythumbs/TinyCorner/updates/latest.json'
+const watchInventory=inventoryWatcher()
 let current=read('latest',{})
 let devices=[],byId={},hiddenDevices=[]
 let session=null, pending=false
@@ -139,12 +140,13 @@ function rebuildDevices(){
   groupOptions.Brand=unique([...primaryBrands,...devices.map(d=>d.brand)])
   groupOptions.Chipset=unique(devices.map(d=>d.chip)).sort()
 }
-async function loadSnapshot(){
+async function loadSnapshot(commit){
   try{
-    const response=await fetch(snapshotUrl,{cache:'no-store',signal:AbortSignal.timeout(9000)})
-    if(!response.ok)return false
+    const response=await fetch(inventoryUrl(commit),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(9000)})
+    if(!response.ok)return null
     const snapshot=await response.json()
-    if(!snapshot.updated||!snapshot.news)return false
+    if(!newerSnapshot(snapshot,current))return false
+    if(commit)snapshot.commit=commit
     current=snapshot
     save('latest',current)
     for(const [id,entry] of Object.entries(snapshot.stock||{})){
@@ -152,7 +154,7 @@ async function loadSnapshot(){
     }
     ratings={...snapshot.ratings,...ratings}
     return true
-  }catch{return false}
+  }catch{return null}
 }
 const sourcesById=id=>sources.find(s=>s.id===id)
 
@@ -629,7 +631,7 @@ async function loadHistory(d){
   const path=historyFile(d)
   const cached=archives.get(path)
   if(cached?.revision===current.updated)return cached.result
-  const result=fetch(snapshotUrl.replace('latest.json',path),{cache:'no-store',signal:AbortSignal.timeout(9000)})
+  const result=fetch(inventoryUrl(current.commit).replace('latest.json',path),{cache:'no-store',signal:AbortSignal.timeout(9000)})
     .then(async r=>{
       if(r.status===404)return {}
       if(!r.ok)throw Error()
@@ -863,7 +865,7 @@ function storeForm(){
   dialog(`<form class="pad" id="store-form"><h2 id="dialogTitle">Add shopping source</h2>
     <label>Store name<input required maxlength="65" name="name" placeholder="Store name"></label>
     <label>Store homepage<input type="url" required name="url" placeholder="https://example.com/"></label>
-    <p class="hint">Use a Shopify store with a public USD catalog. The next inventory check matches handhelds automatically. This adds the store for everyone.</p>
+    <p class="hint">Use a Shopify store with a public USD catalog. Saving starts an inventory check for everyone. Prices appear automatically when it finishes.</p>
     <div class="row end">${button('close','Cancel','btn')}<button class="btn primary">Add store</button></div></form>`)
 }
 function sourcePage(main){
@@ -1347,7 +1349,16 @@ async function checkLive(initialRequest){
     }
     updatePage()
   }catch{ /* The static catalog and scheduled feed remain available offline. */ }
-  finally{checkingLive=false}
+  finally{
+    checkingLive=false
+    if(!document.hidden&&!deferLive()&&(current.updated||!refreshing)){
+      const updated=await watchInventory(stores(),live,current,loadSnapshot)
+      if(updated){
+        await Promise.all(active().map(syncSource))
+        inventoryStatus();updatePage()
+      }
+    }
+  }
 }
 if(!local){
   checkLive(firstLive)
