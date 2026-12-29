@@ -57,13 +57,6 @@
       "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSru2EdeBc-HUneASUGiYAg",
       "name": "Creative4Gaming",
       "active": true
-    },
-    {
-      "id": "701140c9-9794-4877-afee-fc2bdcab623f",
-      "name": "Libretro (temporary test TC8153)",
-      "url": "https://www.libretro.com/",
-      "feed": "https://www.libretro.com/index.php/feed/",
-      "active": true
     }
   ],
   "reviews": []
