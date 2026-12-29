@@ -69,7 +69,7 @@ export const safeUrl = str => {
   return ''
 }
 // Derive previews from the destination so older cached stories work too.
-export function videoPreview(url,thumbnail){
+export function youtubeId(url){
   const href=safeUrl(url)
   if(!href)return null
   const u=new URL(href),host=u.hostname.replace(/^www\./,''),path=u.pathname
@@ -78,7 +78,14 @@ export function videoPreview(url,thumbnail){
   else if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){
     id=path==='/watch'?u.searchParams.get('v'):path.match(/^\/(?:shorts|live|embed|v)\/([^/]+)/)?.[1]
   }
-  if(id&&/^[\w-]{11}$/.test(id))return {thumbnail:'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}
+  return id&&/^[\w-]{11}$/.test(id)?id:null
+}
+export function videoPreview(url,thumbnail){
+  const href=safeUrl(url)
+  if(!href)return null
+  const id=youtubeId(href)
+  if(id)return {thumbnail:'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}
+  const u=new URL(href),host=u.hostname.replace(/^www\./,''),path=u.pathname
 
   if(/\.(mp4|webm|mov|m4v|ogv)$/i.test(path)||
     (host==='vimeo.com'&&/^\/\d+(\/|$)/.test(path))||

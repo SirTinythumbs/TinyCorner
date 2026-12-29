@@ -1,4 +1,4 @@
-name: Refresh handhelds and community news
+name: Refresh handhelds, home consoles and community news
 on:
   workflow_dispatch:
   schedule:
@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/**'
+      - 'assets/home-consoles.js'
+      - 'assets/home-stock.js'
       - 'lib.js'
       - 'shopping.js'
       - 'price-history.js'

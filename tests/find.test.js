@@ -1,6 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {catalogFilter,searchCriteria,externalSearch} from '../assets/find.js'
+import {catalogFilter,searchCriteria,externalSearch,catalogSettings} from '../assets/find.js'
+
+test('window catalog preferences round-trip and discard obsolete filters and invalid prices',()=>{
+  const groups={Brand:['AYN','Anbernic'],Availability:['In stock']}
+  const load=(state,max)=>catalogSettings(state,groups,['Featured','Top rated'],max,'grid')
+  const saved={query:'pocket',view:'list',sort:'Top rated',range:[35,750],expanded:true,
+    filters:{Brand:['AYN','Anbernic'],Availability:['In stock']}}
+  assert.deepEqual(load(JSON.parse(JSON.stringify(saved)),1500),saved)
+  const cleaned=load({...saved,sort:'old',filters:{Brand:['AYN','old'],Stale:['Unlisted']}},600)
+  assert.deepEqual(cleaned.filters,{Brand:['AYN']})
+  assert.deepEqual(cleaned.range,[0,600])
+  assert.equal(cleaned.sort,'Featured')
+  assert.deepEqual(load({range:[100,0]},600).range,[0,600])
+})
 
 test('quick search narrows by all selected fields and includes the budget boundary',()=>{
   const data=new Map(Object.entries({terms:'  pocket 6 ',Brand:'Retroid',Budget:'250',Availability:'In stock'}))

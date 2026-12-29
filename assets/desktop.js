@@ -1,5 +1,70 @@
 import {icon,sprite} from './icons.js?v=contact1'
 
+const windowKey=id=>'window.'+id
+const minWidth=400,minHeight=235
+
+// Keep the normal rectangle even when the window temporarily fills the desktop.
+export function readWindow(id,read){
+  const saved=read(windowKey(id),null)
+  if(!saved)return {}
+  const {left,top,width,height,tall}=saved
+  if(![left,top,width,height].every(Number.isFinite)||left<0||top<0||width<=0||height<=0)return {}
+  return {rect:{left,top,width,height},restoreHeight:tall===true?{top,height}:null}
+}
+export function saveWindow({id,rect,restoreHeight},save){
+  save(windowKey(id),{...rect,...restoreHeight,tall:Boolean(restoreHeight)})
+}
+export function fitWindow({rect,restoreHeight},W,H){
+  const width=Math.min(W,Math.max(minWidth,rect.width))
+  const height=restoreHeight?H:Math.min(H,Math.max(minHeight,rect.height))
+  return {width,height,left:Math.min(rect.left,W-width),top:Math.min(rect.top,H-height)}
+}
+
+// Taskbar order follows creation, while the stack follows activation.
+// Keep browsing preferences separate from the navigation history.
+export function desktopState(windows,order,full){
+  return {
+    tasks:[...windows.keys()],
+    stack:order.map(win=>win.id),
+    minimized:order.filter(win=>win.minimized).map(win=>win.id),
+    full
+  }
+}
+
+export function restoreDesktop(state,apps){
+  if(!Array.isArray(state?.tasks)||!Array.isArray(state.stack)||!Array.isArray(state.minimized))return
+  const available=new Set(apps.map(([id])=>id))
+  const tasks=[...new Set(state.tasks.filter(id=>available.has(id)))]
+  const stack=[...new Set(state.stack.filter(id=>tasks.includes(id)))]
+  if(stack.length!==tasks.length||(!tasks.length&&state.tasks.length))return
+  const minimized=new Set(state.minimized)
+  const active=stack.findLast(id=>!minimized.has(id))
+  return {tasks,stack,minimized,active,full:Boolean(active&&state.full===true)}
+}
+
+const viewsKey='tt.windowViews'
+const innerScrollers=pane=>pane.querySelectorAll('.checklist, .manual article:not([hidden])')
+function scrollPosition({pane,pendingScroll}){
+  return pendingScroll??{top:pane.scrollTop,inner:Array.from(innerScrollers(pane),el=>el.scrollTop)}
+}
+
+export function windowViews(windows){
+  // Only apps that explicitly provide browsing settings contribute controls.
+  // Never serialize arbitrary forms, contact messages or editor drafts.
+  return Object.fromEntries(Array.from(windows,([id,win])=>[id,{
+    controls:win.app.snapshot?.(),scroll:scrollPosition(win)
+  }]))
+}
+
+export function restoreScroll(win){
+  const {pane,pendingScroll:pos}=win
+  if(!pos||!pane.clientHeight||win.loading)return
+  const top=value=>Number.isFinite(value)&&value>0?value:0
+  pane.scrollTop=top(pos.top)
+  innerScrollers(pane).forEach((el,i)=>el.scrollTop=top(pos.inner?.[i]))
+  win.pendingScroll=null
+}
+
 // Each app owns one pane. Only the front window hosts the shared tabs,
 // comparison tray and owner controls. Mobile shows just that window.
 export function mountDesktop({items,search,onOpen,createApp,read,save}){
@@ -10,14 +75,16 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   const mobile=matchMedia('(max-width:760px)')
   const windows=new Map()
   let order=[],current=null,full=false
-  const apps=[...items,['info','Info','Info'],['search','Search','Search']]
-  root.style.setProperty('--last-step',apps.length-2)
+  const launchers=[...items,['info','Info','Info'],['search','Search','Search']]
+  const viewers=[['reader','Newspaper','Reader'],['player','Play','TinyMediaPlayer']]
+  const apps=[...launchers,...viewers]
+  root.style.setProperty('--last-step',launchers.length-2)
   const link=([id,g,label])=>
-    `<a href="#${id}" aria-label="${label}">${sprite(g)}<span>${label}</span></a>`
-  const links=apps.map(link).join('')
+    `<a href="#${id}" draggable="false" aria-label="${label}">${sprite(g)}<span>${label}</span></a>`
+  const links=launchers.map(link).join('')
   const control=(id,g,label)=>`<button type="button" id="${id}" title="${label}" aria-label="${label}">${icon(g)}</button>`
   root.innerHTML=`
-    <div class="shortcuts" aria-label="Desktop shortcuts" role="group">${apps.slice(0,-1).map(link).join('')}</div>
+    <div class="shortcuts" aria-label="Desktop shortcuts" role="group">${launchers.slice(0,-1).map(link).join('')}</div>
     <div class="parking" hidden>
       <div class="tab-row">
         <nav class="window-tabs" aria-label="Window tabs">${items.map(link).join('')}</nav>
@@ -109,13 +176,16 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     // Cascade in opening order, independent of which task has focus.
     let step=0
     for(const win of windows.values()){
-      win.frame.style.setProperty('--step',win.id==='search'?0:step++)
+      win.frame.style.setProperty('--step',win.id==='search'?0:Math.min(step++,launchers.length-2))
       const front=win===current
+      const hidden=win.minimized||(single&&!front)
+      if(hidden&&!win.frame.hidden)win.pendingScroll=scrollPosition(win)
       win.frame.classList.toggle('active',front)
       win.frame.classList.toggle('maximized',single&&front)
       win.frame.style.zIndex=order.indexOf(win)+1
-      win.frame.hidden=win.minimized||(single&&!front)
+      win.frame.hidden=hidden
       win.bar.hidden=single
+      if(!single)fit(win)
       win.task.setAttribute('aria-pressed',String(front))
       if(front)win.pane.id='main'
       else win.pane.removeAttribute('id')
@@ -133,6 +203,8 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     if(mobile.matches&&current)current.footer.append(tools)
     else clock.before(tools)
     row.hidden=!single
+    windows.forEach(restoreScroll)
+    current?.app.reveal?.()
     mobileFind.setAttribute('aria-pressed',String(current?.id==='search'))
     for(const a of tabs.children){
       if(a.hash==='#'+current?.id)a.setAttribute('aria-current','page')
@@ -145,6 +217,8 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     fullButton.setAttribute('aria-label',fullButton.title)
     fullButton.innerHTML=icon(full?'Shrink':'Expand')
     if(!root.hidden)document.title='Tinythumbs · '+(current?.name||'Desktop')
+    // The history entry survives refresh without sharing open apps between tabs.
+    history.replaceState({...history.state,ttDesktop:desktopState(windows,order,full)},'')
   }
   function activate(win,historyMode='replace'){
     hideMenu()
@@ -155,18 +229,22 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       order=order.filter(other=>other!==win)
       order.push(win)
     }else full=false
-    layout()
     const hash='#'+(win?.id||'desktop')
     if(historyMode&&location.hash!==hash)
       history[historyMode+'State'](null,'',hash)
+    layout()
   }
   function dismiss(win,close){
+    rememberDefault(win)
     if(close){
+      win.app.dispose?.()
+      win.viewerTab?.remove()
       windows.delete(win.id)
       order=order.filter(other=>other!==win)
       win.frame.remove()
       win.task.remove()
     }else win.minimized=true
+    if(win===current&&mobile.matches&&!order.some(other=>!other.minimized))return open('community','replace')
     if(win===current)activate(order.findLast(other=>!other.minimized)??null)
     else layout()
     const focusTarget=current?.task||start
@@ -181,21 +259,102 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     const target=(full&&tabs.querySelector('[aria-current]'))||fullButton
     target.focus({preventScroll:true})
   }
-  function dragBar({bar,frame}){
-    let drag
-    bar.onpointerdown=e=>{
-      if(e.button!==0||e.target.closest('button')||full||mobile.matches)return
-      drag={x:e.clientX-frame.offsetLeft,y:e.clientY-frame.offsetTop}
-      bar.setPointerCapture(e.pointerId)
-    }
-    bar.onpointermove=e=>{
-      if(!drag)return
-      frame.style.left=Math.max(0,Math.min(root.clientWidth-frame.offsetWidth,e.clientX-drag.x))+'px'
-      frame.style.top=Math.max(0,Math.min(root.clientHeight-frame.offsetHeight,e.clientY-drag.y))+'px'
-    }
-    bar.onlostpointercapture=()=>{drag=null}
+  const bounds=frame=>({left:frame.offsetLeft,top:frame.offsetTop,width:frame.offsetWidth,height:frame.offsetHeight})
+  // Untouched windows use the CSS cascade until closed or refreshed. Don't
+  // overwrite a saved layout with a mobile, hidden or full-screen rectangle.
+  function rememberDefault(win){
+    if(win.rect||full||mobile.matches||win.frame.hidden||!root.clientWidth||!root.clientHeight)return
+    win.rect=bounds(win.frame)
+    if(!readWindow(win.id,read).rect)saveWindow(win,save)
   }
-  function makeWindow([id,g,name]){
+  window.addEventListener('pagehide',()=>{
+    windows.forEach(rememberDefault)
+    // Take one synchronous snapshot per tab, even if refresh follows a keystroke.
+    try{sessionStorage.setItem(viewsKey,JSON.stringify(windowViews(windows)))}
+    catch{ /* Browsing still works if session storage is blocked. */ }
+  })
+  function fit(win){
+    if(!win.rect||full||mobile.matches||!root.clientWidth)return
+    const {left,top,width,height}=fitWindow(win,root.clientWidth,root.clientHeight)
+    Object.assign(win.frame.style,{
+      width:width+'px',height:height+'px',left:left+'px',top:top+'px'
+    })
+  }
+  function windowControls(win){
+    const {bar,frame}=win
+    let drag
+    const clamp=(n,min,max)=>Math.max(min,Math.min(n,max))
+    function bind(handle,edge){
+      // The footer link doubles as a resize target. Keep ordinary clicks and
+      // keyboard activation, but never navigate at the end of a drag.
+      const link=handle.matches('a')
+      let moved=false
+      if(link)handle.onclick=e=>{
+        if(moved&&e.detail>0)e.preventDefault()
+      }
+      handle.onpointerdown=e=>{
+        moved=false
+        if(drag||e.button!==0||e.target.closest('button,a')||full||mobile.matches)return
+        if(!link)e.preventDefault()
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,...bounds(frame)}
+        handle.setPointerCapture(e.pointerId)
+      }
+      handle.onpointermove=e=>{
+        if(drag?.id!==e.pointerId||full||mobile.matches)return
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+        if(link&&!moved&&Math.max(Math.abs(dx),Math.abs(dy))<5)return
+        moved=true
+        const W=root.clientWidth,H=root.clientHeight
+        let {left,top,width,height}=drag
+        if(!edge){
+          left=clamp(left+dx,0,W-width)
+          top=clamp(top+dy,0,H-height)
+        }else{
+          const minW=Math.min(minWidth,width),minH=Math.min(minHeight,height)
+          if(edge.includes('e'))width=clamp(width+dx,minW,W-left)
+          if(edge.includes('s'))height=clamp(height+dy,minH,H-top)
+          if(edge.includes('w')){
+            const right=left+width
+            left=clamp(left+dx,0,right-minW)
+            width=right-left
+          }
+          if(edge.includes('n')){
+            const bottom=top+height
+            top=clamp(top+dy,0,bottom-minH)
+            height=bottom-top
+          }
+          if(height!==drag.height)win.restoreHeight=null
+        }
+        win.rect={left,top,width,height}
+        fit(win)
+      }
+      handle.onlostpointercapture=e=>{
+        if(drag?.id!==e.pointerId)return
+        drag=null
+        if(moved)saveWindow(win,save)
+      }
+    }
+    bind(bar,'')
+    const info=win.footer.querySelector('.about')
+    if(info)bind(info,'se')
+    for(const edge of ['n','s','e','w','ne','nw','se','sw']){
+      const handle=document.createElement('div')
+      handle.className='resize-edge '+edge
+      handle.style.cursor=edge+'-resize'
+      handle.setAttribute('aria-hidden','true')
+      frame.append(handle)
+      bind(handle,edge)
+      if(edge==='n'||edge==='s')handle.ondblclick=()=>{
+        if(full||mobile.matches)return
+        const {top,height,...horizontal}=bounds(frame)
+        win.rect={...horizontal,...(win.restoreHeight||{top:0,height:root.clientHeight})}
+        win.restoreHeight=win.restoreHeight?null:{top,height}
+        fit(win)
+        saveWindow(win,save)
+      }
+    }
+  }
+  function makeWindow([id,g,name],view){
     const frame=document.createElement('section')
     frame.className='window'
     frame.setAttribute('aria-label',name+' window')
@@ -213,7 +372,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       <div class="pane" tabindex="-1"></div>
       <footer class="statusbar">
         <span class="location">${icon(g,16)}${name}</span>
-        ${id==='info'?'':'<a class="about" href="#info">'+icon('Info',16)+' Info</a>'}
+        ${id==='info'?'':'<a class="about" href="#info" draggable="false">'+icon('Info',16)+' Info</a>'}
       </footer>`
     const task=document.createElement('button')
     task.className='task'
@@ -222,7 +381,11 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     tasks.append(task)
     root.append(frame)
     const bar=frame.querySelector('.titlebar'),pane=frame.querySelector('.pane')
-    const win={id,name,task,bar,frame,pane,footer:frame.querySelector('footer')}
+    const win={id,name,task,bar,frame,pane,footer:frame.querySelector('footer'),...readWindow(id,read)}
+    if(viewers.some(([key])=>key===id)){
+      tabs.insertAdjacentHTML('beforeend',link([id,g,name]))
+      win.viewerTab=tabs.lastElementChild
+    }
     windows.set(id,win)
     // Raise before processing an input in an overlapping window. Keep each
     // pane mounted so its text selection, scroll position and filters survive.
@@ -234,10 +397,15 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     frame.querySelector('.minimize').onclick=()=>dismiss(win,false)
     frame.querySelector('.exit').onclick=()=>dismiss(win,true)
     frame.querySelector('.maximize').onclick=()=>{if(current!==win)activate(win);changeSize(true)}
-    bar.ondblclick=e=>{if(!e.target.closest('button'))changeSize(true)}
+    bar.ondblclick=e=>{if(!e.target.closest('button,a'))changeSize(true)}
     task.onclick=()=>win===current?dismiss(win,false):activate(win)
-    dragBar(win)
-    win.app=createApp(id,pane)
+    windowControls(win)
+    win.pendingScroll=view?.scroll
+    win.app=createApp(id,pane,view?.controls??{})
+    if(win.app.ready){
+      win.loading=true
+      win.app.ready.then(()=>{win.loading=false;restoreScroll(win)})
+    }
     return win
   }
   function open(id,historyMode='push'){
@@ -255,6 +423,21 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       activate(null,null)
     }else open(id,null)
   }
+  function startDesktop(){
+    const saved=restoreDesktop(history.state?.ttDesktop,apps)
+    if(!saved)return route()
+    let views
+    try{views=JSON.parse(sessionStorage.getItem(viewsKey))}
+    catch{ /* Missing or invalid preferences use each app's defaults. */ }
+    for(const id of saved.tasks){
+      const win=makeWindow(apps.find(app=>app[0]===id),views?.[id])
+      win.minimized=saved.minimized.has(id)
+    }
+    order=saved.stack.map(id=>windows.get(id))
+    full=saved.full
+    if(mobile.matches&&!saved.active)return open(order.at(-1)?.id||'handhelds','replace')
+    activate(windows.get(saved.active)??null,null)
+  }
   window.addEventListener('hashchange',route)
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]')
@@ -266,10 +449,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   fullButton.onclick=()=>changeSize(!full)
   window.addEventListener('resize',()=>{
     palette.hidden=true
-    for(const {frame} of windows.values()){
-      frame.style.removeProperty('left')
-      frame.style.removeProperty('top')
-    }
+    for(const win of windows.values())fit(win)
   })
   mobile.onchange=()=>{
     hideMenu()
@@ -323,7 +503,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   function submit(){
     const q=input.value.trim()
     if(/^about(\.txt)?$/i.test(q)){open('info');return}
-    const exact=apps.find(([id,,name])=>[id,name.toLowerCase()].includes(q.toLowerCase()))
+    const exact=launchers.find(([id,,name])=>[id,name.toLowerCase()].includes(q.toLowerCase()))
     if(exact){open(exact[0]);return}
     open('search').start(q)
   }
@@ -342,9 +522,16 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     options[(options.indexOf(e.target)+step+options.length)%options.length].focus()
   }
   return {
-    route,open,
+    startDesktop,route,open,
+    close(id){if(windows.has(id))dismiss(windows.get(id),true)},
     app:id=>windows.get(id)?.app,
-    render(){for(const {app} of windows.values())app.render()},
-    refresh(){for(const {app} of windows.values())app.refresh()}
+    render(){for(const win of windows.values()){win.app.render();restoreScroll(win)}},
+    refresh(){
+      for(const win of windows.values()){
+        win.pendingScroll=scrollPosition(win)
+        win.app.refresh()
+        restoreScroll(win)
+      }
+    }
   }
 }

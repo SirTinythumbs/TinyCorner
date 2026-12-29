@@ -13,6 +13,24 @@ export function catalogFilter({query,range,filters,ceiling=600},searchable,match
   }
 }
 
+export function catalogSettings(state,groups,sorts,ceiling,defaultView){
+  const filters={}
+  for(const [group,options] of Object.entries(groups)){
+    const values=state.filters?.[group]
+    if(!Array.isArray(values))continue
+    const selected=values.filter(value=>options.includes(value))
+    if(selected.length)filters[group]=selected
+  }
+  const [low,high]=Array.isArray(state.range)?state.range:[]
+  const validRange=[low,high].every(n=>Number.isFinite(n)&&n%5===0)&&low>=0&&low<high&&high<=ceiling
+  return {
+    query:typeof state.query==='string'?state.query:'',
+    sort:sorts.includes(state.sort)?state.sort:sorts[0],
+    view:['grid','list'].includes(state.view)?state.view:defaultView,
+    filters,range:validRange?[low,high]:[0,ceiling],expanded:state.expanded===true
+  }
+}
+
 const fields=['Brand','Budget','Operating system','Form factor','Screen layout','Availability']
 export function searchCriteria(data){
   const filters={}
@@ -49,7 +67,7 @@ export function resultCounts(scope,{handhelds,consoles,catalog,home}){
   return [unique([...handhelds,...consoles]),unique([...catalog,...home])]
 }
 
-export function createFinder(pane,{groups,home,option,link,esc,count,publishers,show}){
+export function createFinder(pane,{groups,home,option,link,esc,count,publishers,show},saved={}){
   pane.innerHTML=`<form class="finder" role="search" aria-label="Find devices">
     <div class="heading"><h1>${sprite('Search')} Find devices</h1><button type="reset" class="text">Reset all</button></div>
     <input type="search" name="terms" aria-label="Search by device, brand or chipset" placeholder="Device, brand or chipset…" maxlength="180" autocomplete="off">
@@ -118,8 +136,7 @@ export function createFinder(pane,{groups,home,option,link,esc,count,publishers,
     const button=e.submitter||target()
     if(button&&!button.hidden&&!button.disabled)show(criteria(),button.value)
   }
-  refresh()
-  function start(query,filters={},range=[0,600],scope='all'){
+  function start(query,filters={},range=[0,600],scope='all',autoFocus=true){
     field('scope').value=scope
     refresh()
     field('terms').value=query
@@ -131,7 +148,12 @@ export function createFinder(pane,{groups,home,option,link,esc,count,publishers,
       if(select.selectedIndex<0)select.value=''
     }
     update()
-    focus()
+    if(autoFocus)focus()
   }
-  return {render:refresh,refresh,focus,start}
+  const details=form.querySelector('details')
+  const scope=['consoles','handhelds'].includes(saved.scope)?saved.scope:'all'
+  start(typeof saved.query==='string'?saved.query:'',saved.filters??{},saved.range??[0,0],scope,false)
+  details.open=saved.expanded===true
+  return {render:refresh,refresh,focus,start,
+    snapshot:()=>({...criteria(),query:field('terms').value,expanded:details.open})}
 }

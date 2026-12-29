@@ -76,7 +76,18 @@ export function parseFeed(xml,base){
       if(!url)continue
       const item={title,url,date:new Date(date).toISOString(),score:readScore(entry)}
       const poster=entry.match(/<media:thumbnail\b[^>]*?\surl\s*=\s*["']([^"']+)["']/i)?.[1]
-      if(poster&&videoPreview(url)?.thumbnail===''){
+      const video=videoPreview(url)
+      if(video){
+        const views=entry.match(/<media:statistics\b[^>]*\sviews\s*=\s*["'](\d+)["']/i)?.[1]
+        if(Number.isSafeInteger(Number(views)))item.views=Number(views)
+      }
+      if(!video){
+        const summary=(field(entry,'description')||field(entry,'summary')).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
+        if(summary&&summary!==title)item.summary=summary.length>420?summary.slice(0,419)+'…':summary
+      }
+      const comments=field(entry,'slash:comments')
+      if(/^\d+$/.test(comments)&&Number.isSafeInteger(Number(comments)))item.comments=Number(comments)
+      if(poster&&video?.thumbnail===''){
         const thumbnail=safeUrl(decode(poster))
         if(thumbnail)item.thumbnail=thumbnail
       }

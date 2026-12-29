@@ -11,10 +11,12 @@ import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-histo
 import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles,savedThumbnail} from './assets/product-view.js?v=10'
 import {cardArtwork} from './assets/backdrops.js?v=photos6'
 import {icon,sprite} from './assets/icons.js?v=contact1'
-import {mountDesktop} from './assets/desktop.js?v=contact1'
-import {createFinder,catalogFilter} from './assets/find.js?v=5'
+import {communityHighlights} from './assets/community-highlights.js?v=2'
+import {mountDesktop} from './assets/desktop.js?v=reader1'
+import {createViewer,viewerId} from './assets/reader.js?v=6'
+import {createFinder,catalogFilter,catalogSettings} from './assets/find.js?v=6'
 import {frontViews} from './assets/front-views.js?v=photos9home3'
-import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
+import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=3'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
 import { discoverDevices, deviceKey, combine, defaults, safeUrl, videoPreview, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community17'
 
@@ -125,7 +127,7 @@ async function signIn(resume=false){
     applyShared(editor.state)
     committed=structuredClone(sharedState())
     session=editor
-    newsSource=''
+    if(!validNewsSource(newsSource))newsSource=''
     modal.close();rebuild();render();refresh()
     toast('Signed in as SirTinythumbs. Saves publish to everyone.')
   }catch(error){
@@ -188,6 +190,8 @@ const storeName=d=>new URL(d.url).hostname.replace('www.','')
 const info=d=>({checked:initial,...d,...(d.manual?{}:offers[d.id])})
 const active=()=>sources.filter(s=>s.active)
 const activeFeeds=()=>active().filter(usesFeed)
+const validNewsSource=id=>typeof id==='string'&&(
+  (topic==='Dual Screen'&&Object.hasOwn(catalogs,id))||activeFeeds().some(s=>s.id===id))
 function articles(){
   return activeFeeds().flatMap(s=>{
     const data=(feeds[s.id]?.address===(s.feed||s.url)?feeds[s.id]?.items:null)??(defaults.find(def=>def.id===s.id)?.feed===s.feed?seed[s.id]:null)??[]
@@ -245,11 +249,32 @@ function desktopSearch(q){
       `<button data-action="console:${esc(d.id)}">${icon('Monitor')}<span>${esc(title(d))}</span></button>`))+
     group('Apps',companions.map(app=>link(appLink(app),icon('DualScreen')+esc(app.name))))+
     group('Sources',publishers.map(s=>link(s.url,icon('Library')+esc(s.name))))+
-    group('Community',news.map(a=>link(a.url,icon(videoPreview(a.url)?'Play':'Newspaper')+'<span>'+esc(a.title)+'</span>')))+
+    group('Community',news.map(a=>link(a.url,icon(videoPreview(a.url)?'Play':'Newspaper')+'<span>'+esc(a.title)+'</span>','feed-result')))+
     `<button data-all>${icon('Search')}<span>Search all devices for “${esc(q)}”</span></button>`
 }
 const desktop=mountDesktop({items:navItems,search:desktopSearch,onOpen:detail,createApp,read,save})
-function createApp(id,pane){
+const newsTopics=['All','Dual Screen','Announcements','Features','Reviews','Guides','Community']
+const appTypes=['All','Games','Companion','Launcher','Emulator','Utility','App']
+const appSorts=[['featured','Featured first'],['recent','Newest listings'],['name','Name A–Z']]
+// Preserve regular link behavior for modified clicks and the browser context menu.
+document.addEventListener('click',e=>{
+  const link=e.target.closest('[data-app="community"] a.feed-entry, a.feed-result')
+  if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  const url=safeUrl(link.href)
+  if(!url)return
+  e.preventDefault()
+  const item=articles().find(a=>a.url===url)
+  desktop.open(viewerId(url)).visit({
+    url,title:item?.title||link.querySelector('h3,span')?.textContent||url,
+    summary:item?.summary||link.querySelector('p')?.textContent||'',
+    publisher:item?sourcesById(item.source)?.name:link.querySelector('small')?.textContent.split(' · ')[0],
+    date:item?.date
+  })
+})
+function createApp(id,pane,state={}){
+  if(id==='reader'||id==='player')return createViewer(id,pane,state,{
+    close:()=>desktop.close(id),local
+  })
   if(id==='contact')return contactPage(pane,{hero,icon})
   if(id==='search')return createFinder(pane,{
     groups:groupOptions,home:consoles,option,link,esc,publishers:()=>sources,
@@ -258,23 +283,41 @@ function createApp(id,pane){
       return {handhelds:catalog.filter(catalogFilter(state,searchable,matches)),consoles:home.filter(catalogFilter(state,homeText,homeMatches)),catalog,home}
     },
     show:(state,target)=>desktop.open(target).search(state)
-  })
-  if(id==='handhelds'||id==='saved'||id==='consoles')return createCatalog(pane,id)
-  if(id==='community'){topic='All';newsSource='';newsQuery=''}
-  if(id==='dual'){appType='All';appQuery='';appSort='featured';appSource='';showHardware=false}
+  },state)
+  if(id==='handhelds'||id==='saved'||id==='consoles')return createCatalog(pane,id,state)
+  const query=typeof state.query==='string'?state.query:''
+  if(id==='community'){
+    topic=newsTopics.includes(state.topic)?state.topic:'All'
+    newsQuery=query
+    newsSource=validNewsSource(state.source)?state.source:''
+  }
+  if(id==='dual'){
+    appType=appTypes.includes(state.type)?state.type:'All'
+    appQuery=query
+    appSort=appSorts.some(([key])=>key===state.sort)?state.sort:'featured'
+    appSource=typeof state.source==='string'&&Object.hasOwn(catalogs,state.source)?state.source:''
+    showHardware=state.hardware===true
+  }
+  if(id==='sources'&&['Shopping','Publishers'].includes(state.tab))sourceTab=state.tab
+  const snapshot={
+    community:()=>({topic,query:newsQuery,source:newsSource}),
+    dual:()=>({type:appType,query:appQuery,sort:appSort,source:appSource,hardware:showHardware}),
+    sources:()=>({tab:sourceTab}),
+    info:()=>infoSettings(pane,state)
+  }[id]
   const draw={community,dual,sources:sourcePage,info:infoPage}[id]
   const render=()=>{
     const field=pane.querySelector('.directory-search input:focus')
     const start=field?.selectionStart,end=field?.selectionEnd
-    draw(pane)
+    const ready=draw(pane,state)
     if(field){
       const next=pane.querySelector('.directory-search input')
       next?.focus({preventScroll:true})
       next?.setSelectionRange(start,end)
     }
+    return ready
   }
-  render()
-  return {render,refresh:render}
+  return {render,refresh:render,snapshot,ready:render()}
 }
 async function editInfo(key){
   const topic=topics.find(t=>t.key===key)
@@ -296,12 +339,16 @@ async function editInfo(key){
   field.focus()
 }
 const infoVersions=new WeakMap()
-async function infoPage(main){
+function infoSettings(main,fallback){
+  const selected=main.querySelector('[aria-pressed=true]')?.dataset.topic
+  return selected==null?fallback:{selected,expanded:Array.from(main.querySelectorAll('details'),el=>el.open)}
+}
+async function infoPage(main,state){
   const [fallback,credits,homeCredits]=await Promise.all([defaultAbout,creditsData,fetch(asset('assets/home-photos.json?v=5')).then(r=>r.json()).catch(()=>[])])
   const texts=topics.map(t=>changes[t.key]??t.text??fallback??'Could not load the About text. Reload the site and try again.')
   const version=JSON.stringify([Boolean(session),texts,gaft.checked])
   if(infoVersions.get(main)===version&&main.querySelector('.manual'))return
-  const selected=main.querySelector('[aria-pressed=true]')?.dataset.topic||'0'
+  const {selected,expanded}=infoSettings(main,state)
   main.innerHTML=`<div class="manual">
     <nav aria-label="Info contents"><strong>Contents</strong>${topics.map(({name,glyph},i)=>
       `<button data-topic="${i}">${icon(glyph)}${name}</button>`).join('')}</nav>
@@ -327,7 +374,8 @@ async function infoPage(main){
     main.querySelectorAll('article').forEach((article,i)=>article.hidden=String(i)!==topic)
   }
   buttons.forEach(b=>b.onclick=()=>show(b.dataset.topic))
-  show(selected)
+  show(topics.some((_,i)=>String(i)===selected)?selected:'0')
+  main.querySelectorAll('details').forEach((el,i)=>el.open=expanded?.[i]===true)
 }
 function header(){
   if(admin)$('#account').innerHTML=session?button('logout','Sign out','text'):''
@@ -463,7 +511,7 @@ function empty(message,sub,btn=''){return `<div class="empty">${icon('Gamepad2',
 
 // Handhelds and Saved share catalog data, but their controls belong to
 // separate windows. Scope selectors and handlers to each mounted pane.
-function createCatalog(main,page){
+function createCatalog(main,page,state){
   const home=page==='consoles',favorites=page==='saved'
   const ceiling=home||favorites?1500:600
   const viewKey=home?'homeView':'view'
@@ -478,7 +526,14 @@ function createCatalog(main,page){
     }
     return options
   }
-  let query='',sort='Featured',view=read(viewKey,'grid'),filters={},range=[0,ceiling],expanded=false
+  const sorts=['Featured',home?'Newest release':'New arrivals','Top rated','Most reviewed','Price low to high','Price high to low','Name A–Z']
+  let {query,sort,view,filters,range,expanded}=catalogSettings(state,groups(),sorts,ceiling,read(viewKey,'grid'))
+  const expandedGroups=()=>Array.from(main.querySelectorAll('aside details'),el=>el.open)
+  function restoreGroups(open){
+    main.querySelectorAll('aside details').forEach((el,i)=>{
+      if(typeof open?.[i]==='boolean')el.open=open[i]
+    })
+  }
   const $=s=>main.querySelector(s)
   let savedRows
   function rows(){
@@ -523,7 +578,7 @@ function createCatalog(main,page){
     main.innerHTML=hero(name,subtitle,query,kind)+`
     <div class="wrap layout"><div class="shade" data-action="close-filter"></div><aside aria-label="Filters">${filterPanel()}</aside>
     <section class="results"><div class="bar"><h2 aria-live="polite" data-count></h2>${button('filters',icon('SlidersHorizontal')+'Filters','mobile btn')}
-    <div class="right">${favorites||!session?'':button('catalog-changes'+(home?':home':''),icon('Pencil',16),'square manage-btn','Catalog changes')+button(home?'new-device:home':'new-device',icon('Plus',17)+'<span>Add '+(home?'console':'handheld')+'</span>','btn primary add-device',home?'Add console':'Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select class="catalog-sort" aria-label="Sort ${kind}">${['Featured',home?'Newest release':'New arrivals','Top rated','Most reviewed','Price low to high','Price high to low','Name A–Z'].map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>
+    <div class="right">${favorites||!session?'':button('catalog-changes'+(home?':home':''),icon('Pencil',16),'square manage-btn','Catalog changes')+button(home?'new-device:home':'new-device',icon('Plus',17)+'<span>Add '+(home?'console':'handheld')+'</span>','btn primary add-device',home?'Add console':'Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select class="catalog-sort" aria-label="Sort ${kind}">${sorts.map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>
     <div class="modes">${button('grid',icon('LayoutGrid',18),'square','Grid view')}${button('list',icon('List',19),'square','List view')}</div></div></div>
     ${local&&!home&&!favorites&&location.protocol==='http:'?'<a class="text review-link" href="/thumbnails">'+icon('Search',16)+'Review thumbnails</a>':''}
     <div data-chips></div><div data-grid></div>${home?'<p class="hint home-note">US prices are checked every three hours. $--- means no current price is available. Price filters use current offers only.</p>':''}</section></div>`
@@ -580,14 +635,16 @@ function createCatalog(main,page){
     savedRows=null
     results()
     if(document.body.classList.contains('filter-open')&&main.id==='main')return
-    const expandedGroups=Array.from(main.querySelectorAll('aside details'),el=>el.open)
+    const open=expandedGroups()
     $('aside').innerHTML=filterPanel()
-    main.querySelectorAll('aside details').forEach((el,i)=>el.open=expandedGroups[i])
+    restoreGroups(open)
     rangeDisplay()
   }
   renderCatalog()
+  restoreGroups(state.open)
   return {
-    render:renderCatalog,refresh,
+    render(){const open=expandedGroups();renderCatalog();restoreGroups(open)},refresh,
+    snapshot:()=>({query,sort,view,filters,range,expanded,open:expandedGroups()}),
     reset(){clear();sort='Featured'},
     search(state){
       clear()
@@ -1058,9 +1115,9 @@ function dual(main){
     ${showHardware?`<div class="cards duo">${devices.map(card).join('')}</div>`:`
     <div class="directory-tools">${directorySearch('Search apps, games or features',appQuery)}
       <select aria-label="Filter by directory" id="app-source"><option value="">All directories</option>${catalogOptions(appSource)}</select>
-      <select aria-label="Sort apps and games" id="app-sort">${[['featured','Featured first'],['recent','Newest listings'],['name','Name A–Z']].map(([value,title])=>option(value,title,appSort)).join('')}</select>
+      <select aria-label="Sort apps and games" id="app-sort">${appSorts.map(([value,title])=>option(value,title,appSort)).join('')}</select>
     </div>
-    ${panels(['All','Games','Companion','Launcher','Emulator','Utility','App'],appType,'app-type',appSymbols)}
+    ${panels(appTypes,appType,'app-type',appSymbols)}
     <div class="directory-meta"><strong role="status"></strong><span class="directory-source"></span></div>
     <div class="app-results"></div><p>Check the project for compatible hardware, firmware and any required original game files.</p>`}</div>`
   if(showHardware)return
@@ -1086,12 +1143,23 @@ function storyVideo(item){
   const image=video.thumbnail?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(video.thumbnail)}">`:''
   return `<div class="video-preview"><span class="sr-only">Video · </span>${image}${sprite('Play')}</div>`
 }
-function storyHighlight(item,i){
-  const preview=storyVideo(item)
-  return link(item.url,`
-    <div class="heading"><span>${icon(preview?'Play':i?'Cpu':'Radio',17)} ${item.category}</span>${icon('ArrowUpRight')}</div>
-    <div class="highlight-title">${preview}<h3>${esc(item.title)}</h3></div>
-    <small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small>`,'panel highlight')
+function feedEntry(item,body,cl){
+  const kind=videoPreview(item.url)?'video':item.app?'project':'article'
+  const label='Open '+kind+' in new browser tab'
+  return `<div class="${cl}">${link(item.url,body,'feed-entry')}
+    <a class="feed-external square" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer"
+      title="${label}" aria-label="${label}: ${esc(item.title)}">${icon('ArrowUpRight',18)}</a></div>`
+}
+function storyHighlight({label,icon:symbol,item,coverage}){
+  const badge=symbol==='Star'?`<span class="stars">${icon('Star',16)}</span>`:sprite(symbol)
+  const heading=`<div class="heading"><span>${badge} ${label}</span></div>`
+  if(!item)return `<div class="panel highlight">${heading}<p>${symbol==='Star'?'No other posts in the past seven days.':'No matching posts from your sources yet.'}</p></div>`
+  const metric=!coverage?'':Number.isSafeInteger(item.views)?item.views.toLocaleString('en-US')+(item.views===1?' view':' views'):
+    coverage>1?coverage+' sources on this topic':item.comments?item.comments+(item.comments===1?' comment':' comments'):''
+  return feedEntry(item,`
+    ${heading}
+    <div class="highlight-title">${storyVideo(item)}<h3>${esc(item.title)}</h3></div>
+    <small>${esc(sourcesById(item.source).name)} · ${date(item.date)}${metric?`<strong>${esc(metric)}</strong>`:''}</small>`,'panel highlight')
 }
 function community(main){
   const dualOnly=topic==='Dual Screen'
@@ -1099,13 +1167,11 @@ function community(main){
   const stories=articles()
   const rows=(dualOnly?dualStories(stories,apps,newsSource):stories.filter(s=>topic==='All'||s.category===topic))
     .filter(item=>!newsSource||item.source===newsSource)
-  const highlights=topic!=='All'||newsSource?[]:['Announcements','Features'].map(type=>
-    rows.find(item=>item.category===type && /handheld|firmware|retroarch|muos|anbernic|retroid|ayn\b|emulat|mangmi|pocket|powkiddy|miyoo|gammaos/i.test(item.title))
-  ).filter(Boolean)
+  const highlights=topic==='All'&&!newsSource?communityHighlights(stories):[]
   main.innerHTML=hero('Community Feed','New hardware, software updates, reviews, and guides from your sources.')+`<div class="wrap section">
-  ${highlights.length?`<div class="highlights">${highlights.map(storyHighlight).join('')}</div>`:''}
+  ${highlights.length?`<section class="highlights" aria-label="Community highlights">${highlights.map(storyHighlight).join('')}</section>`:''}
   <div class="bar"><h2>${dualOnly?'Dual-screen news':'Latest stories'}</h2><div class="right">${dualOnly?button('browse-apps','Browse apps','text'):'<a href="#sources" class="text">Sources</a>'}${button('refresh',icon('RefreshCw',16)+(refreshing?'Checking…':'Refresh'),'btn','',refreshing?'disabled':'')}</div></div>
-  <div class="news-filters">${panels(['All','Dual Screen','Announcements','Features','Reviews','Guides','Community'],topic,'topic')}</div>
+  <div class="news-filters">${panels(newsTopics,topic,'topic')}</div>
   <div class="directory-tools">${directorySearch(dualOnly?'Search stories, apps and games':'Search stories and publishers',newsQuery)}
     <select id="publisher" aria-label="Filter by source"><option value="">All sources</option>${dualOnly?catalogOptions(newsSource):''}${activeFeeds().map(s=>option(s.id,s.name,newsSource)).join('')}</select></div>
   <div class="directory-meta"><strong role="status"></strong>${dualOnly&&Object.hasOwn(catalogs,newsSource)?link(catalogLink(newsSource),catalogs[newsSource].name+' '+icon('ArrowUpRight',13),'text'):''}</div>
@@ -1118,9 +1184,9 @@ function community(main){
       const src=item.app&&appImage(item.app)
       const preview=item.app?(src?`<img class="story-thumb" loading="lazy" alt="" src="${src}">`:''):storyVideo(item)
       const symbol=item.app?appSymbols[item.category]:({Announcements:'Radio',Features:'Cpu',Reviews:'Star',Guides:'BookOpen'})[item.category]||'Newspaper'
-      return link(item.url,`${preview||`<div class="story-icon">${icon(symbol,22)}</div>`}
+      return feedEntry(item,`${preview||`<div class="story-icon">${icon(symbol,22)}</div>`}
         <div><small>${esc(source(item))} · ${item.app?(item.app.date?'Listed '+esc(item.app.date):'Directory'):date(item.date)}</small><h3>${esc(item.title)}</h3>${item.app?`<p>${esc(item.app.desc)}</p>`:''}</div>
-        <span class="tag">${esc(item.category)}</span>${icon('ArrowUpRight',18)}`,'story')
+        <span class="tag">${esc(item.category)}</span>`,'story')
     }).join('')||empty('No stories here','Try another topic, search or source.',button('reset-news','Clear filters','btn')+' <a class="text" href="#sources">Sources</a>')
   }
   main.querySelector('input[type=search]').oninput=e=>{newsQuery=e.target.value;draw()}
@@ -1668,7 +1734,7 @@ function render(){
 }
 rebuild()
 render()
-desktop.route()
+desktop.startDesktop()
 if(admin)signIn(true)
 inventoryStatus()
 refresh();stock()
@@ -1703,7 +1769,7 @@ async function checkLive(initialRequest){
       if(row)data.retailers??=shared.retailers
       if(row)for(const {key} of topics)data[key]??=shared[key]
       applyShared(data)
-      if(!Object.hasOwn(catalogs,newsSource)&&!active().some(s=>s.id===newsSource))newsSource=''
+      if(!validNewsSource(newsSource))newsSource=''
       for(const id of Object.keys(feeds)){
         const s=sourcesById(id)
         if(!s||!s.active||feeds[id].address!==(s.feed||s.url))delete feeds[id]

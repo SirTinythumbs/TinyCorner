@@ -2,7 +2,8 @@ import http from 'node:http'
 import {download} from './scripts/download.js'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
-import {combine,isNewListing,safeUrl,deviceKey} from './lib.js'
+import {combine,isNewListing,safeUrl,deviceKey,sourceList,defaults} from './lib.js'
+import {articleIndex} from './supabase/functions/reader/index.js'
 import {marketClient} from './supabase/functions/market/providers.js'
 import {parseFeed, discover, offers, readScore} from './scripts/parse.js'
 import {loadStore,storeSnapshot} from './scripts/shopping.js'
@@ -12,8 +13,11 @@ import {steamStore} from './assets/home-stock.js'
 import {steamSnapshot,addHomeOffers} from './scripts/home-inventory.js'
 
 const data = JSON.parse(await readFile(new URL('./data/devices.json',import.meta.url)))
-const {extra=[]}=JSON.parse(await readFile(new URL('./latest.json',import.meta.url)).catch(()=>'{}'))
-const {edits,removed}=JSON.parse(await readFile(new URL('./data/overrides.json',import.meta.url)))
+const {extra=[],news}=JSON.parse(await readFile(new URL('./latest.json',import.meta.url)).catch(()=>'{}'))
+const {edits,removed,sources}=JSON.parse(await readFile(new URL('./data/overrides.json',import.meta.url)))
+const publishers=sourceList(sources??defaults)
+const seed=JSON.parse(await readFile(new URL('./data/news.json',import.meta.url)))
+const readable=new Set([...articleIndex(seed,publishers),...articleIndex(news,publishers)])
 const systems=homeModels({edits,removed})
 const catalog=combine(data,extra.filter(d=>isNewListing(d,data)),edits,removed)
 const review=thumbnailReview(catalog.filter(d=>safeUrl(d.image)||data.some(item=>item.id===d.id)),
@@ -24,6 +28,11 @@ const types={'.png':'image/png','.jpg':'image/jpeg','.html':'text/html; charset=
 const cache=new Map()
 const market=marketClient(name=>process.env[name],fetch,{sandbox:process.env.EBAY_ENV==='sandbox'})
 async function api(path,params){
+  if(path==='/api/reader'){
+    const url=safeUrl(params.get('url'))
+    if(!readable.has(url))throw Error('Unknown story')
+    return {html:(await download(url,0)).body}
+  }
   if(path==='/api/market'){
     const source=params.get('source')
     const available=[...catalog,...systems]
@@ -56,12 +65,15 @@ async function api(path,params){
   const feed=discover(body,url)
   if(!feed)throw Error('No feed found')
   if(feed!==url)({body,url}=await download(feed))
-  return {feed,items:parseFeed(body,url)}
+  const items=parseFeed(body,url)
+  const source=publishers.find(s=>(s.feed||s.url)===params.get('url'))
+  if(source)for(const article of articleIndex({[source.id]:items},[source]))readable.add(article)
+  return {feed,items}
 }
 const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff')
   res.setHeader('Referrer-Policy','no-referrer')
-  res.setHeader('Content-Security-Policy',"default-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com")
+  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; frame-src https://www.youtube.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com")
   if(!['127.0.0.1','localhost','[::1]'].includes(req.headers.host?.replace(/:\d+$/,''))){
     res.writeHead(403).end();return
   }

@@ -1,7 +1,7 @@
 // Public read key only. Row-level security restricts this table to a recent
 // copy of the same public data published to GitHub. Only the server can write.
 const table='https://oarsrcmxwwdxeawkiidq.supabase.co/rest/v1/catalog_live'
-const apikey='sb_publishable_7k9jLOs48Ol6BY0Tf0kxVw_Mjshtm5B'
+export const apikey='sb_publishable_7k9jLOs48Ol6BY0Tf0kxVw_Mjshtm5B'
 
 export async function readLive(revision){
   const url=new URL(table)
