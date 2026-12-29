@@ -770,3 +770,6 @@ thead th{text-align:center;vertical-align:bottom}
  .finder-web{gap:4px}
  .finder a.btn{font-size:12px}
 }
+
+.saved-config{grid-column:1;overflow-wrap:anywhere;font-size:13px;margin:0 0 10px;color:var(--muted)}
+.saved-config strong{color:var(--accent)}

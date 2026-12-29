@@ -1,4 +1,4 @@
-import {safeUrl} from '../lib.js'
+import {safeUrl,deviceKey} from '../lib.js'
 import {variantKey} from '../price-history.js?v=4'
 
 function sized(src,width){
@@ -16,6 +16,26 @@ function variantURL(offer,v){
   const url=new URL(v.url||offer.url)
   if(/^\d+$/.test(v.id))url.searchParams.set('variant',v.id)
   return url.href
+}
+
+// Save identity only. Prices, stock and drops must come from the current feed.
+export function bookmarkVariant(d,selection){
+  if(!selection?.variant)return null
+  return {model:deviceKey(d),variant:selection.variant,label:selection.description}
+}
+
+export function savedDevice(d,bookmark){
+  if(!bookmark?.variant||bookmark.model!==deviceKey(d))return d
+  for(const store of d.shopping){
+    const v=store.options?.find(v=>variantKey(store,v)===bookmark.variant)
+    if(!v)continue
+    const state={url:store.url,selected:variantURL(store,v)+'|'+v.name,onlyStock:false}
+    const offer=selectedOffer(d,state)
+    if(!offer.variant)continue
+    return {...d,price:offer.price,stock:offer.stock,savedOffer:offer,
+      restore:{state,image:variantPhoto(store,v)}}
+  }
+  return {...d,price:null,stock:'Check store',savedOffer:{description:bookmark.label,missing:true}}
 }
 
 export function selectedOffer(d,state={}){

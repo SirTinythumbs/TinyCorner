@@ -2,7 +2,7 @@ import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=4'
-import {mountGallery,variantListings,renderVariants,selectedOffer} from './assets/product-view.js?v=6'
+import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice} from './assets/product-view.js?v=7'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
@@ -161,6 +161,12 @@ async function loadSnapshot(commit){
 const sourcesById=id=>sources.find(s=>s.id===id)
 
 let feeds=read('publishedFeeds',{}),offers=read('stock',{}),ratings=read('ratings',{})
+const savedVariants=new Map(Object.entries(read('savedVariants',{})))
+function storeBookmarks(){
+  save('savedVariants',Object.fromEntries(savedVariants))
+  save('saved',[...saved])
+  header()
+}
 let saved=new Set(read('saved',[])),compare=[],theme=read('desktopTheme','light')
 let topic='All',newsSource='',appType='All',openId,refreshing=false
 const unique=a=>[...new Set(a)]
@@ -315,7 +321,12 @@ function photo(d){
 let serial=0
 const badge=d=>`<span class="badge ${d.stock.split(' ')[0].toLowerCase()}">${d.stock}</span>`
 const stars=d=>d.count?`<span class="stars" title="${d.count} published rating${d.count===1?'':'s'} out of 10">${icon('Star',15)}${d.score.toFixed(1)}</span>`:''
-const mark=id=>button('save:'+id,icon(saved.has(id)?'BookmarkFilled':'Bookmark',17),'mark square '+(saved.has(id)?'selected':''),(saved.has(id)?'Unsave ':'Save ')+title(byId[id]),`aria-pressed="${saved.has(id)}"`)
+function mark(id,selection){
+  const update=saved.has(id)&&selection?.variant&&selection.variant!==savedVariants.get(id)?.variant
+  const active=saved.has(id)&&!update
+  const label=update?'Update saved configuration for ':active?'Unsave ':'Save '
+  return button('save:'+id,icon(active?'BookmarkFilled':'Bookmark',17),'mark square '+(active?'selected':''),label+title(byId[id]),`aria-pressed="${active}"`)
+}
 const compareBtn=id=>button('compare:'+id,icon(compare.includes(id)?'Check':'Plus',16)+(compare.includes(id)?'Added':'Compare'),'compare btn '+(compare.includes(id)?'selected':''),'',`aria-pressed="${compare.includes(id)}"`)
 const backdrop=cardBackdrop(asset,photos,views,idWidth)
 const artStyle=d=>`data-photo="${esc(d.id)}" style="background-color:${backdrop(d.id,safeUrl(d.image))}"`
@@ -373,8 +384,9 @@ function card(d){
     <div class="body">
       <div class="heading">${button('open:'+d.id,esc(title(d)),'device-link')}${stars(d)}</div>
       <div class="specs"><span>${icon('Monitor',16)}${d.screen.length?d.screen[0]+'″ '+(d.panel==='Unknown'?'':esc(d.panel)):'Display TBD'}</span><i></i><span>${icon(d.os==='Windows'?'Laptop':'Smartphone',15)}${d.os}</span>${d.screen.length>1?`<i></i><span>${icon('DualScreen',15)}Dual</span>`:''}</div>
+      ${d.savedOffer?`<div class="saved-config"><strong>${esc(d.savedOffer.description)}</strong><br>${d.savedOffer.missing?'Listing unavailable':esc(d.stock)}</div>`:''}
       <div class="list-details">${esc(d.chip)} · ${d.form} · ${d.reviews.length} links</div>
-      <div class="price"><span><strong>${price(d.price)}</strong>${dropLabel(d.shopping[0],true)}</span>${compareBtn(d.id)}</div>
+      <div class="price"><span><strong>${price(d.price)}</strong>${dropLabel(d.savedOffer||d.shopping[0],true)}</span>${compareBtn(d.id)}</div>
     </div>
   </article>`
 }
@@ -406,9 +418,14 @@ function empty(message,sub,btn=''){return `<div class="empty">${icon('Gamepad2',
 function createCatalog(main,page){
   let query='',sort='Featured',view=read('view','grid'),filters={},range=[0,600],expanded=false
   const $=s=>main.querySelector(s)
+  let savedRows
+  function rows(){
+    if(page!=='saved')return catalog
+    return savedRows??=catalog.filter(d=>saved.has(d.id)).map(d=>savedDevice(d,savedVariants.get(d.id)))
+  }
   function filterItems(){
     const include=catalogFilter({query,range,filters},searchable,matches)
-    return catalog.filter(d=>(page!=='saved'||saved.has(d.id))&&include(d)).sort((a,b)=>({
+    return rows().filter(include).sort((a,b)=>({
       'New arrivals':Number(b.id.startsWith('auto-'))-Number(a.id.startsWith('auto-'))||((b.firstSeen||b.checked||'').localeCompare(a.firstSeen||a.checked||'')),
       'Price low to high':(a.price??Infinity)-(b.price??Infinity),
       'Price high to low':(b.price??0)-(a.price??0),
@@ -419,7 +436,7 @@ function createCatalog(main,page){
   }
   const filterCount=()=>Object.values(filters).flat().length+Number(range[0]!==0||range[1]!==600)
   function checks(group,values){
-    return `<div class="checklist">${values.map((val,i)=>`<label ${group==='Brand'&&i>=6&&!expanded?'hidden':''}><input type="checkbox" data-filter="${group}" value="${esc(val)}" ${filters[group]?.includes(val)?'checked':''}>${icon('Check',16)}<span>${esc(val)}</span><small>${catalog.filter(d=>(page!=='saved'||saved.has(d.id))&&matches(d,group,val)).length}</small></label>`).join('')}</div>`
+    return `<div class="checklist">${values.map((val,i)=>`<label ${group==='Brand'&&i>=6&&!expanded?'hidden':''}><input type="checkbox" data-filter="${group}" value="${esc(val)}" ${filters[group]?.includes(val)?'checked':''}>${icon('Check',16)}<span>${esc(val)}</span><small>${rows().filter(d=>matches(d,group,val)).length}</small></label>`).join('')}</div>`
   }
   function filterPanel(){
     const section=(label,html,open)=>`<details ${open?'open':''}><summary>${label}${icon('ChevronDown',16)}</summary>${html}</details>`
@@ -436,6 +453,7 @@ function createCatalog(main,page){
     $('.range-labels').innerHTML=`<span>$${range[0]}</span><span>$${range[1]}${range[1]===600?'+':''}</span>`
   }
   function renderCatalog(){
+    savedRows=null
     const favorites=page==='saved'
     main.innerHTML=hero(favorites?'Saved Handhelds':handheldsTitle,favorites?'Your shortlist, saved on this browser.':'Discover, compare, and track retro gaming handhelds.',query)+`
     <div class="wrap layout"><div class="shade" data-action="close-filter"></div><aside aria-label="Filters">${filterPanel()}</aside>
@@ -493,6 +511,7 @@ function createCatalog(main,page){
     }
   })
   function refresh(){
+    savedRows=null
     results()
     if(document.body.classList.contains('filter-open')&&main.id==='main')return
     const expandedGroups=Array.from(main.querySelectorAll('aside details'),el=>el.open)
@@ -810,10 +829,12 @@ function shopPanel(){
     <div class="shop-content"></div></section>`
 }
 function detail(id,tab='stores'){
-  const selectedImage=id===openId?modal.querySelector('.gallery-main')?.dataset.src:null
-  const variantState=id===openId?modal.querySelector('.shop-content')?.variantState:null
-  if(id!==openId){historyStore='';historyDays=0;historyProduct=''}
   const d=get(id)
+  const continuing=modal.open&&id===openId
+  const pinned=!continuing&&saved.has(id)?savedDevice(d,savedVariants.get(id)):null
+  const selectedImage=continuing?modal.querySelector('.gallery-main')?.dataset.src:pinned?.restore?.image
+  const variantState=continuing?modal.querySelector('.shop-content')?.variantState:pinned?.restore?.state
+  if(!continuing){historyStore='';historyDays=0;historyProduct=''}
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc([r.kind||(r.url.includes('youtube.com')?'Video':'Review'),r.language==='ja'?'Japanese':'',r.title].filter(Boolean).join(' · '))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
@@ -837,6 +858,7 @@ function detail(id,tab='stores'){
       panel.variantState.historyKey=offer.variant
     }
     panel.selection=offer
+    modal.querySelector('.property-main .mark').outerHTML=mark(id,offer)
     const summary=modal.querySelector('.detail-offer')
     summary.innerHTML=consolePrice(offer.price)+
       `<span>${esc(offer.description||'Starting price')}<span class="sr-only"> · ${esc(offer.stock)}</span></span>`+
@@ -1307,7 +1329,7 @@ document.addEventListener('click',async e=>{
     case 'remove-device':confirmChange('Remove '+title(get(id))+'?', 'This removes the handheld for all visitors, including after automatic updates. You can restore it in Catalog changes.','hide:'+id,'Remove handheld');break
     case 'hide':
       changes.removed.push(id)
-      if(await publish('Remove a handheld')){saved.delete(id);save('saved',[...saved]);header()}
+      if(await publish('Remove a handheld')){saved.delete(id);savedVariants.delete(id);storeBookmarks()}
       break
     case 'recover':
       changes.removed=changes.removed.filter(k=>k!==id)
@@ -1315,12 +1337,22 @@ document.addEventListener('click',async e=>{
     case 'export-devices':exportSources(sharedState(),'overrides.json');break
     case 'theme':theme=theme==='dark'?'light':'dark';save('desktopTheme',theme);header();break
     case 'open':detail(id);break
-    case 'save':
-      saved.has(id)?saved.delete(id):saved.add(id)
-      save('saved',[...saved]);header()
+    case 'save':{
+      const selection=modal.contains(el)?modal.querySelector('.shop-content')?.selection:null
+      const bookmark=bookmarkVariant(get(id),selection)
+      if(bookmark&&(!saved.has(id)||bookmark.variant!==savedVariants.get(id)?.variant)){
+        saved.add(id)
+        savedVariants.set(id,bookmark)
+        toast('Saved '+bookmark.label)
+      }else{
+        savedVariants.delete(id)
+        saved.has(id)?saved.delete(id):saved.add(id)
+      }
+      storeBookmarks()
       document.querySelectorAll('[data-action="save:'+id+'"]').forEach(b=>b.outerHTML=mark(id))
       desktop.app('saved')?.refresh()
       break
+    }
     case 'compare':
       if(compare.includes(id))compare=compare.filter(k=>k!==id)
       else if(compare.length===3)return toast('Choose up to three handhelds. Remove one to make room.')
