@@ -2,7 +2,8 @@ import http from 'node:http'
 import {download} from './scripts/download.js'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
-import {safeUrl} from './lib.js'
+import {safeUrl,deviceKey} from './lib.js'
+import {marketClient} from './supabase/functions/market/providers.js'
 import {parseFeed, discover, offers, readScore} from './scripts/parse.js'
 import {loadStore,storeSnapshot} from './scripts/shopping.js'
 
@@ -11,7 +12,19 @@ const port=Number(process.env.PORT || (process.argv.includes('--port') ? process
 const hosts=new Set(data.map(d=>new URL(d.url).hostname))
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
 const cache=new Map()
+const market=marketClient(name=>process.env[name])
+let nextChart=0
 async function api(path,params){
+  if(path==='/api/market'){
+    const source=params.get('source')
+    const device=data.find(d=>d.id===params.get('id')&&deviceKey(d)===params.get('model'))
+    if(!device||!market.configured(source))return {status:'unconfigured'}
+    if(source==='pricecharting'){
+      if(Date.now()<nextChart)throw Error('Try later')
+      nextChart=Date.now()+1100
+    }
+    return market.lookup(source,device,data)
+  }
   if(path==='/api/stock'){
     const host=params.get('host')
     if(!hosts.has(host))throw Error('Unknown store')

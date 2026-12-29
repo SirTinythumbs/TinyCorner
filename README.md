@@ -29,6 +29,17 @@ The three-hour inventory job also runs after an admin save on main. New retailer
 
 For rollout, deploy the updated TinyCorner Edge Function with the existing owner authentication settings and refresh the shared script and stylesheet versions in TinyCornerAdmin. No new tables or secrets are needed.
 
+### Marketplace tabs
+
+**Stores** separates manufacturer offers, third-party offers, and model searches. Walmart, Amazon, AliExpress, GameStop and Best Buy open search results. These five links can be hidden in Sources and never influence stock or price filters.
+
+**eBay** shows up to five matching USD console listings in US Best Match order. **PriceCharting** shows loose, complete-in-box, new, graded, box-only and manual-only values when an exact match exists. Both tabs always include a search link. No marketplace credentials or provider responses belong in the public updates branch.
+
+For live marketplace results, apply [market-cache.sql](supabase/market-cache.sql) and deploy [market](supabase/functions/market/index.js) as a public read-only Edge Function with gateway JWT verification off. Include its relative dependencies. It accepts only catalog lookups, restricts browser origins, and uses service-only cache access. The first lookup after three hours for eBay or 24 hours for PriceCharting refreshes that model. The local server also supports these environment variables for testing.
+
+* After [eBay production approval](https://developer.ebay.com/api-docs/buy/buy-requirements.html), set server secrets `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`.
+* After obtaining [PriceCharting commercial permission](https://www.pricecharting.com/api-documentation) and a paid token, set server secrets `PRICECHARTING_TOKEN` and `PRICECHARTING_PUBLIC_DISPLAY=approved`. Remove them when authorization ends and purge the PriceCharting cache with `delete from public.market_cache where key like 'pricecharting:%'`.
+
 ## Apps and companions
 
 The Dual Screen directory uses [data/apps.json](data/apps.json) for the names, categories, repositories and descriptions. Run `node scripts/app-media.js` to rebuild the local artwork and release cache. The scheduled GitHub job runs the same script every three hours and publishes `app-media.json` to the updates branch. It requires no AI service or additional API key.

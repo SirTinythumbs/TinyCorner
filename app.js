@@ -1,5 +1,5 @@
 import {topics,infoMarkup} from './info.js'
-import {defaultStores,shoppingRows} from './shopping.js'
+import {defaultStores,shoppingRows,searchStores,storeSearch} from './shopping.js?v=2'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=w64m'
@@ -509,7 +509,7 @@ function tray(){
 function dialog(html,view='',id=null,section=''){
   openId=id
   modal.dataset.view=view
-  modal.className=view==='comparison'?'wide':''
+  modal.className=view==='comparison'?'wide':view==='detail'?'properties':''
   const file=view==='info-edit'
   const caption=file?'Info — Edit '+esc(section):view==='comparison'?'Comparison':view==='detail'?'Handheld properties':'Tinythumbs'
   modal.innerHTML=`<div class="titlebar">${sprite(file?'Newspaper':view==='comparison'?'Rows2':'Gamepad2')}<strong>${caption}</strong>${button('close',icon('Close'),'square close','Close')}</div>`+html
@@ -599,33 +599,98 @@ function comparison(){
   ${row('Store',d=>d.shopping.length?link(d.shopping[0].url,esc(d.shopping[0].name)+icon('ArrowUpRight',14),'text'):d.managed?'—':link(d.url,storeName(d)+icon('ArrowUpRight',14),'text'))}</tbody></table></div>
   <section class="bench" tabindex="-1" aria-labelledby="chip-title">${benchmarkChart(items)}</section></div>`,'comparison')
 }
-function shopPanel(d){
-  const rows=d.shopping
-  const emptyNote=!stores().length?'No stores are listed.':stores().every(s=>disabledStores.has(s.url))?
-    'Choose a store to see prices.':'No matching offers from your selected stores yet.'
-  return `<section class="shopping" aria-label="Shopping">
-    <div class="heading"><h3>${icon('Cart',18)} Shopping</h3>${button('choose-stores','Choose stores','text')}</div>
-    ${rows.length?`<div class="shop-list">${rows.map(o=>link(o.url,`
-      <span><strong>${esc(o.name)}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small></span>
-      <span class="shop-stock">${icon(stockSymbols.get(o.stale?'Check store':o.stock)?.[0]||'CircleHelp',15)}${o.stale?'Check store':esc(o.stock)}</span>
-      ${consolePrice(o.price)}<span class="shop-visit">View ${icon('ArrowUpRight',14)}</span>`,'shop-offer')).join('')}</div>
-      <p class="hint">Starting prices in USD. Check configuration, shipping and taxes at the store.</p>`:`<p class="hint">${emptyNote}</p>`}
-  </section>`
+function storeOffers(rows){
+  return rows.length?`<div class="shop-list">${rows.map(o=>link(o.url,`
+    <span><strong>${esc(o.name)}</strong><small>${o.stale?'Last known':'Checked'} · ${date(o.checked)}</small></span>
+    <span class="shop-stock">${icon(stockSymbols.get(o.stale?'Check store':o.stock)?.[0]||'CircleHelp',15)}${o.stale?'Check store':esc(o.stock)}</span>
+    ${consolePrice(o.price)}<span class="shop-visit">View ${icon('ArrowUpRight',14)}</span>`,'shop-offer')).join('')}</div>`:''
 }
-function detail(id){
+function storePanel(d){
+  const direct=d.shopping.filter(o=>o.firstParty),other=d.shopping.filter(o=>!o.firstParty)
+  const search=searchStores.filter(s=>!disabledStores.has(s.url))
+  return `<h4>First party</h4>
+    ${storeOffers(direct)||'<p class="hint">No direct offer from your selected stores.</p>'}
+    <h4>Third-party retailers</h4>
+    ${storeOffers(other)}
+    ${search.length?`<div class="shop-list">${search.map(s=>link(storeSearch(s,d),`<strong>${s.name}</strong><span>Search ${icon('ArrowUpRight',14)}</span>`,'shop-search')).join('')}</div>`:
+      other.length?'':'<p class="hint">No other stores available. Try Choose stores.</p>'}
+    <p class="hint">Starting prices in USD before tax and shipping. Search links open retailer results without a verified price or stock check.</p>`
+}
+const shopTabs={stores:'Stores',ebay:'eBay',pricecharting:'PriceCharting'}
+const marketRequests=new Map()
+function marketLookup(d,source){
+  const query=new URLSearchParams({source,id:d.id,model:deviceKey(d)})
+  const key=query.toString(),cached=marketRequests.get(key)
+  if(cached?.expires>Date.now())return cached.promise
+  const base=local?'/api/market':'https://oarsrcmxwwdxeawkiidq.supabase.co/functions/v1/market'
+  const record={expires:Date.now()+30000}
+  record.promise=fetch(base+'?'+query,{headers:local?{'X-Tinythumbs':'1'}:{},credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(16000)})
+    .then(async r=>{
+      if(!r.ok)throw Error()
+      const result=await r.json()
+      if(result.status==='ok')record.expires=Date.now()+300000
+      return result
+    }).catch(()=>({status:'error'}))
+  marketRequests.set(key,record)
+  return record.promise
+}
+function marketPanel(d,source,result){
+  const ebay=source==='ebay',q=encodeURIComponent(title(d))
+  const target=ebay?'https://www.ebay.com/sch/i.html?_sacat=139971&_nkw='+q:'https://www.pricecharting.com/search-products?type=prices&q='+q
+  const note=!result?'Checking…':result.status==='unconfigured'?'Live data is not connected.':
+    result.status!=='ok'?'Lookup unavailable. Try again shortly.':''
+  let rows=''
+  if(ebay){
+    const listings=result?.items||[]
+    rows=`<h4>Top 5 · Best Match</h4>`+(listings.length?`<div class="shop-list">${listings.slice(0,5).map((o,i)=>
+      link(o.url,`<b>${i+1}</b><span>${esc(o.title)}<small>${esc(o.condition)}</small></span>${consolePrice(o.price)}${icon('ArrowUpRight',14)}`,'market-item')).join('')}</div>`:
+      note?'':'<p class="hint">No matching console listings found.</p>')
+  }else{
+    const item=result?.item
+    const values=[['Regular (loose)','loose'],['Complete in box (CIB)','cib'],['New','new'],['Graded','graded'],['Box only','box'],['Manual only','manual']]
+    rows=`<h4>Market values · USD</h4><div class="shop-list">${values.map(([label,key])=>
+      `<div class="chart-value"><span>${label}</span>${item?.[key]!=null?consolePrice(item[key]):'<span class="muted">—</span>'}</div>`).join('')}</div>
+      <p class="hint">Loose is the device alone. CIB includes the original box and manual.</p>`+
+      (item?link(item.url,esc(item.name)+' on PriceCharting '+icon('ArrowUpRight',14),'text'):note?'':'<p class="hint">No exact model match on PriceCharting.</p>')
+  }
+  return rows+`<p class="hint" role="status">${note||'Checked '+esc(new Date(result.checked).toLocaleString())}</p>`+
+    link(target,'Search '+shopTabs[source]+icon('ArrowUpRight',14),'btn')
+}
+function showShopTab(d,source){
+  const panel=modal.querySelector('.shop-content')
+  modal.querySelectorAll('[data-action^="shop-tab:"]').forEach(b=>{
+    const selected=b.dataset.action==='shop-tab:'+source
+    b.setAttribute('aria-pressed',String(selected))
+    b.classList.toggle('selected',selected)
+  })
+  panel.dataset.source=source
+  if(source==='stores'){panel.innerHTML=storePanel(d);return}
+  panel.innerHTML=marketPanel(d,source)
+  marketLookup(d,source).then(result=>{
+    if(panel.isConnected&&panel.dataset.source===source)panel.innerHTML=marketPanel(d,source,result)
+  })
+}
+function shopPanel(){
+  return `<section class="shopping pad" aria-label="Shopping">
+    <div class="heading"><h3>${icon('Cart',18)} Shopping</h3>${button('choose-stores','Choose stores','text')}</div>
+    <div class="shop-tabs tabs" role="group" aria-label="Shopping views">${Object.entries(shopTabs).map(([key,label])=>button('shop-tab:'+key,label,'btn')).join('')}</div>
+    <div class="shop-content"></div></section>`
+}
+function detail(id,tab='stores'){
   const d=get(id)
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
-  dialog(`<div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
+  dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
   <div class="heading"><h2 id="dialogTitle">${esc(title(d))}</h2>${mark(id)}</div>
   <div class="detail-rating">${ratingBreakdown(d)}<span class="muted">${d.reviews.length} source link${d.reviews.length===1?'':'s'}</span>${compareBtn(id)}</div>
   <dl>${[['Screen',display(d)+(d.panel==='Unknown'?'':' '+d.panel)],['Operating system',d.os],['Chipset',d.chip],['Form factor',d.form]].map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   ${!d.managed?link(d.url,(d.announcement?'Announcement':storeName(d))+icon('ArrowUpRight',16),'btn primary'):''}
-  ${shopPanel(d)}
   ${session?`<div class="device-tools">${button('edit-device:'+id,icon('Pencil',15)+'Edit handheld','text')}${button('remove-device:'+id,icon('Trash2',15)+'Remove','text')}</div>`:''}
+  </div></div>${shopPanel()}<div class="property-reviews pad">
   <div class="heading"><h3>Reviews &amp; guides</h3>${session?button('add-review:'+id,icon('Plus',15)+'Add review','text'):''}</div>
   <p class="hint">${d.count?'Average of numeric ratings on a 10-point scale. Each scored link counts once.':'No numeric ratings from your enabled sources.'} ${button('rating:'+id,'Refresh scores','text')}</p>
   <div class="reviews">${d.reviews.map(item).join('')}</div>
-  <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div>`,'detail',id)
+  <div class="row end"><a href="#sources" class="text">Sources</a>${d.screen.length===2?'<a href="#dual" class="text">Dual-screen apps</a>':''}</div></div></div>`,'detail',id)
+  showShopTab(d,tab)
 }
 function reviewForm(id){
   if(!active().length){toast('Enable a source before adding a review.');return}
@@ -698,7 +763,7 @@ function community(main){
   <div><small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small><h3>${esc(item.title)}</h3></div><span class="tag">${item.category}</span>${icon('ArrowUpRight',18)}`,'story')).join('')||empty('No stories here','Try another topic or enable a source with a feed.','<a class="text" href="#sources">Sources</a>')}</div></div>`
 }
 function shoppingSources(){
-  const list=stores(),data=shoppingData()
+  const list=[...stores(),...searchStores],data=shoppingData()
   const count=list.filter(s=>!disabledStores.has(s.url)).length
   return `<div class="bar"><h2>${count} of ${list.length} stores enabled</h2>
     <div class="right">${count<list.length?button('all-stores','Enable all','btn'):''}
@@ -706,12 +771,12 @@ function shoppingSources(){
     <div class="news">${list.map(({url,name},i)=>{
       const feed=data[url],on=!disabledStores.has(url)
       const total=Object.keys(feed?.items||{}).length
-      const status=feed?.failed?'Check failed':feed?.checked?(feed.partial?'Partial · ':'Checked ')+date(feed.checked):'Awaiting inventory check'
+      const status=list[i].path?'Search link':feed?.failed?'Check failed':feed?.checked?(feed.partial?'Partial · ':'Checked ')+date(feed.checked):'Awaiting inventory check'
       return `<div class="source"><div class="story-icon">${icon('Cart',21)}</div>
         <div class="source-name">${link(url,esc(name)+icon('ArrowUpRight',14))}<small>${esc(new URL(url).hostname)}${feed?.items?' · '+total+' matches':''}</small></div>
         <small class="status">${status}</small><div class="row">
           ${button('store-toggle:'+i,'','switch','Include '+name,`role="switch" aria-checked="${on}"`)}
-          ${session?button('remove-store:'+i,icon('Trash2',17),'square','Remove '+name+' for everyone'):''}
+          ${session&&!list[i].path?button('remove-store:'+i,icon('Trash2',17),'square','Remove '+name+' for everyone'):''}
         </div></div>`
     }).join('')||empty('No shopping sources','No stores are listed yet.')}</div>
     <div class="source-foot"><p>Switches only affect prices and availability in this browser. Inventory updates every three hours.${session?' Adding or removing a store changes the list for everyone.':''}</p></div></div>`
@@ -724,7 +789,7 @@ function storeForm(){
     <div class="row end">${button('close','Cancel','btn')}<button class="btn primary">Add store</button></div></form>`)
 }
 function sourcePage(main){
-  const top=hero('Sources',sourceTab==='Shopping'?'Choose the stores used for handheld prices and availability.':'Publishers and channels that contribute to reviews, scores, and community news.')+
+  const top=hero('Sources',sourceTab==='Shopping'?'Choose which stores and retail searches appear on handhelds.':'Publishers and channels that contribute to reviews, scores, and community news.')+
     '<div class="wrap section source-wrap">'+panels(['Publishers','Shopping'],sourceTab,'source-tab',{Publishers:'Library',Shopping:'Cart'})
   if(sourceTab==='Shopping'){main.innerHTML=top+shoppingSources();return}
   main.innerHTML=top+`
@@ -838,7 +903,7 @@ function updateReadingView(){
   const focus=document.activeElement
   const action=focus?.dataset.action,href=focus?.getAttribute('href')
   if(view==='comparison')comparison()
-  else detail(openId)
+  else detail(openId,modal.querySelector('.shop-content')?.dataset.source)
   for(const b of modal.querySelectorAll('.rated'))if(expanded.has(b.dataset.action))toggleScores(b)
   modal.scrollTop=top
   if(left)modal.querySelector('.scroller').scrollLeft=left
@@ -1029,6 +1094,7 @@ document.addEventListener('click',async e=>{
   if(pending)return
   if(!session&&['new-device','catalog-changes','edit-device','remove-device','hide','recover','export-devices','add-review','delete-review','toggle','add','edit','remove','delete','import','do-import','restore','defaults'].includes(act))return
   switch(act){
+    case 'shop-tab':if(Object.hasOwn(shopTabs,id)&&get(openId))showShopTab(get(openId),id);break
     case 'choose-stores':
       sourceTab='Shopping';modal.close()
       location.hash='sources';desktop.route();desktop.app('sources')?.render();break
@@ -1038,7 +1104,7 @@ document.addEventListener('click',async e=>{
     case 'store-toggle':{
       if(act==='all-stores')disabledStores.clear()
       else{
-        const url=stores()[id]?.url
+        const url=[...stores(),...searchStores][id]?.url
         if(!url)return
         if(disabledStores.has(url))disabledStores.delete(url)
         else disabledStores.add(url)

@@ -9,6 +9,18 @@ export const defaultStores=Object.entries({...makers,
   'www.keepretro.com':'KeepRetro','www.whatgeek.com':'WhatGeek','www.litnxt.com':'LITNXT'
 }).map(([host,name])=>({name,url:'https://'+host+'/'}))
 
+export const searchStores=[
+  ['Walmart','https://www.walmart.com/','search?q='],
+  ['Amazon','https://www.amazon.com/','s?k='],
+  ['AliExpress','https://www.aliexpress.com/','wholesale?SearchText='],
+  ['GameStop','https://www.gamestop.com/','search/?q='],
+  ['Best Buy','https://www.bestbuy.com/','site/searchpage.jsp?st=']
+].map(([name,url,path])=>({name,url,path}))
+
+export function storeSearch(store,device){
+  return store.url+store.path+encodeURIComponent(device.brand+' '+device.name)
+}
+
 const ranks=['In stock','Pre-order','Backorder','Sold out']
 export function compareOffers(a,b){
   const rank=o=>o.stale?6:ranks.includes(o.stock)?ranks.indexOf(o.stock):5
@@ -31,7 +43,7 @@ export function shoppingRows(device,stores,disabled,snapshot={},now=Date.now()){
     }
     if(!offer)continue
     const stale=Boolean(feed?.failed)||!Number.isFinite(Date.parse(offer.checked))||now-Date.parse(offer.checked)>86400000
-    rows.push({...offer,name:store.name,stale})
+    rows.push({...offer,name:store.name,stale,firstParty:Object.hasOwn(makers,new URL(store.url).hostname)})
   }
   return rows.sort(compareOffers)
 }
