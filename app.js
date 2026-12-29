@@ -11,7 +11,7 @@ import {createFinder,catalogFilter} from './assets/find.js?v=2'
 import {frontViews} from './assets/front-views.js?v=w64h'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=scored36'
+import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community15'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')

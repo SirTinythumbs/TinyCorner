@@ -115,14 +115,26 @@ test('Smart Pro setup guides stay with the correct revision',()=>{
   assert.equal(setup('trimui-smart-pro-s').length,0)
 })
 
-test('links-only publishers contribute scores without enabling general news',()=>{
-  const held=defaults.find(s=>s.id==='held')
-  assert.equal(usesFeed(held),false)
-  assert.equal(usesFeed({...held,feed:held.url+'feed/'}),true)
-  assert.equal(usesFeed({...held,id:'custom',url:'https://example.org/'}),true)
-  assert.equal(usesFeed(defaults.find(s=>s.id==='gba')),true)
-  const reviews=devices.find(d=>d.id==='ayn-odin-3').reviews
-  assert.equal(reviews.find(r=>r.source===held.id).score,9.4)
+test('Junub stays links-only while the other new publishers supply Community feeds',()=>{
+  const junub=defaults.find(s=>s.id==='junub')
+  assert.equal(usesFeed(junub),false)
+  assert.equal(usesFeed({...junub,feed:junub.url+'feed/'}),true)
+  assert.equal(usesFeed({...junub,id:'custom',url:'https://example.org/'}),true)
+  assert.equal(devices.find(d=>d.id==='ayn-odin-3').reviews.find(r=>r.source===junub.id).score,8.4)
+  for(const id of 'held telepolis pnick pocg julsa ubr gtg pocketable apctv tactician tomshwit cbloq ptactics tomsguide wired'.split(' ')){
+    const source=defaults.find(s=>s.id===id)
+    assert(safeUrl(source.feed)&&usesFeed(source),id)
+  }
+})
+
+test('new feeds avoid duplicate catalog links, excluded ratings and unrelated news',()=>{
+  const feed=id=>defaults.find(s=>s.id===id).feed
+  const entry=(title,url)=>'<item><title>'+title+'</title><link>'+url+'</link><pubDate>2026-12-20</pubDate></item>'
+  const gtg='https://geektogeekmedia.com/geekery/reviews/trimui-smart-retro-handheld-review/'
+  assert.equal(parseFeed(entry('TrimUI Smart Review',gtg+'?utm_source=rss&amp;utm_campaign=review'),feed('gtg'))[0].url,gtg)
+  assert.deepEqual(parseFeed(entry('Anbernic RG477V Review','https://heldgames.com/reviews/anbernic-rg477v/?ref=rss'),feed('held')),[])
+  assert.deepEqual(parseFeed(entry('Phone review','https://www.telepolis.pl/test'),feed('telepolis')),[])
+  assert.equal(parseFeed(entry('Nowa konsola przenośna','https://www.telepolis.pl/test'),feed('telepolis')).length,1)
 })
 
 test('scores with original scales use the published overall rating normalized to ten',()=>{

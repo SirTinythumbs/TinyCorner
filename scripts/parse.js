@@ -3,9 +3,10 @@ import {defaults,safeUrl} from '../lib.js'
 // Only narrow the bundled general-interest feeds. A valid feed can have a
 // quiet week with no handheld stories, so filter after validating the XML.
 const generalFeeds=new Set(defaults.filter(s=>
-  ['gba','pg','stuff','tsa','nbc','snr','eta','mlp','pandory'].includes(s.id)
+  ['gba','pg','stuff','tsa','nbc','snr','eta','mlp','pandory',
+    'held','telepolis','pocg','julsa','ubr','gtg','tomshwit','cbloq','wired'].includes(s.id)
 ).map(s=>s.feed))
-const handheldTopic=/handheld|hand-held|retro gaming|retroarch|emulat|anbernic|retroid|trimui|miyoo|powkiddy|magicx|mangmi|ayaneo|konkr|\bayn\b|\brg\s*\d|steam deck|rog (?:xbox )?ally|legion go|game boy|pocket (?:flip|duo|mini|classic|\d)|muos|knulli|rocknix/i
+const handheldTopic=/handheld|hand-held|retro gaming|retroarch|emulat|anbernic|retroid|trimui|miyoo|powkiddy|magicx|mangmi|ayaneo|konkr|\bayn\b|\brg\s*\d|steam deck|rog (?:xbox )?ally|legion go|game boy|pocket (?:flip|duo|mini|classic|\d)|muos|knulli|rocknix|evercade|modretro|analogue pocket|super pocket|r36s|armsx2|ppsspp|retro konsol|konsol[aey] (?:retro|przenośn)|console[s]? portabl[ei]|console portatil[ei]|retrogaming|msi claw/i
 
 const chars = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',ndash:'–',mdash:'—',hellip:'…'}
 function decode(s){
@@ -52,6 +53,14 @@ export function readScore(body) {
   }
   return null
 }
+// Keep previously declined ratings out of automated imports, even when a
+// publisher resurfaces an old review with tracking parameters.
+const excludedReviews=new Set([
+  'heldgames.com/reviews/anbernic-rg-55g1',
+  'heldgames.com/reviews/anbernic-rg477v',
+  'telepolis.pl/artykuly/testy-sprzetu/anbernic-rg35xx-test-recenzja-opinie',
+  'timeextension.com/reviews/anbernic-rg35xx-looks-like-a-game-boy-but-does-a-lot-more'
+])
 export function parseFeed(xml,base){
   const entries=xml.match(/<(item|entry)\b[^>]*>[\s\S]*?<\/\1>/gi)
   if(!entries)throw Error('No RSS or Atom entries found.')
@@ -68,7 +77,17 @@ export function parseFeed(xml,base){
     } catch {}
   }
   if(!items.length)throw Error('No dated entries with public HTTPS links found.')
-  return generalFeeds.has(base)?items.filter(item=>handheldTopic.test(item.title)):items
+  return items.filter(item=>{
+    const link=new URL(item.url)
+    const host=link.hostname.replace(/^www\./,'')
+    if(excludedReviews.has(host+link.pathname.replace(/\/$/,'')))return false
+    // Geek to Geek appends RSS tags to existing catalog links.
+    if(host==='geektogeekmedia.com'){
+      for(const key of ['utm_source','utm_medium','utm_campaign'])link.searchParams.delete(key)
+      item.url=link.href
+    }
+    return !generalFeeds.has(base)||handheldTopic.test(item.title)
+  })
 }
 export function discover(body,base) {
   if(/<(?:rss|feed|rdf:RDF)\b/i.test(body.slice(0,1400)))return base

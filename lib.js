@@ -37,23 +37,23 @@ export const defaults = [
   {id:'knulli',name:'KNULLI',url:'https://knulli.org/',feed:'https://github.com/knulli-cfw/knulli-linux/releases.atom'},
   {id:'rocknix',name:'ROCKNIX',url:'https://rocknix.org/',feed:'https://github.com/ROCKNIX/distribution/releases.atom'},
   {id:'ac',name:'Android Central',url:'https://www.androidcentral.com/',feed:'https://www.androidcentral.com/feeds/tag/gaming-handhelds'},
-  // Curated reviews only. Keep general news feeds out of Community.
-  {id:'held',name:'Held Games',url:'https://heldgames.com/',feed:''},
+  // Junub Games is links-only. Its RSS endpoints redirect to HTML.
+  {id:'held',name:'Held Games',url:'https://heldgames.com/',feed:'https://heldgames.com/feed.xml'},
   {id:'junub',name:'Junub Games',url:'https://junubgames.com/',feed:''},
-  {id:'telepolis',name:'Telepolis',url:'https://www.telepolis.pl/',feed:''},
-  {id:'pnick',name:'P’Nick’s Handhelds',url:'https://www.pnicks-handhelds.com/',feed:''},
-  {id:'pocg',name:'POCG',url:'https://pocg.net/',feed:''},
-  {id:'julsa',name:'Julsa',url:'https://www.julsa.fr/',feed:''},
-  {id:'ubr',name:'Ultrabookreview',url:'https://www.ultrabookreview.com/',feed:''},
-  {id:'gtg',name:'Geek to Geek Media',url:'https://geektogeekmedia.com/',feed:''},
-  {id:'pocketable',name:'Pocketable Gaming',url:'https://www.pocketablegaming.com/',feed:''},
-  {id:'apctv',name:'AndroidPCtv',url:'https://androidpctv.com/',feed:''},
-  {id:'tactician',name:'Tech Tactician',url:'https://techtactician.com/',feed:''},
-  {id:'tomshwit',name:'Tom’s Hardware Italia',url:'https://www.tomshw.it/',feed:''},
-  {id:'cbloq',name:'Creative Bloq',url:'https://www.creativebloq.com/',feed:''},
-  {id:'ptactics',name:'Pocket Tactics',url:'https://www.pockettactics.com/',feed:''},
-  {id:'tomsguide',name:'Tom’s Guide',url:'https://www.tomsguide.com/',feed:''},
-  {id:'wired',name:'WIRED',url:'https://www.wired.com/',feed:''}
+  {id:'telepolis',name:'Telepolis',url:'https://www.telepolis.pl/',feed:'https://www.telepolis.pl/rss'},
+  {id:'pnick',name:'P’Nick’s Handhelds',url:'https://www.pnicks-handhelds.com/',feed:'https://www.pnicks-handhelds.com/blog-feed.xml'},
+  {id:'pocg',name:'POCG',url:'https://pocg.net/',feed:'https://pocg.net/feed/'},
+  {id:'julsa',name:'Julsa',url:'https://www.julsa.fr/',feed:'https://www.julsa.fr/feed/'},
+  {id:'ubr',name:'Ultrabookreview',url:'https://www.ultrabookreview.com/',feed:'https://www.ultrabookreview.com/feed/'},
+  {id:'gtg',name:'Geek to Geek Media',url:'https://geektogeekmedia.com/',feed:'https://geektogeekmedia.com/category/geekery/hardware-and-tech/feed/'},
+  {id:'pocketable',name:'Pocketable Gaming',url:'https://www.pocketablegaming.com/',feed:'https://www.pocketablegaming.com/feed'},
+  {id:'apctv',name:'AndroidPCtv',url:'https://androidpctv.com/',feed:'https://androidpctv.com/category/news/news-console/feed/'},
+  {id:'tactician',name:'Tech Tactician',url:'https://techtactician.com/',feed:'https://techtactician.com/hardware/gaming-retro-handhelds/feed/'},
+  {id:'tomshwit',name:'Tom’s Hardware Italia',url:'https://www.tomshw.it/',feed:'https://www.tomshw.it/feed/videogioco'},
+  {id:'cbloq',name:'Creative Bloq',url:'https://www.creativebloq.com/',feed:'https://www.creativebloq.com/feeds.xml'},
+  {id:'ptactics',name:'Pocket Tactics',url:'https://www.pockettactics.com/',feed:'https://www.pockettactics.com/steam-deck/feed'},
+  {id:'tomsguide',name:'Tom’s Guide',url:'https://www.tomsguide.com/',feed:'https://www.tomsguide.com/feeds/tag/handheld-gaming'},
+  {id:'wired',name:'WIRED',url:'https://www.wired.com/',feed:'https://www.wired.com/feed/category/gear/latest/rss'}
 ].map(s=>({...s,active:true}))
 
 // Custom websites without an explicit feed still use automatic discovery.
