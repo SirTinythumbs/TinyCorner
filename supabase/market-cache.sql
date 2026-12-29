@@ -20,12 +20,7 @@ begin
   delete from public.market_cache where expires_at<=clock_timestamp();
   select payload into result from public.market_cache where key=entry;
   if found then return coalesce(result,'{"status":"busy"}'::jsonb); end if;
-  if provider='pricecharting' then
-    if exists(select 1 from public.market_cache where key='chart-limit') then
-      return '{"status":"busy"}'::jsonb;
-    end if;
-    insert into public.market_cache values ('chart-limit',null,clock_timestamp()+interval '1.2 seconds');
-  end if;
+  if provider<>'ebay' then raise exception 'Unknown provider'; end if;
   insert into public.market_cache values (entry,null,clock_timestamp()+interval '30 seconds');
   return '{"status":"fetch"}'::jsonb;
 end;

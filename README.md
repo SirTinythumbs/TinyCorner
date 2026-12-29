@@ -33,13 +33,16 @@ For rollout, deploy the updated TinyCorner Edge Function with the existing owner
 
 **Stores** separates manufacturer offers, third-party offers, and model searches. Walmart, Amazon, AliExpress, GameStop and Best Buy open search results. These five links can be hidden in Sources and never influence stock or price filters.
 
-**eBay** shows up to five matching USD console listings in US Best Match order. **PriceCharting** shows loose, complete-in-box, new, graded, box-only and manual-only values when an exact match exists. Both tabs always include a search link. No marketplace credentials or provider responses belong in the public updates branch.
+**Price history** tracks each retailer's starting USD price and stock status. The low and high include only in-stock offers in the selected period. The chart omits disabled stores and shows gaps longer than six hours. Search links, sold listings and eBay results never enter the history. No external valuation API or credentials are needed.
 
-For live marketplace results, apply [market-cache.sql](supabase/market-cache.sql) and deploy [market](supabase/functions/market/index.js) as a public read-only Edge Function with gateway JWT verification off. Include its relative dependencies. It accepts only catalog lookups, restricts browser origins, and uses service-only cache access. The first lookup after three hours for eBay or 24 hours for PriceCharting refreshes that model. The local server also supports these environment variables for testing.
+Each inventory run restores the previous `history/` directory from the updates branch and appends time, cents and stock for each fresh offer. Failed checks and repeated timestamps add no data. Each device has a separate JSON archive loaded when the tab opens. [The initial history](data/price-seed.json) contains 2,112 timestamped primary-store observations for 88 catalog devices from the first 24 TinyCorner inventory snapshots. The local preview records additional checks in the browser only.
+
+**eBay** shows up to five matching USD console listings in US Best Match order. No marketplace credentials or provider responses belong in the public updates branch.
+
+For live eBay results, apply [market-cache.sql](supabase/market-cache.sql) and deploy [market](supabase/functions/market/index.js) as a public read-only Edge Function with gateway JWT verification off. Include its relative dependencies. It accepts only catalog lookups, restricts browser origins, and uses service-only cache access. The first lookup after three hours refreshes that model. The local server also supports these environment variables for testing.
 
 * After [eBay production approval](https://developer.ebay.com/api-docs/buy/buy-requirements.html), set server secrets `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`.
 * For local eBay sandbox testing, run the server with `EBAY_ENV=sandbox`, `EBAY_SANDBOX_CLIENT_ID` (App ID) and `EBAY_SANDBOX_CLIENT_SECRET` (Cert ID) in its environment. The hosted function only uses production credentials. Sandbox results are test data and may be empty. The Sold listings button opens a separate eBay search for completed sales.
-* After obtaining [PriceCharting commercial permission](https://www.pricecharting.com/api-documentation) and a paid token, set server secrets `PRICECHARTING_TOKEN` and `PRICECHARTING_PUBLIC_DISPLAY=approved`. Remove them when authorization ends and purge the PriceCharting cache with `delete from public.market_cache where key like 'pricecharting:%'`.
 
 ## Apps and companions
 

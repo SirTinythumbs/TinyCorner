@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {marketClient,ebayItems,chartItem} from '../supabase/functions/market/providers.js'
+import {marketClient,ebayItems} from '../supabase/functions/market/providers.js'
 import {handle} from '../supabase/functions/market/index.js'
 import {searchStores,storeSearch,defaultStores,shoppingRows} from '../shopping.js'
 
@@ -8,8 +8,6 @@ const device={id:'rp6',brand:'Retroid',name:'Pocket 6'}
 const catalog=[device,{...device,name:'Pocket 6 Pro'}]
 const listing=(i,suffix='')=>({itemId:String(i),title:'Retroid Pocket 6 '+suffix,
   itemWebUrl:'https://www.ebay.com/itm/'+i,price:{currency:'USD',value:String(300-i)},condition:'Used'})
-const product={id:'123',status:'success','product-name':'Retroid Pocket 6 System',
-  'loose-price':11101,'cib-price':15000,'new-price':20500,'graded-price':0,'manual-only-price':400}
 
 test('eBay keeps Best Match order for five unique consoles and excludes accessories, ended and unrelated offers',()=>{
   const itemSummaries=[listing(1,'case'),listing(2,'Pro'),listing(3,'0'),
@@ -21,17 +19,9 @@ test('eBay keeps Best Match order for five unique consoles and excludes accessor
   assert.equal(items[0].condition,'Used')
   assert.deepEqual(ebayItems({},device,catalog),[])
 })
-test('PriceCharting converts cents once, preserves missing values and rejects mismatches',()=>{
-  assert.deepEqual(chartItem(product,device),{url:'https://www.pricecharting.com/game/123',
-    name:'Retroid Pocket 6 System',loose:111.01,cib:150,new:205,manual:4})
-  for(const suffix of ['Case','Pro','Screen Protector','2']){
-    assert.equal(chartItem({...product,'product-name':'Retroid Pocket 6 '+suffix},device),null)
-  }
-  assert.throws(()=>chartItem({status:'error'},device))
-})
-test('unconfigured providers, including a token without public display rights, make no network requests',async()=>{
-  const client=marketClient(k=>k==='PRICECHARTING_TOKEN'?'test':null,()=>assert.fail())
-  for(const source of ['ebay','pricecharting'])assert.deepEqual(await client.lookup(source,device,catalog),{status:'unconfigured'})
+test('unconfigured eBay makes no network requests',async()=>{
+  const client=marketClient(()=>null,()=>assert.fail())
+  assert.deepEqual(await client.lookup('ebay',device,catalog),{status:'unconfigured'})
 })
 test('sandbox uses separate credentials, endpoints and clearly labeled listings',async()=>{
   const env={EBAY_SANDBOX_CLIENT_ID:'test-app',EBAY_SANDBOX_CLIENT_SECRET:'test-secret'}
@@ -53,22 +43,21 @@ test('sandbox uses separate credentials, endpoints and clearly labeled listings'
 })
 test('provider adapters request the correct model, reuse OAuth and only return public fields',async()=>{
   const calls=[]
-  const client=marketClient(k=>k==='PRICECHARTING_PUBLIC_DISPLAY'?'approved':'dummy',async(url,options)=>{
+  const client=marketClient(()=>'dummy',async(url,options)=>{
     calls.push(url)
     assert.equal(options.redirect,'error')
     if(url.endsWith('/token'))return Response.json({access_token:'mock-access',expires_in:7200})
     assert.equal(new URL(url).searchParams.get('q'),'Retroid Pocket 6')
-    if(url.includes('pricecharting'))return Response.json(product)
     assert.equal(options.headers.Authorization,'Bearer mock-access')
     return Response.json({itemSummaries:[listing(1)]})
   })
-  for(const source of ['ebay','ebay','pricecharting']){
+  for(const source of ['ebay','ebay']){
     const data=await client.lookup(source,device,catalog)
     assert.equal(data.status,'ok')
-    assert.equal(source==='ebay'?data.items[0].price:data.item.cib,source==='ebay'?299:150)
+    assert.equal(data.items[0].price,299)
     assert.doesNotMatch(JSON.stringify(data),/dummy|mock-access/)
   }
-  assert.equal(calls.length,4)
+  assert.equal(calls.length,3)
 })
 test('edge endpoint rejects other origins and client-supplied unknown models before paid lookups',async t=>{
   const req=origin=>new Request('https://example.org/?source=ebay&id=rp6&model=wrong',{headers:{Origin:origin}})

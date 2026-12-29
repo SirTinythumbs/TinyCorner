@@ -45,7 +45,7 @@ export async function handle(req){
     const cached=await post('rpc/claim_market_lookup',{entry:key,provider:source})
     if(cached.status!=='fetch')return reply(cached)
     const payload=await market.lookup(source,device,list)
-    const ttl=source==='ebay'?3:24
+    const ttl=3
     await post('market_cache?on_conflict=key',{key,payload,expires_at:new Date(Date.now()+ttl*3600000).toISOString()})
     return reply(payload)
   }catch{return reply({status:'error'})}

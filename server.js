@@ -13,16 +13,11 @@ const hosts=new Set(data.map(d=>new URL(d.url).hostname))
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
 const cache=new Map()
 const market=marketClient(name=>process.env[name],fetch,{sandbox:process.env.EBAY_ENV==='sandbox'})
-let nextChart=0
 async function api(path,params){
   if(path==='/api/market'){
     const source=params.get('source')
     const device=data.find(d=>d.id===params.get('id')&&deviceKey(d)===params.get('model'))
     if(!device||!market.configured(source))return {status:'unconfigured'}
-    if(source==='pricecharting'){
-      if(Date.now()<nextChart)throw Error('Try later')
-      nextChart=Date.now()+1100
-    }
     return market.lookup(source,device,data)
   }
   if(path==='/api/stock'){
@@ -69,7 +64,7 @@ const server=http.createServer(async(req,res)=>{
     return
   }
   if(path==='/')path='/index.html'
-  if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|info\.js|shopping\.js|style\.css)$/.test(path) || !types[extname(path)]){
+  if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|info\.js|shopping\.js|price-history\.js|style\.css)$/.test(path) || !types[extname(path)]){
     res.writeHead(404).end();return
   }
   try{

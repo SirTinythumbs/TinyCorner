@@ -1,5 +1,6 @@
 import {topics,infoMarkup} from './info.js'
 import {defaultStores,shoppingRows,searchStores,storeSearch} from './shopping.js?v=2'
+import {historyFile,recordPrices,priceSeries} from './price-history.js'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=w64m'
@@ -616,7 +617,91 @@ function storePanel(d){
       other.length?'':'<p class="hint">No other stores available. Try Choose stores.</p>'}
     <p class="hint">Starting prices in USD before tax and shipping. Search links open retailer results without a verified price or stock check.</p>`
 }
-const shopTabs={stores:'Stores',ebay:'eBay',pricecharting:'PriceCharting'}
+const shopTabs={stores:'Stores',ebay:'eBay',history:'Price history'}
+const archives=new Map()
+let priceSeed,historyStore='',historyDays=0
+async function loadHistory(d){
+  if(!current.shopping){
+    priceSeed??=fetch(asset('data/price-seed.json')).then(r=>r.json()).catch(()=>{priceSeed=null;return null})
+    const seed=await priceSeed
+    return {record:seed?.[d.id],failed:!seed}
+  }
+  const path=historyFile(d)
+  const cached=archives.get(path)
+  if(cached?.revision===current.updated)return cached.result
+  const result=fetch(snapshotUrl.replace('latest.json',path),{cache:'no-store',signal:AbortSignal.timeout(9000)})
+    .then(async r=>{
+      if(r.status===404)return {}
+      if(!r.ok)throw Error()
+      return {record:await r.json()}
+    }).catch(()=>{archives.delete(path);return {failed:true}})
+  archives.set(path,{revision:current.updated,result})
+  return result
+}
+const stamp=time=>new Date(time).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})
+const money=cents=>cents==null?'—':price(cents/100)
+function trendGraph(series){
+  const points=series.flatMap(s=>s.points)
+  const times=points.map(p=>p[0]),values=points.map(p=>p[1])
+  const start=Math.min(...times),end=Math.max(...times)
+  const low=Math.min(...values),high=Math.max(...values)
+  const target=Math.max(100,(high-low)/4)
+  const magnitude=10**Math.floor(Math.log10(target))
+  const step=[1,2,2.5,5,10].find(n=>n*magnitude>=target)*magnitude
+  const bottom=Math.max(0,Math.floor((low-step*.1)/step)*step)
+  const top=Math.ceil((high+step*.1)/step)*step
+  const x=t=>start===end?234:73+310*(t-start)/(end-start)
+  const y=c=>146-128*(c-bottom)/(top-bottom)
+  const label=t=>new Date(t).toLocaleString(undefined,end-start<86400000?
+    {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}:{month:'short',day:'numeric',year:'numeric'})
+  return `<div class="trend-plot"><svg viewBox="0 0 400 178" role="img" aria-label="USD price history by retailer. Hollow points indicate unavailable or advance orders.">
+    ${Array.from({length:1+(top-bottom)/step},(_,i)=>{
+      const n=bottom+i*step
+      return `<text x="66" y="${y(n)+4}" text-anchor="end">${money(n)}</text><path d="M73 ${y(n)}H383" stroke="var(--line)" stroke-dasharray="3 3"/>`
+    }).join('')}
+    <text x="73" y="169">${label(start)}</text>${end!==start?`<text x="383" y="169" text-anchor="end">${label(end)}</text>`:''}
+    ${series.map(s=>`<g style="color:var(--series${s.color})">${s.points.map(([t,c,status],i)=>{
+      const prev=s.points[i-1],available=status==='In stock'
+      const segment=prev&&t-prev[0]<=6*3600000?`<path d="M${x(prev[0])} ${y(prev[1])}H${x(t)}V${y(c)}" fill="none" stroke="currentColor" stroke-width="2" ${prev[2]==='In stock'?'':'stroke-dasharray="4 3"'}/>`:''
+      return segment+`<circle cx="${x(t)}" cy="${y(c)}" r="3.5" stroke="currentColor" stroke-width="1.7" fill="${available?'currentColor':'var(--soft)'}"><title>${esc(s.name)} · ${stamp(t)} · ${money(c)} · ${esc(status)}</title></circle>`
+    }).join('')}</g>`).join('')}
+  </svg></div>`
+}
+async function historyPanel(panel,d){
+  if(!panel.children.length)panel.innerHTML='<p class="hint">Loading price history…</p>'
+  const {record,failed}=await loadHistory(d)
+  if(!panel.isConnected||panel.dataset.source!=='history')return
+  const records=[record,recordPrices(null,d,current.shopping||{})]
+  if(local)records.push(recordPrices(read('history.'+d.id,null),d,localShopping))
+  const available=priceSeries(d,records,stores(),disabledStores)
+  if(!available.some(s=>s.url===historyStore))historyStore=''
+  const visible=priceSeries(d,records,stores(),disabledStores,historyDays?Date.now()-historyDays*86400000:0)
+    .map(s=>({...s,color:available.findIndex(a=>a.url===s.url)%6})).filter(s=>!historyStore||historyStore===s.url)
+  const total=visible.reduce((n,s)=>n+s.points.length,0)
+  const changes=visible.flatMap(s=>s.points.filter((p,i,a)=>!i||p[1]!==a[i-1][1]||p[2]!==a[i-1][2]).map(p=>[s,...p])).sort((a,b)=>b[1]-a[1])
+  const focus=panel.querySelector('select:focus')?.name
+  panel.innerHTML=`<div class="trend-filters">
+    <select name="store" aria-label="Price history retailer">${option('','All retailers',historyStore)}${available.map(s=>option(s.url,s.name,historyStore)).join('')}</select>
+    <select name="days" aria-label="Price history period">${[0,7,30,90].map(n=>option(n,n?'Last '+n+' days':'All time',historyDays)).join('')}</select></div>
+    ${failed?'<p class="hint">The archive is unavailable. Showing saved checks only.</p>':''}
+    ${total?`<h4>Starting prices · USD</h4>${trendGraph(visible)}
+      <p class="hint">${total} price check${total===1?'':'s'} · Solid dots are in stock. Hollow dots show other stock statuses.</p>
+      <div class="shop-list trend-table"><div><b>Retailer</b><b>Latest</b><b>Low</b><b>High</b></div>
+        ${visible.map(s=>`<div><strong style="--key:var(--series${s.color})">${esc(s.name)}</strong><span>${money(s.last[1])}</span><span>${money(s.low)}</span><span>${money(s.high)}</span>
+          <small>${esc(s.last[2])} · ${stamp(s.last[0])}</small></div>`).join('')}</div>
+      <p class="hint">Low and high use in-stock offers only. These are retailer asking prices before shipping and tax. Configurations may vary.</p>
+      <details><summary>Price and stock changes</summary>
+        ${changes.map(([s,t,c,status])=>`<div class="trend-change"><span>${esc(s.name)} · ${esc(status)}<small>${stamp(t)}</small></span><b>${money(c)}</b></div>`).join('')}
+      </details>`:`<p class="hint">No recorded prices for this selection. History starts with the first successful inventory check. Search-only stores and eBay listings are excluded.</p>`}`
+  panel.querySelectorAll('select').forEach(el=>{
+    if(el.name===focus)el.focus({preventScroll:true})
+    el.onchange=()=>{
+      if(el.name==='store')historyStore=el.value
+      else historyDays=Number(el.value)
+      historyPanel(panel,d)
+    }
+  })
+}
 const marketRequests=new Map()
 function marketLookup(d,source){
   const query=new URLSearchParams({source,id:d.id,model:deviceKey(d)})
@@ -635,27 +720,17 @@ function marketLookup(d,source){
   return record.promise
 }
 function marketPanel(d,source,result){
-  const ebay=source==='ebay',q=encodeURIComponent(title(d))
-  const target=ebay?'https://www.ebay.com/sch/i.html?_sacat=139971&_nkw='+q:'https://www.pricecharting.com/search-products?type=prices&q='+q
+  const q=encodeURIComponent(title(d))
+  const target='https://www.ebay.com/sch/i.html?_sacat=139971&_nkw='+q
   const note=!result?'Checking…':result.status==='unconfigured'?'Live data is not connected.':
     result.status!=='ok'?'Lookup unavailable. Try again shortly.':''
-  let rows=''
-  if(ebay){
-    const listings=result?.items||[]
-    rows=`<h4>${result?.sandbox?'Sandbox · Test listings':'Top 5 · Best Match'}</h4>`+(listings.length?`<div class="shop-list">${listings.slice(0,5).map((o,i)=>
-      link(o.url,`<b>${i+1}</b><span>${esc(o.title)}<small>${esc(o.condition)}</small></span>${consolePrice(o.price)}${icon('ArrowUpRight',14)}`,'market-item')).join('')}</div>`:
-      note?'':'<p class="hint">No matching console listings found.</p>')
-  }else{
-    const item=result?.item
-    const values=[['Regular (loose)','loose'],['Complete in box (CIB)','cib'],['New','new'],['Graded','graded'],['Box only','box'],['Manual only','manual']]
-    rows=`<h4>Market values · USD</h4><div class="shop-list">${values.map(([label,key])=>
-      `<div class="chart-value"><span>${label}</span>${item?.[key]!=null?consolePrice(item[key]):'<span class="muted">—</span>'}</div>`).join('')}</div>
-      <p class="hint">Loose is the device alone. CIB includes the original box and manual.</p>`+
-      (item?link(item.url,esc(item.name)+' on PriceCharting '+icon('ArrowUpRight',14),'text'):note?'':'<p class="hint">No exact model match on PriceCharting.</p>')
-  }
+  const listings=result?.items||[]
+  const rows=`<h4>${result?.sandbox?'Sandbox · Test listings':'Top 5 · Best Match'}</h4>`+(listings.length?`<div class="shop-list">${listings.slice(0,5).map((o,i)=>
+    link(o.url,`<b>${i+1}</b><span>${esc(o.title)}<small>${esc(o.condition)}</small></span>${consolePrice(o.price)}${icon('ArrowUpRight',14)}`,'market-item')).join('')}</div>`:
+    note?'':'<p class="hint">No matching console listings found.</p>')
   return rows+`<p class="hint" role="status">${note||'Checked '+esc(new Date(result.checked).toLocaleString())}</p>`+
     `<div class="row market-links">${link(target,'Search '+shopTabs[source]+icon('ArrowUpRight',14),'btn')}
-      ${ebay?link(target+'&LH_Sold=1&LH_Complete=1','Sold listings'+icon('ArrowUpRight',14),'btn'):''}</div>`
+      ${link(target+'&LH_Sold=1&LH_Complete=1','Sold listings'+icon('ArrowUpRight',14),'btn')}</div>`
 }
 function showShopTab(d,source){
   const panel=modal.querySelector('.shop-content')
@@ -666,6 +741,7 @@ function showShopTab(d,source){
   })
   panel.dataset.source=source
   if(source==='stores'){panel.innerHTML=storePanel(d);return}
+  if(source==='history'){panel.replaceChildren();historyPanel(panel,d);return}
   panel.innerHTML=marketPanel(d,source)
   marketLookup(d,source).then(result=>{
     if(panel.isConnected&&panel.dataset.source===source)panel.innerHTML=marketPanel(d,source,result)
@@ -678,6 +754,7 @@ function shopPanel(){
     <div class="shop-content"></div></section>`
 }
 function detail(id,tab='stores'){
+  if(id!==openId){historyStore='';historyDays=0}
   const d=get(id)
   const item=r=>`<div class="review">${link(r.url,icon(r.url.includes('youtube.com')?'Monitor':'BookOpen')+`<div><strong>${esc(sourcesById(r.source).name)}</strong><small>${esc(r.kind|| (r.url.includes('youtube.com')?'Video':'Review'))}</small></div>`+`<b>${r.score==null?'':r.score+'/10'}</b>`+icon('ArrowUpRight',16))}${session&&r.manual?button('delete-review:'+personal.findIndex(p=>p.url===r.url&&p.device===id),icon('Trash2',16),'square','Remove review'):''}</div>`
   dialog(`<div class="property-grid"><div class="property-main"><div class="art big" ${artStyle(d)}>${badge(d)}${photo(d)}</div><div class="pad">
@@ -955,6 +1032,11 @@ async function stock(){
       const data=await api('stock',new URL(url).hostname)
       Object.assign(offers,data.stock)
       localShopping[url]=data.shopping
+      for(const id of Object.keys(data.shopping.items)){
+        if(!byId[id])continue
+        const key='history.'+id
+        save(key,recordPrices(read(key,null),byId[id],{[url]:data.shopping}))
+      }
       checked[url]=Date.now()
     }catch{localShopping[url]={...localShopping[url],failed:true}}
   }

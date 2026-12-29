@@ -5,6 +5,7 @@ import {parseFeed,offers,readScore,discover} from './parse.js'
 import {download} from './download.js'
 import {defaultStores,makers} from '../shopping.js'
 import {loadStore,storeSnapshot} from './shopping.js'
+import {saveHistory} from './price-history.js'
 import {inferChip,withChip} from '../benchmarks.js'
 import {refreshBenchmarks,productChip} from './benchmarks.js'
 
@@ -100,6 +101,7 @@ const catalog=combine(base,[...extra.values()],shared.edits,shared.removed)
   .filter(d=>!d.source||publishers.some(s=>s.id===d.source))
   .map(d=>withChip(d,chipHints))
 const shopping=Object.fromEntries(stores.map(({url})=>[url,storeSnapshot(url,feeds.get(url),catalog,prev.shopping?.[url],now)]))
+await saveHistory(catalog,shopping,await read('data/price-seed.json'))
 let benchmarks=prev.benchmarks||{}
 try{
   benchmarks=await refreshBenchmarks(catalog,benchmarks)
