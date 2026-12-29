@@ -42,6 +42,11 @@ export function savedTiles(catalog,saved){
   return tiles
 }
 
+export function savedThumbnail(tile){
+  const src=tile.bookmark?.variant&&safeUrl(tile.restore?.image)
+  return src?sized(src,640):''
+}
+
 export function bookmarkVariant(d,selection){
   if(!selection?.variant)return null
   return {model:deviceKey(d),variant:selection.variant,label:selection.description}

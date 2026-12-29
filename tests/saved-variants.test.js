@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bookmarkVariant,savedDevice,selectedOffer,bookmarkKey,readBookmarks,savedTiles} from '../assets/product-view.js'
+import {bookmarkVariant,savedDevice,selectedOffer,bookmarkKey,readBookmarks,savedTiles,savedThumbnail} from '../assets/product-view.js'
 
 function fixture(){
   const url='https://shop.example/products/handheld'
@@ -28,6 +28,25 @@ test('legacy bookmarks migrate and same-photo options restore and remove indepen
   restored.delete(rows[1].bookmarkKey)
   assert.deepEqual(savedTiles([d],restored).map(r=>r.price),[279,244])
   assert.equal(readBookmarks([],['rp6'],{rp6:bookmark}).size,0)
+})
+
+test('saved thumbnails use the current photo for each exact variant and leave generic saves alone',()=>{
+  const {d,store,bookmark}=fixture()
+  d.id='rp6'
+  store.images.push('https://cdn.shopify.com/s/files/silver.jpg?v=3')
+  Object.assign(store.options[1],{image:1,name:'Silver / 12 GB'})
+  const saved=readBookmarks([{id:d.id,...bookmark},{id:d.id,model:bookmark.model,variant:store.url+'?variant=1'},{id:d.id}])
+  const thumbs=()=>savedTiles([d],saved).map(savedThumbnail)
+  assert.deepEqual(thumbs(),['https://cdn.shopify.com/s/files/silver.jpg?v=3&width=640',store.images[0],''])
+  store.options.reverse()
+  assert.equal(thumbs()[1],store.images[0])
+  delete store.options[0].image
+  store.options[0].preview='https://shop.example/silver.jpg'
+  assert.equal(thumbs()[0],store.options[0].preview)
+  store.options[0].preview='javascript:alert(1)'
+  assert.equal(thumbs()[0],'')
+  store.options.pop()
+  assert.equal(thumbs()[1],'')
 })
 
 test('a saved configuration resolves current stock, drop and price without changing the main catalog',()=>{

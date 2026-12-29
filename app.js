@@ -2,7 +2,7 @@ import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=4'
-import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles} from './assets/product-view.js?v=8'
+import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles,savedThumbnail} from './assets/product-view.js?v=9'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
@@ -378,9 +378,22 @@ function dropLabel(offer,compact=false){
   const note=(offer.variant?'Configuration price':'Starting price')+' below the median of in-stock checks at '+offer.name+' over the prior 30 days ('+price(median/100)+')'
   return `<span class="drop-label" title="${esc(note)}">${icon('ChevronDown',14)}${amount} lower${compact?'':' · '+price(median/100)+' median (30d)'}</span>`
 }
+function modelPhoto(d){
+  return photo(d)+'<small class="model-photo">Model photo</small>'
+}
+document.addEventListener('error',e=>{
+  const img=e.target
+  if(!img.matches?.('img.saved-thumb'))return
+  const d=get(img.dataset.model)
+  if(d)img.outerHTML=modelPhoto(d)
+},true)
 function card(d){
+  const src=savedThumbnail(d)
+  const thumbnail=src?`<img class="saved-thumb" data-model="${esc(d.id)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(title(d)+' · '+d.savedOffer.description)}" src="${esc(src)}">`:
+    d.bookmark?.variant?modelPhoto(d):photo(d)
+  const artwork=src?{id:d.bookmarkKey,image:src}:d
   return `<article class="card" ${d.bookmarkKey?`data-bookmark="${esc(d.bookmarkKey)}"`: ''}>
-    <div class="art" ${artStyle(d)}>${stockIcon(d)}${mark(d.id,d.bookmark)}${photo(d)}</div>
+    <div class="art" ${artStyle(artwork)}>${stockIcon(d)}${mark(d.id,d.bookmark)}${thumbnail}</div>
     <div class="body">
       <div class="heading">${button('open:'+d.id,esc(title(d)),'device-link')}${stars(d)}</div>
       <div class="specs"><span>${icon('Monitor',16)}${d.screen.length?d.screen[0]+'″ '+(d.panel==='Unknown'?'':esc(d.panel)):'Display TBD'}</span><i></i><span>${icon(d.os==='Windows'?'Laptop':'Smartphone',15)}${d.os}</span>${d.screen.length>1?`<i></i><span>${icon('DualScreen',15)}Dual</span>`:''}</div>

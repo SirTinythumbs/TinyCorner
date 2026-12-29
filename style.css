@@ -773,3 +773,6 @@ thead th{text-align:center;vertical-align:bottom}
 
 .saved-config{grid-column:1;overflow-wrap:anywhere;font-size:13px;margin:0 0 10px;color:var(--muted)}
 .saved-config strong{color:var(--accent)}
+
+.art .saved-thumb{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain;pointer-events:none}
+.art .model-photo{position:absolute;bottom:5px;right:5px;background:var(--bg);color:var(--muted);font-size:11px;padding:2px 5px;box-shadow:var(--etched)}
