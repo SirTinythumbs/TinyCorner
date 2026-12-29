@@ -12,7 +12,8 @@ test('detail price and availability follow exact configurations even with a shar
     {id:'3',name:'Red',price:279,stock:'Pre-order'}]}
   const device={shopping:[store],price:249,stock:'In stock'}
   const state={url,selected:url+'?variant=2|Black'}
-  assert.deepEqual(selectedOffer(device,state),{price:299,stock:'Sold out',description:'Black · Store'})
+  assert.deepEqual(selectedOffer(device,state),{price:299,stock:'Sold out',description:'Black · Store',
+    name:'Store',store:url,variant:url+'?variant=2',url:url+'?variant=2',drop:undefined})
   assert.equal(selectedOffer(device,{...state,onlyStock:true}),device)
   assert.equal(selectedOffer(device,{photo:store.images[0]}),device)
   assert.equal(selectedOffer(device,{url,selected:url+'?variant=3|Red'}).stock,'Pre-order')

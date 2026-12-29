@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import {historyFile,priceSeries,recordPrices} from '../price-history.js'
+import {historyFile,priceSeries,recordPrices,variantKey,annotatePrices} from '../price-history.js'
 import {saveHistory} from '../scripts/price-history.js'
 import {deviceKey} from '../lib.js'
 
@@ -13,6 +13,34 @@ const [a,b]=retailers.map(s=>s.url)
 const feed=(url,time,price=149.99,stock='In stock')=>({items:{
   [d.id]:{url:url+'products/rp6',checked:new Date(time).toISOString(),price,stock,model:deviceKey(d)}
 }})
+test('option drops and history isolate store, product page and configuration',()=>{
+  let previous
+  for(let i=1;i<=4;i++){
+    const feeds={[a]:feed(a,i,99),[b]:feed(b,i,75)}
+    for(const [root,f] of Object.entries(feeds)){
+      const store=f.items.rp6
+      store.options=[
+        {name:'Black',id:'1',price:root===b?75:i===4?150:200,stock:'In stock'},
+        {name:'Black',id:'2',price:300,stock:'In stock'},
+        {name:'Black',id:'3',url:root+'products/edition',price:275,stock:'Sold out'}]
+    }
+    annotatePrices(previous,d,feeds)
+    const store=feeds[a].items.rp6
+    if(i===4){
+      assert.deepEqual(store.options[0].drop,{median:20000,percent:25})
+      assert.equal(store.options[1].drop,undefined)
+      assert.equal(store.drop,undefined)
+      assert.equal(feeds[b].items.rp6.options[0].drop,undefined)
+    }
+    previous=recordPrices(previous,d,feeds)
+  }
+  const key=a+'products/rp6?variant=1'
+  const series=priceSeries(d,[previous],retailers,new Set(),2,'',key)
+  assert.deepEqual(series.map(s=>[s.url,s.low,s.high,s.points.length]),[[a,15000,20000,3]])
+  assert.deepEqual(priceSeries(d,[previous],retailers,new Set([a]),0,'',key),[])
+  assert.equal(previous.variants[a+'products/edition?variant=3'].length,4)
+  assert.notEqual(variantKey({url:a},{name:'Blue'}),variantKey({url:a},{name:'Red'}))
+})
 test('inventory updates preserve previous checks per store across separate runs',async t=>{
   const root=await mkdtemp(join(tmpdir(),'tinythumbs-prices-'))
   t.after(()=>rm(root,{recursive:true,force:true}))

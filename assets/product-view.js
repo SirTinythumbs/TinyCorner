@@ -1,4 +1,5 @@
 import {safeUrl} from '../lib.js'
+import {variantKey} from '../price-history.js?v=4'
 
 function sized(src,width){
   const url=new URL(src)
@@ -28,6 +29,7 @@ export function selectedOffer(d,state={}){
   if(matches.length!==1)return d
   const v=matches[0]
   return {price:v.price,stock:offer.stale?'Check store':v.stock,
+    variant:variantKey(offer,v),store:offer.url,url:variantURL(offer,v),name:offer.name,drop:v.drop,
     description:v.name+' · '+offer.name+(offer.stale?' · Last known price':'')}
 }
 
@@ -56,6 +58,7 @@ export function mountGallery(art,d,label,selected,{icon,esc,panel}){
   const previews=d.shopping.flatMap(o=>(o.options||[]).map(v=>variantPhoto(o,v))).filter(Boolean)
   const state=panel.variantState??={url:'',onlyStock:false}
   function select(key){
+    state.historyKey=null
     state.selected=key
     state.photo=null
     syncPreview(panel)
@@ -115,6 +118,7 @@ export function mountGallery(art,d,label,selected,{icon,esc,panel}){
     const start=index<0&&step<0?0:index
     show(photo??(start+step+images.length)%images.length)
     state.selected=null
+    state.historyKey=null
     state.photo=images[index]
     syncPreview(panel)
   }
@@ -170,7 +174,7 @@ export function variantListings(d){
   return result
 }
 
-export function renderVariants(panel,d,{esc,price,link,option,stamp,icon}){
+export function renderVariants(panel,d,{esc,price,link,option,stamp,icon,dropLabel}){
   const listings=variantListings(d)
   const state=panel.variantState??={url:'',onlyStock:false}
   if(!listings.some(o=>o.url===state.url))state.url=(listings.find(o=>o.firstParty)||listings[0]).url
@@ -189,7 +193,7 @@ export function renderVariants(panel,d,{esc,price,link,option,stamp,icon}){
       ${rows.length?`<div class="shop-list variant-list">${rows.map(v=>{
         const src=variantPhoto(offer,v)
         const url=variantURL(offer,v)
-        const info=`<span><strong>${esc(v.name)}</strong><small>${offer.stale?'Check store':esc(v.stock)}</small></span>
+        const info=`<span><strong>${esc(v.name)}</strong><small>${offer.stale?'Check store':esc(v.stock)}</small>${dropLabel({...v,name:offer.name,stale:offer.stale,variant:true},true)}</span>
           <b>${price(v.price)}</b>`
         const arrow=icon('ArrowUpRight',16)
         if(offer.accessory)return link(url,info+arrow,'variant-row')

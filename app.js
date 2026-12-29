@@ -1,8 +1,8 @@
 import {topics,infoMarkup} from './info.js'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'
-import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=3'
-import {mountGallery,variantListings,renderVariants,selectedOffer} from './assets/product-view.js?v=5'
+import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=4'
+import {mountGallery,variantListings,renderVariants,selectedOffer} from './assets/product-view.js?v=6'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=find1'
@@ -364,7 +364,7 @@ function dropLabel(offer,compact=false){
   if(!offer?.drop||offer.stale||offer.stock!=='In stock')return ''
   const {median,percent}=offer.drop
   const amount=percent?percent+'%':'&lt;1%'
-  const note='Starting price below the median of in-stock checks at '+offer.name+' over the prior 30 days ('+price(median/100)+')'
+  const note=(offer.variant?'Configuration price':'Starting price')+' below the median of in-stock checks at '+offer.name+' over the prior 30 days ('+price(median/100)+')'
   return `<span class="drop-label" title="${esc(note)}">${icon('ChevronDown',14)}${amount} lower${compact?'':' · '+price(median/100)+' median (30d)'}</span>`
 }
 function card(d){
@@ -628,10 +628,12 @@ function storeOffers(rows,accessory=false){
     return link(o.url,`<span>${name}</span>${status}<span class="shop-visit">View ${icon('ArrowUpRight',14)}</span>`,'shop-offer')
   }).join('')}</div>`:''
 }
-function storePanel(d){
+function storePanel(d,selection){
   if(!d.shopping.length)return '<p class="hint">No listings for this handheld at your selected stores.</p>'
-  return listingGroups(d.shopping).map(([label,rows])=>`<h4>${label}</h4>${storeOffers(rows)}`).join('')+
-    '<p class="hint">Starting prices in USD before tax and shipping.</p>'
+  const offers=d.shopping.map(o=>selection?.variant&&o.url===selection.store?
+    {...o,...selection,name:selection.description}:o)
+  return listingGroups(offers).map(([label,rows])=>`<h4>${label}</h4>${storeOffers(rows)}`).join('')+
+    '<p class="hint">'+(selection?.variant?'Selected configuration at '+esc(selection.name)+' and starting prices elsewhere. ':'Starting prices. ')+'USD before tax and shipping.</p>'
 }
 const accessoryStores=d=>d.shopping.filter(o=>o.firstParty&&o.url===d.url&&o.accessories?.length)
 const shopTabs={stores:'Stores',variants:'Variants',accessories:'Accessories',ebay:'eBay',history:'Price history'}
@@ -691,9 +693,11 @@ async function historyPanel(panel,d){
   const records=[record,recordPrices(null,d,current.shopping||{})]
   if(local)records.push(recordPrices(read('history.'+d.id,null),d,localShopping))
   const products=accessoryStores(d).flatMap(o=>o.accessories)
-  const selected=products.find(a=>a.url===historyProduct)
+  const variant=panel.selection?.variant?panel.selection:null
+  const active=historyProduct==='variant'?variant:null
+  const selected=active||products.find(a=>a.url===historyProduct)
   if(!selected)historyProduct=''
-  const series=since=>priceSeries(d,records,stores(),disabledStores,since,historyProduct)
+  const series=since=>priceSeries(d,records,stores(),disabledStores,since,active?'':historyProduct,active?.variant)
   const available=series(0)
   if(!available.some(s=>s.url===historyStore))historyStore=''
   const visible=series(historyDays?Date.now()-historyDays*86400000:0)
@@ -701,20 +705,21 @@ async function historyPanel(panel,d){
   const total=visible.reduce((n,s)=>n+s.points.length,0)
   const changes=visible.flatMap(s=>s.points.filter((p,i,a)=>!i||p[1]!==a[i-1][1]||p[2]!==a[i-1][2]).map(p=>[s,...p])).sort((a,b)=>b[1]-a[1])
   const focus=panel.querySelector('select:focus')?.name
-  panel.innerHTML=`${products.length?`<div class="trend-filters"><select name="product" aria-label="Price history product">
+  panel.innerHTML=`${products.length||variant?`<div class="trend-filters"><select name="product" aria-label="Price history product">
       ${option('','Handheld · '+title(d),historyProduct)}
+      ${variant?option('variant',variant.description,historyProduct):''}
       <optgroup label="Accessories">${products.map(a=>option(a.url,a.name,historyProduct)).join('')}</optgroup>
     </select></div>`:''}
     <div class="trend-filters">
     ${selected?'':`<select name="store" aria-label="Price history retailer">${option('','All retailers',historyStore)}${available.map(s=>option(s.url,s.name,historyStore)).join('')}</select>`}
     <select name="days" aria-label="Price history period">${[0,7,30,90].map(n=>option(n,n?'Last '+n+' days':'All time',historyDays)).join('')}</select></div>
     ${failed?'<p class="hint">The archive is unavailable. Showing saved checks only.</p>':''}
-    ${total?`<h4>${selected?esc(selected.name):'Starting prices'} · USD</h4>${trendGraph(visible)}
+    ${total?`<h4>${active?esc(active.description):selected?esc(selected.name):'Starting prices'} · USD</h4>${dropLabel(active)}${trendGraph(visible)}
       <p class="hint">${total} price check${total===1?'':'s'} · Solid dots are in stock. Hollow dots show other stock statuses.</p>
       <div class="shop-list trend-table"><div><b>Retailer</b><b>Latest</b><b>Low</b><b>High</b></div>
         ${visible.map(s=>`<div><strong style="--key:var(--series${s.color})">${esc(s.name)}</strong><span>${money(s.last[1])}</span><span>${money(s.low)}</span><span>${money(s.high)}</span>
           <small>${esc(s.last[2])} · ${stamp(s.last[0])}</small></div>`).join('')}</div>
-      <p class="hint">Low and high use in-stock offers only. These are retailer asking prices before shipping and tax. Configurations may vary.</p>
+      <p class="hint">Low and high use in-stock offers only. Prices exclude shipping and tax.${selected?'':' Configurations may vary.'}</p>
       <details><summary>Price and stock changes</summary>
         ${changes.map(([s,t,c,status])=>`<div class="trend-change"><span>${esc(s.name)} · ${esc(status)}<small>${stamp(t)}</small></span><b>${money(c)}</b></div>`).join('')}
       </details>`:`<p class="hint">No recorded prices for this selection. History starts with the first successful inventory check. eBay listings are excluded.</p>`}`
@@ -764,9 +769,9 @@ function showShopTab(d,source){
     b.classList.toggle('selected',selected)
   })
   panel.dataset.source=source
-  if(source==='stores'){panel.innerHTML=storePanel(d);return}
+  if(source==='stores'){panel.innerHTML=storePanel(d,panel.selection);return}
   if(source==='variants'){
-    renderVariants(panel,d,{esc,price,link,option,stamp,icon})
+    renderVariants(panel,d,{esc,price,link,option,stamp,icon,dropLabel})
     return
   }
   if(source==='accessories'){
@@ -826,9 +831,18 @@ function detail(id,tab='stores'){
   panel.variantState=variantState
   panel.updateOffer=()=>{
     const offer=selectedOffer(d,panel.variantState)
+    if(panel.variantState?.historyKey!==offer.variant){
+      historyProduct=offer.variant?'variant':''
+      historyStore=''
+      panel.variantState.historyKey=offer.variant
+    }
+    panel.selection=offer
     const summary=modal.querySelector('.detail-offer')
     summary.innerHTML=consolePrice(offer.price)+
-      `<span>${esc(offer.description||'Starting price')}<span class="sr-only"> · ${esc(offer.stock)}</span></span>`
+      `<span>${esc(offer.description||'Starting price')}<span class="sr-only"> · ${esc(offer.stock)}</span></span>`+
+      dropLabel(offer.variant?offer:d.shopping[0])
+    if(panel.dataset.source==='history')historyPanel(panel,d)
+    if(panel.dataset.source==='stores')panel.innerHTML=storePanel(d,offer)
     modal.querySelector('.property-main .badge').outerHTML=badge(offer)
   }
   mountGallery(modal.querySelector('.art.big'),d,title(d),selectedImage,{icon,esc,panel})

@@ -7,7 +7,12 @@ export function historyFile(d){
   return 'history/'+d.id+'.json'
 }
 
-// Compare like-for-like starting prices within one retailer's series.
+export function variantKey(offer,v){
+  const url=v.url||offer.url
+  return url+(/^\d+$/.test(v.id)?'?variant='+v.id:'#option='+encodeURIComponent(v.name))
+}
+
+// Compare like-for-like prices within one retailer's series.
 // Exclude the current check, failed imports, and unavailable observations.
 export function priceDrop(points,offer){
   if(offer.stock!=='In stock'||!Number.isFinite(offer.price)||offer.price<=0)return
@@ -28,6 +33,9 @@ export function annotatePrices(previous,d,feeds){
     if(!offer||offer.model!==model||!offer.url.startsWith(url+'products/'))continue
     const prior=!feed.failed&&previous?.model===model?previous:null
     offer.drop=priceDrop(prior?.stores?.[url],offer)
+    for(const v of offer.options||[]){
+      v.drop=priceDrop(prior?.variants?.[variantKey(offer,v)],{...v,checked:offer.checked})
+    }
     for(const item of offer.accessories||[]){
       item.drop=priceDrop(prior?.accessories?.[item.url],item)
     }
@@ -47,11 +55,18 @@ export function recordPrices(previous,d,feeds){
   // Scope the product URL to this handheld. One listing can sell different
   // variants (and prices) for two models.
   const accessories=previous?.model===model?{...previous.accessories}:{}
+  const variants=previous?.model===model?{...previous.variants}:{}
   for(const [url,feed] of Object.entries(feeds)){
     const offer=feed?.items?.[d.id]
     if(feed?.failed||!offer||offer.model!==model||!offer.url?.startsWith(url+'products/'))continue
     const next=append(stores[url],offer)
     if(next)stores[url]=next
+    for(const v of offer.options||[]){
+      const key=variantKey(offer,v)
+      if(!key.startsWith(url+'products/'))continue
+      const points=append(variants[key],{...v,checked:offer.checked})
+      if(points)variants[key]=points
+    }
     if(offer.url!==d.url)continue
     for(const item of offer.accessories||[]){
       if(!item.url?.startsWith(url+'products/')||item.url===offer.url)continue
@@ -59,16 +74,17 @@ export function recordPrices(previous,d,feeds){
       if(points)accessories[item.url]=points
     }
   }
-  return {model,stores,accessories}
+  return {model,stores,accessories,variants}
 }
 
-export function priceSeries(d,records,retailers,disabled,since=0,accessory=''){
+export function priceSeries(d,records,retailers,disabled,since=0,accessory='',variant=''){
   const model=deviceKey(d)
-  return retailers.filter(s=>!disabled.has(s.url)&&(!accessory||accessory.startsWith(s.url+'products/'))).map(store=>{
+  const target=variant||accessory
+  return retailers.filter(s=>!disabled.has(s.url)&&(!target||target.startsWith(s.url+'products/'))).map(store=>{
     const byTime=new Map()
     for(const entry of records){
       if(entry?.model!==model)continue
-      const saved=accessory?entry.accessories?.[accessory]:entry.stores[store.url]
+      const saved=variant?entry.variants?.[variant]:accessory?entry.accessories?.[accessory]:entry.stores[store.url]
       for(const point of saved||[])if(point[0]>=since)byTime.set(point[0],point)
     }
     const points=[...byTime.values()].sort((a,b)=>a[0]-b[0])
