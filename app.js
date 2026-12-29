@@ -169,6 +169,7 @@ function rebuild(){
   })
 }
 const get=id=>catalog.find(d=>d.id===id)
+const handheldsTitle='Handheld Explorinator'
 const navItems=[['handhelds','Gamepad2','Handhelds'],['dual','Rows2','Dual Screen'],['community','Radio','Community'],['sources','Library','Sources']]
 function header(){
   if(admin)$('#account').innerHTML=session?button('logout','Sign out','text'):''
@@ -263,7 +264,7 @@ function rangeDisplay(){
 }
 function renderCatalog(){
   const favorites=page==='saved'
-  main.innerHTML=hero(favorites?'Saved Handhelds':'Handheld Explorer',favorites?'Your shortlist, saved on this browser.':'Discover, compare, and track retro gaming handhelds.',true)+`
+  main.innerHTML=hero(favorites?'Saved Handhelds':handheldsTitle,favorites?'Your shortlist, saved on this browser.':'Discover, compare, and track retro gaming handhelds.',true)+`
   <div class="wrap layout"><div class="shade" data-action="close-filter"></div><aside aria-label="Filters">${filterPanel()}</aside>
   <section class="results"><div class="bar"><h2 aria-live="polite" id="count"></h2>${button('filters',icon('SlidersHorizontal')+'Filters','mobile btn')}
   <div class="right">${favorites||!session?'':button('catalog-changes',icon('Pencil',16),'square manage-btn','Catalog changes')+button('new-device',icon('Plus',17)+'<span>Add handheld</span>','btn primary add-device','Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select id="sort" aria-label="Sort handhelds">${['Featured','New arrivals','Top rated','Most reviewed','Price low to high','Price high to low','Name A–Z'].map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>
@@ -849,7 +850,7 @@ function render(){
 function route(){
   const where=location.hash.slice(1)
   page=['saved',...navItems.map(n=>n[0])].includes(where)?where:'handhelds'
-  document.title='TinyThumbs · '+(navItems.find(n=>n[0]===page)?.[2]||'Saved')
+  document.title='TinyThumbs · '+(page==='handhelds'?handheldsTitle:navItems.find(n=>n[0]===page)?.[2]||'Saved')
   modal.close();document.body.classList.remove('filter-open');clear();render();window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)
