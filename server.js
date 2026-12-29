@@ -2,12 +2,18 @@ import http from 'node:http'
 import {download} from './scripts/download.js'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
-import {safeUrl,deviceKey} from './lib.js'
+import {combine,isNewListing,safeUrl,deviceKey} from './lib.js'
 import {marketClient} from './supabase/functions/market/providers.js'
 import {parseFeed, discover, offers, readScore} from './scripts/parse.js'
 import {loadStore,storeSnapshot} from './scripts/shopping.js'
+import {thumbnailReview} from './scripts/thumbnail-review.js'
 
 const data = JSON.parse(await readFile(new URL('./data/devices.json',import.meta.url)))
+const {extra=[]}=JSON.parse(await readFile(new URL('./latest.json',import.meta.url)).catch(()=>'{}'))
+const {edits,removed}=JSON.parse(await readFile(new URL('./data/overrides.json',import.meta.url)))
+const catalog=combine(data,extra.filter(d=>isNewListing(d,data)),edits,removed)
+const review=thumbnailReview(catalog.filter(d=>safeUrl(d.image)||data.some(item=>item.id===d.id)),
+  new URL('./thumbnail-redo.json',import.meta.url))
 const port=Number(process.env.PORT || (process.argv.includes('--port') ? process.argv[process.argv.indexOf('--port')+1] : 4317))
 const hosts=new Set(data.map(d=>new URL(d.url).hostname))
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
@@ -44,11 +50,13 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff')
   res.setHeader('Referrer-Policy','no-referrer')
   res.setHeader('Content-Security-Policy',"default-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com")
-  if(!['127.0.0.1','localhost','[::1]'].includes(req.headers.host?.replace(/:\d+$/,'')) || !['GET','HEAD'].includes(req.method)){
+  if(!['127.0.0.1','localhost','[::1]'].includes(req.headers.host?.replace(/:\d+$/,''))){
     res.writeHead(403).end();return
   }
   const url=new URL(req.url,'http://localhost')
   let path=url.pathname
+  if(path==='/api/thumbnail-review')return review(req,res,url.searchParams)
+  if(!['GET','HEAD'].includes(req.method)){res.writeHead(403).end();return}
   if(path.startsWith('/api/')){
     if(req.headers['x-tinythumbs']!=='1'){res.writeHead(403).end();return}
     res.setHeader('Content-Type','application/json')
@@ -64,7 +72,8 @@ const server=http.createServer(async(req,res)=>{
     return
   }
   if(path==='/')path='/index.html'
-  if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|info\.js|shopping\.js|price-history\.js|style\.css)$/.test(path) || !types[extname(path)]){
+  if(path==='/thumbnails')path='/thumbnail-review.html'
+  else if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|info\.js|inventory\.js|shopping\.js|price-history\.js|style\.css)$/.test(path) || !types[extname(path)]){
     res.writeHead(404).end();return
   }
   try{

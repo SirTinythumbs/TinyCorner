@@ -12,7 +12,7 @@ Dogica Pixel by Roberto Mocci and DM Sans by the DM Sans Project Authors are dis
 App icons, logos and screenshots come from the linked projects.
 
 ## Product photos
-Photos come from manufacturers and retailers. We crop and align them for comparison. Each image belongs to its respective owner.`},
+Product images come from manufacturers, retailers and Retro Catalog. The Miyoo Flip V2 and Powkiddy V90S photos come from Something New Reviews. The Retroid Pocket Flip 2 photo comes from Tonchikiroku. We frame each handheld for comparison and preserve its proportions. Each image belongs to its respective owner.`},
   {key:'aiDisclaimer',name:'AI Disclaimer',glyph:'BookOpen',text:`## How we use AI
 AI assisted with the design and code for Tinythumbs. This desktop theme uses product photos and pixel icons. No generative imagery was created for the theme.
 

@@ -70,6 +70,12 @@ A local retro handheld catalog and community reader. Run `node server.js` with N
 
 On Windows, double-click `Start Tinythumbs.cmd` to start the local server. Keep the window open while using the site. The browser stores your settings separately for each browser profile and address, including port.
 
+### Reviewing handheld thumbnails
+
+Choose **Review thumbnails** above the local catalog or open [Updated thumbnails](http://127.0.0.1:4317/thumbnails#updated). Select a photo to enlarge it, use the left and right arrows to move between devices, and press Escape to return to the grid. **Source image** opens the original file.
+
+Choose **Needs redo** to flag a photo and **Marked · Undo** to remove the flag. The [Needs redo list](http://127.0.0.1:4317/thumbnails#redo) survives reloads and server restarts. The server writes device IDs to `thumbnail-redo.json` in this checkout. Git ignores the file. No flags are sent to the public site. The review includes the local catalog, overrides and any photos from the checked-out inventory snapshot.
+
 ## Using the site
 
 - **Handhelds** includes 100 listings from 10 brands. Type a name or chip, use the filters, switch between grid and list, or compare two or three devices. Press `/` to search. Bookmark devices to keep a shortlist.
@@ -103,6 +109,6 @@ Each visible review URL with a numeric rating contributes once. Published values
 
 The initial 214 links cover eight sources. Direct URLs are in `data/devices.json` and feed URLs in `lib.js`. Review-like headlines are matched against device names. New ratings are read from article markup where supported. The parser recognizes Retro Dodo and Time Extension review fields and structured review ratings with an explicit scale. **Refresh scores** checks supported web articles for a device. The server caches score requests for an hour. This tool does not transcribe videos, infer scores from sentiment, or use store customer ratings. Some older or ambiguously named articles need a direct link.
 
-Feed snapshots are in `data/news.json`. Product images are locally cached from the shops and manufacturers listed in `data/credits.json`. Image rights remain with the respective owners. The landscape is an original generated illustration. DM Sans and Lucide licenses are included in `assets`.
+Feed snapshots are in `data/news.json`. Bundled product images come from shops, manufacturers and Retro Catalog. Something New Reviews photographed the [Miyoo Flip V2](https://somethingnewreviews.wordpress.com/2025/07/17/miyoo-flip-v2-review/) and [Powkiddy V90S](https://somethingnewreviews.wordpress.com/2025/07/07/powkiddy-v90s-review/). The [Retroid Pocket Flip 2 photo](https://tonchikiroku.com/retroid-pocket-flip2-review/) comes from Tonchikiroku. Each source URL is listed in `data/credits.json`. Image rights remain with the respective owners. The landscape is an original generated illustration. DM Sans and Lucide licenses are included in `assets`.
 
 Run `node --test` for the offline catalog, source validation, scoring, feed parsing, matching and availability tests.

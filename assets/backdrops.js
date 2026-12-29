@@ -20,8 +20,33 @@ export function complementaryColor(pixels){
   return `hsl(${hue} ${Math.round(saturation)}% ${Math.round(light)}%)`
 }
 
-export function cardBackdrop(asset,photos,views,idWidth){
-  const colors=new Map()
+// Keep the visible area close to a square with sides 77% of the frame height.
+// Only discount transparent margins shared by both sides of a centered photo.
+export function thumbnailSize(ratio,pixels,side=48){
+  let fillX=1,fillY=1
+  if(pixels){
+    let marginX=side,marginY=side
+    for(let i=0;i<pixels.length;i+=4){
+      if(pixels[i+3]<32)continue
+      const x=i/4%side,y=Math.floor(i/4/side)
+      marginX=Math.min(marginX,x,side-1-x)
+      marginY=Math.min(marginY,y,side-1-y)
+    }
+    if(marginX<side){
+      fillX=Math.max(.25,1-2*marginX/side)
+      fillY=Math.max(.25,1-2*marginY/side)
+    }
+  }
+  const aspect=ratio*fillX/fillY
+  return {
+    '--thumb-height':(77/Math.sqrt(aspect)).toFixed(2)+'%',
+    '--thumb-top':aspect>1?'54%':'50%',
+    '--fill-x':fillX,'--fill-y':fillY
+  }
+}
+
+export function cardArtwork(views){
+  const styles=new Map()
   function measure(id,url,custom){
     const image=new Image()
     image.crossOrigin='anonymous'
@@ -31,39 +56,36 @@ export function cardBackdrop(asset,photos,views,idWidth){
       const canvas=document.createElement('canvas')
       canvas.width=canvas.height=48
       const ctx=canvas.getContext('2d',{willReadFrequently:true})
-      const width=custom?image.naturalWidth:views[id]?idWidth(id):360
+      const width=custom?image.naturalWidth:360
       const height=width*image.naturalHeight/image.naturalWidth
       ctx.scale(48/width,48/height)
-      if(!custom&&views[id]){
-        ctx.beginPath()
-        for(const {points} of views[id].planes){
-          ctx.moveTo(points[0],points[1])
-          for(let i=2;i<8;i+=2)ctx.lineTo(points[i],points[i+1])
-          ctx.closePath()
-        }
-        ctx.clip()
-      }else if(!custom&&photos[id]){
-        ctx.clip(new Path2D(photos[id][5]))
-      }
+      if(!custom)ctx.clip(new Path2D(views[id].path))
       ctx.drawImage(image,0,0,width,height)
-      return complementaryColor(ctx.getImageData(0,0,48,48).data)
-    }).catch(()=>'')
+      const pixels=ctx.getImageData(0,0,48,48).data
+      const color=complementaryColor(pixels)
+      if(!color)return
+      const style={'background-color':color}
+      if(custom)Object.assign(style,thumbnailSize(width/height,pixels,canvas.width))
+      return style
+    }).catch(()=>null)
   }
   return (id,custom)=>{
-    if(!custom&&!views[id]&&!photos[id])return ''
-    const url=custom||asset('assets/devices/'+id+'.webp')
-    const key=custom||id
-    if(!colors.has(key)){
-      const entry={value:''}
-      colors.set(key,entry)
-      measure(id,url,custom).then(color=>{
-        if(!color)return
-        entry.value=color
+    const url=custom||views[id]?.url
+    if(!url)return ''
+    const key=custom?id+'|'+url:id
+    if(!styles.has(key)){
+      const style=custom?{}:thumbnailSize(views[id].ratio)
+      styles.set(key,style)
+      measure(id,url,custom).then(result=>{
+        if(!result)return
+        Object.assign(style,result)
         for(const tile of document.querySelectorAll('[data-photo]')){
-          if(tile.dataset.photo===id)tile.style.backgroundColor=color
+          if(tile.dataset.photo===id){
+            for(const [name,value] of Object.entries(result))tile.style.setProperty(name,value)
+          }
         }
       })
     }
-    return colors.get(key).value
+    return Object.entries(styles.get(key)).map(([name,value])=>name+':'+value).join(';')
   }
 }

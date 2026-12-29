@@ -3,3 +3,5 @@ latest.json
 node_modules/
 .env
 .env.*
+/thumbnail-redo.json
+/thumbnail-redo.json.tmp
