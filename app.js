@@ -1,3 +1,4 @@
+import {topics,infoMarkup} from './info.js'
 import {cardBackdrop} from './assets/backdrops.js?v=w64h'
 import {icon,sprite} from './assets/icons.js?v=w64m'
 import {mountDesktop} from './assets/desktop.js?v=w64m'
@@ -57,7 +58,7 @@ let session=null, pending=false
 let changes, sources, personal
 function applyShared(data){
   changes={edits:data.edits,removed:data.removed}
-  if(typeof data.about==='string')changes.about=data.about
+  for(const {key} of topics)if(typeof data[key]==='string')changes[key]=data[key]
   sources=sourceList(data.sources??defaults)
   personal=data.reviews??[]
 }
@@ -207,56 +208,49 @@ function createApp(id,pane){
   render()
   return {render,refresh:render}
 }
-async function editAbout(){
-  const text=changes.about??await defaultAbout
+async function editInfo(key){
+  const topic=topics.find(t=>t.key===key)
+  if(!topic||!session)return
+  const text=changes[key]??topic.text??await defaultAbout
   if(text==null)return toast('Could not load about.txt. Reload the site and try again.')
-  if(session){
-    dialog(`<form class="pad about-info" id="about-form">
-      <h2 id="dialogTitle" class="sr-only">Edit About</h2>
-      <textarea name="about" aria-label="About text" maxlength="20000" autofocus></textarea>
-      <p class="hint">This text will be public. Formatting and links appear as plain text.</p>
-      <div class="row end">${button('close','Cancel','btn')}<button class="btn primary">Publish changes</button></div>
-    </form>`,'about-edit')
-    const field=$('#about-form textarea')
-    field.value=text
-    field.focus()
-  }
+  if(!session)return
+  const hint=key==='about'?'Formatting and links appear as plain text.':
+    'Use ## Heading on its own line and [label](https://example.com) for links.'+
+    (key==='assetSources'?' Repository and product image lists are added automatically.':'')
+  dialog(`<form class="pad about-info" id="info-form" data-key="${key}">
+    <h2 id="dialogTitle" class="sr-only">Edit ${topic.name}</h2>
+    <textarea name="text" aria-label="${topic.name} text" maxlength="20000" autofocus></textarea>
+    <p class="hint">This text will be public. ${hint}</p>
+    <div class="row end">${button('close','Cancel','btn')}<button class="btn primary">Publish changes</button></div>
+  </form>`,'info-edit',null,topic.name)
+  const field=$('#info-form textarea')
+  field.value=text
+  field.focus()
 }
+const infoVersions=new WeakMap()
 async function infoPage(main){
-  const [text,credits]=await Promise.all([changes.about??defaultAbout,creditsData])
-  const content=text??'Could not load the About text. Reload the site and try again.'
-  if(main.querySelector('pre')?.textContent===content&&Boolean(main.querySelector('[data-action="edit-about"]'))===Boolean(session))return
-  const topics=[['About','Info'],['Asset Sources','Library'],['AI Disclaimer','BookOpen']]
+  const [fallback,credits]=await Promise.all([defaultAbout,creditsData])
+  const texts=topics.map(t=>changes[t.key]??t.text??fallback??'Could not load the About text. Reload the site and try again.')
+  const version=JSON.stringify([Boolean(session),texts])
+  if(infoVersions.get(main)===version&&main.querySelector('.manual'))return
   const selected=main.querySelector('[aria-pressed=true]')?.dataset.topic||'0'
   main.innerHTML=`<div class="manual">
-    <nav aria-label="Info contents"><strong>Contents</strong>${topics.map(([name,g],i)=>
-      `<button data-topic="${i}">${icon(g)}${name}</button>`).join('')}</nav>
-    <article><h1>About</h1>
-      <pre></pre>
-      <div class="row">
-        <a class="btn" download="about.txt">${icon('Download',16)}Download</a>
-        ${session?button('edit-about',icon('Pencil',16)+'Edit About','btn primary'):''}
-      </div>
-    </article>
-    <article><h1>Asset Sources</h1>
-      <h2>Icons</h2><p>${link('https://www.figma.com/community/file/1014923690342423320/pixel-icon-pack','Pixel Icon Pack by PIXX','text')}, adapted and recolored under ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0','text')}.</p>
-      <h2>Typefaces</h2><p>Dogica Pixel by Roberto Mocci and DM Sans by the DM Sans Project Authors are distributed under the ${link('https://openfontlicense.org/','SIL Open Font License','text')}.</p>
-      <h2>App artwork</h2><p>App icons, logos and screenshots come from the linked projects.</p>
+    <nav aria-label="Info contents"><strong>Contents</strong>${topics.map(({name,glyph},i)=>
+      `<button data-topic="${i}">${icon(glyph)}${name}</button>`).join('')}</nav>
+    ${topics.map(({key,name},i)=>`<article><h1>${name}</h1>
+      ${session?button('edit-info:'+key,icon('Pencil',16)+'Edit '+name,'btn primary'):''}
+      ${key==='about'?`<pre>${esc(texts[i])}</pre>
+        <a class="btn" download="about.txt">${icon('Download',16)}Download</a>`:infoMarkup(texts[i],esc,link)}
+      ${key==='assetSources'?`
       <details><summary>App repositories ${icon('ChevronDown',16)}</summary>
         ${apps.map(([name,,repo])=>link('https://github.com/'+repo,esc(name)+icon('ArrowUpRight',16),'text')).join('')}
       </details>
-      <h2>Product photos</h2><p>Photos come from manufacturers and retailers. We crop and align them for comparison. Each image belongs to its respective owner.</p>
       <details><summary>Original product images ${icon('ChevronDown',16)}</summary>
         ${base.filter(d=>credits[d.id]).map(d=>link(credits[d.id],esc(title(d))+icon('ArrowUpRight',16),'text')).join('')}
-      </details>
-    </article>
-    <article><h1>AI Disclaimer</h1>
-      <h2>How we use AI</h2><p>AI assisted with the design and code for Tinythumbs. This desktop theme uses product photos and pixel icons. No generative imagery was created for the theme.</p>
-      <h2>Checking the data</h2><p>Automated tools match reviews to devices and collect product announcements, prices and stock updates. They can confuse similar models or miss changes.</p>
-      <p>Open a handheld to check the linked reviews and confirm the model, price and availability with the seller before ordering.</p>
-    </article></div>`
-  main.querySelector('pre').textContent=content
-  main.querySelector('a[download]').href='data:text/plain;charset=utf-8,'+encodeURIComponent(content)
+      </details>`:''}
+    </article>`).join('')}</div>`
+  infoVersions.set(main,version)
+  main.querySelector('a[download]').href='data:text/plain;charset=utf-8,'+encodeURIComponent(texts[0])
   const buttons=main.querySelectorAll('[data-topic]')
   function show(topic){
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)))
@@ -499,12 +493,12 @@ function tray(){
   $('#tray').innerHTML=compare.length?`<div class="tray"><strong>${compare.length} / 3</strong>${compare.map(id=>button('compare:'+id,photo(get(id))+icon('X',14),'mini','Remove '+title(get(id)))).join('')}
   ${button('clear-compare','Clear','text')}${button('show-compare','Compare '+icon('ArrowRight',16),'btn primary','',compare.length<2?'disabled title="Select at least two devices"':'')}</div>`:''
 }
-function dialog(html,view='',id=null){
+function dialog(html,view='',id=null,section=''){
   openId=id
   modal.dataset.view=view
   modal.className=view==='comparison'?'wide':''
-  const file=view==='about-edit'
-  const caption=file?'Info — Edit About':view==='comparison'?'Comparison':view==='detail'?'Handheld properties':'Tinythumbs'
+  const file=view==='info-edit'
+  const caption=file?'Info — Edit '+esc(section):view==='comparison'?'Comparison':view==='detail'?'Handheld properties':'Tinythumbs'
   modal.innerHTML=`<div class="titlebar">${sprite(file?'Newspaper':view==='comparison'?'Rows2':'Gamepad2')}<strong>${caption}</strong>${button('close',icon('Close'),'square close','Close')}</div>`+html
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
@@ -906,9 +900,11 @@ document.addEventListener('submit',async e=>{
   e.preventDefault()
   if(!session||pending)return
   const form=e.target, fields=new FormData(form)
-  if(form.id==='about-form'){
-    changes.about=fields.get('about')
-    await publish('Update about.txt')
+  if(form.id==='info-form'){
+    const topic=topics.find(t=>t.key===form.dataset.key)
+    if(!topic)return
+    changes[topic.key]=fields.get('text')
+    await publish('Update '+topic.name)
     return
   }
   const url=safeUrl(fields.get('url'))
@@ -973,7 +969,7 @@ document.addEventListener('click',async e=>{
   if(pending)return
   if(!session&&['new-device','catalog-changes','edit-device','remove-device','hide','recover','export-devices','add-review','delete-review','toggle','add','edit','remove','delete','import','do-import','restore','defaults'].includes(act))return
   switch(act){
-    case 'edit-about':if(session)editAbout();break
+    case 'edit-info':if(session)editInfo(id);break
     case 'login':if(!session){modal.close();await signIn()}break
     case 'logout':await signOut();break
     case 'new-device':deviceForm();break
@@ -1097,7 +1093,9 @@ async function checkLive(initialRequest){
     // Editors keep their GitHub file SHA and draft. They still see fresh stories.
     if(!session){
       // Older live-cache rows omit the text, even when Pages already has it.
-      applyShared({...next,about:next.about??shared.about})
+      const data={...next}
+      if(row)for(const {key} of topics)data[key]??=shared[key]
+      applyShared(data)
       if(!active().some(s=>s.id===newsSource))newsSource=''
       for(const id of Object.keys(feeds)){
         const s=sourcesById(id)

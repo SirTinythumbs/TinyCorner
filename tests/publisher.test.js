@@ -67,14 +67,14 @@ test('the owner is checked again on save',async t=>{
   assert.equal(writes.length,0)
 })
 
-test('about.txt accepts plain text alongside the catalog and rejects invalid data',async t=>{
+for(const key of ['about','assetSources','aiDisclaimer'])test(key+' accepts text alongside the catalog and rejects invalid data',async t=>{
   const {call,writes}=setup(t,{access_token:'mock'},owner,repo,file,owner,repo,owner,repo,owner,repo,{content:{sha:'b'.repeat(40)}})
   const {ticket}=await (await call(auth)).json()
-  const save=about=>call({action:'save',ticket,sha:file.sha,state:{...state,about}})
+  const save=text=>call({action:'save',ticket,sha:file.sha,state:{...state,[key]:text}})
   assert.equal((await save({text:'bad'})).status,400)
   assert.equal((await save('a'.repeat(20001))).status,400)
   assert.equal(writes.length,0)
   const text='🎮 Tinythumbs\n\n<plain text> & "quotes"'
   assert.equal((await save(text)).status,200)
-  assert.deepEqual(JSON.parse(Buffer.from(writes[0].content,'base64')),{...state,about:text})
+  assert.deepEqual(JSON.parse(Buffer.from(writes[0].content,'base64')),{...state,[key]:text})
 })

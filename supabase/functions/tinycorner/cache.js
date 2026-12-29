@@ -15,7 +15,9 @@ async function rest(method,query='',body){
 
 export async function cacheCatalog(state,sha,write=rest,read=preview){
   const catalog={edits:state.edits,removed:state.removed,sources:state.sources,reviews:state.reviews}
-  if(typeof state.about==='string')catalog.about=state.about
+  for(const key of ['about','assetSources','aiDisclaimer']){
+    if(typeof state[key]==='string')catalog[key]=state[key]
+  }
   const [old]=await write('GET','?select=feeds&id=eq.1')
   const {feeds,missing}=planFeeds(catalog,old?.feeds)
   const revision=crypto.randomUUID()

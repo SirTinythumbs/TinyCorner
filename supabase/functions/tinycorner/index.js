@@ -41,7 +41,9 @@ async function readCatalog(token){
 }
 function encode(state){
   if(!state||!['edits','removed','sources','reviews'].every(k=>Array.isArray(state[k])))fail(400,'Invalid catalog.')
-  if('about' in state&&(typeof state.about!=='string'||state.about.length>20000))fail(400,'Invalid about.txt. Use up to 20,000 characters.')
+  for(const key of ['about','assetSources','aiDisclaimer']){
+    if(key in state&&(typeof state[key]!=='string'||state[key].length>20000))fail(400,'Invalid Info text. Use up to 20,000 characters per section.')
+  }
   const bytes=new TextEncoder().encode(JSON.stringify(state,null,2)+'\n')
   if(bytes.length>950000)fail(413,'The shared file is too large.')
   let raw=''

@@ -10,7 +10,7 @@ Visitors can browse, filter, compare and bookmark. Only the repository owner's G
 
 1. Open [Tinythumbs admin](https://admin.tinythumbs.blog/) and choose **Sign in with GitHub**. Only SirTinythumbs can open the editor. The public site has no login.
 2. Use **Add handheld**, open a device to edit or remove it, or open **Sources** to manage publishers. The pencil above the catalog opens the restore and export controls.
-3. Open **Info** from the desktop or Start menu, select **About**, and choose **Edit About** to change the public note. **Publish changes** saves plain text in the shared catalog. Visitors can read and download it. [data/about.txt](data/about.txt) supplies the initial text until the first edit.
+3. Open **Info**, select **About**, **Asset Sources** or **AI Disclaimer**, then choose **Edit** for that section and **Publish changes**. About remains downloadable plain text. The other two sections support `## Heading` on a separate line and `[label](https://example.com)` links. Asset Sources automatically includes repository and product image lists. Keep required license credits when editing.
 4. Use **Sign out** when finished. A tab can resume its editor session for up to four hours.
 
 The Supabase Edge Function in [supabase/functions/tinycorner](supabase/functions/tinycorner/index.js) handles the GitHub OAuth code exchange and checks the numeric owner and repository IDs. The browser verifies OAuth state and uses PKCE. Only a temporary editor session ID is saved in session storage. GitHub credentials remain on the server in Supabase Vault via [the service-only RPC](supabase/oauth.sql).
