@@ -797,3 +797,13 @@ thead th{text-align:center;vertical-align:bottom}
  .window-tabs a[href="#contact"] span{display:none}
 }
 @media(max-height:710px){.shortcuts{gap:6px;padding-block:8px}.shortcuts .sprite{width:36px;height:36px}}
+
+.screenshots{display:grid;gap:8px;min-width:0}
+.shot-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shot-count{font-size:13px;color:var(--accent)}
+.shot-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(104px,100%),1fr));gap:8px}
+.shot-list>div{position:relative;padding:3px;box-shadow:var(--inset);background:var(--soft)}
+.shot-list img{display:block;width:100%;height:82px;object-fit:contain}
+.shot-list .square{position:absolute;right:4px;top:4px;width:29px;height:29px}
+.shot-error:empty,.shot-list:empty{display:none}
+.contact-form .shot-error{font-weight:700;color:var(--accent)}
