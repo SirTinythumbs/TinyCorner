@@ -1,4 +1,4 @@
-import {homeModels,homeCatalog,homeMatches,homeText,homeGroups,homePhoto,homeArt,inventoryNote} from './assets/home-consoles.js?v=9'
+import {homeModels,homeCatalog,homeMatches,homeText,homeGroups,homePhoto as homePhotoPath,homeArt,inventoryNote} from './assets/home-consoles.js?v=9'
 import {steamStore} from './assets/home-stock.js?v=2'
 import {consoleStores,observed,withConsoleOffers} from './assets/home-offers.js?v=4'
 import {homeMasks,homeAsset} from './assets/home-masks.js?v=5'
@@ -49,6 +49,11 @@ function save(k,v){try{localStorage.setItem('tt.'+k,JSON.stringify(v))}catch{toa
 const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
 const admin=location.origin==='https://admin.tinythumbs.blog'
 const asset=path=>new URL(path,import.meta.url).href
+// The editor runs on a separate origin. Resolve photos against the shared app.
+function homePhoto(device){
+  const path=homePhotoPath(device)
+  return path?asset(path):''
+}
 if(admin){
   // The separate admin host supplies its own sign-in markup.
   document.title='Tinythumbs · Owner sign-in'
@@ -1722,6 +1727,7 @@ modal.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')document.body.classList.remove('filter-open')
 })
+let desktopStarted=false
 function render(){
   document.body.classList.toggle('owner',Boolean(session))
   if(admin){
@@ -1730,11 +1736,14 @@ function render(){
     if(!session)document.title='Tinythumbs · Owner sign-in'
   }
   header();tray()
-  desktop.render()
+  // Restore window sizes and scrolling only after the editor becomes visible.
+  if(!desktopStarted&&(!admin||session)){
+    desktopStarted=true
+    desktop.startDesktop()
+  }else desktop.render()
 }
 rebuild()
 render()
-desktop.startDesktop()
 if(admin)signIn(true)
 inventoryStatus()
 refresh();stock()
