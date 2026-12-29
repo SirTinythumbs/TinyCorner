@@ -18,7 +18,9 @@
       "reviews": []
     }
   ],
-  "removed": [],
+  "removed": [
+    "custom-b0cbb9f2-6c3a-4d17-ae83-473408369ff7"
+  ],
   "sources": [
     {
       "id": "rh",
