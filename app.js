@@ -1,4 +1,4 @@
-import {contactPage} from './assets/contact.js?v=4'
+import {contactPage} from './assets/contact.js?v=5'
 import {topics,infoMarkup} from './info.js?v=catalog91'
 import {snapshotUrl,inventoryUrl,newerSnapshot,inventoryWatcher} from './inventory.js'
 import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.js?v=4'

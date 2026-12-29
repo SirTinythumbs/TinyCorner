@@ -15,29 +15,35 @@ export function screenshotError(files){
   return ''
 }
 
-export async function submitContact({topic,subject,email,message,website,screenshots=[]},send=fetch){
+export async function submitContact({topic,subject,email,message,website,screenshots=[],ref=crypto.randomUUID()},send=fetch){
   if(website||!Object.hasOwn(topics,topic)||!subject.trim()||!message.trim()||
     subject.length>120||message.length>5000||email.length>254||/[\r\n]/.test(email+subject))return false
   if(screenshots.length&&(topic!=='Bug report'||screenshotError(screenshots)))return false
-  const body=screenshots.length?new FormData():new URLSearchParams()
-  body.set('_subject','[Tinythumbs · '+topic+'] '+subject.trim())
-  body.set('topic',topic)
-  body.set('subject',subject.trim())
-  body.set('message',message.trim())
-  if(email.trim())body.set('email',email.trim())
-  body.set('_honey','')
-  body.set('_template','table')
-  // FormSubmit expects separate file fields. Avoid sharing local filenames.
-  screenshots.forEach((file,i)=>body.append(i?'attachment'+(i+1):'attachment',file,
-    'screenshot-'+(i+1)+'.'+formats.get(file.type)))
-  const response=await send('https://formsubmit.co/ajax/'+recipient,{
-    method:'POST',credentials:'omit',signal:AbortSignal.timeout(120000),
-    headers:{Accept:'application/json'},body
+  const body=new FormData()
+  for(const [k,v] of Object.entries({topic,subject:subject.trim(),message:message.trim(),email:email.trim(),ref}))body.set(k,v)
+  screenshots.forEach((file,i)=>body.append('screenshot',file,'screenshot-'+(i+1)+'.'+formats.get(file.type)))
+  const response=await send('https://oarsrcmxwwdxeawkiidq.supabase.co/functions/v1/contact',{
+    method:'POST',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(60000),body,
+    headers:{apikey:'sb_publishable_7k9jLOs48Ol6BY0Tf0kxVw_Mjshtm5B'}
   })
-  if(!response.ok)return false
-  const result=await response.json()
-  if(/needs activation/i.test(result.message))throw new Error('activation')
-  return result.success===true||result.success==='true'
+  if(!response.ok)throw new Error('HTTP '+response.status)
+  const result=await response.json().catch(()=>null)
+  if(!result?.id||typeof result.id!=='string')throw new Error('unexpected')
+  return result.id
+}
+
+export function contactFailure(error){
+  const code=error.message
+  const reason=code==='HTTP 413'?'Try smaller images.':
+    code==='HTTP 415'?'Choose valid PNG, JPEG or WebP screenshots.':
+    code==='HTTP 429'?'Please wait before trying again.':
+    code==='HTTP 400'?'Check your contact details and attachments.':
+    /^HTTP [0-9]{3}$/.test(code)?'The contact service returned '+code+'.':
+    code==='unexpected'?'The contact service returned an unexpected response.':
+    error.name==='TimeoutError'?'The contact service took too long to respond.':
+    error.name==='TypeError'?'The browser could not reach the contact service.':
+    'Submission could not be confirmed.'
+  return reason+' Your draft is still here. You can also email the address above directly.'
 }
 
 export function contactPage(pane,{hero,icon}){
@@ -67,7 +73,7 @@ export function contactPage(pane,{hero,icon}){
         <button type="submit" class="btn primary">${icon('Mail')}Send message</button>
         <output role="status" aria-live="polite"></output>
       </div>
-      <p><a class="text" href="https://formsubmit.co/help" target="_blank" rel="noopener noreferrer">FormSubmit</a> delivers messages and keeps the text for 30 days. Screenshots go to the recipient by email. Please leave out passwords and other sensitive details.</p>
+      <p>Supabase and <a class="text" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> process your message, reply address and screenshots for email delivery. Please leave out passwords and other sensitive details.</p>
     </form>
   </div>`
   const form=pane.querySelector('form')
@@ -76,8 +82,9 @@ export function contactPage(pane,{hero,icon}){
   const shots=form.querySelector('.screenshots'),picker=shots.querySelector('input')
   const list=shots.querySelector('.shot-list'),error=shots.querySelector('.shot-error')
   const files=[]
-  let generation=0
+  let generation=0,ref
   function count(){
+    ref=undefined
     const bytes=files.reduce((sum,f)=>sum+f.size,0)
     shots.querySelector('.shot-count').textContent=files.length?
       files.length+' of 5 · '+(bytes/1000000).toFixed(2)+' MB':''
@@ -143,6 +150,7 @@ export function contactPage(pane,{hero,icon}){
     addShots(Array.from(e.clipboardData.files))
   })
   function update(){
+    ref=undefined
     shots.hidden=topic.value!=='Bug report'
     if(shots.hidden&&files.length)clearShots()
     pane.querySelector('#contact-hint').textContent=topics[topic.value]
@@ -160,20 +168,20 @@ export function contactPage(pane,{hero,icon}){
     if(button.disabled)return
     const payload=Object.fromEntries(new FormData(form))
     payload.screenshots=files.slice()
+    payload.ref=ref??=crypto.randomUUID()
     const fields=Array.from(form.elements).filter(el=>el.tagName!=='OUTPUT')
     for(const control of fields)control.disabled=true
     status.textContent='Sending…'
-    const slow=setTimeout(()=>{status.textContent='Still waiting for FormSubmit. Please keep this window open.'},12000)
+    const slow=setTimeout(()=>{status.textContent='Still waiting for the contact service. Please keep this window open.'},12000)
     try{
-      if(!await submitContact(payload))throw Error()
+      const id=await submitContact(payload)
+      if(!id)throw Error()
       form.reset()
       clearShots()
       update()
-      status.textContent='Thanks! FormSubmit accepted your message.'
+      status.textContent='Thanks! Your message was queued for delivery. Reference '+id
     }catch(error){
-      status.textContent=error.message==='activation'?
-        'Email forwarding is awaiting activation. Please use the email address above for now.':
-        'Delivery could not be confirmed. Your draft is still here. Try again or email the address above.'
+      status.textContent=contactFailure(error)
     }finally{
       clearTimeout(slow)
       for(const control of fields)control.disabled=false
