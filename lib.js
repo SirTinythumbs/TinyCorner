@@ -68,6 +68,30 @@ export const safeUrl = str => {
   } catch {}
   return ''
 }
+// Derive previews from the destination so older cached stories work too.
+export function videoPreview(url,thumbnail){
+  const href=safeUrl(url)
+  if(!href)return null
+  const u=new URL(href),host=u.hostname.replace(/^www\./,''),path=u.pathname
+  let id
+  if(host==='youtu.be')id=path.split('/')[1]
+  else if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){
+    id=path==='/watch'?u.searchParams.get('v'):path.match(/^\/(?:shorts|live|embed|v)\/([^/]+)/)?.[1]
+  }
+  if(id&&/^[\w-]{11}$/.test(id))return {thumbnail:'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}
+
+  if(/\.(mp4|webm|mov|m4v|ogv)$/i.test(path)||
+    (host==='vimeo.com'&&/^\/\d+(\/|$)/.test(path))||
+    (host==='player.vimeo.com'&&/^\/video\/\d+/.test(path))||
+    (host==='twitch.tv'&&/^\/(videos\/\d+|[^/]+\/clip\/[\w-]+)/.test(path))||
+    (host==='clips.twitch.tv'&&/^\/[\w-]+/.test(path))||
+    (host==='tiktok.com'&&/^\/@[^/]+\/video\/\d+/.test(path))||
+    (host==='dailymotion.com'&&/^\/video\/\w+/.test(path))||
+    (host==='dai.ly'&&/^\/\w+/.test(path))){
+    return {thumbnail:safeUrl(thumbnail)}
+  }
+  return null
+}
 export const normalize = str => str.toLowerCase().replace(/[^a-z0-9]+/g,'')
 // A shopping source is a storefront, never an arbitrary request URL.
 export function retailerList(list){

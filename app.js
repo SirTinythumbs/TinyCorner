@@ -16,7 +16,7 @@ import {createFinder,catalogFilter} from './assets/find.js?v=5'
 import {frontViews} from './assets/front-views.js?v=photos9home3'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=2'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community16'
+import { discoverDevices, deviceKey, combine, defaults, safeUrl, videoPreview, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community17'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -245,7 +245,7 @@ function desktopSearch(q){
       `<button data-action="console:${esc(d.id)}">${icon('Monitor')}<span>${esc(title(d))}</span></button>`))+
     group('Apps',companions.map(app=>link(appLink(app),icon('DualScreen')+esc(app.name))))+
     group('Sources',publishers.map(s=>link(s.url,icon('Library')+esc(s.name))))+
-    group('Community',news.map(a=>link(a.url,icon('Newspaper')+'<span>'+esc(a.title)+'</span>')))+
+    group('Community',news.map(a=>link(a.url,icon(videoPreview(a.url)?'Play':'Newspaper')+'<span>'+esc(a.title)+'</span>')))+
     `<button data-all>${icon('Search')}<span>Search all devices for “${esc(q)}”</span></button>`
 }
 const desktop=mountDesktop({items:navItems,search:desktopSearch,onOpen:detail,createApp,read,save})
@@ -412,6 +412,7 @@ function modelPhoto(d){
 }
 document.addEventListener('error',e=>{
   const img=e.target
+  if(img.matches?.('.video-preview img'))return img.remove()
   if(!img.matches?.('img.saved-thumb'))return
   const d=get(img.dataset.model)
   if(d)img.outerHTML=modelPhoto(d)
@@ -1079,6 +1080,19 @@ function dual(main){
   main.querySelector('#app-source').onchange=e=>{appSource=e.target.value;draw()}
   draw()
 }
+function storyVideo(item){
+  const video=videoPreview(item.url,item.thumbnail)
+  if(!video)return ''
+  const image=video.thumbnail?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(video.thumbnail)}">`:''
+  return `<div class="video-preview"><span class="sr-only">Video · </span>${image}${sprite('Play')}</div>`
+}
+function storyHighlight(item,i){
+  const preview=storyVideo(item)
+  return link(item.url,`
+    <div class="heading"><span>${icon(preview?'Play':i?'Cpu':'Radio',17)} ${item.category}</span>${icon('ArrowUpRight')}</div>
+    <div class="highlight-title">${preview}<h3>${esc(item.title)}</h3></div>
+    <small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small>`,'panel highlight')
+}
 function community(main){
   const dualOnly=topic==='Dual Screen'
   if(dualOnly)loadAppMedia()
@@ -1089,9 +1103,7 @@ function community(main){
     rows.find(item=>item.category===type && /handheld|firmware|retroarch|muos|anbernic|retroid|ayn\b|emulat|mangmi|pocket|powkiddy|miyoo|gammaos/i.test(item.title))
   ).filter(Boolean)
   main.innerHTML=hero('Community Feed','New hardware, software updates, reviews, and guides from your sources.')+`<div class="wrap section">
-  ${highlights.length?`<div class="highlights">${highlights.map((item,i)=>link(item.url,`
-    <div class="heading"><span>${icon(i?'Cpu':'Radio',17)} ${item.category}</span>${icon('ArrowUpRight')}</div>
-    <h3>${esc(item.title)}</h3><small>${esc(sourcesById(item.source).name)} · ${date(item.date)}</small>`,'panel highlight')).join('')}</div>`:''}
+  ${highlights.length?`<div class="highlights">${highlights.map(storyHighlight).join('')}</div>`:''}
   <div class="bar"><h2>${dualOnly?'Dual-screen news':'Latest stories'}</h2><div class="right">${dualOnly?button('browse-apps','Browse apps','text'):'<a href="#sources" class="text">Sources</a>'}${button('refresh',icon('RefreshCw',16)+(refreshing?'Checking…':'Refresh'),'btn','',refreshing?'disabled':'')}</div></div>
   <div class="news-filters">${panels(['All','Dual Screen','Announcements','Features','Reviews','Guides','Community'],topic,'topic')}</div>
   <div class="directory-tools">${directorySearch(dualOnly?'Search stories, apps and games':'Search stories and publishers',newsQuery)}
@@ -1104,8 +1116,9 @@ function community(main){
     main.querySelector('[role=status]').textContent=results.length+(results.length===1?' result':' results')
     main.querySelector('.news').innerHTML=results.map(item=>{
       const src=item.app&&appImage(item.app)
+      const preview=item.app?(src?`<img class="story-thumb" loading="lazy" alt="" src="${src}">`:''):storyVideo(item)
       const symbol=item.app?appSymbols[item.category]:({Announcements:'Radio',Features:'Cpu',Reviews:'Star',Guides:'BookOpen'})[item.category]||'Newspaper'
-      return link(item.url,`${src?`<img class="story-thumb" loading="lazy" alt="" src="${src}">`:`<div class="story-icon">${icon(symbol,22)}</div>`}
+      return link(item.url,`${preview||`<div class="story-icon">${icon(symbol,22)}</div>`}
         <div><small>${esc(source(item))} · ${item.app?(item.app.date?'Listed '+esc(item.app.date):'Directory'):date(item.date)}</small><h3>${esc(item.title)}</h3>${item.app?`<p>${esc(item.app.desc)}</p>`:''}</div>
         <span class="tag">${esc(item.category)}</span>${icon('ArrowUpRight',18)}`,'story')
     }).join('')||empty('No stories here','Try another topic, search or source.',button('reset-news','Clear filters','btn')+' <a class="text" href="#sources">Sources</a>')

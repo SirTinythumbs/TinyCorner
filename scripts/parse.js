@@ -1,4 +1,4 @@
-import {defaults,safeUrl} from '../lib.js'
+import {defaults,safeUrl,videoPreview} from '../lib.js'
 
 // Only narrow the bundled general-interest feeds. A valid feed can have a
 // quiet week with no handheld stories, so filter after validating the XML.
@@ -73,7 +73,14 @@ export function parseFeed(xml,base){
     if(!title||!link||!Number.isFinite(date))continue
     try{
       const url=safeUrl(new URL(link,base).href)
-      if(url)items.push({title,url,date:new Date(date).toISOString(),score:readScore(entry)})
+      if(!url)continue
+      const item={title,url,date:new Date(date).toISOString(),score:readScore(entry)}
+      const poster=entry.match(/<media:thumbnail\b[^>]*?\surl\s*=\s*["']([^"']+)["']/i)?.[1]
+      if(poster&&videoPreview(url)?.thumbnail===''){
+        const thumbnail=safeUrl(decode(poster))
+        if(thumbnail)item.thumbnail=thumbnail
+      }
+      items.push(item)
     } catch {}
   }
   if(!items.length)throw Error('No dated entries with public HTTPS links found.')
