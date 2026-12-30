@@ -1009,7 +1009,7 @@ thead th{text-align:center;vertical-align:bottom}
  .window[data-app=player] #fresh{display:none}
 }
 
-/* Fun Zone: independent tile spans, in reading and keyboard order. */
+/* TinyCade: independent tile spans, in reading and keyboard order. */
 .window[data-app=fun] .pane{container:fun-zone / inline-size}
 .fun-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(240px,auto);gap:14px}
 .fun-tile{grid-column:span var(--tile-columns,1);grid-row:span var(--tile-rows,1);min-width:0;background:var(--bg);box-shadow:var(--raised);padding:5px;text-align:left;color:var(--fg);overflow:hidden}
@@ -1039,8 +1039,6 @@ thead th{text-align:center;vertical-align:bottom}
 .fun-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .fun-art-ecco{background:#003653}
 .fun-art-ecco img{object-fit:cover}
-.fun-art-buddy{background:#97a099}
-.fun-art-buddy img{object-fit:cover;object-position:center 72%}
 .fun-art-fourbythree,.fun-art-smush{background:#fffaf1}
 .fun-art-fourbythree img,.fun-art-smush img{padding:10px}
 .fun-art-bloons4{background:#ffab16}

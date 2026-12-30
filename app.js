@@ -14,7 +14,7 @@ import {icon,sprite} from './assets/icons.js?v=split1-star1'
 import {communityHighlights} from './assets/community-highlights.js?v=2'
 import {mountDesktop} from './assets/desktop.js?v=fun9-split1-star1-wrap1'
 import {createViewer,viewerId} from './assets/reader.js?v=6'
-import {createFunZone,createGamePlayer} from './assets/fun-zone.js?v=38-display'
+import {createFunZone,createGamePlayer} from './assets/fun-zone.js?v=39-tinycade'
 import {createFinder,catalogFilter,catalogSettings} from './assets/find.js?v=7'
 import {frontViews} from './assets/front-views.js?v=photos9home3'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=3'
@@ -243,7 +243,7 @@ const compareHome=new Set()
 const compared=id=>compareHome.has(id)?homeDevice(id)||get(id):get(id)
 const openDevice=()=>modal.dataset.view==='console'?homeDevice(openId):get(openId)
 const handheldsTitle='Handheld Explorinator'
-const navItems=[['handhelds','SplitControllers','Handhelds'],['dual','DualScreen','Dual Screen'],['consoles','Monitor','Home Consoles'],['community','Radio','Community'],['fun','Star','Fun Zone'],['sources','Library','Sources'],['saved','Bookmark','Saved'],['contact','Mail','Contact Me']]
+const navItems=[['handhelds','SplitControllers','Handhelds'],['dual','DualScreen','Dual Screen'],['consoles','Monitor','Home Consoles'],['community','Radio','Community'],['fun','Star','TinyCade'],['sources','Library','Sources'],['saved','Bookmark','Saved'],['contact','Mail','Contact Me']]
 const consoles=()=>homeDevices
 function desktopSearch(q){
   const words=q.toLowerCase().split(/\s+/).map(normalize)

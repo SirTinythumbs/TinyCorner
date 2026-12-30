@@ -12,12 +12,6 @@ export const games=Object.freeze([
     // The Machine challenge pauses on death until the official host sends a retry message.
     embed:'https://www.eccothedolphin.com/b8e3d5f2.html?base=&hideLog=1&state=homebay',
     controls:'Click the game and press Enter at the title screen. Swim right to start. Arrow keys move, X / Z / A act, and Enter pauses.',columns:2,rows:1}),
-  Object.freeze({id:'buddy',name:'Interactive Buddy',tag:'NEWGROUNDS CLASSIC',author:'shock-value',provider:'Newgrounds',
-    description:'A little ragdoll, a box of toys, and a lot of possibilities.',
-    url:'https://www.newgrounds.com/portal/view/218014',columns:1,rows:1}),
-  Object.freeze({id:'quiz',name:'The Impossible Quiz',tag:'NEWGROUNDS CLASSIC',author:'Splapp-me-do',provider:'Newgrounds',
-    description:'Think you know the answer? This quiz has other ideas.',
-    url:'https://www.newgrounds.com/portal/view/365143',columns:1,rows:1}),
   Object.freeze({id:'fourbythree',name:'4 × 3',tag:'DAILY WORD GAME',author:'Hank Green',
     description:'Find the word that connects four groups of three.',
     url:'https://www.hankgreen.com/fourbythree/',embed:'https://www.hankgreen.com/fourbythree/',
@@ -62,7 +56,7 @@ function artwork(id){
 }
 
 export function createFunZone(pane,{read,save,play}){
-  pane.innerHTML=`<header class="hero short"><div class="wrap"><div><h1>Fun Zone</h1><p>A little corner for play. Pick something and take a break.</p></div></div></header>
+  pane.innerHTML=`<header class="hero short"><div class="wrap"><div><h1>TinyCade</h1><p>A little corner for play. Pick something and take a break.</p></div></div></header>
     <div class="fun-grid" aria-label="Games and little distractions">
       <section class="fun-tile fun-gacha" style="${tileStyle({rows:2})}" aria-labelledby="fortune-heading">
         <div class="fun-label">${icon('Star',16)} A LITTLE LUCK</div><h2 id="fortune-heading">Fortune Gacha</h2>
@@ -103,7 +97,7 @@ export function createGamePlayer(pane,saved={},setWindowName,sizeToContent){
   title.after(actions)
   const help=document.createElement('p')
   help.className='game-help'
-  help.textContent='Choose a game from the Fun Zone.'
+  help.textContent='Choose a game from TinyCade.'
   const badge=player.querySelector('.statusbar .location')
   // Pixelarticons human-arms-up. See pixelarticons-license.txt.
   badge.innerHTML=`<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -177,7 +171,7 @@ export function createGamePlayer(pane,saved={},setWindowName,sizeToContent){
     return true
   }
   if(gameById(saved.game))show(saved.game)
-  else pane.innerHTML='<div class="viewer-empty">Choose a game from the <a class="text" href="#fun">Fun Zone</a>.</div>'
+  else pane.innerHTML='<div class="viewer-empty">Choose a game from <a class="text" href="#fun">TinyCade</a>.</div>'
   return {visit:id=>show(id,true),render(){},refresh(){},snapshot:()=>({game:current?.id}),
     beforeClose:()=>snes?.confirmClose()??true,dispose(){stop();wake.dispose()}}
 }
