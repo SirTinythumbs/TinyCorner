@@ -43,7 +43,7 @@ Games open in **TinyGamePlayer**, with the same move, resize, minimize and maxim
 
 **4 × 3** by Hank Green and **SMUSH** by John Green run inside TinyGamePlayer from their official pages on `www.hankgreen.com`. Each game manages its own puzzle state and statistics. **Open original** remains available for sharing, account features or browsers that restrict embedded storage.
 
-**Cut the Rope** by ZeptoLab uses the [Famobi embed](https://games.famobi.com/cut-the-rope?technology=web) because the Addicting Games embed blocks playback here. **Open original** links to the Addicting Games puzzle page.
+**Cut the Rope** by ZeptoLab uses the [Gameflare embed](https://www.gameflare.com/online-game/cut-the-rope/) because the Addicting Games embed blocks playback here. **Open original** links to the Addicting Games puzzle page.
 
 **Bloons Tower Defense 4** by Ninja Kiwi uses the player supplied by Addicting Games at `https://www.addictinggames.com/embed/html5-games/20543`. The full strategy page is the **Open original** destination and blocks framing.
 

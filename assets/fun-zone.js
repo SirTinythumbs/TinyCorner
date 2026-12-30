@@ -32,7 +32,7 @@ export const games=Object.freeze([
   Object.freeze({id:'cuttherope',name:'Cut the Rope',tag:'PHYSICS PUZZLE',author:'ZeptoLab',
     description:'Swing the candy through the stars and cut the ropes to feed Om Nom.',
     url:'https://www.addictinggames.com/puzzle/cut-the-rope',
-    embed:'https://play.famobi.com/cut-the-rope',
+    embed:'https://www.gameflare.com/embed/cut-the-rope/',
     controls:'Drag across a rope to cut it. Time each cut to catch the stars and feed Om Nom.',columns:1,rows:1}),
   Object.freeze({id:'bustamove',name:'Bust-A-Move',tag:'SUPER NINTENDO',author:'Taito',snes:true,
     description:'Aim, bank shots off the walls and match three bubbles of the same color.',

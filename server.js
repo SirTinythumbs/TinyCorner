@@ -73,7 +73,7 @@ async function api(path,params){
 const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff')
   res.setHeader('Referrer-Policy','no-referrer')
-  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self' https://www.youtube.com https://www.eccothedolphin.com https://www.hankgreen.com https://www.addictinggames.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com")
+  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self' https://www.youtube.com https://www.eccothedolphin.com https://www.hankgreen.com https://www.addictinggames.com https://www.gameflare.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com")
   if(!['127.0.0.1','localhost','[::1]'].includes(req.headers.host?.replace(/:\d+$/,''))){
     res.writeHead(403).end();return
   }
