@@ -18,7 +18,7 @@ import {createFinder,catalogFilter,catalogSettings} from './assets/find.js?v=7'
 import {frontViews} from './assets/front-views.js?v=photos9home3'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=3'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, defaults, safeUrl, videoPreview, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community17'
+import { discoverDevices, deviceKey, combine, planRevert, defaults, safeUrl, videoPreview, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community18'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -147,12 +147,15 @@ async function signOut(){
   try{await editor.logout();toast('Signed out of TinyCorner.')}
   catch{toast('Signed out locally. The server session expires within four hours.')}
 }
-function rebuildDevices(){
-  const published=combine(base,[],changes.edits,[])
+function handheldModels(edits){
+  const published=combine(base,[],edits,[])
   const enabled=new Set(active().map(s=>s.id))
   const automatic=(current.extra||[]).filter(d=>isNewListing(d,base)&&(!d.source||enabled.has(d.source)))
   automatic.push(...discoverDevices(articles(),[...published,...automatic]))
-  const all=combine(base,automatic,changes.edits,[]).map(d=>withChip(d,current.chipHints))
+  return combine(base,automatic,edits,[])
+}
+function rebuildDevices(){
+  const all=handheldModels(changes.edits).map(d=>withChip(d,current.chipHints))
   hiddenDevices=all.filter(d=>changes.removed.includes(d.id))
   devices=all.filter(d=>!changes.removed.includes(d.id))
   devices.sort((a,b)=>Number(b.id.startsWith('custom-'))-Number(a.id.startsWith('custom-')))
@@ -1473,11 +1476,18 @@ async function submitDevice(form,url){
   if(!old)desktop.app(home?'consoles':'handhelds')?.reset()
   await publish((old?'Edit':'Add')+(home?' a home console':' a handheld'))
 }
+const deviceRevert=id=>planRevert(changes,id,{base,homeModels,handheldModels})
 function manage(home=false){
   const noun=home?'console':'handheld'
   const hidden=home?homeModels({edits:changes.edits}).filter(d=>changes.removed.includes(d.id)):hiddenDevices
   const changed=changes.edits.filter(d=>Boolean(d.home)===home&&!changes.removed.includes(d.id))
-  const rows=(items,action,label)=>items.map(d=>`<div class="change-row"><span>${esc(title(d))}</span>${button(action+':'+d.id,label,'text')}</div>`).join('')
+  const rows=(items,action,label)=>items.map(d=>{
+    const revert=action==='edit-device'&&deviceRevert(d.id)
+    return `<div class="change-row"><span>${esc(title(d))}</span><div class="change-actions">
+      ${button(action+':'+d.id,label,'text')}
+      ${revert?button('revert-device:'+d.id,'Revert to original','text'):''}
+    </div></div>`
+  }).join('')
   dialog(`<div class="pad"><h2 id="dialogTitle">Catalog changes</h2>
     <p class="hint">Your changes publish to the shared catalog. Restore a removed device to make it visible to everyone again.</p>
     <h3>Removed ${noun}s</h3>${rows(hidden,'recover','Restore')||'<p class="hint">None removed.</p>'}
@@ -1613,6 +1623,21 @@ document.addEventListener('click',async e=>{
     case 'new-device':deviceForm(null,id==='home');break
     case 'catalog-changes':manage(id==='home');break
     case 'edit-device':deviceForm(id,Boolean(get(id)?.home));break
+    case 'revert-device':
+    case 'confirm-revert':{
+      if(!session)return
+      const plan=deviceRevert(id)
+      if(!plan)return toast('No original record is available. Nothing was changed.')
+      if(act==='revert-device'){
+        confirmChange('Revert '+title(plan.edit)+' to original?',
+          'This clears your manual edits and restores the catalog entry for <strong>'+esc(title(plan.original))+'</strong> for all visitors. Separately added reviews are kept.',
+          'confirm-revert:'+id,'Revert to original')
+        break
+      }
+      changes.edits=plan.remaining
+      if(await publish('Revert device to original'))manage(Boolean(plan.edit.home))
+      break
+    }
     case 'remove-device':confirmChange('Remove '+title(get(id))+'?', 'This removes the device for all visitors, including after automatic updates. You can restore it in Catalog changes.','hide:'+id,'Remove device');break
     case 'hide':
       changes.removed.push(id)

@@ -657,6 +657,8 @@ thead th{text-align:center;vertical-align:bottom}
 .device-tools{margin:-15px 0 18px}
 .device-tools button:last-child{color:var(--muted)}
 .change-row span{overflow-wrap:anywhere}
+.change-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px}
+.change-actions button{white-space:nowrap}
 .change-row+h3{margin-top:20px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .device-form .pair label,.device-form label{margin-top:12px;min-width:0}

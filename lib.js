@@ -222,6 +222,17 @@ export function withAutomaticReviews(device){
   return {...device,reviews:[...reviews.values()]}
 }
 
+// A newly added device has no underlying record. Never discard its only copy.
+export function planRevert({edits,removed},id,{base,homeModels,handheldModels}){
+  const edit=edits.find(d=>d.id===id)
+  if(!edit||removed.includes(id)||/^(home-)?custom-/.test(id))return null
+  const remaining=edits.filter(d=>d.id!==id)
+  const matches=d=>d.id===id
+  const original=edit.home?homeModels().find(matches):
+    base.find(matches)??handheldModels(remaining).find(matches)
+  return original?{edit,original,remaining}:null
+}
+
 export function combine(base,automatic,edits,removed){
   // The same overrides file also holds edits for the separate Home Consoles catalog.
   edits=edits.filter(d=>!d.home)
