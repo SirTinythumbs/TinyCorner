@@ -1,15 +1,17 @@
 import {watchGameScreen} from './game-wake.js?v=1'
 import {icon} from './icons.js?v=fun2'
 import {mountFortune} from './fortune-gacha.js?v=2'
-import {mountSnes} from './snes.js?v=11-wake1'
+import {mountSnes,addDisplayControls} from './snes.js?v=14-display'
+import {snesGames} from './snes-games.js?v=1'
 
 // Keep launch targets curated. Saved sessions contain IDs, never arbitrary frames.
 export const games=Object.freeze([
-  Object.freeze({id:'ecco',name:'Ecco the Dolphin',tag:'OFFICIAL PLAYER',author:'Ecco the Dolphin team / SEGA',
+  Object.freeze({id:'ecco',name:'Ecco the Dolphin',tag:'OFFICIAL PLAYER',displayControls:true,author:'Ecco the Dolphin team / SEGA',
     description:'Take a dive into the official browser game. The ocean is calling.',
     url:'https://www.eccothedolphin.com/en/#game',
-    embed:'https://www.eccothedolphin.com/b8e3d5f2.html?base=&hideLog=1&state=machine&watch=1',
-    controls:'Click inside the game to begin. Use the player’s controls menu for keyboard and touch controls.',columns:2,rows:1}),
+    // The Machine challenge pauses on death until the official host sends a retry message.
+    embed:'https://www.eccothedolphin.com/b8e3d5f2.html?base=&hideLog=1&state=homebay',
+    controls:'Click the game and press Enter at the title screen. Swim right to start. Arrow keys move, X / Z / A act, and Enter pauses.',columns:2,rows:1}),
   Object.freeze({id:'buddy',name:'Interactive Buddy',tag:'NEWGROUNDS CLASSIC',author:'shock-value',provider:'Newgrounds',
     description:'A little ragdoll, a box of toys, and a lot of possibilities.',
     url:'https://www.newgrounds.com/portal/view/218014',columns:1,rows:1}),
@@ -34,9 +36,12 @@ export const games=Object.freeze([
     url:'https://www.addictinggames.com/puzzle/cut-the-rope',
     embed:'https://www.gameflare.com/embed/cut-the-rope/',
     controls:'Drag across a rope to cut it. Time each cut to catch the stars and feed Om Nom.',columns:1,rows:1}),
-  Object.freeze({id:'bustamove',name:'Bust-A-Move',tag:'SUPER NINTENDO',author:'Taito',snes:true,
-    description:'Aim, bank shots off the walls and match three bubbles of the same color.',
-    controls:'Click the game to focus. Enter starts, arrow keys move, and Z / X press A / B. Change keys in Control Settings.',columns:2,rows:1})
+  Object.freeze({id:'timetravel',name:'Cut the Rope: Time Travel',tag:'PHYSICS PUZZLE',author:'ZeptoLab',
+    description:'Travel through history with Om Nom and feed two hungry monsters in each level.',
+    url:'https://www.addictinggames.com/puzzle/cut-the-rope-time-travel',
+    embed:'https://www.gameflare.com/embed/cut-the-rope-time-travel/',provider:'Gameflare',
+    controls:'Swipe or drag across the ropes. Get one candy to Om Nom and one to his ancestor.',columns:1,rows:1}),
+  ...snesGames
 ])
 export const gameById=id=>games.find(game=>game.id===id)
 export function tileStyle({columns=1,rows=1}={}){
@@ -63,8 +68,8 @@ export function createFunZone(pane,{read,save,play}){
         <div class="fun-label">${icon('Star',16)} A LITTLE LUCK</div><h2 id="fortune-heading">Fortune Gacha</h2>
         <p>A tiny capsule. A little possibility.</p><div class="fortune-machine"></div>
       </section>
-      ${games.map(game=>`<button type="button" class="fun-tile fun-game fun-card-${game.id}" style="${tileStyle(game)}" data-game="${game.id}" aria-label="Play ${esc(game.name)}">
-        ${artwork(game.id)}<span class="fun-game-copy"><span class="fun-label">${game.tag}</span><strong>${game.name}</strong><span>${game.description}</span><span class="fun-launch">${icon('Play',16)} ${game.embed||game.snes?'Play game':'Open game'} ${icon('ArrowRight',16)}</span></span></button>`).join('')}
+      ${games.map(game=>`<button type="button" class="fun-tile fun-game ${game.snes?'fun-snes ':''}fun-card-${game.id}" style="${tileStyle(game)}" data-game="${game.id}" aria-label="Play ${esc(game.name)}">
+        ${artwork(game.id)}<span class="fun-game-copy"><span class="fun-label">${game.tag}</span><strong>${esc(game.name)}</strong><span>${game.description}</span><span class="fun-launch">${icon('Play',16)} ${game.embed||game.snes?'Play game':'Open game'} ${icon('ArrowRight',16)}</span></span></button>`).join('')}
     </div><p class="fun-footnote">Made for a little downtime. Games belong to their creators; some open on the original site.</p>`
   const fortune=mountFortune(pane.querySelector('.fortune-machine'),{read,save})
   const click=e=>{
@@ -77,11 +82,11 @@ export function createFunZone(pane,{read,save,play}){
 
 // Snes9x presents a 4:3 picture. Recheck the available height when a narrower
 // window wraps the footer or changes the toolbar to two rows (snes.css).
-export function snesWindowSize(width,height,minWidth,measure){
+export function snesWindowSize(width,height,minWidth,measure,compactBar=false){
   for(;;){
     const chrome=measure(width)
     const pictureWidth=width-chrome.width
-    const overhead=chrome.height+(pictureWidth<=645?72:39)
+    const overhead=chrome.height+(!compactBar&&pictureWidth<=645?72:39)
     const units=Math.floor(Math.min(pictureWidth/4,(height-overhead)/3))
     const next=Math.max(minWidth,chrome.width+4*units)
     if(next>=width)return {width,height:overhead+Math.round(pictureWidth*3/4)}
@@ -131,7 +136,8 @@ export function createGamePlayer(pane,saved={},setWindowName,sizeToContent){
         height:player.offsetHeight-screen.offsetHeight+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)
       }
     }
-    sizeToContent(game.snes?(width,height,minWidth)=>snesWindowSize(width,height,minWidth,measureFrame):null)
+    sizeToContent(game.snes||game.displayControls?(width,height,minWidth)=>
+      snesWindowSize(width,height,minWidth,measureFrame,game.displayControls):null)
     if(!game.embed&&!game.snes){
       const provider=game.provider||'the original site'
       screen.innerHTML=`<div class="game-welcome">${artwork(game.id)}<h1>${game.subtitle||game.name}</h1><p>${game.description}</p><p>${esc(game.launchNote||`${provider} hosts this classic on its own site. Open it there to play.`)}</p>${external(game.url,esc('Play on '+provider),'btn primary')}</div>`
@@ -139,17 +145,22 @@ export function createGamePlayer(pane,saved={},setWindowName,sizeToContent){
     }
     // Refreshing a desktop restores its launcher, without starting a game or audio.
     if(!launch){
-      screen.innerHTML=`<div class="game-welcome">${artwork(game.id)}<h1>${game.name}</h1><p>${game.description}</p><button class="btn primary game-start" type="button">${icon('Play',16)} Play game</button></div>`
+      screen.innerHTML=`<div class="game-welcome">${artwork(game.id)}<h1>${esc(game.name)}</h1><p>${game.description}</p><button class="btn primary game-start" type="button">${icon('Play',16)} Play game</button></div>`
       pane.querySelector('.game-start').onclick=()=>show(id,true)
     }else if(game.snes){
-      snes=mountSnes(screen,game.name,wake.play)
+      snes=mountSnes(screen,game,wake.play)
     }else{
       const status=document.createElement('p')
       status.className='game-loading';status.setAttribute('role','status');status.textContent='Loading the official player…'
       screen.append(status)
       frame=document.createElement('iframe')
+      if(game.embed.startsWith('https://www.addictinggames.com/embed/')){
+        frame.width='100%'
+        frame.height='100%'
+        frame.setAttribute('scrolling','no')
+      }
       if(game.square)frame.className='game-square'
-      frame.title=game.name+' — official game player'
+      frame.title=game.name+' - '+(game.provider||'official game player')
       frame.allow='fullscreen; gamepad';frame.allowFullscreen=true
       frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock')
       frame.referrerPolicy='strict-origin'
@@ -160,6 +171,7 @@ export function createGamePlayer(pane,saved={},setWindowName,sizeToContent){
       frame.onerror=()=>{wake.play(false);clearTimeout(timer);status.textContent='The player could not load. Use Open original to play.'}
       timer=setTimeout(()=>{status.textContent='Player not appearing? Open the original site above.'},15000)
       screen.append(frame)
+      if(game.displayControls)addDisplayControls(screen,frame)
     }
     actions.querySelector('.game-restart').onclick=()=>show(id,true)
     return true

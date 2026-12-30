@@ -1,4 +1,5 @@
 import http from 'node:http'
+import {snesGames} from './assets/snes-games.js'
 import {download} from './scripts/download.js'
 import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
@@ -25,6 +26,7 @@ const review=thumbnailReview(catalog.filter(d=>safeUrl(d.image)||data.some(item=
 const port=Number(process.env.PORT || (process.argv.includes('--port') ? process.argv[process.argv.indexOf('--port')+1] : 4317))
 const hosts=new Set(data.map(d=>new URL(d.url).hostname))
 const types={'.png':'image/png','.jpg':'image/jpeg','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
+const cartridges=new Set(snesGames.map(game=>'/assets/'+game.rom))
 const cache=new Map()
 const market=marketClient(name=>process.env[name],fetch,{sandbox:process.env.EBAY_ENV==='sandbox'})
 async function api(path,params){
@@ -98,7 +100,7 @@ const server=http.createServer(async(req,res)=>{
   if(path==='/')path='/index.html'
   // Only the isolated emulator document can be framed by the local site.
   if(path==='/assets/snes.html')res.setHeader('Content-Security-Policy',"frame-ancestors 'self'")
-  const cartridge=path==='/assets/bust-a-move.sfc'
+  const cartridge=cartridges.has(path)
   if(path==='/thumbnails')path='/thumbnail-review.html'
   else if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|info\.js|inventory\.js|shopping\.js|price-history\.js|style\.css)$/.test(path) || (!types[extname(path)]&&!cartridge)){
     res.writeHead(404).end();return

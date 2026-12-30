@@ -1046,18 +1046,20 @@ thead th{text-align:center;vertical-align:bottom}
 .fun-art-bloons4{background:#ffab16}
 .fun-art-bloons4 img{object-fit:cover;object-position:50% 12%}
 .fun-art-cuttherope{background:#859810}
-.fun-art-bustamove{background:#07050b}
-:is(.fun-card-ecco,.fun-card-bustamove){flex-direction:row;min-height:240px}
-:is(.fun-card-ecco,.fun-card-bustamove)>.fun-art{width:48%;height:auto}
-:is(.fun-card-ecco,.fun-card-bustamove) .fun-game-copy{justify-content:center;padding:clamp(14px,2cqi,24px)}
-:is(.fun-card-ecco,.fun-card-bustamove) .fun-launch{margin-top:8px}
+.fun-art-timetravel{background:#ffbd22}
+.fun-snes>.fun-art{background:#07050b}
+.fun-snes .fun-game-copy>strong{overflow-wrap:anywhere}
+.fun-card-ecco{flex-direction:row;min-height:240px}
+.fun-card-ecco>.fun-art{width:48%;height:auto}
+.fun-card-ecco .fun-game-copy{justify-content:center;padding:clamp(14px,2cqi,24px)}
+.fun-card-ecco .fun-launch{margin-top:8px}
 .fun-footnote{margin-top:15px;color:var(--muted);font-size:12px}
 .window[data-app=game]:not(.maximized){width:min(940px,calc(100% - var(--gutter) - 36px));height:min(760px,calc(100% - 65px))}
 .window[data-app=game] .pane{padding:7px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
 .window[data-app=game]>.titlebar{container:game-title / inline-size}
 .window[data-app=game].maximized>.titlebar{cursor:default;margin:3px 4px 5px;touch-action:auto}
 .window[data-app=game].maximized .caption-buttons,.game-actions:empty{display:none}
-.window[data-app=game].maximized:has(.snes-playing) .caption-buttons{display:flex}
+.window[data-app=game].maximized:has(.snes-playing,.game-display) .caption-buttons{display:flex}
 .window[data-app=game].maximized .caption-buttons button:not(.exit){display:none}
 .window[data-app=game].maximized .exit{width:32px;height:32px;margin:0}
 .window[data-app=game] .titlebar strong{min-width:0;overflow-wrap:anywhere}
@@ -1077,6 +1079,16 @@ thead th{text-align:center;vertical-align:bottom}
 }
 .game-screen{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;background:var(--soft);box-shadow:var(--inset);padding:3px}
 .game-screen iframe{width:100%;flex:1;min-height:180px;border:none;background:#10112c;display:block}
+.game-display{background:#000}
+.game-display:fullscreen{padding:0;box-shadow:none}
+.game-display iframe{background:#000;min-height:0;color-scheme:light}
+.game-display .game-loading{color:white}
+.game-display iframe.scanlines{mask-image:repeating-linear-gradient(to bottom,#000 0 2px,rgba(0,0,0,.68) 2px 3px)}
+.game-display-bar{display:flex;flex:none;align-items:center;gap:3px;padding:5px 4px 3px;height:39px;background:var(--panel);box-shadow:inset 0 1px var(--edge),inset 0 2px var(--hi)}
+.game-display-bar .btn{height:30px;width:31px;padding:0}
+.game-display-bar .btn:first-child{margin-right:auto}
+.game-display-bar .btn svg{width:20px;height:20px;shape-rendering:crispEdges}
+.game-display-bar .btn[aria-pressed=true]{background:var(--caption);color:white;box-shadow:var(--inset)}
 .game-loading{flex:none;font-size:11px;color:var(--muted);padding:5px 8px}
 .game-screen:has(.game-square){container-type:inline-size;background:#000}
 .game-screen .game-square{max-height:100cqi;margin-block:auto}
@@ -1108,13 +1120,10 @@ dialog.snes-save{width:min(440px,94vw)}
  .fun-card-ecco{grid-column:span 1;flex-direction:column;min-height:0}
  .fun-card-ecco>.fun-art{width:100%}
  .fun-card-ecco .fun-game-copy{padding:15px}
- .fun-card-quiz{grid-column:1/-1;flex-direction:row}
- :is(.fun-card-quiz,.fun-card-bustamove)>.fun-art{width:43%;height:auto}
 }
 @container fun-zone (max-width:480px){
  .fun-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .fun-tile{grid-column:span 1;grid-row:span 1}
- :is(.fun-card-quiz,.fun-card-bustamove){flex-direction:column}
  .fun-game>.fun-art{width:100%;height:clamp(148px,55cqi,210px)}
 }
 @media(max-width:520px){

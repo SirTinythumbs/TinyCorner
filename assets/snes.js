@@ -61,6 +61,56 @@ export function playerSettings(storage=()=>localStorage){
 }
 const settings=playerSettings()
 
+// The official Ecco player owns its emulator. Keep display controls in our
+// window so they work without accessing the cross-origin game document.
+export function addDisplayControls(screen,frame){
+  screen.classList.add('game-display')
+  const bar=document.createElement('div')
+  bar.className='game-display-bar'
+  function button(label,action){
+    const element=document.createElement('button')
+    element.type='button'
+    element.className='btn'
+    element.onclick=action
+    bar.append(element)
+    setLabel(element,label)
+    return element
+  }
+  function setLabel(element,label){
+    element.title=label
+    element.setAttribute('aria-label',label)
+    element.innerHTML=playerIcons[label]
+  }
+  button('Restart',()=>{
+    frame.src=frame.src
+    frame.focus()
+  })
+  function display(enabled){
+    frame.classList.toggle('scanlines',enabled)
+    toggle.setAttribute('aria-pressed',String(enabled))
+  }
+  const toggle=button('Scanlines',()=>{
+    const scanlines=!frame.classList.contains('scanlines')
+    display(scanlines)
+    settings.save({...settings.read(),scanlines})
+    frame.focus()
+  })
+  display(settings.read().scanlines)
+  if(document.fullscreenEnabled&&screen.requestFullscreen){
+    const fullscreen=button('Enter Fullscreen',async()=>{
+      try{
+        if(document.fullscreenElement===screen)await document.exitFullscreen()
+        else await screen.requestFullscreen()
+      }catch{fullscreen.title='Fullscreen unavailable'}
+      frame.focus()
+    })
+    screen.addEventListener('fullscreenchange',()=>{
+      setLabel(fullscreen,document.fullscreenElement===screen?'Exit Fullscreen':'Enter Fullscreen')
+    })
+  }
+  screen.append(bar)
+}
+
 export function cartridgeBytes(buffer){
   // A copier header, when present, precedes the 32 KiB ROM banks.
   const extra=buffer.byteLength%32768
@@ -69,19 +119,20 @@ export function cartridgeBytes(buffer){
   return extra?buffer.slice(extra):buffer
 }
 
-export function mountSnes(screen,name,onPlayback=()=>{}){
+export function mountSnes(screen,{name,rom:filename},onPlayback=()=>{}){
   const controller=new AbortController()
   const {signal}=controller
   let frame,timer,key,playing=false,prompting=false,hasSave=false,pending
   const status=document.createElement('p')
   status.className='game-loading'
   status.setAttribute('role','status')
-  status.textContent='Loading Bust-A-Move…'
+  status.textContent='Loading '+name+'…'
   screen.append(status)
 
   function fallback(message){
     if(signal.aborted)return
-    screen.innerHTML='<div class="game-welcome"><h1>Bust-A-Move</h1><p role="status"></p><p>Choose your own .sfc or .smc file to play here. It stays in this tab.</p><input type="file" accept=".sfc,.smc" aria-label="Choose SNES ROM"></div>'
+    screen.innerHTML='<div class="game-welcome"><h1></h1><p role="status"></p><p>Choose your own .sfc or .smc file to play here. It stays in this tab.</p><input type="file" accept=".sfc,.smc" aria-label="Choose SNES ROM"></div>'
+    screen.querySelector('h1').textContent=name
     const note=screen.querySelector('[role=status]')
     note.textContent=message
     const picker=screen.querySelector('input')
@@ -139,11 +190,11 @@ export function mountSnes(screen,name,onPlayback=()=>{}){
     if(signal.aborted)return
     hasSave=!!progress
     frame=document.createElement('iframe')
-    frame.title='Bust-A-Move — Super Nintendo'
+    frame.title=name+' — Super Nintendo'
     frame.setAttribute('sandbox','allow-scripts')
     frame.allow='fullscreen; gamepad; autoplay'
     frame.referrerPolicy='no-referrer'
-    frame.src=new URL('./snes.html?v=wake1-slots4',import.meta.url).href
+    frame.src=new URL('./snes.html?v=cartridges1',import.meta.url).href
     const theme=()=>document.documentElement.dataset.theme==='dark'?'dark':'light'
     const watchTheme=new MutationObserver(()=>{
       frame.contentWindow.postMessage({type:'snes-theme',theme:theme()},'*')
@@ -153,7 +204,7 @@ export function mountSnes(screen,name,onPlayback=()=>{}){
     frame.onload=()=>{
       frame.onload=null
       const transfer=progress?[rom,progress.bytes]:[rom]
-      frame.contentWindow.postMessage({type:'cartridge',rom,settings:settings.read(),progress,warning,
+      frame.contentWindow.postMessage({type:'cartridge',name,filename,rom,settings:settings.read(),progress,warning,
         icons:playerIcons,theme:theme(),slots},'*',transfer)
       watchTheme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
     }
@@ -191,7 +242,7 @@ export function mountSnes(screen,name,onPlayback=()=>{}){
   async function load(){
     try{
       // The admin desktop also loads this module and cartridge from the public site.
-      const response=await fetch(new URL('./bust-a-move.sfc',import.meta.url),{signal,credentials:'omit'})
+      const response=await fetch(new URL(filename,import.meta.url),{signal,credentials:'omit'})
       if(response.status===404)return fallback('The hosted cartridge is not available yet.')
       if(!response.ok||Number(response.headers.get('content-length'))>maxSize)throw Error()
       await start(cartridgeBytes(await response.arrayBuffer()))

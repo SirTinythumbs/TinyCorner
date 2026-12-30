@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {fortuneState,nextFortune} from '../assets/fortune-gacha.js'
-import {games,gameById,snesWindowSize} from '../assets/fun-zone.js'
+import {games,gameById,gameIcon,snesWindowSize} from '../assets/fun-zone.js'
 import {cartridgeBytes,playerSettings} from '../assets/snes.js'
 import {progressKey,quickState,validProgress} from '../assets/snes-progress.js'
 
@@ -13,6 +13,7 @@ test('SuperTinyBoy opens with a 4:3 display inside its frame and toolbar',()=>{
   assert.deepEqual(snesWindowSize(790,760,400,desktop),{width:788,height:700})
   const wrapped=width=>({width:40,height:width<690?121:100})
   assert.deepEqual(snesWindowSize(820,592,400,wrapped),{width:572,height:592})
+  assert.deepEqual(snesWindowSize(820,592,400,wrapped,true),{width:616,height:592})
   assert.deepEqual(snesWindowSize(400,235,400,wrapped),{width:400,height:463})
 })
 
@@ -174,12 +175,30 @@ test('controller assignments follow browser ports when controllers connect after
   assert.deepEqual(settings.ports,[null,null,0,null])
 })
 
-test('the Bust-A-Move tile has a playable cartridge path with an intact US ROM header',()=>{
-  assert.equal(gameById('bustamove').snes,true)
-  const rom=readFileSync(new URL('../assets/bust-a-move.sfc',import.meta.url))
-  assert.equal(rom.length,524288)
-  assert.equal(rom.toString('ascii',0x7fc0,0x7fd5).trim(),'BUST-A-MOVE')
-  assert.equal(rom.readUInt16LE(0x7fde),rom.reduce((sum,byte)=>sum+byte,0)&0xffff)
+test('SNES tiles launch the intended cartridges with intact checksums and distinct saves',async()=>{
+  const titles={
+    bustamove:'BUST-A-MOVE',tetrisdrmario:'TETRIS&Dr.MARIO',tetris2:'TETRIS 2',
+    tmntfighters:'T.M.N.T.5',tmntiv:'T.M.N.T. 4',punchout:'Super Punch-Out!!',
+    mariokart:'SUPER MARIO KART',nbajamte:'NBA JAM TOURNAMENT ED',fzero:'F-ZERO',
+    dkccompetition:'DONKEY KONG COUNTRY'
+  }
+  const cartridges=games.filter(game=>game.snes),keys=new Set()
+  assert.equal(cartridges.length,Object.keys(titles).length)
+  for(const {id,rom} of cartridges){
+    assert.match(rom,/^[a-z0-9-]+\.sfc$/)
+    const file=readFileSync(new URL('../assets/'+rom,import.meta.url))
+    const bytes=file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength)
+    assert.equal(cartridgeBytes(bytes),bytes)
+    const header=[0x7fc0,0xffc0].find(offset=>file.toString('ascii',offset,offset+21).trim()===titles[id])
+    assert.ok(header,id)
+    const sum=(total,byte)=>total+byte
+    let checksum=file.reduce(sum,0)
+    // NBA Jam's final 1 MiB is mirrored to fill the 4 MiB address space.
+    if(file.length===0x300000)checksum+=file.subarray(0x200000).reduce(sum,0)
+    assert.equal(file.readUInt16LE(header+30),checksum&0xffff,id)
+    keys.add(await progressKey(bytes))
+  }
+  assert.equal(keys.size,cartridges.length)
 })
 
 test('SNES cartridges support raw banks and a 512-byte copier header',()=>{
@@ -194,7 +213,32 @@ test('SNES cartridges support raw banks and a 512-byte copier header',()=>{
   }
 })
 
+test('every game has its own local tile image and a recorded source',()=>{
+  const sources=JSON.parse(readFileSync(new URL('../assets/game-icon-sources.json',import.meta.url),'utf8'))
+  const images=games.map(game=>gameIcon(game.id))
+  assert.equal(new Set(images).size,games.length)
+  for(const image of images){
+    assert.match(image,/^assets\/game-[a-z0-9]+\.(png|jpg)$/)
+    const bytes=readFileSync(new URL('../'+image,import.meta.url))
+    assert.equal(bytes.readUInt16BE(0),image.endsWith('.png')?0x8950:0xffd8)
+    assert.equal(new URL(sources[image.slice('assets/game-'.length)]).protocol,'https:')
+  }
+})
+
+test('Ecco starts in Home Bay without the host-controlled challenge pause',()=>{
+  assert.equal(gameById('ecco').displayControls,true)
+  assert.ok(!gameById('ecco').snes&&!gameById('ecco').rom)
+  const player=new URL(gameById('ecco').embed)
+  assert.equal(player.origin,'https://www.eccothedolphin.com')
+  assert.equal(player.searchParams.get('state'),'homebay')
+  assert.equal(player.searchParams.has('watch'),false)
+})
+
 test('the site and preview both allow every curated game player',()=>{
+  assert.equal(gameById('timetravel').url,'https://www.addictinggames.com/puzzle/cut-the-rope-time-travel')
+  assert.equal(gameById('timetravel').embed,'https://www.gameflare.com/embed/cut-the-rope-time-travel/')
+  assert.equal(gameById('cuttherope').url,'https://www.addictinggames.com/puzzle/cut-the-rope')
+  assert.equal(gameById('cuttherope').embed,'https://www.gameflare.com/embed/cut-the-rope/')
   assert.equal(gameById('smush').embed,'https://www.hankgreen.com/smush/')
   assert.equal(gameById('bloons4').embed,'https://www.addictinggames.com/embed/html5-games/20543')
   assert.equal(new Set(games.map(game=>game.id)).size,games.length)

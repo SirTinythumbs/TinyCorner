@@ -365,8 +365,8 @@ window.addEventListener('message',async function boot(event){
     }
     const emulator=window.EJS_emulator=new EmulatorJS('#game',{
       dataPath:'https://cdn.emulatorjs.org/4.2.3/data/',
-      system:'snes9x',gameName:'Bust-A-Move',
-      gameUrl:new File([event.data.rom],'bust-a-move.sfc'),
+      system:'snes9x',gameName:event.data.name,
+      gameUrl:new File([event.data.rom],event.data.filename),
       volume:settings.muted?0:settings.volume,defaultOptions,
       startOnLoad:true,threads:false,disableDatabases:true,disableLocalStorage:true,
       buttonOpts:{saveState:false,loadState:false,saveSavFiles:false,loadSavFiles:false,
