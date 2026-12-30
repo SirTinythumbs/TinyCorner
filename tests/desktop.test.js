@@ -86,6 +86,7 @@ test('temporary viewport constraints do not shrink the stored rectangle',()=>{
   const win={rect}
   assert.deepEqual(fitWindow(win,850,600),{...rect,left:50,top:40})
   assert.deepEqual(fitWindow(win,780,500),{left:0,top:0,width:780,height:500})
+  assert.deepEqual(fitWindow(win,780,500,162),{left:162,top:0,width:618,height:500})
   assert.deepEqual(fitWindow(win,1100,800),rect)
 })
 

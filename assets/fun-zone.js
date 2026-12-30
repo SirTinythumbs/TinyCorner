@@ -1,7 +1,7 @@
 import {watchGameScreen} from './game-wake.js?v=1'
-import {icon,sprite} from './icons.js?v=fun2'
+import {icon} from './icons.js?v=fun2'
 import {mountFortune} from './fortune-gacha.js?v=2'
-import {mountSnes} from './snes.js?v=3-wake1'
+import {mountSnes} from './snes.js?v=11-wake1'
 
 // Keep launch targets curated. Saved sessions contain IDs, never arbitrary frames.
 export const games=Object.freeze([
@@ -29,9 +29,14 @@ export const games=Object.freeze([
     url:'https://www.addictinggames.com/strategy/bloons-tower-defense-4',
     embed:'https://www.addictinggames.com/embed/html5-games/20543',
     controls:'Choose a track and difficulty, then pick a tower on the right and place it beside the track.',columns:1,rows:1}),
+  Object.freeze({id:'cuttherope',name:'Cut the Rope',tag:'PHYSICS PUZZLE',author:'ZeptoLab',
+    description:'Swing the candy through the stars and cut the ropes to feed Om Nom.',
+    url:'https://www.addictinggames.com/puzzle/cut-the-rope',
+    embed:'https://play.famobi.com/cut-the-rope',
+    controls:'Drag across a rope to cut it. Time each cut to catch the stars and feed Om Nom.',columns:1,rows:1}),
   Object.freeze({id:'bustamove',name:'Bust-A-Move',tag:'SUPER NINTENDO',author:'Taito',snes:true,
     description:'Aim, bank shots off the walls and match three bubbles of the same color.',
-    controls:'Click the game to focus. Enter starts, arrow keys move, and Z / X press A / B. Change keys in Control Settings.',columns:3,rows:1})
+    controls:'Click the game to focus. Enter starts, arrow keys move, and Z / X press A / B. Change keys in Control Settings.',columns:2,rows:1})
 ])
 export const gameById=id=>games.find(game=>game.id===id)
 export function tileStyle({columns=1,rows=1}={}){
@@ -41,11 +46,14 @@ export function tileStyle({columns=1,rows=1}={}){
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const external=(url,text,cl='text')=>`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}${icon('ArrowUpRight',16)}</a>`
 
+export function gameIcon(id){
+  return 'assets/game-'+id+(id==='bloons4'?'.jpg':'.png')
+}
+
 function artwork(id){
-  if(id==='ecco')return '<div class="fun-art fun-official"><img src="https://www.eccothedolphin.com/seo/5minEmulator_SEO_preview03.png" alt="" loading="lazy" width="640" height="480"></div>'
-  if(id==='bloons4')return '<div class="fun-art fun-official"><img src="https://prod.addictinggames.com/sites/default/files/bloons-4.jpg" alt="" loading="lazy" width="600" height="320"></div>'
-  const icons={buddy:'Gamepad2',quiz:'CircleHelp',fourbythree:'LayoutGrid',smush:'Library',bustamove:'Gamepad2'}
-  return `<div class="fun-art fun-icon" aria-hidden="true">${sprite(icons[id]||'Gamepad2')}</div>`
+  // Admin loads the shared module and its artwork from the public site.
+  const src=new URL('../'+gameIcon(id),import.meta.url).href
+  return `<span class="fun-art fun-art-${id}"><img src="${src}" alt="" loading="lazy"></span>`
 }
 
 export function createFunZone(pane,{read,save,play}){
@@ -67,7 +75,21 @@ export function createFunZone(pane,{read,save,play}){
   return {render(){},refresh(){},dispose(){fortune.dispose();pane.removeEventListener('click',click)}}
 }
 
-export function createGamePlayer(pane,saved={},setWindowName){
+// Snes9x presents a 4:3 picture. Recheck the available height when a narrower
+// window wraps the footer or changes the toolbar to two rows (snes.css).
+export function snesWindowSize(width,height,minWidth,measure){
+  for(;;){
+    const chrome=measure(width)
+    const pictureWidth=width-chrome.width
+    const overhead=chrome.height+(pictureWidth<=645?72:39)
+    const units=Math.floor(Math.min(pictureWidth/4,(height-overhead)/3))
+    const next=Math.max(minWidth,chrome.width+4*units)
+    if(next>=width)return {width,height:overhead+Math.round(pictureWidth*3/4)}
+    width=next
+  }
+}
+
+export function createGamePlayer(pane,saved={},setWindowName,sizeToContent){
   pane.classList.add('game-pane')
   const player=pane.closest('.window')
   const title=player.querySelector('.titlebar strong')
@@ -86,9 +108,10 @@ export function createGamePlayer(pane,saved={},setWindowName){
   let current,frame,timer,snes
   const wake=watchGameScreen(player,badge)
   const stop=()=>{wake.play(false);clearTimeout(timer);if(frame)frame.onload=null;frame?.remove();frame=null;snes?.dispose();snes=null}
-  function show(id,launch=false){
+  async function show(id,launch=false){
     const game=gameById(id)
     if(!game)return false
+    if(snes&&!await snes.confirmClose())return false
     stop();current=game
     setWindowName(game.name)
     title.innerHTML=`<span>${esc(game.name)}</span> <small>by ${esc(game.author)}</small>`
@@ -100,6 +123,15 @@ export function createGamePlayer(pane,saved={},setWindowName){
     help.textContent=game.controls||'Play with your mouse on the original site. Use its browser player if prompted.'
     pane.innerHTML='<div class="game-screen"></div>'
     const screen=pane.querySelector('.game-screen')
+    function measureFrame(candidate){
+      player.style.width=candidate+'px'
+      const style=getComputedStyle(screen)
+      return {
+        width:player.offsetWidth-screen.offsetWidth+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight),
+        height:player.offsetHeight-screen.offsetHeight+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)
+      }
+    }
+    sizeToContent(game.snes?(width,height,minWidth)=>snesWindowSize(width,height,minWidth,measureFrame):null)
     if(!game.embed&&!game.snes){
       const provider=game.provider||'the original site'
       screen.innerHTML=`<div class="game-welcome">${artwork(game.id)}<h1>${game.subtitle||game.name}</h1><p>${game.description}</p><p>${esc(game.launchNote||`${provider} hosts this classic on its own site. Open it there to play.`)}</p>${external(game.url,esc('Play on '+provider),'btn primary')}</div>`
@@ -110,7 +142,7 @@ export function createGamePlayer(pane,saved={},setWindowName){
       screen.innerHTML=`<div class="game-welcome">${artwork(game.id)}<h1>${game.name}</h1><p>${game.description}</p><button class="btn primary game-start" type="button">${icon('Play',16)} Play game</button></div>`
       pane.querySelector('.game-start').onclick=()=>show(id,true)
     }else if(game.snes){
-      snes=mountSnes(screen,wake.play)
+      snes=mountSnes(screen,game.name,wake.play)
     }else{
       const status=document.createElement('p')
       status.className='game-loading';status.setAttribute('role','status');status.textContent='Loading the official player…'
@@ -132,6 +164,8 @@ export function createGamePlayer(pane,saved={},setWindowName){
     actions.querySelector('.game-restart').onclick=()=>show(id,true)
     return true
   }
-  if(!show(saved.game))pane.innerHTML='<div class="viewer-empty">Choose a game from the <a class="text" href="#fun">Fun Zone</a>.</div>'
-  return {visit:id=>show(id,true),render(){},refresh(){},snapshot:()=>({game:current?.id}),dispose(){stop();wake.dispose()}}
+  if(gameById(saved.game))show(saved.game)
+  else pane.innerHTML='<div class="viewer-empty">Choose a game from the <a class="text" href="#fun">Fun Zone</a>.</div>'
+  return {visit:id=>show(id,true),render(){},refresh(){},snapshot:()=>({game:current?.id}),
+    beforeClose:()=>snes?.confirmClose()??true,dispose(){stop();wake.dispose()}}
 }

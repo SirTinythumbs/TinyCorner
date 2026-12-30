@@ -12,9 +12,9 @@ import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVarian
 import {cardArtwork} from './assets/backdrops.js?v=photos6'
 import {icon,sprite} from './assets/icons.js?v=split1-star1'
 import {communityHighlights} from './assets/community-highlights.js?v=2'
-import {mountDesktop} from './assets/desktop.js?v=fun6-split1-star1'
+import {mountDesktop} from './assets/desktop.js?v=fun9-split1-star1-wrap1'
 import {createViewer,viewerId} from './assets/reader.js?v=6'
-import {createFunZone,createGamePlayer} from './assets/fun-zone.js?v=16-wake1'
+import {createFunZone,createGamePlayer} from './assets/fun-zone.js?v=29-wake1'
 import {createFinder,catalogFilter,catalogSettings} from './assets/find.js?v=7'
 import {frontViews} from './assets/front-views.js?v=photos9home3'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=3'
@@ -280,9 +280,9 @@ document.addEventListener('click',e=>{
     date:item?.date
   })
 })
-function createApp(id,pane,state={},setWindowName){
+function createApp(id,pane,state={},setWindowName,sizeToContent){
   if(id==='fun')return createFunZone(pane,{read,save,play:game=>desktop.open('game').visit(game)})
-  if(id==='game')return createGamePlayer(pane,state,setWindowName)
+  if(id==='game')return createGamePlayer(pane,state,setWindowName,sizeToContent)
   if(id==='reader'||id==='player')return createViewer(id,pane,state,{
     close:()=>desktop.close(id),local
   })
@@ -394,10 +394,10 @@ function header(){
   $('.saved b').textContent=savedCount()
   $('.tools').innerHTML=button('theme',icon(theme==='dark'?'Sun':'Moon',20),'square','Use '+(theme==='dark'?'light':'dark')+' theme')
 }
-function hero(name,subtitle,query=null,kind='handhelds'){
+function hero(name,subtitle,query=null,kind='handhelds',showShortcut=true){
   const search=query!==null
   return `<section class="hero ${search?'':'short'}"><div class="wrap"><h1>${name}</h1><p${search?' class="sr-only"':''}>${subtitle}</p>
-  ${search?`<div class="search" role="search">${icon('Search',21)}<input class="catalog-search" aria-label="Search ${kind}" autocomplete="off" placeholder="Search ${kind}, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}<kbd>/</kbd>
+  ${search?`<div class="search" role="search">${icon('Search',21)}<input class="catalog-search" aria-label="Search ${kind}" autocomplete="off" placeholder="Search ${kind}, brands, or chipsets…" value="${esc(query)}">${button('clear-search',icon('X'),'square','Clear search')}${showShortcut?'<kbd>/</kbd>':''}
     ${button('advanced-search',icon('SlidersHorizontal',19),'square advanced-search','Advanced search')}</div>`:''}</div></section>`
 }
 const views=frontViews({...photos,...homeMasks},path=>asset(path.startsWith('assets/devices/home-')?homeAsset(path):path))
@@ -583,10 +583,10 @@ function createCatalog(main,page,state){
   }
   function renderCatalog(){
     savedRows=null
-    const name=home?'Home Consoles':favorites?'Saved Devices':handheldsTitle
+    const name=home?'Console Explorinator':favorites?'Saved Devices':handheldsTitle
     const subtitle=home?'Mini PCs, living-room consoles and dockable PCs.':favorites?'Your shortlist, saved on this browser.':'Discover, compare, and track retro gaming handhelds.'
     const kind=home?'home consoles':favorites?'saved devices':'handhelds'
-    main.innerHTML=hero(name,subtitle,query,kind)+`
+    main.innerHTML=hero(name,subtitle,query,kind,!home)+`
     <div class="wrap layout"><div class="shade" data-action="close-filter"></div><aside aria-label="Filters">${filterPanel()}</aside>
     <section class="results"><div class="bar"><h2 aria-live="polite" data-count></h2>${button('filters',icon('SlidersHorizontal')+'Filters','mobile btn')}
     <div class="right">${favorites||!session?'':button('catalog-changes'+(home?':home':''),icon('Pencil',16),'square manage-btn','Catalog changes')+button(home?'new-device:home':'new-device',icon('Plus',17)+'<span>Add '+(home?'console':'handheld')+'</span>','btn primary add-device',home?'Add console':'Add handheld')}<label class="sort">${icon('ArrowUpDown',16)}<select class="catalog-sort" aria-label="Sort ${kind}">${sorts.map(s=>option(s,s,sort)).join('')}</select>${icon('ChevronDown',15)}</label>

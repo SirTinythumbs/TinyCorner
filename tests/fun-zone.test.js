@@ -3,14 +3,136 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {fortuneState,nextFortune} from '../assets/fortune-gacha.js'
-import {games,gameById} from '../assets/fun-zone.js'
+import {games,gameById,snesWindowSize} from '../assets/fun-zone.js'
 import {cartridgeBytes,playerSettings} from '../assets/snes.js'
+import {progressKey,quickState,validProgress} from '../assets/snes-progress.js'
+
+test('SuperTinyBoy opens with a 4:3 display inside its frame and toolbar',()=>{
+  const desktop=()=>({width:40,height:100})
+  assert.deepEqual(snesWindowSize(916,760,400,desktop),{width:868,height:760})
+  assert.deepEqual(snesWindowSize(790,760,400,desktop),{width:788,height:700})
+  const wrapped=width=>({width:40,height:width<690?121:100})
+  assert.deepEqual(snesWindowSize(820,592,400,wrapped),{width:572,height:592})
+  assert.deepEqual(snesWindowSize(400,235,400,wrapped),{width:400,height:463})
+})
+
+test('quick save and load isolate slots, cartridges and the close checkpoint',async()=>{
+  const checkpoint={bytes:new ArrayBuffer(1),paused:true}
+  const entries=new Map([['game',checkpoint]])
+  const store=(key,save)=>save?entries.set(key,save):entries.get(key)
+  const save=(slot,bytes)=>quickState('game',{action:'save',slot,bytes,paused:false},store)
+  const read=(slot,key='game')=>quickState(key,{action:'load',slot},store)
+  const load=async(slot,key)=>(await read(slot,key)).bytes
+  assert.equal(await load(1),undefined)
+  const first=new Uint8Array([1,2]).buffer,second=new Uint8Array([3,4]).buffer
+  const {savedAt}=await save(1,first)
+  assert.ok(savedAt>0&&savedAt<=Date.now())
+  assert.equal((await read(1)).savedAt,savedAt)
+  assert.equal((await read(4)).savedAt,null)
+  entries.set('game:quick:4',{bytes:first,paused:true})
+  assert.equal((await read(4)).savedAt,0)
+  await save(4,second)
+  assert.deepEqual(await load(1),first)
+  assert.deepEqual(await load(4),second)
+  assert.equal(await load(1,'other-game'),undefined)
+  await save(1,second)
+  await assert.rejects(save(1,new ArrayBuffer(0)))
+  for(const slot of [0,5,9,10,1.1,'1']){
+    await assert.rejects(load(slot))
+    await assert.rejects(save(slot,first))
+  }
+  assert.deepEqual(await load(1),second)
+  assert.equal(entries.get('game'),checkpoint)
+})
+
+test('bracket shortcuts respect custom mappings and use independent quick slots',async()=>{
+  const script=readFileSync(new URL('../assets/snes-player.js',import.meta.url),'utf8')
+  const window=new EventTarget(),messages=[],origin='https://example.org'
+  const parent={postMessage:data=>messages.push(data)}
+  const context={window,parent,location:{origin},queueMicrotask}
+  runInNewContext(script,context)
+  const bindings={24:{value:49,value2:'BUTTON_1'},25:{value:50}}
+  const emulator={
+    keyMap:{},defaultControllers:{0:{}},controls:{0:bindings},checkGamepadInputs(){},
+    paused:false,displayMessage(){},gameManager:{getState:()=>new Uint8Array([1])}
+  }
+  context.mapQuickKeys(emulator)
+  assert.deepEqual(bindings,{24:{value:219,value2:'BUTTON_1'},25:{value:221}})
+  assert.equal(emulator.keyMap[219],'[')
+  assert.equal(emulator.keyMap[221],']')
+  bindings[24].value=75
+  context.mapQuickKeys(emulator)
+  assert.equal(bindings[24].value,75)
+  const marked=[],notices=[]
+  let selected='3'
+  emulator.displayMessage=text=>notices.push(text)
+  context.enableQuickStates(emulator,origin,{saveSlot:()=>selected,loadSlot:'1',mark:(...args)=>marked.push(args)})
+  emulator.gameManager.quickSave('2')
+  const result=data=>window.dispatchEvent(Object.assign(new Event('message'),{
+    source:parent,origin,data:{type:'snes-quick-result',...data}
+  }))
+  result({savedAt:123})
+  emulator.gameManager.quickLoad('3')
+  result({savedAt:null})
+  assert.deepEqual(messages.map(({action,slot})=>[action,slot]),[['save',3],['load',1]])
+  assert.deepEqual(marked,[[3,123],[1,null]])
+  selected='4'
+  emulator.displayMessage('SET SAVE STATE SLOT TO 5')
+  selected='1'
+  await Promise.resolve()
+  assert.equal(notices.at(-1),'Quick save slot 1.')
+})
+
+test('checkpoints are isolated by cartridge and ignore copier headers',async()=>{
+  const rom=new Uint8Array(32768)
+  const key=await progressKey(rom.buffer)
+  const headered=new Uint8Array(rom.length+512)
+  headered[0]=12
+  assert.equal(await progressKey(cartridgeBytes(headered.buffer)),key)
+  rom[10]=1
+  assert.notEqual(await progressKey(rom.buffer),key)
+  const bytes=new ArrayBuffer(512)
+  assert.ok(validProgress({bytes,paused:true}))
+  for(const bad of [null,{bytes},{bytes:[],paused:false},{bytes:new ArrayBuffer(0),paused:true},
+    {bytes:new ArrayBuffer(8*1024*1024+1),paused:false}])assert.ok(!validProgress(bad))
+})
+
+test('the save prompt pauses, captures only on request and respects prior pause state',()=>{
+  const script=readFileSync(new URL('../assets/snes-player.js',import.meta.url),'utf8')
+  const window=new EventTarget(),messages=[]
+  const parent={postMessage:data=>messages.push(data)}
+  const context={window,parent,document:{hidden:false},location:{origin:'https://example.org'}}
+  runInNewContext(script,context)
+  const emulator={
+    paused:false,pause(){this.paused=true},play(){this.paused=false},
+    gameManager:{getState:()=>new Uint8Array([3,5,7])}
+  }
+  const origin='https://example.org'
+  context.enableProgress(emulator,origin)
+  const send=(data,source=parent)=>window.dispatchEvent(Object.assign(new Event('message'),{data,source,origin}))
+  send('snes-save')
+  send('snes-prompt',{})
+  assert.equal(emulator.paused,false)
+  send('snes-prompt')
+  assert.equal(emulator.paused,true)
+  send('snes-cancel')
+  assert.equal(emulator.paused,false)
+  assert.equal(messages.length,0)
+  emulator.pause()
+  send('snes-prompt')
+  send('snes-save')
+  assert.equal(messages.length,1)
+  assert.equal(messages[0].paused,true)
+  assert.deepEqual([...new Uint8Array(messages[0].bytes)],[3,5,7])
+  send('snes-cancel')
+  assert.equal(emulator.paused,true)
+})
 
 test('SuperTinyBoy keeps player preferences across launches without storing game data',()=>{
   const entries=new Map()
   const storage=()=>({getItem:key=>entries.get(key),setItem:(key,value)=>entries.set(key,value)})
   const prefs={
-    volume:.3,muted:true,scanlines:true,ports:[1,0,null,null],
+    volume:.3,muted:true,scanlines:true,slot:'2',loadSlot:'4',ports:[1,0,null,null],
     controls:{0:{8:{value:75,value2:'BUTTON_1'}},1:{3:{value:0,value2:''}},2:{},3:{}},
     'virtual-gamepad':'enabled','virtual-gamepad-left-handed-mode':'disabled'
   }
@@ -24,7 +146,7 @@ test('SuperTinyBoy keeps player preferences across launches without storing game
 
 test('SuperTinyBoy handles malformed preferences and blocked storage',()=>{
   const defaults={volume:.5,muted:false,scanlines:false}
-  for(const raw of ['{','null','{"volume":"loud","scanlines":1,"controls":{"0":{}},"ports":[99]}']){
+  for(const raw of ['{','null','{"slot":"5","loadSlot":"9"}','{"volume":"loud","scanlines":1,"controls":{"0":{}},"ports":[99]}']){
     assert.deepEqual(playerSettings(()=>({getItem:()=>raw})).read(),defaults)
   }
   const blocked=playerSettings(()=>{throw Error('blocked')})

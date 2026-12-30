@@ -65,13 +65,19 @@ select option{background:var(--soft);color:var(--fg)}
 ::-webkit-scrollbar-thumb{background:var(--bg);box-shadow:var(--raised);min-height:28px}
 ::-webkit-scrollbar-corner{background:var(--bg)}
 #workspace{height:calc(100dvh - var(--task));position:relative;overflow:hidden;background:var(--purple)}
-.shortcuts{position:absolute;inset:0 auto 0 0;width:var(--gutter);padding:clamp(14px,3.3vh,38px) 0;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,27px);overflow:auto;scrollbar-width:none}
+.shortcuts{
+ position:absolute;inset:0 auto 0 0;width:max-content;padding-block:clamp(14px,3.3vh,38px);
+ display:grid;grid-auto-flow:column;grid-auto-columns:var(--gutter);
+ grid-template-rows:repeat(auto-fill,calc(var(--shortcut-size,46px) + 36px));
+ place-items:center;align-content:start;row-gap:clamp(10px,2.2vh,27px)
+}
 .shortcuts :is(a,button){width:96px;display:grid;justify-items:center;gap:5px;color:white;font-size:13px;font-weight:600;text-shadow:1px 2px #26012c;text-align:center;padding-block:4px}
-.shortcuts .sprite{width:46px;height:46px;filter:drop-shadow(2px 3px #360635a8)}
-.shortcuts span{padding:2px 4px}
+.shortcuts .sprite{width:var(--shortcut-size,46px);height:var(--shortcut-size,46px);filter:drop-shadow(2px 3px #360635a8)}
+.shortcuts span{padding:2px;max-width:100%;line-height:1.1}
 .shortcuts :is(a,button):is(:hover,:focus-visible) span{background:var(--caption);outline:1px dotted #fff}
 .window,dialog,#start-menu,.tray,#toast{background:var(--bg);padding:4px;box-shadow:var(--raised),var(--desk-shadow)}
 .window{
+ --gutter:var(--shortcut-width,0px);
  --space:clamp(9px,1.7vh,20px);--margin:clamp(20px,3.8vw,74px);
  --offset:min(1.4vh,9px);
  position:absolute;top:calc(var(--space) + var(--step) * var(--offset));
@@ -692,7 +698,7 @@ thead th{text-align:center;vertical-align:bottom}
  :root{--gutter:81px}
  .window{--margin:15px;--space:9px}
  .shortcuts :is(a,button){width:80px;font-size:11px}
- .shortcuts .sprite{width:40px;height:40px}
+ .shortcuts{--shortcut-size:40px}
  .window-tabs a{padding-inline:10px;font-size:13px;gap:5px}
  .cards.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
  .layout{display:block}
@@ -916,7 +922,6 @@ thead th{text-align:center;vertical-align:bottom}
  .window-tabs a[href="#contact"]{flex:0 0 32px}
  .window-tabs a[href="#contact"] span{display:none}
 }
-@media(max-height:710px){.shortcuts{gap:6px;padding-block:8px}.shortcuts .sprite{width:36px;height:36px}}
 
 .screenshots{display:grid;gap:8px;min-width:0}
 .shot-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -956,8 +961,12 @@ thead th{text-align:center;vertical-align:bottom}
  .finder-targets .btn.primary{flex:1;font-size:12px;line-height:1.15}
  .home-card .price strong{font-size:13px}
 }
-@media(max-height:840px){.shortcuts{gap:8px;padding-block:10px}.shortcuts .sprite{width:38px;height:38px}}
-@media(max-height:680px){.shortcuts{gap:4px}.shortcuts .sprite{width:30px;height:30px}.shortcuts :is(a,button){gap:2px;font-size:11px}}
+@media(max-height:840px){.shortcuts{row-gap:8px;padding-block:10px;--shortcut-size:38px}}
+@media(max-height:680px){.shortcuts{row-gap:4px;--shortcut-size:30px}.shortcuts :is(a,button){gap:2px;font-size:11px}}
+@media(max-height:273px){
+ .shortcuts{grid-auto-columns:80px;grid-template-rows:repeat(auto-fill,40px);padding-block:3px;row-gap:1px;--shortcut-size:22px}
+ .shortcuts :is(a,button){width:80px;padding:0;gap:0;font-size:10px}
+}
 
 /* Community reading and playback windows */
 .window:is([data-app=reader],[data-app=player]) .pane{display:flex;flex-direction:column;overflow:hidden;padding:5px;min-width:0}
@@ -1026,27 +1035,31 @@ thead th{text-align:center;vertical-align:bottom}
 .fun-game-copy>strong{font:700 15px/1.5 var(--pixel);color:var(--accent)}
 .fun-game-copy>span:not(.fun-label,.fun-launch){font-size:13px;color:var(--muted);line-height:1.5}
 .fun-launch{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:6px;font-size:12px;font-weight:700;color:var(--accent)}
-.fun-card-ecco{flex-direction:row;min-height:255px}
-.fun-card-ecco .fun-game-copy{flex:1;justify-content:center;padding:22px}
-.fun-card-ecco .fun-launch{margin-top:8px}
-.fun-art{position:relative;min-height:96px;background:var(--tint);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.fun-official{background:#001e36}
-.fun-art img{width:100%;height:100%;object-fit:contain;display:block}
-.fun-card-ecco>.fun-art{width:49%;flex:none}
-.fun-card-bustamove{grid-column:1/-1;flex-direction:row}
-.fun-card-bustamove>.fun-art{width:32%;flex:none}
-.fun-card-bustamove .fun-game-copy{justify-content:center;padding:22px}
-.fun-card-bustamove .fun-launch{margin-top:8px}
-@container fun-zone (width > 800px){
- :is(.fun-card-fourbythree,.fun-card-smush,.fun-card-bloons4)>.fun-art{height:min(17cqi,180px)}
-}
-.fun-icon .sprite,.fun-icon .icon{width:48px;height:48px;color:var(--secondary)}
+.fun-art{position:relative;display:block;flex:none;height:clamp(145px,18cqi,210px);background:#fff;overflow:hidden}
+.fun-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.fun-art-ecco{background:#003653}
+.fun-art-ecco img{object-fit:cover}
+.fun-art-buddy{background:#97a099}
+.fun-art-buddy img{object-fit:cover;object-position:center 72%}
+.fun-art-fourbythree,.fun-art-smush{background:#fffaf1}
+.fun-art-fourbythree img,.fun-art-smush img{padding:10px}
+.fun-art-bloons4{background:#ffab16}
+.fun-art-bloons4 img{object-fit:cover;object-position:50% 12%}
+.fun-art-cuttherope{background:#859810}
+.fun-art-bustamove{background:#07050b}
+:is(.fun-card-ecco,.fun-card-bustamove){flex-direction:row;min-height:240px}
+:is(.fun-card-ecco,.fun-card-bustamove)>.fun-art{width:48%;height:auto}
+:is(.fun-card-ecco,.fun-card-bustamove) .fun-game-copy{justify-content:center;padding:clamp(14px,2cqi,24px)}
+:is(.fun-card-ecco,.fun-card-bustamove) .fun-launch{margin-top:8px}
 .fun-footnote{margin-top:15px;color:var(--muted);font-size:12px}
 .window[data-app=game]:not(.maximized){width:min(940px,calc(100% - var(--gutter) - 36px));height:min(760px,calc(100% - 65px))}
 .window[data-app=game] .pane{padding:7px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
 .window[data-app=game]>.titlebar{container:game-title / inline-size}
 .window[data-app=game].maximized>.titlebar{cursor:default;margin:3px 4px 5px;touch-action:auto}
 .window[data-app=game].maximized .caption-buttons,.game-actions:empty{display:none}
+.window[data-app=game].maximized:has(.snes-playing) .caption-buttons{display:flex}
+.window[data-app=game].maximized .caption-buttons button:not(.exit){display:none}
+.window[data-app=game].maximized .exit{width:32px;height:32px;margin:0}
 .window[data-app=game] .titlebar strong{min-width:0;overflow-wrap:anywhere}
 .window[data-app=game] .titlebar small{font:400 13px/1.3 Tahoma,'DM Sans',sans-serif}
 .game-actions{display:flex;gap:4px;flex:none}
@@ -1069,27 +1082,40 @@ thead th{text-align:center;vertical-align:bottom}
 .game-screen .game-square{max-height:100cqi;margin-block:auto}
 .window[data-app=game] #fresh{display:none}
 .statusbar .game-help{flex:1;min-width:0;line-height:1.35}
-@container desktop-window (max-width:680px){
- .window[data-app=game] .statusbar .location{display:none}
+@container desktop-window (width > 680px){
+ .window[data-app=game] .statusbar .location{display:flex}
 }
 .game-welcome{text-align:center;max-width:540px;width:100%;padding:24px;margin:auto}
 .game-welcome>.fun-art{width:100%;height:150px;margin-bottom:22px}
 .game-welcome h1{font-size:18px}
 .game-welcome p{margin:12px 0;color:var(--muted);line-height:1.6}
 .game-welcome .btn{margin-top:10px}
+dialog.snes-save{width:min(440px,94vw)}
+.snes-save .save-copy{display:flex;gap:15px;align-items:flex-start;margin:2px 0 23px}
+.snes-save .save-copy svg{color:var(--accent);flex:none;margin-top:2px}
+.snes-save .save-copy strong{font-size:16px}
+.snes-save .save-copy p{font-size:13px;margin:6px 0 0;color:var(--sub)}
+.snes-save .row{justify-content:center}
+.snes-save .row button{min-width:96px}
+@media(max-width:390px){
+ .snes-save .pad{padding:14px}
+ .snes-save .row{gap:5px}
+ .snes-save .row button{min-width:0;padding:0 6px;flex:1 0 auto}
+}
 @container fun-zone (max-width:800px){
  .fun-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fun-game>.fun-art{height:clamp(140px,26cqi,195px)}
  .fun-card-ecco{grid-column:span 1;flex-direction:column;min-height:0}
- .fun-card-ecco>.fun-art{width:100%;min-height:115px}
+ .fun-card-ecco>.fun-art{width:100%}
  .fun-card-ecco .fun-game-copy{padding:15px}
- :is(.fun-card-quiz,.fun-card-bloons4){grid-column:1/-1;flex-direction:row}
- :is(.fun-card-quiz,.fun-card-bloons4)>.fun-art{width:40%;height:auto;flex:none}
+ .fun-card-quiz{grid-column:1/-1;flex-direction:row}
+ :is(.fun-card-quiz,.fun-card-bustamove)>.fun-art{width:43%;height:auto}
 }
 @container fun-zone (max-width:480px){
  .fun-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .fun-tile{grid-column:span 1;grid-row:span 1}
- :is(.fun-card-quiz,.fun-card-bloons4,.fun-card-bustamove){flex-direction:column}
- :is(.fun-card-quiz,.fun-card-bloons4,.fun-card-bustamove)>.fun-art{width:100%}
+ :is(.fun-card-quiz,.fun-card-bustamove){flex-direction:column}
+ .fun-game>.fun-art{width:100%;height:clamp(148px,55cqi,210px)}
 }
 @media(max-width:520px){
  .game-welcome{padding:16px}

@@ -14,10 +14,10 @@ export function readWindow(id,read){
 export function saveWindow({id,rect,restoreHeight},save){
   save(windowKey(id),{...rect,...restoreHeight,tall:Boolean(restoreHeight)})
 }
-export function fitWindow({rect,restoreHeight},W,H){
-  const width=Math.min(W,Math.max(minWidth,rect.width))
+export function fitWindow({rect,restoreHeight},W,H,gutter=0){
+  const width=Math.min(W-gutter,Math.max(minWidth,rect.width))
   const height=restoreHeight?H:Math.min(H,Math.max(minHeight,rect.height))
-  return {width,height,left:Math.min(rect.left,W-width),top:Math.min(rect.top,H-height)}
+  return {width,height,left:Math.max(gutter,Math.min(rect.left,W-width)),top:Math.min(rect.top,H-height)}
 }
 
 // Taskbar order follows creation, while the stack follows activation.
@@ -114,6 +114,15 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   const start=find('#start'),menu=find('#start-menu'),tasks=find('.tasks')
   const input=find('#desktop-search input'),matches=find('.matches')
   const shortcuts=find('.shortcuts'),clock=find('time'),tools=find('.tools')
+  // Reserve the actual shortcut columns without changing saved window geometry.
+  let gutter=0
+  function fitShortcuts(){
+    gutter=Math.min(shortcuts.offsetWidth,Math.max(0,root.clientWidth-minWidth))
+    root.style.setProperty('--shortcut-width',gutter+'px')
+    for(const win of windows.values())fit(win)
+  }
+  fitShortcuts()
+  new ResizeObserver(fitShortcuts).observe(shortcuts)
   const fullButton=find('#fullscreen'),mobileFind=find('#mobile-find')
   const savedTab=tabs.querySelector('[href="#saved"]')
   savedTab.classList.add('saved')
@@ -189,7 +198,6 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       win.frame.hidden=hidden
       // Game actions live in the title bar even in the tabbed layout.
       win.bar.hidden=single&&win.id!=='game'
-      if(!single)fit(win)
       win.task.setAttribute('aria-pressed',String(front))
       if(front)win.pane.id='main'
       else win.pane.removeAttribute('id')
@@ -207,6 +215,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     if(mobile.matches&&current)current.footer.append(tools)
     else clock.before(tools)
     row.hidden=!single
+    if(!single)windows.forEach(fit)
     windows.forEach(restoreScroll)
     current?.app.reveal?.()
     mobileFind.setAttribute('aria-pressed',String(current?.id==='search'))
@@ -238,7 +247,8 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       history[historyMode+'State'](null,'',hash)
     layout()
   }
-  function dismiss(win,close){
+  async function dismiss(win,close){
+    if(close&&win.app.beforeClose&&!await win.app.beforeClose())return
     rememberDefault(win)
     if(close){
       win.app.dispose?.()
@@ -278,11 +288,22 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     catch{ /* Browsing still works if session storage is blocked. */ }
   })
   function fit(win){
-    if(!win.rect||full||mobile.matches||!root.clientWidth)return
-    const {left,top,width,height}=fitWindow(win,root.clientWidth,root.clientHeight)
+    if(full||mobile.matches||!root.clientWidth||win.frame.hidden)return
+    if(!win.rect&&win.fitContent)win.rect=bounds(win.frame)
+    if(!win.rect)return
+    const {left,top,width,height}=fitWindow(win,root.clientWidth,root.clientHeight,gutter)
     Object.assign(win.frame.style,{
       width:width+'px',height:height+'px',left:left+'px',top:top+'px'
     })
+    // Keep the preferred rectangle separate so another game can reuse it.
+    if(win.fitContent){
+      const size=win.fitContent(width,height,minWidth)
+      win.frame.style.width=size.width+'px'
+      const fittedHeight=Math.min(root.clientHeight,size.height)
+      win.frame.style.height=fittedHeight+'px'
+      win.frame.style.left=Math.max(gutter,Math.min(win.rect.left,root.clientWidth-size.width))+'px'
+      win.frame.style.top=win.restoreHeight?'0px':Math.min(win.rect.top,root.clientHeight-fittedHeight)+'px'
+    }
   }
   function windowControls(win){
     const {bar,frame}=win
@@ -311,15 +332,16 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
         const W=root.clientWidth,H=root.clientHeight
         let {left,top,width,height}=drag
         if(!edge){
-          left=clamp(left+dx,0,W-width)
+          left=clamp(left+dx,gutter,W-width)
           top=clamp(top+dy,0,H-height)
         }else{
+          win.fitContent=null
           const minW=Math.min(minWidth,width),minH=Math.min(minHeight,height)
           if(edge.includes('e'))width=clamp(width+dx,minW,W-left)
           if(edge.includes('s'))height=clamp(height+dy,minH,H-top)
           if(edge.includes('w')){
             const right=left+width
-            left=clamp(left+dx,0,right-minW)
+            left=clamp(left+dx,gutter,right-minW)
             width=right-left
           }
           if(edge.includes('n')){
@@ -350,6 +372,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       bind(handle,edge)
       if(edge==='n'||edge==='s')handle.ondblclick=()=>{
         if(full||mobile.matches)return
+        win.fitContent=null
         const {top,height,...horizontal}=bounds(frame)
         win.rect={...horizontal,...(win.restoreHeight||{top:0,height:root.clientHeight})}
         win.restoreHeight=win.restoreHeight?null:{top,height}
@@ -421,7 +444,11 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       }
       if(current===win)updatePageTitle()
     }
-    win.app=createApp(id,pane,view?.controls??{},setWindowName)
+    function sizeToContent(measure){
+      win.fitContent=measure
+      if(win.app)fit(win) // Restored apps are measured in their first visible layout.
+    }
+    win.app=createApp(id,pane,view?.controls??{},setWindowName,sizeToContent)
     if(win.app.ready){
       win.loading=true
       win.app.ready.then(()=>{win.loading=false;restoreScroll(win)})
@@ -469,7 +496,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   fullButton.onclick=()=>changeSize(!full)
   window.addEventListener('resize',()=>{
     palette.hidden=true
-    for(const win of windows.values())fit(win)
+    fitShortcuts()
   })
   mobile.onchange=()=>{
     hideMenu()

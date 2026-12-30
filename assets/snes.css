@@ -1,0 +1,225 @@
+html,body,#game{width:100%;height:100%;margin:0;overflow:hidden;background:#10112c;color:white}
+/* Reserve a row for the native controls, including when EmulatorJS auto-hides them. */
+#game{--bar:39px;--panel:#dedde2;--face:#d3d2d7;--ink:#161523;--light:#fff;--shade:#838292;--edge:#292833;--hover:#e9e8fa;
+  --bright:#ededf3;--control:#242097;
+  --raised:inset 1px 1px var(--light),inset -1px -1px var(--edge),inset 2px 2px var(--bright),inset -2px -2px var(--shade)}
+[data-theme=dark] #game{--panel:#39354d;--face:#333044;--ink:#faf9ff;--light:#88809f;--shade:#211f30;--edge:#090817;--hover:#4d4667;--bright:#5a566e;--control:#826bdd}
+#game .ejs_canvas_parent{height:calc(100% - var(--bar))}
+/* Shade only the rendered game. Menus, touch controls and the toolbar stay clear. */
+#game.scanlines .ejs_canvas_parent{background:#000}
+#game.scanlines .ejs_canvas{
+  mask-image:repeating-linear-gradient(to bottom,#000 0 2px,rgba(0,0,0,.68) 2px 3px)
+}
+#game .ejs_virtualGamepad_open{display:none}
+#game .ejs_message:not(:empty){
+  color:var(--ink);background:var(--face);padding:6px 10px;box-shadow:var(--raised);
+  font:600 13px/1.4 Tahoma,sans-serif;text-shadow:none;max-width:90%;pointer-events:none
+}
+#game .ejs_menu_bar{
+  inset:auto 0 0;width:auto;height:var(--bar);box-sizing:border-box;padding:5px 4px 3px;
+  transform:none;opacity:1;pointer-events:auto;transition:none;flex-wrap:nowrap;align-items:center;gap:3px;
+  background:var(--panel);color:var(--ink);box-shadow:inset 0 1px var(--edge),inset 0 2px var(--light)
+}
+#game .ejs_menu_button{
+  display:block;width:31px;height:30px;padding:0;margin:0!important;border-radius:0;background:var(--face);
+  box-shadow:var(--raised);color:var(--ink);cursor:pointer
+}
+#game .ejs_menu_button svg{margin:auto;float:none;width:18px;height:18px;shape-rendering:crispEdges}
+#game .ejs_menu_button:hover{background:var(--hover);color:var(--ink)}
+#game .ejs_menu_button:active{box-shadow:var(--inset)}
+#game .ejs_menu_button[aria-pressed=true]{
+  background:var(--caption);color:white;box-shadow:var(--inset)
+}
+#game .ejs_menu_button:focus-visible{outline:1px dotted currentColor;outline-offset:-4px}
+#game .ejs_menu_bar_spacer{display:block;flex:1}
+#game .ejs_volume_parent{min-width:0;max-width:210px;padding:0;gap:3px;align-items:center}
+#game .volume-step{width:26px;font:bold 18px/30px Tahoma,sans-serif;color:var(--ink);text-align:center}
+#game .ejs_volume_parent input{
+  appearance:none;flex:1;min-width:0;height:28px;margin:0 2px!important;padding:0;
+  border:0;border-radius:0;box-shadow:none;background:none;cursor:pointer;
+  --track:linear-gradient(to right,var(--control) var(--value),var(--bright) var(--value));
+  --etched:inset 1px 1px var(--shade),inset -1px -1px var(--light)
+}
+#game .ejs_volume_parent input:focus-visible{outline:1px dotted var(--ink);outline-offset:-1px}
+#game .ejs_volume_parent input::-webkit-slider-runnable-track{
+  height:6px;background:var(--track);border-radius:0;box-shadow:var(--etched)
+}
+#game .ejs_volume_parent input::-moz-range-track{
+  height:6px;background:var(--track);border-radius:0;box-shadow:var(--etched)
+}
+#game .ejs_volume_parent input::-moz-range-progress{background:none}
+#game .ejs_volume_parent input::-webkit-slider-thumb{
+  appearance:none;margin-top:-7px;width:14px;height:20px;border:0;border-radius:0;
+  background:var(--face);box-shadow:var(--raised);cursor:grab
+}
+#game .ejs_volume_parent input::-moz-range-thumb{
+  width:14px;height:20px;border:0;border-radius:0;background:var(--face);box-shadow:var(--raised);cursor:grab
+}
+#game.ejs_small_screen .ejs_menu_text,#game .ejs_settings_text{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#game.ejs_small_screen .ejs_settings_center_right{right:-2px}
+/* W64 surfaces inside the isolated player. */
+#game{
+  --soft:#fff;--caption:#17147d;--accent:#241682;
+  --inset:inset 1px 1px var(--shade),inset -1px -1px var(--light),inset 2px 2px var(--edge),inset -2px -2px var(--bright);
+  --window:var(--raised),0 0 0 1px #171323,4px 5px 0 #20002470;
+  font:14px/1.4 Tahoma,sans-serif;color:var(--ink)
+}
+[data-theme=dark] #game{--soft:#191728;--caption:#191468;--accent:#c5cffe;color-scheme:dark}
+#game *,#game ::before,#game ::after{font-family:Tahoma,sans-serif}
+#game ::-webkit-scrollbar{width:14px;height:14px}
+#game ::-webkit-scrollbar-thumb{border-radius:0;box-shadow:var(--raised);background:var(--face)}
+#game ::-webkit-scrollbar-track{border-radius:0;background:var(--bright)}
+#game .ejs_loading_text,#game .ejs_error_text{
+  color:var(--ink);background:var(--face);box-shadow:var(--window);text-shadow:none;border-radius:0;
+  padding:9px 18px;font-weight:bold;bottom:calc(var(--bar) + 15px)
+}
+#game .ejs_menu_button{transition:none;flex:none}
+#game .ejs_menu_button svg.sprite{width:22px;height:22px}
+#game .ejs_menu_button svg[viewBox="0 0 24 24"]{width:20px;height:20px}
+/* Keep the same dark pixel outline on painted icons in both themes. */
+#game .ejs_menu_button svg[fill="#16142b"]{fill:#16142b}
+#game .ejs_menu_button[aria-label="Quick Save"]{margin-left:5px!important}
+#game .quick-slot{position:relative;width:46px;flex:none;margin-right:4px}
+#game .quick-slot>button{
+  display:block;width:100%;height:28px;padding:0 23px 0 2px;position:relative;text-align:center;
+  border:0;border-radius:0;background:var(--soft);color:var(--ink);box-shadow:var(--inset);
+  font:bold 13px Tahoma,sans-serif;cursor:pointer;white-space:nowrap
+}
+#game .quick-slot>button:focus-visible{outline:1px dotted currentColor;outline-offset:-4px}
+#game .quick-slot>button::before,#game .quick-slot>button::after{content:"";position:absolute;pointer-events:none}
+#game .quick-slot>button::before{inset:2px 2px 2px auto;width:21px;background:var(--face);box-shadow:var(--raised)}
+#game .quick-slot>button[aria-expanded=true]::before{box-shadow:var(--inset)}
+#game .quick-slot>button::after{top:12px;right:8px;border:5px solid transparent;border-top-color:var(--ink)}
+#game .quick-slot [role=radiogroup]{
+  position:absolute;z-index:15;bottom:calc(100% + 5px);width:min(228px,calc(100vw - 14px));padding:4px;
+  max-height:calc(100vh - var(--bar) - 10px);overflow:auto;overscroll-behavior:contain;
+  background:var(--face);box-shadow:var(--window);color:var(--ink);font:13px/1.3 Tahoma,sans-serif
+}
+#game .quick-slot strong{display:flex;align-items:center;justify-content:space-between;background:var(--caption);color:white;padding:4px 7px;margin-bottom:3px}
+#game .quick-slot kbd{background:var(--face);color:var(--ink);box-shadow:var(--raised);min-width:22px;padding:0 4px;text-align:center;line-height:20px}
+#game .quick-slot label{display:flex;align-items:center;gap:7px;padding:7px;cursor:pointer;white-space:nowrap}
+#game .quick-slot input{appearance:auto;width:14px;height:14px;accent-color:var(--control);margin:0;cursor:pointer}
+#game .quick-slot label span{margin-left:auto;font-size:12px;white-space:normal;text-align:right}
+#game .quick-slot label:has(:checked){background:var(--hover);font-weight:bold}
+#game .quick-slot label:hover,#game .quick-slot label:has(:focus-visible){background:var(--caption);color:white}
+#game.ejs_big_screen .ejs_menu_text{
+  transition:none;background:#ffffdf;color:#161523;padding:4px 7px;font-size:12px;
+  border:1px solid #161523;border-radius:0;box-shadow:2px 2px #16152370;margin-bottom:5px
+}
+#game .ejs_menu_button:focus-visible .ejs_menu_text{opacity:1;transform:none}
+#game .ejs_menu_text::before,#game .ejs_settings_parent::before,#game .ejs_settings_parent::after{display:none}
+@media(max-width:645px){
+  #game{--bar:72px;--tool:clamp(22px,8.2vw,36px)}
+  #game .ejs_menu_bar{flex-wrap:wrap;gap:2px;padding-inline:2px}
+  #game .ejs_menu_button{width:var(--tool)}
+  #game .ejs_menu_button[aria-label="Quick Save"]{margin-left:0!important}
+  #game .quick-slot{margin:0;width:clamp(38px,15vw,46px)}
+  #game .ejs_menu_bar_spacer{display:none}
+  #game .ejs_volume_parent{flex:1 0 calc(100% - 4 * var(--tool) - 8px);max-width:none;gap:2px}
+}
+
+/* Drop-down menus, option lists and the right-click menu */
+#game :is(.ejs_settings_parent,.ejs_context_menu,.ejs_list_selector){
+  background:var(--face);color:var(--ink);box-shadow:var(--window);border:0;border-radius:0;
+  padding:4px;animation:none;backdrop-filter:none;max-width:calc(100vw - 12px)
+}
+#game .ejs_settings_parent{margin-bottom:5px;max-height:calc(100vh - var(--bar) - 16px);overflow:auto}
+#game .ejs_settings_transition{transition:none;width:min(270px,calc(100vw - 60px))!important;height:auto!important}
+#game .ejs_setting_menu{padding:0}
+#game :is(.ejs_settings_main_bar,.ejs_back_button,.ejs_button_style,.ejs_context_menu li,.ejs_list_selector li){
+  border-radius:0;transition:none;box-shadow:none;color:var(--ink);text-align:left;line-height:1.4;font-size:13px
+}
+#game :is(.ejs_context_menu,.ejs_list_selector) li{padding:5px 10px}
+#game :is(.ejs_context_menu,.ejs_list_selector) li a{color:inherit!important;text-decoration:none}
+#game .ejs_context_menu li a{display:flex;align-items:center;gap:9px}
+#game .ejs_context_menu svg{height:18px;width:18px;shape-rendering:crispEdges}
+#game .ejs_settings_main_bar{padding:6px 23px 6px 9px;white-space:normal}
+#game .ejs_settings_main_bar_selected{font-weight:bold;padding-left:12px;max-width:55%;overflow-wrap:anywhere}
+#game .ejs_settings_main_bar::after{border-left-color:currentColor}
+#game .ejs_back_button{padding-left:22px}
+#game .ejs_back_button::after{border-right-color:currentColor}
+#game :is(.ejs_settings_main_bar,.ejs_back_button,.ejs_button_style,.ejs_context_menu li,.ejs_list_selector li):hover,
+#game .ejs_active_list_element{background:var(--caption);color:white;box-shadow:none}
+#game .ejs_option_row::before{border-radius:0;box-shadow:var(--inset);background:var(--soft)}
+#game .ejs_option_row_selected::after{border-radius:0;background:var(--accent)}
+#game .ejs_list_selector{min-width:min(135px,35%);height:auto;top:0}
+#game .ejs_context_menu_tab a{color:var(--accent)}
+
+/* Native controller, cheats, info and remapping windows */
+#game .ejs_popup_container{color:var(--ink);background:#110b2966}
+#game .ejs_popup_container *{color:inherit}
+#game .ejs_control_body{color:var(--ink)!important}
+#game:has(>.ejs_popup_container:not([hidden]):not([style*="display: none"])) .ejs_menu_bar{pointer-events:none}
+#game .ejs_popup_container:has(>h4){
+  inset:0;margin:auto;width:min(570px,96%);height:min(555px,95%);padding:4px;
+  background:var(--face);box-shadow:var(--window),0 0 0 150vmax #110b295c
+}
+#game .ejs_popup_container:has(>.ejs_popup_body .ejs_cheat_rows){height:min(305px,95%);width:min(460px,96%)}
+#game :is(.ejs_popup_container>h4,.ejs_cheat_header){
+  display:flex;align-items:center;gap:8px;padding:5px 8px!important;background:var(--caption);
+  color:white;font:bold 15px/1.3 Tahoma,sans-serif;text-align:left;min-height:34px
+}
+#game .ejs_popup_container h4 svg{width:22px;height:22px;shape-rendering:crispEdges}
+#game .ejs_popup_body{
+  height:calc(100% - 86px);padding:10px;margin:6px 3px 0;box-shadow:var(--inset);
+  background:var(--panel);overscroll-behavior:contain
+}
+#game :is(.ejs_button,.ejs_button_button,.ejs_control_set_button,.ejs_cheat_close,.ejs_cheat_row_button){
+  background:var(--face)!important;color:var(--ink)!important;box-shadow:var(--raised);border:0;
+  border-radius:0;cursor:pointer;font-size:13px;font-weight:bold;line-height:1.3;
+  display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:4px 12px;transform:none
+}
+#game :is(.ejs_button,.ejs_button_button){margin:0 4px;min-height:30px;min-width:80px}
+#game :is(.ejs_button,.ejs_button_button,.ejs_control_set_button,.ejs_cheat_close,.ejs_cheat_row_button):hover{background:var(--hover)!important}
+#game :is(.ejs_button,.ejs_button_button,.ejs_control_set_button,.ejs_cheat_close,.ejs_cheat_row_button):active{box-shadow:var(--inset)}
+#game .ejs_control_player_bar{display:flex;position:sticky;top:-10px;z-index:2;background:var(--panel);padding:5px 2px 0}
+#game .ejs_control_player_bar li{background:var(--face);box-shadow:var(--raised);border:0;flex:1}
+#game .ejs_control_player_bar a{display:block;color:var(--ink)!important;font:bold 13px/1.4 Tahoma,sans-serif;padding:7px 3px}
+#game .ejs_control_player_bar li.ejs_control_selected{background:var(--soft);margin-top:-3px;padding-top:3px}
+#game .ejs_control_player_bar .ejs_control_selected a{color:var(--accent)!important}
+#game .ejs_gamepad_section{gap:8px;margin:9px auto;font-weight:bold}
+#game :is(.ejs_popup_body input[type=text],.ejs_gamepad_dropdown,.ejs_cheat_code){
+  border:0;border-radius:0;box-shadow:var(--inset);background:var(--soft);color:var(--ink)!important;
+  padding:5px;font:13px Tahoma,sans-serif;min-width:0
+}
+#game .ejs_control_bar{display:flow-root;margin:0!important;padding:4px 0;cursor:pointer;font-size:12px;line-height:1.2}
+#game .ejs_control_bar>div:first-child{padding:5px 2px;overflow-wrap:anywhere;text-align:right;font-weight:bold}
+#game :is(.ejs_control_bar,.ejs_cheat_row):hover{background:var(--hover)}
+#game .ejs_popup_box,#game .ejs_cheat_parent{
+  color:var(--ink);background:var(--face)!important;box-shadow:var(--window);border:0;
+  border-radius:0;animation:none;max-width:96%;max-height:96%;padding:4px
+}
+#game .ejs_popup_box{inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%);padding:16px;font-weight:bold}
+#game .ejs_cheat_heading{color:white!important;font-size:15px}
+#game .ejs_cheat_close{width:24px;padding:0}
+#game .ejs_cheat_close::before{color:var(--ink)!important}
+#game .ejs_cheat_main{color:var(--ink)!important;margin:10px}
+#game .ejs_cheat_rows:empty::after{content:"No cheat codes added.";display:block;text-align:center;font-size:13px}
+#game .ejs_cheat_code{width:100%}
+#game .ejs_cheat_parent footer{padding-bottom:6px}
+#game .ejs_cheat_row label::before{width:18px;height:18px;background:var(--soft);border:0;box-shadow:var(--inset);border-radius:0}
+#game .ejs_cheat_row label::after{background:none}
+#game .ejs_cheat_row input:checked+label::after{left:calc(-2.25rem + 5px);top:5px;transform:none;color:var(--accent);background:currentColor;border-radius:0;width:8px;height:8px}
+@media(max-width:450px){
+  #game .ejs_popup_body{padding:5px;margin-inline:0}
+  #game .ejs_control_player_bar{top:-5px}
+  #game .ejs_control_player_bar a,#game .ejs_control_bar{font-size:11px}
+  #game :is(.ejs_button,.ejs_button_button){min-width:66px;margin:0 2px;padding:4px 7px}
+  #game .ejs_control_bar>div:first-child{width:100%!important;text-align:left;padding:3px 5px}
+  #game .ejs_control_bar>div:nth-child(2){width:81%!important}
+  #game .ejs_control_bar>div:nth-child(2)>div:first-child{width:58%!important}
+  #game .ejs_control_bar>div:nth-child(2)>div:nth-child(2){width:42%!important}
+  #game .ejs_control_bar>div:has(>.ejs_control_set_button){width:19%!important}
+  #game .ejs_control_body input[type=text]{font-size:11px}
+  #game .ejs_gamepad_section+div{display:none}
+  #game .ejs_gamepad_section+div+div{width:81%!important}
+  #game .ejs_control_set_button{padding:4px 7px}
+}
+
+/* Touch controls retain the emulator's original hit targets. */
+#game .ejs_virtualGamepad_parent{bottom:calc(var(--bar) + 8px);opacity:.88}
+#game .ejs_virtualGamepad_button,#game .ejs_dpad_bar{
+  background:var(--face);color:var(--ink);border:0;border-radius:0!important;box-shadow:var(--raised);transition:none
+}
+#game .ejs_virtualGamepad_button_down{box-shadow:var(--inset);background:var(--caption);color:white}
+#game :is(.ejs_dpad_horizontal,.ejs_dpad_vertical){border-radius:0}
