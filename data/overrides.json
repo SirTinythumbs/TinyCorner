@@ -141,27 +141,6 @@
           "title": "How to Install Turnip Drivers on the Retroid Pocket 6 - Junub Games"
         }
       ]
-    },
-    {
-      "id": "home-am01",
-      "name": "AM01 QA4728",
-      "brand": "AYANEO",
-      "chip": "Ryzen 7 5825U",
-      "image": "",
-      "url": "https://shop.ayaneo.com/products/ayaneo-retro-mini-pc-am01",
-      "price": null,
-      "stock": "Check store",
-      "os": "Windows",
-      "form": "Mini PC",
-      "panel": "Unknown",
-      "screen": [],
-      "checked": "2026-12-30T18:18:01.138Z",
-      "manual": true,
-      "reviews": [],
-      "home": true,
-      "layout": "TV / monitor",
-      "gpu": "Radeon Vega 8",
-      "description": "A compact, classic Mac-inspired PC. The store lists the 5825U version. Earlier AM01 reviews cover different processors."
     }
   ],
   "removed": [
