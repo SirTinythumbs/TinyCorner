@@ -23,7 +23,7 @@
     },
     {
       "id": "home-am01",
-      "name": "AM01 QA8621",
+      "name": "AM01",
       "brand": "AYANEO",
       "chip": "Ryzen 7 5825U",
       "image": "",
@@ -34,7 +34,7 @@
       "form": "Mini PC",
       "panel": "Unknown",
       "screen": [],
-      "checked": "2026-12-30T15:05:22.371Z",
+      "checked": "2026-12-30T15:05:56.126Z",
       "manual": true,
       "reviews": [],
       "home": true,
