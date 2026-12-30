@@ -20,6 +20,27 @@
       "layout": "TV / monitor",
       "gpu": "Unknown",
       "description": "Temporary publishing test only. This is not a real product."
+    },
+    {
+      "id": "home-am01",
+      "name": "AM01 QA8621",
+      "brand": "AYANEO",
+      "chip": "Ryzen 7 5825U",
+      "image": "",
+      "url": "https://shop.ayaneo.com/products/ayaneo-retro-mini-pc-am01",
+      "price": null,
+      "stock": "Check store",
+      "os": "Windows",
+      "form": "Mini PC",
+      "panel": "Unknown",
+      "screen": [],
+      "checked": "2026-12-30T15:05:22.371Z",
+      "manual": true,
+      "reviews": [],
+      "home": true,
+      "layout": "TV / monitor",
+      "gpu": "Radeon Vega 8",
+      "description": "A compact, classic Mac-inspired PC. The store lists the 5825U version. Earlier AM01 reviews cover different processors."
     }
   ],
   "removed": [
