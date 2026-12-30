@@ -1,6 +1,7 @@
+import {watchGameScreen} from './game-wake.js?v=1'
 import {icon,sprite} from './icons.js?v=fun2'
 import {mountFortune} from './fortune-gacha.js?v=2'
-import {mountSnes} from './snes.js?v=3'
+import {mountSnes} from './snes.js?v=3-wake1'
 
 // Keep launch targets curated. Saved sessions contain IDs, never arbitrary frames.
 export const games=Object.freeze([
@@ -83,7 +84,8 @@ export function createGamePlayer(pane,saved={},setWindowName){
   </svg><span>SuperTinyBoy</span>`
   badge.after(help)
   let current,frame,timer,snes
-  const stop=()=>{clearTimeout(timer);frame?.remove();frame=null;snes?.dispose();snes=null}
+  const wake=watchGameScreen(player,badge)
+  const stop=()=>{wake.play(false);clearTimeout(timer);if(frame)frame.onload=null;frame?.remove();frame=null;snes?.dispose();snes=null}
   function show(id,launch=false){
     const game=gameById(id)
     if(!game)return false
@@ -108,7 +110,7 @@ export function createGamePlayer(pane,saved={},setWindowName){
       screen.innerHTML=`<div class="game-welcome">${artwork(game.id)}<h1>${game.name}</h1><p>${game.description}</p><button class="btn primary game-start" type="button">${icon('Play',16)} Play game</button></div>`
       pane.querySelector('.game-start').onclick=()=>show(id,true)
     }else if(game.snes){
-      snes=mountSnes(screen)
+      snes=mountSnes(screen,wake.play)
     }else{
       const status=document.createElement('p')
       status.className='game-loading';status.setAttribute('role','status');status.textContent='Loading the official player…'
@@ -122,8 +124,8 @@ export function createGamePlayer(pane,saved={},setWindowName){
       frame.src=game.embed
       // A frame load finishes the loading message. Open original stays available
       // because a cross-origin load event cannot prove that gameplay works.
-      frame.onload=()=>{clearTimeout(timer);status.remove()}
-      frame.onerror=()=>{clearTimeout(timer);status.textContent='The player could not load. Use Open original to play.'}
+      frame.onload=()=>{clearTimeout(timer);status.remove();wake.play(true)}
+      frame.onerror=()=>{wake.play(false);clearTimeout(timer);status.textContent='The player could not load. Use Open original to play.'}
       timer=setTimeout(()=>{status.textContent='Player not appearing? Open the original site above.'},15000)
       screen.append(frame)
     }
@@ -131,5 +133,5 @@ export function createGamePlayer(pane,saved={},setWindowName){
     return true
   }
   if(!show(saved.game))pane.innerHTML='<div class="viewer-empty">Choose a game from the <a class="text" href="#fun">Fun Zone</a>.</div>'
-  return {visit:id=>show(id,true),render(){},refresh(){},snapshot:()=>({game:current?.id}),dispose:stop}
+  return {visit:id=>show(id,true),render(){},refresh(){},snapshot:()=>({game:current?.id}),dispose(){stop();wake.dispose()}}
 }

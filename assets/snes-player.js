@@ -110,6 +110,8 @@ window.addEventListener('message',async function boot(event){
     for(const key of ['localStorage','indexedDB']){
       try{void window[key]}catch{Object.defineProperty(window,key,{value:null})}
     }
+    // The parent owns the screen lock. Let the core detect that this sandbox has no wake-lock support.
+    try{Object.defineProperty(navigator,'wakeLock',{value:undefined})}catch{}
     // Never load the emulator in a top-level page or with the site's origin.
     await new Promise((resolve,reject)=>{
       const script=document.createElement('script')
@@ -137,6 +139,13 @@ window.addEventListener('message',async function boot(event){
     emulator.on('start',()=>{
       restorePlayer(emulator,settings,send)
       send('snes-playing')
+      // The emulator also pauses through its own keyboard and gamepad controls.
+      let paused=false
+      setInterval(()=>{
+        if(Boolean(emulator.paused)===paused)return
+        paused=Boolean(emulator.paused)
+        send(paused?'snes-paused':'snes-resumed')
+      },500)
     })
     let visible=true
     const visibility=()=>{

@@ -64,7 +64,7 @@ export function cartridgeBytes(buffer){
   return extra?buffer.slice(extra):buffer
 }
 
-export function mountSnes(screen){
+export function mountSnes(screen,onPlayback=()=>{}){
   const controller=new AbortController()
   const {signal}=controller
   let frame,timer
@@ -98,7 +98,7 @@ export function mountSnes(screen){
     frame.setAttribute('sandbox','allow-scripts')
     frame.allow='fullscreen; gamepad; autoplay'
     frame.referrerPolicy='no-referrer'
-    frame.src=new URL('./snes.html',import.meta.url).href
+    frame.src=new URL('./snes.html?v=wake1',import.meta.url).href
     // The sandbox has an opaque origin. Only send bytes to this specific frame.
     frame.onload=()=>{
       frame.onload=null
@@ -107,12 +107,16 @@ export function mountSnes(screen){
     window.addEventListener('message',event=>{
       if(event.source!==frame.contentWindow||event.origin!=='null')return
       if(event.data?.type==='snes-settings')settings.save(event.data.settings)
+      if(event.data==='snes-paused')onPlayback(false)
+      if(event.data==='snes-resumed')onPlayback(true)
       if(event.data==='snes-playing'){
+        onPlayback(true)
         clearTimeout(timer)
         status.remove()
         frame.focus()
       }
       if(event.data==='snes-error'){
+        onPlayback(false)
         clearTimeout(timer)
         status.textContent='The emulator could not start. Check your connection and select Reload.'
       }
