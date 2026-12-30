@@ -73,7 +73,7 @@ async function api(path,params){
 const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff')
   res.setHeader('Referrer-Policy','no-referrer')
-  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; frame-src https://www.youtube.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com")
+  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; frame-src 'self' https://www.youtube.com https://www.eccothedolphin.com https://www.hankgreen.com https://www.addictinggames.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com")
   if(!['127.0.0.1','localhost','[::1]'].includes(req.headers.host?.replace(/:\d+$/,''))){
     res.writeHead(403).end();return
   }
@@ -96,13 +96,16 @@ const server=http.createServer(async(req,res)=>{
     return
   }
   if(path==='/')path='/index.html'
+  // Only the isolated emulator document can be framed by the local site.
+  if(path==='/assets/snes.html')res.setHeader('Content-Security-Policy',"frame-ancestors 'self'")
+  const cartridge=path==='/assets/bust-a-move.sfc'
   if(path==='/thumbnails')path='/thumbnail-review.html'
-  else if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|info\.js|inventory\.js|shopping\.js|price-history\.js|style\.css)$/.test(path) || !types[extname(path)]){
+  else if(!/^\/(?:(?:assets|data)\/(?:devices\/)?[\w.-]+|index\.html|lib\.js|live\.js|publisher\.js|benchmarks\.js|app\.js|info\.js|inventory\.js|shopping\.js|price-history\.js|style\.css)$/.test(path) || (!types[extname(path)]&&!cartridge)){
     res.writeHead(404).end();return
   }
   try{
     const body=await readFile(new URL('.'+path,import.meta.url))
-    res.writeHead(200,{'Content-Type':types[extname(path)],'Cache-Control':path.startsWith('/assets/')?'public, max-age=86400':'no-cache'})
+    res.writeHead(200,{'Content-Type':cartridge?'application/octet-stream':types[extname(path)],'Cache-Control':path.startsWith('/assets/')&&!cartridge&&path!=='/assets/snes.html'?'public, max-age=86400':'no-cache'})
     res.end(body)
   }catch{res.writeHead(404).end()}
 })

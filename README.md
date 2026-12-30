@@ -35,6 +35,24 @@ Community articles open in Reader. External links in Reader open in a browser ta
 
 The local server handles `/api/reader`. For GitHub Pages, deploy [reader](supabase/functions/reader/index.js) with its relative import of `lib.js` as a public read-only Supabase Edge Function with gateway JWT verification off. It verifies the app’s publishable key against SUPABASE_PUBLISHABLE_KEYS and checks each article against the configured publishers and published feed URLs. Blocked pages fall back to the feed summary when available and an original link. The admin host also needs the updated scripts, styles, and the YouTube frame and script permissions from `index.html` for playback and resume.
 
+### Fun Zone
+
+**Fun Zone** opens from the desktop, Start menu or mobile tabs at `#fun`. It has no catalog filters. The widget grid supports separate column and row spans and combines the existing TinyVerse Fortune Gacha with seven game tiles. Fortunes and the capsule count stay in this browser, independently of TinyVerse's shared counter. The gacha reuses the owner's existing canvas artwork. Ecco and Bloons display thumbnails from their hosts. The other tiles use the site's existing icons.
+
+Games open in **TinyGamePlayer**, with the same move, resize, minimize and maximize controls as TinyMediaPlayer. Ecco uses the standalone player hosted by the official Ecco website. **Open original** remains available if a browser or publisher blocks the frame. Interactive Buddy and The Impossible Quiz open a launch panel linking to their original Newgrounds submissions because Newgrounds currently blocks external game frames. These external games stay on their hosts. Refresh restores the selected game's launch panel without starting playback; closing the window or switching games removes the previous frame.
+
+**4 × 3** by Hank Green and **SMUSH** by John Green run inside TinyGamePlayer from their official pages on `www.hankgreen.com`. Each game manages its own puzzle state and statistics. **Open original** remains available for sharing, account features or browsers that restrict embedded storage.
+
+**Bloons Tower Defense 4** by Ninja Kiwi uses the player supplied by Addicting Games at `https://www.addictinggames.com/embed/html5-games/20543`. The full strategy page is the **Open original** destination and blocks framing.
+
+**Bust-A-Move (SNES)** runs in a sandboxed SuperTinyBoy frame using EmulatorJS 4.2.3 and Snes9x. The SuperTinyBoy footer stays fixed while the taskbar shows the game title. The Scanlines button sits beside the volume slider. The footer stick figure and scanlines icon use the supplied Pixelarticons pack (see [license](assets/pixelarticons-license.txt)). The browser fetches the emulator from the EmulatorJS CDN only when starting a cartridge. The main page keeps its own script policy. The emulator frame has no access to site storage.
+
+The parent page saves volume, mute, scanlines, keyboard and gamepad mappings, player assignments by browser gamepad index, and virtual gamepad preferences in `tt.superTinyBoy.v1` in local storage. If storage is blocked, changes last until the page reloads. Control Settings → Reset restores the default bindings. Game progress is temporary.
+
+The owner-provided US cartridge for Bust-A-Move (© Taito 1995) is served from `assets/bust-a-move.sfc`. Publishing the project makes the ROM publicly downloadable. If the hosted cartridge is unavailable, visitors can choose a local .sfc or .smc file. Local files stay in the browser. The launcher strips an optional 512-byte copier header and never restores ROM data from a saved desktop session. Click inside the game, press Enter for Start, aim with the arrow keys and fire with Z.
+
+Game metadata and widget spans live in `assets/fun-zone.js`. Add a verified publisher-supported HTTPS player to a game's `embed` field and allow its exact frame origin in both `index.html` and `server.js` when integrating future games. Keep the shared script and stylesheet versions and frame permissions in sync on the separate admin host.
+
 ### Marketplace tabs
 
 **Stores** shows only enabled retailers with a product listing for the selected handheld. Empty groups and generic retailer searches are hidden. Sold-out listings remain visible. The eBay tab appears only when the lookup returns matching listings.

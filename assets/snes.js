@@ -1,0 +1,135 @@
+const maxSize=8*1024*1024+512
+const settingsKey='tt.superTinyBoy.v1'
+
+// Only these player preferences may cross the sandbox boundary. EmulatorJS
+// uses four player maps with numeric action IDs, including empty maps on Clear.
+function preferences(data){
+  const settings={
+    volume:Number.isFinite(data?.volume)?Math.max(0,Math.min(1,data.volume)):.5,
+    muted:data?.muted===true,
+    scanlines:data?.scanlines===true
+  }
+  const controls=data?.controls
+  const players=[0,1,2,3]
+  if(players.every(i=>controls?.[i]&&typeof controls[i]==='object'&&!Array.isArray(controls[i]))){
+    settings.controls={}
+    for(const i of players){
+      const bindings=settings.controls[i]={}
+      for(let action=0;action<30;action++){
+        const binding=controls[i][action]
+        if(!binding)continue
+        const {value,value2}=binding
+        const button={}
+        if(Number.isInteger(value)&&value>=0&&value<=65535)button.value=value
+        if(typeof value2==='string'&&value2.length<=64)button.value2=value2
+        if(button.value!==undefined||button.value2!==undefined)bindings[action]=button
+      }
+    }
+  }
+  if(Array.isArray(data?.ports)&&data.ports.length===4&&
+    data.ports.every(port=>port===null||(Number.isInteger(port)&&port>=0&&port<16))){
+    settings.ports=data.ports
+  }
+  for(const key of ['virtual-gamepad','virtual-gamepad-left-handed-mode']){
+    const value=data?.[key]
+    if(value==='enabled'||value==='disabled')settings[key]=value
+  }
+  return settings
+}
+
+export function playerSettings(storage=()=>localStorage){
+  let fallback
+  return {
+    read(){
+      if(fallback)return fallback
+      try{return preferences(JSON.parse(storage().getItem(settingsKey)))}
+      catch{return preferences()}
+    },
+    save(data){
+      const settings=preferences(data)
+      try{
+        storage().setItem(settingsKey,JSON.stringify(settings))
+        fallback=undefined
+      }catch{fallback=settings} // Retain changes in this tab when storage is blocked.
+    }
+  }
+}
+const settings=playerSettings()
+
+export function cartridgeBytes(buffer){
+  // A copier header, when present, precedes the 32 KiB ROM banks.
+  const extra=buffer.byteLength%32768
+  if(buffer.byteLength<32768||buffer.byteLength>maxSize||![0,512].includes(extra))
+    throw Error('Choose an uncompressed SNES ROM (.sfc or .smc).')
+  return extra?buffer.slice(extra):buffer
+}
+
+export function mountSnes(screen){
+  const controller=new AbortController()
+  const {signal}=controller
+  let frame,timer
+  const status=document.createElement('p')
+  status.className='game-loading'
+  status.setAttribute('role','status')
+  status.textContent='Loading Bust-A-Move…'
+  screen.append(status)
+
+  function fallback(message){
+    if(signal.aborted)return
+    screen.innerHTML='<div class="game-welcome"><h1>Bust-A-Move</h1><p role="status"></p><p>Choose your own .sfc or .smc file to play here. It stays in this tab.</p><input type="file" accept=".sfc,.smc" aria-label="Choose SNES ROM"></div>'
+    const note=screen.querySelector('[role=status]')
+    note.textContent=message
+    const picker=screen.querySelector('input')
+    picker.onchange=async()=>{
+      const file=picker.files[0]
+      if(!file)return
+      try{
+        if(!/\.(sfc|smc)$/i.test(file.name)||file.size>maxSize)throw Error('Choose an uncompressed SNES ROM up to 8 MB.')
+        start(cartridgeBytes(await file.arrayBuffer()))
+      }catch(error){note.textContent=error.message}
+    }
+  }
+
+  function start(rom){
+    if(signal.aborted)return
+    status.textContent='Starting the SNES emulator…'
+    frame=document.createElement('iframe')
+    frame.title='Bust-A-Move — Super Nintendo'
+    frame.setAttribute('sandbox','allow-scripts')
+    frame.allow='fullscreen; gamepad; autoplay'
+    frame.referrerPolicy='no-referrer'
+    frame.src=new URL('./snes.html',import.meta.url).href
+    // The sandbox has an opaque origin. Only send bytes to this specific frame.
+    frame.onload=()=>{
+      frame.onload=null
+      frame.contentWindow.postMessage({type:'cartridge',rom,settings:settings.read()},'*',[rom])
+    }
+    window.addEventListener('message',event=>{
+      if(event.source!==frame.contentWindow||event.origin!=='null')return
+      if(event.data?.type==='snes-settings')settings.save(event.data.settings)
+      if(event.data==='snes-playing'){
+        clearTimeout(timer)
+        status.remove()
+        frame.focus()
+      }
+      if(event.data==='snes-error'){
+        clearTimeout(timer)
+        status.textContent='The emulator could not start. Check your connection and select Reload.'
+      }
+    },{signal})
+    timer=setTimeout(()=>{status.textContent='Still loading? Check your connection and select Reload.'},30000)
+    screen.replaceChildren(status,frame)
+  }
+
+  async function load(){
+    try{
+      // The admin desktop also loads this module and cartridge from the public site.
+      const response=await fetch(new URL('./bust-a-move.sfc',import.meta.url),{signal,credentials:'omit'})
+      if(response.status===404)return fallback('The hosted cartridge is not available yet.')
+      if(!response.ok||Number(response.headers.get('content-length'))>maxSize)throw Error()
+      start(cartridgeBytes(await response.arrayBuffer()))
+    }catch{fallback('Could not load the hosted cartridge. Select Reload to try again.')}
+  }
+  load()
+  return {dispose(){controller.abort();clearTimeout(timer);frame?.remove()}}
+}

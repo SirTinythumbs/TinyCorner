@@ -10,10 +10,11 @@ import {defaultStores,shoppingRows,listingGroups,hasListings} from './shopping.j
 import {historyFile,recordPrices,priceSeries,annotatePrices} from './price-history.js?v=5'
 import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVariant,savedDevice,bookmarkKey,readBookmarks,savedTiles,savedThumbnail} from './assets/product-view.js?v=10'
 import {cardArtwork} from './assets/backdrops.js?v=photos6'
-import {icon,sprite} from './assets/icons.js?v=contact1'
+import {icon,sprite} from './assets/icons.js?v=split1-star1'
 import {communityHighlights} from './assets/community-highlights.js?v=2'
-import {mountDesktop} from './assets/desktop.js?v=reader1'
+import {mountDesktop} from './assets/desktop.js?v=fun6-split1-star1'
 import {createViewer,viewerId} from './assets/reader.js?v=6'
+import {createFunZone,createGamePlayer} from './assets/fun-zone.js?v=16'
 import {createFinder,catalogFilter,catalogSettings} from './assets/find.js?v=7'
 import {frontViews} from './assets/front-views.js?v=photos9home3'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=3'
@@ -242,7 +243,7 @@ const compareHome=new Set()
 const compared=id=>compareHome.has(id)?homeDevice(id)||get(id):get(id)
 const openDevice=()=>modal.dataset.view==='console'?homeDevice(openId):get(openId)
 const handheldsTitle='Handheld Explorinator'
-const navItems=[['handhelds','Gamepad2','Handhelds'],['dual','DualScreen','Dual Screen'],['consoles','Monitor','Home Consoles'],['community','Radio','Community'],['sources','Library','Sources'],['saved','Bookmark','Saved'],['contact','Mail','Contact Me']]
+const navItems=[['handhelds','SplitControllers','Handhelds'],['dual','DualScreen','Dual Screen'],['consoles','Monitor','Home Consoles'],['community','Radio','Community'],['fun','Star','Fun Zone'],['sources','Library','Sources'],['saved','Bookmark','Saved'],['contact','Mail','Contact Me']]
 const consoles=()=>homeDevices
 function desktopSearch(q){
   const words=q.toLowerCase().split(/\s+/).map(normalize)
@@ -252,7 +253,7 @@ function desktopSearch(q){
   const news=articles().filter(a=>includes(a.title)).slice(0,3)
   const companions=apps.filter(a=>includes(a.name)).slice(0,2)
   const group=(label,rows)=>rows.length?'<small>'+label+'</small>'+rows.join(''):''
-  return group('Handhelds',devices.map(d=>`<button data-device="${esc(d.id)}">${icon('Gamepad2')}<span>${esc(title(d))}</span></button>`))+
+  return group('Handhelds',devices.map(d=>`<button data-device="${esc(d.id)}">${icon('SplitControllers')}<span>${esc(title(d))}</span></button>`))+
     group('Home Consoles',consoles().filter(d=>includes(homeText(d))).map(d=>
       `<button data-action="console:${esc(d.id)}">${icon('Monitor')}<span>${esc(title(d))}</span></button>`))+
     group('Apps',companions.map(app=>link(appLink(app),icon('DualScreen')+esc(app.name))))+
@@ -279,7 +280,9 @@ document.addEventListener('click',e=>{
     date:item?.date
   })
 })
-function createApp(id,pane,state={}){
+function createApp(id,pane,state={},setWindowName){
+  if(id==='fun')return createFunZone(pane,{read,save,play:game=>desktop.open('game').visit(game)})
+  if(id==='game')return createGamePlayer(pane,state,setWindowName)
   if(id==='reader'||id==='player')return createViewer(id,pane,state,{
     close:()=>desktop.close(id),local
   })
@@ -402,7 +405,7 @@ const maskedHome=d=>homePhoto(d)&&homeMasks[d.id]&&!d.form.startsWith('Dock')
 function photo(d,detail=false){
   if(homePhoto(d)&&((detail&&!d.retro)||!maskedHome(d)))return `<img class="device home-photo" alt="${esc(title(d))}" src="${esc(homePhoto(d))}">`
   if(safeUrl(d.image))return `<img class="device custom-photo" referrerpolicy="no-referrer" alt="${esc(title(d))}" src="${esc(d.image)}">`
-  return views[d.id]?.render(esc(title(d)))??`<div class="device placeholder" role="img" aria-label="${esc(title(d))}">${sprite('Gamepad2')}</div>`
+  return views[d.id]?.render(esc(title(d)))??`<div class="device placeholder" role="img" aria-label="${esc(title(d))}">${sprite(d.home?'Gamepad2':'SplitControllers')}</div>`
 }
 const badge=d=>`<span class="badge ${d.stock.split(' ')[0].toLowerCase()}">${d.stock}</span>`
 const stars=d=>d.count?`<span class="stars" title="${d.count} published rating${d.count===1?'':'s'} out of 10">${icon('Star',15)}${d.score.toFixed(1)}</span>`:''
@@ -677,7 +680,7 @@ function dialog(html,view='',id=null,section=''){
   modal.className=view==='comparison'?'wide':view==='detail'||view==='console'?'properties':''
   const file=view==='info-edit'
   const caption=view==='console'?'Home console properties':file?'Info — Edit '+esc(section):view==='comparison'?'Comparison':view==='detail'?'Handheld properties':'Tinythumbs'
-  modal.innerHTML=`<div class="titlebar">${sprite(view==='console'?'Monitor':file?'Newspaper':view==='comparison'?'Rows2':'Gamepad2')}<strong>${caption}</strong>${button('close',icon('Close'),'square close','Close')}</div>`+html
+  modal.innerHTML=`<div class="titlebar">${sprite(view==='console'?'Monitor':file?'Newspaper':view==='comparison'?'Rows2':view==='detail'?'SplitControllers':'Gamepad2')}<strong>${caption}</strong>${button('close',icon('Close'),'square close','Close')}</div>`+html
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
 }

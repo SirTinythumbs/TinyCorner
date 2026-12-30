@@ -1,4 +1,4 @@
-import {icon,sprite} from './icons.js?v=contact1'
+import {icon,sprite} from './icons.js?v=split1-star1'
 
 const windowKey=id=>'window.'+id
 const minWidth=400,minHeight=235
@@ -76,7 +76,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   const windows=new Map()
   let order=[],current=null,full=false
   const launchers=[...items,['info','Info','Info'],['search','Search','Search']]
-  const viewers=[['reader','Newspaper','Reader'],['player','Play','TinyMediaPlayer']]
+  const viewers=[['reader','Newspaper','Reader'],['player','Play','TinyMediaPlayer'],['game','Gamepad2','TinyGamePlayer']]
   const apps=[...launchers,...viewers]
   root.style.setProperty('--last-step',launchers.length-2)
   const link=([id,g,label])=>
@@ -170,6 +170,9 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   }
   tick()
 
+  function updatePageTitle(){
+    if(!root.hidden)document.title='Tinythumbs · '+(current?.name||'Desktop')
+  }
   function layout(){
     const single=mobile.matches||full
     shortcuts.inert=single
@@ -184,7 +187,8 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       win.frame.classList.toggle('maximized',single&&front)
       win.frame.style.zIndex=order.indexOf(win)+1
       win.frame.hidden=hidden
-      win.bar.hidden=single
+      // Game actions live in the title bar even in the tabbed layout.
+      win.bar.hidden=single&&win.id!=='game'
       if(!single)fit(win)
       win.task.setAttribute('aria-pressed',String(front))
       if(front)win.pane.id='main'
@@ -192,7 +196,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     }
     // Park shared controls when no app is open, including after the last X.
     if(current){
-      current.pane.before(row)
+      current.bar.before(row)
       if(publish)current.pane.before(publish)
       current.footer.querySelector('.location').after(fresh)
       current.frame.append(tray)
@@ -216,7 +220,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     fullButton.title=full?'Restore window':'Full screen'
     fullButton.setAttribute('aria-label',fullButton.title)
     fullButton.innerHTML=icon(full?'Shrink':'Expand')
-    if(!root.hidden)document.title='Tinythumbs · '+(current?.name||'Desktop')
+    updatePageTitle()
     // The history entry survives refresh without sharing open apps between tabs.
     history.replaceState({...history.state,ttDesktop:desktopState(windows,order,full)},'')
   }
@@ -371,11 +375,12 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       </header>
       <div class="pane" tabindex="-1"></div>
       <footer class="statusbar">
-        <span class="location">${icon(g,16)}${name}</span>
+        <span class="location">${icon(g,16)}<span>${name}</span></span>
         ${id==='info'?'':'<a class="about" href="#info" draggable="false">'+icon('Info',16)+' Info</a>'}
       </footer>`
     const task=document.createElement('button')
     task.className='task'
+    task.dataset.app=id
     task.title=name
     task.innerHTML=sprite(g)+'<span>'+name+'</span>'
     tasks.append(task)
@@ -401,7 +406,22 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     task.onclick=()=>win===current?dismiss(win,false):activate(win)
     windowControls(win)
     win.pendingScroll=view?.scroll
-    win.app=createApp(id,pane,view?.controls??{})
+    // A viewer can change its label without changing its task or saved window ID.
+    function setWindowName(label){
+      if(win.name===label)return
+      win.name=label
+      task.title=label
+      task.querySelector('span').textContent=label
+      if(win.viewerTab){
+        win.viewerTab.querySelector('span').textContent=label
+        win.viewerTab.setAttribute('aria-label',label)
+      }
+      for(const button of bar.querySelectorAll('.caption-buttons button')){
+        button.setAttribute('aria-label',button.title+' '+label)
+      }
+      if(current===win)updatePageTitle()
+    }
+    win.app=createApp(id,pane,view?.controls??{},setWindowName)
     if(win.app.ready){
       win.loading=true
       win.app.ready.then(()=>{win.loading=false;restoreScroll(win)})

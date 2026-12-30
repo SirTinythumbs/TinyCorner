@@ -8,6 +8,8 @@
  * controls without an exact match. Colors inherit from the interface.
  */
 const sheet={
+  // PIXX split controllers, with the two buttons on opposite ends.
+  SplitControllers:'e1c 1122 2121 2129 2121 2121 2121 2121 2121 2121 2121 2921 2121 1122 e1c',
   DualScreen:'3fff 2001 2001 2001 2001 2001 3fff 0 0 3fff 2001 2001 2001 2001 2001 3fff',
   Gamepad2:'f03c 10fc2 20001 24009 2a015 24009 20001 20781 20841 21021 11022 e01c',
   Radio:'3ffc 4002 8001 8001 8001 8001 8001 8001 8001 8002 9ffc a000 4000',
@@ -95,6 +97,7 @@ export function icon(name,size=18){
 // Paint the enclosed pixels of the same PIXX outlines for desktop shortcuts.
 // Each row stays aligned with the original artwork on its 18-pixel grid.
 const paints={
+  SplitControllers:['#79dafa','#3289c5','#ff796e','#cd4155'],
   Mail:['#fff4bc','#d99346'],
   DualScreen:['#9ee9ff','#419ed8'],
   Gamepad2:['#edeff9','#9699b7'],Rows2:['#79dafa','#406fc5'],
@@ -102,10 +105,19 @@ const paints={
   Bookmark:['#ff93ac','#d84b76'],Monitor:['#86ddff','#5b90e8'],
   LayoutGrid:['#ff6153','#71ce61','#539cff','#ffca46'],
   Search:['#98e1ff','#428cce'],CalendarDays:['#fdfdfd','#ff866f'],
-  Newspaper:['#fff','#a0b9e6'],Info:['#9ce4ff','#508dda'],Play:['#68e9a5','#15966a']
+  Newspaper:['#fff','#a0b9e6'],Info:['#9ce4ff','#508dda'],Play:['#68e9a5','#15966a'],Star:['#fff3a0','#d79332']
 }
 function paint(name){
   const pixels=bitmap(sheet[name])
+  if(name==='Star'){
+    // Pad the solid star so its one-pixel rim fits around both tips.
+    const rim=Array.from({length:20},()=>Array(20).fill(0))
+    pixels.forEach((row,y)=>row.forEach((p,x)=>{
+      if(p)for(let dy=0;dy<3;dy++)rim[y+dy].fill(1,x,x+3)
+    }))
+    const light=pixels.map((row,y)=>row.map((p,x)=>Number(p===1&&x+y<17)))
+    return `<svg class="sprite" viewBox="0 0 19 20" aria-hidden="true"><path fill="#16142b" d="${outline(rim)}"/><g transform="translate(1 1)"><path fill="#d79332" d="${outline(pixels)}"/><path fill="#fff3a0" d="${outline(light)}"/></g></svg>`
+  }
   const queue=[]
   function outside(x,y){
     if(pixels[y]?.[x]!==0)return
@@ -117,7 +129,11 @@ function paint(name){
   const colors=['#16142b',...paints[name],'#fff','#ff4871']
   for(let y=1;y<17;y++)for(let x=1;x<17;x++){
     if(pixels[y][x]!==0)continue
-    if(name==='LayoutGrid')pixels[y][x]=2+Number(x>=9)+2*Number(y>=9)
+    if(name==='SplitControllers'){
+      const shadow=pixels[y][x+1]===1||pixels[y+1][x]===1
+      pixels[y][x]=2+2*Number(x>=9)+Number(shadow)
+    }
+    else if(name==='LayoutGrid')pixels[y][x]=2+Number(x>=9)+2*Number(y>=9)
     else if(name==='CalendarDays')pixels[y][x]=y<7?3:2
     else if(pixels[y][x+1]===1||pixels[y+1][x]===1)pixels[y][x]=3
     else if(pixels[y][x-1]===1||pixels[y-1][x]===1)pixels[y][x]=4
