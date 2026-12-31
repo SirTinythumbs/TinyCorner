@@ -363,8 +363,16 @@ input[type=checkbox]:checked+.icon{display:block;color:white}
 .story-thumb{width:76px;height:56px;object-fit:contain;background:var(--tint);padding:3px;box-shadow:var(--inset);flex:none}
 .video-preview,.article-preview{position:relative;display:grid;place-items:center;flex:none;width:112px;aspect-ratio:16/9;background:var(--tint);box-shadow:var(--inset);color:var(--accent)}
 .video-preview img,.article-preview img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;background:var(--tint)}
+.article-preview img:not(.ready),.video-preview img:not(.ready){opacity:0}
+.publisher-art{position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;gap:6px;color:white;background:repeating-linear-gradient(0deg,#ffffff0c 0 1px,transparent 1px 4px),linear-gradient(120deg,#17147d,var(--topic,#6132a0))}
+.publisher-art[data-topic=Announcements]{--topic:#9b236f}
+.publisher-art[data-topic=Features]{--topic:#066f80}
+.publisher-art[data-topic=Reviews]{--topic:#99401c}
+.publisher-art[data-topic=Guides]{--topic:#18654e}
+.publisher-art::after{content:attr(data-mark);font:700 10px/1 var(--pixel);text-shadow:2px 2px #171323}
+.article-preview:has(img.ready) .publisher-art{display:none}
 .video-preview .sprite{width:28px;height:28px}
-.video-preview img+.sprite{position:absolute;bottom:4px;left:4px;width:23px;height:20px;padding:1px;background:#11101bde}
+.video-preview img.ready+.sprite{position:absolute;bottom:4px;left:4px;width:23px;height:20px;padding:1px;background:#11101bde}
 .story p{color:var(--muted);margin-top:4px}
 .app-art img+.placeholder{display:none}
 .app-art .device{top:50%;height:79%;width:84%}

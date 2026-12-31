@@ -79,7 +79,9 @@ export function storyImageUrl(raw){
   if(hostname==='camo.githubusercontent.com'||hostname==='img.shields.io')return ''
   if(!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(hostname)||
      /(?:^|\.)(?:internal|localhost|local|lan|home|invalid|test|arpa|gravatar\.com|doubleclick\.net|google-analytics\.com|avatars\.githubusercontent\.com|pixel\.wp\.com|stats\.wp\.com)$/i.test(hostname))return ''
-  if(/(?:^|[\/_.-])(?:avatar|favicon|logo|emoji|smilies|sprite|spacer|tracking|1x1|placeholder|transparent|blank|gravatar)(?:[\/_.-]|$)|\/pixel(?:\.|$)|\.(?:svg|ico|mp4|mp3|webm|mov|pdf)$/i.test(pathname))return ''
+  // A hardware photo may describe a logo in the middle of its filename.
+  if(/\/logo(?:[\/_.-]|$)|[_.-]logo(?:-\d+x\d+)?\./i.test(pathname))return ''
+  if(/(?:^|[\/_.-])(?:avatar|favicon|emoji|smilies|sprite|spacer|tracking|1x1|placeholder|transparent|blank|gravatar)(?:[\/_.-]|$)|\/pixel(?:\.|$)|\.(?:svg|ico|mp4|mp3|webm|mov|pdf)$/i.test(pathname))return ''
   // Future's feeds specify desktop-width images even for media:thumbnail.
   if(hostname==='cdn.mos.cms.futurecdn.net')return href.replace(/-\d{4}-80\.(jpe?g|png|webp)$/i,'-320-80.$1')
   return href

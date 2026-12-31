@@ -43,10 +43,13 @@ test('publisher pages prefer Open Graph and fall back to Twitter cards or articl
 
 test('cached previews only include public, reusable HTTPS links',()=>{
   for(const url of ['http://example.org/a.jpg','https://127.0.0.1/a.png','https://host.local/a.jpg',
-    'https://user@news.example/p.jpg',base+'logo.png',base+'signed.jpg?jwt=temporary',base+'pixel.gif']){
+    'https://user@news.example/p.jpg',base+'logo.png',base+'logo-dark.webp',base+'site-logo-320x120.png',
+    base+'signed.jpg?jwt=temporary',base+'pixel.gif']){
     assert.equal(storyImageUrl(url),'')
   }
   assert.equal(storyImageUrl(base+'gkd-pixel-ii.jpg'),base+'gkd-pixel-ii.jpg')
+  const retroid=base+'Retroid-Pocket-Classic-logo-rear-triggers-scaled.jpg'
+  assert.equal(parse('<media:thumbnail url="'+retroid+'"/>').thumbnail,retroid)
   assert.equal(storyImageUrl('https://cdn.mos.cms.futurecdn.net/abc-1920-80.jpg'),'https://cdn.mos.cms.futurecdn.net/abc-320-80.jpg')
   for(const image of Object.values(cache))assert.equal(storyImageUrl(image),image)
 })

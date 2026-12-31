@@ -21,7 +21,7 @@ import {createFinder,catalogFilter,catalogSettings} from './assets/find.js?v=8'
 import {frontViews} from './assets/front-views.js?v=photos9home3'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=3'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, planRevert, defaults, safeUrl, videoPreview, storyImageUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community19'
+import { discoverDevices, deviceKey, combine, planRevert, defaults, safeUrl, videoPreview, storyImageUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community20'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -482,9 +482,25 @@ function dropLabel(offer,compact=false){
 function modelPhoto(d){
   return photo(d)+'<small class="model-photo">Model photo</small>'
 }
+// Leave the local artwork visible until the publisher delivers a usable image.
+// Avoid re-requesting a failed URL on every keystroke in the feed search.
+const failedPreviews=new Map()
+function previewFailed(img){
+  failedPreviews.set(img.src,Date.now()+300000)
+  const backup=img.dataset.backup
+  if(!backup||failedPreviews.get(backup)>Date.now())return img.remove()
+  delete img.dataset.backup
+  img.src=backup
+}
+document.addEventListener('load',e=>{
+  const img=e.target
+  if(!img.matches?.('.article-preview img,.video-preview img'))return
+  if(img.naturalWidth<48||img.naturalHeight<24)return previewFailed(img)
+  img.classList.add('ready')
+},true)
 document.addEventListener('error',e=>{
   const img=e.target
-  if(img.matches?.('.video-preview img,.article-preview img'))return img.remove()
+  if(img.matches?.('.video-preview img,.article-preview img'))return previewFailed(img)
   if(img.matches?.('.accessory-photo')){
     img.outerHTML=`<div class="device placeholder" role="img" aria-label="${esc(img.alt)}">${sprite('Gamepad2')}</div>`
     return
@@ -1185,18 +1201,23 @@ let storyImages
 function loadStoryImages(){
   if(storyImages)return
   storyImages={}
-  fetch(asset('data/community-thumbnails.json')).then(r=>r.ok?r.json():{}).then(images=>{
+  fetch(asset('data/community-thumbnails.json?v=2')).then(r=>r.ok?r.json():{}).then(images=>{
     storyImages=images
     desktop.app('community')?.render()
   }).catch(()=>{})
 }
 function storyMedia(item,symbol='Newspaper'){
-  const poster=storyImageUrl(item.thumbnail)||storyImageUrl(storyImages[item.url])
+  const cached=storyImageUrl(storyImages[item.url])
+  const poster=storyImageUrl(item.thumbnail)||cached
   const video=videoPreview(item.url,poster)
-  const src=video?video.thumbnail:poster
-  const image=src?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(src)}">`:''
+  const [src,backup]=unique([video?video.thumbnail:poster,cached]).filter(url=>url&&!(failedPreviews.get(url)>Date.now()))
+  const alternate=backup?` data-backup="${esc(backup)}"`:''
+  const image=src?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${alternate} src="${esc(src)}">`:''
   if(video)return `<div class="video-preview"><span class="sr-only">Video · </span>${image}${sprite('Play')}</div>`
-  return image?`<div class="article-preview">${icon(symbol,22)}${image}</div>`:''
+  const publisher=sourcesById(item.source).name
+  const initials=publisher.split(/\s+/).map(word=>word[0]).join('')
+  const mark=(initials.length>1?initials:publisher).slice(0,3).toUpperCase()
+  return `<div class="article-preview" aria-hidden="true"><span class="publisher-art" data-mark="${esc(mark)}" data-topic="${esc(item.category)}">${icon(symbol,20)}</span>${image}</div>`
 }
 function feedEntry(item,body,cl){
   const kind=videoPreview(item.url)?'video':item.app?'project':'article'
