@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-import {fortuneState,nextFortune} from '../assets/fortune-gacha.js'
+import {fortuneState,nextFortune,randomArticle} from '../assets/fortune-gacha.js'
 import {games,gameById,gameIcon,snesWindowSize} from '../assets/fun-zone.js'
 import {cartridgeBytes,playerSettings} from '../assets/snes.js'
 import {progressKey,quickState,validProgress} from '../assets/snes-progress.js'
@@ -252,6 +252,14 @@ test('the site and preview both allow every curated game player',()=>{
       assert.ok(allowed.includes(player.origin),`${path} blocks ${player.origin}`)
     }
   }
+})
+
+test('the article stays with its fortune and offline draws still get a title',async()=>{
+  const article=await randomArticle(async()=>Response.json({query:{random:[{title:'Arcade game'}]}}))
+  assert.equal(article,'Arcade game')
+  const saved={last:2,draws:4,article}
+  assert.deepEqual(fortuneState(saved),saved)
+  assert.ok((await randomArticle(async()=>{throw Error('offline')})).length>0)
 })
 
 test('a restored fortune survives a round trip and damaged storage cannot break the machine',()=>{

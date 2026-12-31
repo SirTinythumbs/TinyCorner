@@ -78,7 +78,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   const windows=new Map()
   let order=[],current=null,full=false
   const launchers=[...items,['info','Info','Info'],['search','Search','Search']]
-  const viewers=[['reader','Newspaper','Reader'],['player','Play','TinyMediaPlayer'],['game','Gamepad2','TinyGamePlayer']]
+  const viewers=[['reader','Newspaper','Reader'],['player','Play','TinyMediaPlayer'],['game','Gamepad2','TinyGamePlayer'],['bamweb','Gamepad2','Bust-A-Move \u00b7 Launch']]
   const apps=[...launchers,...viewers]
   root.style.setProperty('--last-step',launchers.length-2)
   const link=([id,g,label])=>

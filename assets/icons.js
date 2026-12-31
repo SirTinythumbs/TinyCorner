@@ -8,6 +8,7 @@
  * controls without an exact match. Colors inherit from the interface.
  */
 const sheet={
+  BarChart:'7 7 7 e7 e7 e7 1ce7 1ce7 1ce7 1ce7 1ce7 0 7fff',
   // PIXX split controllers, with the two buttons on opposite ends.
   SplitControllers:'e1c 1122 2121 2129 2121 2121 2121 2121 2121 2121 2121 2921 2121 1122 e1c',
   DualScreen:'3fff 2001 2001 2001 2001 2001 3fff 0 0 3fff 2001 2001 2001 2001 2001 3fff',
