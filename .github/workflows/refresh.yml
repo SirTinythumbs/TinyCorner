@@ -8,6 +8,8 @@ on:
     paths:
       - 'scripts/**'
       - 'assets/home-consoles.js'
+      - 'assets/accessory-catalog.js'
+      - 'data/accessories.json'
       - 'assets/home-stock.js'
       - 'lib.js'
       - 'shopping.js'

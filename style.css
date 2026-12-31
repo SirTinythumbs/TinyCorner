@@ -945,6 +945,18 @@ thead th{text-align:center;vertical-align:bottom}
 .shot-error:empty,.shot-list:empty{display:none}
 .contact-form .shot-error{font-weight:700;color:var(--accent)}
 
+/* Source photos retain their full frame and bypass the handheld masks. */
+.art[data-accessory-photo]{background:white}
+.art[data-accessory-photo]:before{display:none}
+.device.accessory-photo{object-fit:contain;max-width:100%;filter:none;background:white}
+.art[data-accessory-photo] .device.accessory-photo{top:50%;height:calc(100% - 10px);width:calc(100% - 10px)}
+.accessory-card .specs{margin-bottom:5px}
+.accessory-card .specs span{white-space:normal}
+.accessory-card .compatibility{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px;overflow-wrap:anywhere}
+.finder-summary:has(.finder-targets .btn:nth-child(3):not([hidden])){display:grid;gap:10px}
+.finder-targets{flex-wrap:wrap}
+.finder-targets .btn{flex:1;line-height:1.15}
+
 /* Home Consoles and the shared device finder */
 .home-photo{object-fit:contain;max-width:100%}
 .home-card .home-chip,.home-description,.photo-credit{font-size:13px;color:var(--muted);line-height:1.5}
@@ -962,7 +974,7 @@ thead th{text-align:center;vertical-align:bottom}
 .finder .finder-scope{display:flex;align-items:center;white-space:nowrap;gap:12px}
 .finder .finder-scope select{flex:1}
 .finder-summary .finder-targets{display:flex;flex:none;gap:6px}
-.finder-targets .btn.primary{padding:0 9px;font-size:13px}
+.finder-targets .btn.primary{padding:5px 9px;min-height:38px;height:auto;font-size:13px}
 .finder-targets .btn:disabled{opacity:.6}
 .window[data-app=search]:not(.maximized){height:min(642px,calc(100% - 20px));top:max(10px,calc(50% - 321px))}
 @media(max-width:1100px){.window-tabs a{padding-inline:8px;gap:4px;font-size:13px}}

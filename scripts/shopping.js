@@ -1,5 +1,6 @@
 import {deviceKey,normalize} from '../lib.js'
-import {compareOffers,defaultStores,makers} from '../shopping.js'
+import {accessoryMakers,compareOffers,defaultStores,makers} from '../shopping.js'
+import {pairAccessories} from '../assets/accessory-catalog.js'
 import {accessories,attachAccessories} from './accessories.js'
 import {offers} from './parse.js'
 import {download} from './download.js'
@@ -40,7 +41,8 @@ export async function loadStore(url,load,read=download){
 }
 
 export function storeMatches(url,data,devices){
-  const maker=makers[new URL(url).hostname]
+  const host=new URL(url).hostname
+  const maker=makers[host]||accessoryMakers[host]
   const exact=new Map(devices.map(d=>[d.url,d]))
   const models=devices.map(d=>({d,key:deviceKey(d)})).sort((a,b)=>b.key.length-a.key.length)
   const items={}
@@ -95,9 +97,20 @@ export function storeMatches(url,data,devices){
   return items
 }
 
-export function storeSnapshot(url,data,catalog,previous,checked){
+export function storeSnapshot(url,data,catalog,previous,checked,accessoryModels=[]){
   if(!data)return {...previous,failed:true,attempted:checked}
   const items=storeMatches(url,data,catalog)
   if(Object.hasOwn(makers,new URL(url).hostname))attachAccessories(url,data.products,catalog,items)
+  // Keep standalone accessories out of handheld matching and its per-device
+  // add-on lists. Only exact manufacturer product URLs identify these models.
+  const models=accessoryModels.filter(d=>d.url.startsWith(url+'products/'))
+  if(models.length){
+    const urls=new Set(models.map(d=>d.url))
+    const products=data.products.filter(p=>urls.has(url+'products/'+p?.handle))
+    const offers=storeMatches(url,{products},models)
+    for(const offer of Object.values(offers))offer.checked=checked
+    pairAccessories(models,offers)
+    Object.assign(items,offers)
+  }
   return {items,checked,partial:data.partial}
 }

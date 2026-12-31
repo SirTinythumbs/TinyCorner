@@ -7,6 +7,7 @@ export const ayaneoStore='https://shop.ayaneo.com/'
 
 // Steam hardware has no Shopify handle. Limit this exception to the reviewed model.
 export function trackedListing(device,root,url){
+  if(device.accessory||device.id.startsWith('accessory-'))return url===device.url&&url.startsWith(root+'products/')
   return root===steamStore.url?
     device.id==='home-steam-machine'&&url===steamMachineUrl&&device.url===url:
     Boolean(url?.startsWith(root+'products/'))&&(!device.id.startsWith('home-')||!device.url.startsWith(root)||url===device.url)

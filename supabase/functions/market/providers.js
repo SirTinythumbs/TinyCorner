@@ -3,7 +3,14 @@ import {deviceKey,normalize} from '../../../lib.js'
 const clean=s=>normalize(s.replaceAll('+',' plus '))
 const addOns=/\b(?:accessor(?:y|ies)|case|bag|grip|screen protector|skin|shell|dock|charger|adapter|cable|parts|replacement|stand|sd card|box only|manual only|repair|for parts|broken)\b/i
 function matches(title,device,catalog){
-  if(typeof title!=='string'||addOns.test(title))return false
+  if(typeof title!=='string')return false
+  if(device.id.startsWith('accessory-')){
+    // Reject spare parts for a gamepad, but allow a dock or clip when it
+    // is itself the requested product.
+    if(/\b(?:replacement|parts|broken|box only|manual only|repair|case|skin|protector)\b/i.test(title))return false
+    const extra=title.toLowerCase().replace(device.name.toLowerCase(),'')
+    if(addOns.test(extra)||/\b(?:mount|clip)\b/i.test(extra))return false
+  }else if(addOns.test(title))return false
   const name=clean(title),model=clean(device.brand+device.name)
   if(!model||!name.includes(model))return false
   const suffix=name.slice(name.indexOf(model)+model.length)
@@ -58,7 +65,8 @@ export function marketClient(env,request=fetch,{sandbox=false}={}){
       expires=Date.now()+Math.max(0,(token.expires_in||0)-90)*1000
     }
     // The default order is Best Match. Filter accessories before truncating.
-    const params=new URLSearchParams({q,category_ids:device.form==='Mini PC'?'179':'139971',limit:'50'})
+    const params=new URLSearchParams({q,limit:'50'})
+    if(!device.id.startsWith('accessory-'))params.set('category_ids',device.form==='Mini PC'?'179':'139971')
     const result=await json(ebay+'/buy/browse/v1/item_summary/search?'+params,
       {headers:{Authorization:authorization,'X-EBAY-C-MARKETPLACE-ID':'EBAY_US'}})
     return {...out,sandbox,items:ebayItems(result,device,catalog,sandbox)}
