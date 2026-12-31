@@ -1,7 +1,18 @@
 {
-  "checked": "2026-12-31T06:39:07.304Z",
-  "gaftChecked": "2026-12-31T06:39:07.304Z",
+  "checked": "2026-12-31T17:17:55.771Z",
+  "gaftChecked": "2026-12-31T17:17:55.771Z",
   "entries": [
+    {
+      "slug": "link-to-the-past-2d-hd-for-android",
+      "name": "link to the past 2d hd for android",
+      "type": "Games",
+      "repo": "ocarina-of-code/link-to-the-past-2d-hd-for-android",
+      "date": "2026-12-31",
+      "desc": "zelda · a link to the past · android · port · touch controls",
+      "tags": "zelda a link to the past android port touch controls",
+      "preview": "https://raw.githubusercontent.com/ocarina-of-code/link-to-the-past-2d-hd-for-android/refs/heads/main/docs/screenshots/thor-overworld-rain.png",
+      "verified": "2026-12-31T17:17:55.771Z"
+    },
     {
       "slug": "ico-dual-screen",
       "name": "ICO Dual Screen",
@@ -1582,7 +1593,7 @@
   ],
   "feeds": {
     "codm": {
-      "checked": "2026-12-31T06:39:07.304Z",
+      "checked": "2026-12-31T17:17:55.771Z",
       "entries": [
         {
           "name": "eden duo companions",
@@ -2778,7 +2789,7 @@
       ]
     },
     "thor": {
-      "checked": "2026-12-31T06:39:07.304Z",
+      "checked": "2026-12-31T17:17:55.771Z",
       "entries": [
         {
           "name": "Azahar",
@@ -2948,7 +2959,7 @@
       ]
     },
     "recomps": {
-      "checked": "2026-12-31T06:39:07.304Z",
+      "checked": "2026-12-31T17:17:55.771Z",
       "entries": [
         {
           "name": "The Legend of Zelda: The Minish Cap",
