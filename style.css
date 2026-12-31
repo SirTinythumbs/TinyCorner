@@ -330,6 +330,11 @@ input[type=checkbox]:checked+.icon{display:block;color:white}
 .section>.bar:not(:first-child){margin-top:40px}
 .section>p,.source-foot p,.pad p,.empty p,.repo p{color:var(--muted);margin:12px 0 18px;line-height:1.6}
 .cards.duo{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Measure the space left for tiles after filters and window padding. */
+.results,.window[data-app=dual] .pane{container:catalog / inline-size}
+@container catalog (min-width:970px){
+ .cards.grid,.cards.duo{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 .tabs{flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .tabs button{font-size:13px;height:34px}
 .repo{padding:6px;display:flex;flex-direction:column;container-type:inline-size}
