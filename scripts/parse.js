@@ -1,4 +1,4 @@
-import {defaults,safeUrl,videoPreview} from '../lib.js'
+import {defaults,safeUrl,videoPreview,storyImageUrl} from '../lib.js'
 
 // Only narrow the bundled general-interest feeds. A valid feed can have a
 // quiet week with no handheld stories, so filter after validating the XML.
@@ -19,6 +19,68 @@ function decode(s){
 function field(xml,tag) {
   const raw = xml.match(new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+tag+'>','i'))?.[1]||''
   return decode(raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim()
+}
+function attributes(tag){
+  const attrs=Object.create(null)
+  for(const [,name,value] of tag.matchAll(/\s([\w:-]+)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/g)){
+    attrs[name.toLowerCase()]=decode(/^["']/.test(value)?value.slice(1,-1):value)
+  }
+  return attrs
+}
+function imageLink(raw,base){
+  if(!raw||!raw.trim()||/^[?#]/.test(raw))return ''
+  try{return storyImageUrl(new URL(raw.trim(),base).href)}catch{return ''}
+}
+function small(a){
+  return [a.width,a.height].some(size=>/^\d+(px)?$/.test(size)&&parseInt(size,10)<48)
+}
+function inlineImage(html,base,preferred=''){
+  for(const [tag] of html.matchAll(/<img\s[^>]*>/gi)){
+    const a=attributes(tag)
+    if(small(a)||/avatar|emoji|__icon|site-logo|tracking/i.test(a.class))continue
+    const src=imageLink(a['data-src'],base)||imageLink(a['data-lazy-src'],base)||imageLink(a.src,base)
+    // Use a publisher-supplied smaller variant of this same photo, never
+    // a different inline photo in place of the featured one.
+    const sizes=a['data-srcset']||a.srcset||''
+    const variants=Array.from(sizes.matchAll(/(?:^|,\s*)(\S+)\s+(\d+)w\b/g),
+      ([,url,width])=>({url:imageLink(url,base),width:Number(width)}))
+    if(preferred&&src!==preferred&&!variants.some(v=>v.url===preferred))continue
+    const smallPhoto=variants.filter(v=>v.url&&v.width>=240&&v.width<=640).sort((a,b)=>a.width-b.width)[0]
+    if(smallPhoto)return smallPhoto.url
+    if(src)return src
+  }
+  return preferred
+}
+export function feedImage(entry,base){
+  let image=''
+  for(const [tag,type] of entry.matchAll(/<(media:thumbnail|media:content|enclosure|link|itunes:image)\s[^>]*>/gi)){
+    const a=attributes(tag),kind=type.toLowerCase()
+    if(small(a)||kind==='link'&&a.rel!=='enclosure')continue
+    const src=imageLink(a.url||a.href,base)
+    if(!src)continue
+    if(kind==='media:thumbnail')return src
+    if(kind==='itunes:image'||a.medium==='image'||/^image\//i.test(a.type)||
+      (!a.type&&!a.medium&&/\.(?:jpe?g|png|gif|avif|webp)(?:[?#]|$)/i.test(src)))image||=src
+  }
+  // RSS descriptions may contain escaped HTML, plain HTML or a CDATA block.
+  const raw=field(entry,'featured_image')||field(entry,'image')
+  if(!image&&/^https?:\/\//i.test(raw))image=imageLink(raw,base)
+  if(image&&!/srcset=/i.test(entry))return image
+  return inlineImage(entry.replace(/&lt;img\b.*?&gt;/gi,decode),base,image)
+}
+export function articleImage(html,base){
+  let card=''
+  for(const [tag] of html.matchAll(/<(?:meta|link)\s[^>]*>/gi)){
+    const a=attributes(tag)
+    const name=(a.property||a.name||a.rel||'').toLowerCase()
+    if(!/^(?:og:image(?::(?:secure_)?url)?|twitter:image(?::src)?|image_src)$/.test(name))continue
+    const src=imageLink(a.content||a.href,base)
+    if(!src)continue
+    if(name.startsWith('og:'))return src
+    card||=src
+  }
+  const article=html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1]
+  return card||(article?inlineImage(article,base):'')
 }
 export function readScore(body) {
   const found = body.match(/class="cb-tbl-value">([\d.]+)</)?.[1] ||
@@ -75,7 +137,6 @@ export function parseFeed(xml,base){
       const url=safeUrl(new URL(link,base).href)
       if(!url)continue
       const item={title,url,date:new Date(date).toISOString(),score:readScore(entry)}
-      const poster=entry.match(/<media:thumbnail\b[^>]*?\surl\s*=\s*["']([^"']+)["']/i)?.[1]
       const video=videoPreview(url)
       if(video){
         const views=entry.match(/<media:statistics\b[^>]*\sviews\s*=\s*["'](\d+)["']/i)?.[1]
@@ -87,10 +148,8 @@ export function parseFeed(xml,base){
       }
       const comments=field(entry,'slash:comments')
       if(/^\d+$/.test(comments)&&Number.isSafeInteger(Number(comments)))item.comments=Number(comments)
-      if(poster&&video?.thumbnail===''){
-        const thumbnail=safeUrl(decode(poster))
-        if(thumbnail)item.thumbnail=thumbnail
-      }
+      const thumbnail=!video?.thumbnail&&feedImage(entry,url)
+      if(thumbnail)item.thumbnail=thumbnail
       items.push(item)
     } catch {}
   }

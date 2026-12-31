@@ -361,8 +361,8 @@ input[type=checkbox]:checked+.icon{display:block;color:white}
 .directory-meta{margin:0 0 12px;color:var(--muted);font-size:13px}
 .directory-meta strong{color:var(--fg)}
 .story-thumb{width:76px;height:56px;object-fit:contain;background:var(--tint);padding:3px;box-shadow:var(--inset);flex:none}
-.video-preview{position:relative;display:grid;place-items:center;flex:none;width:112px;aspect-ratio:16/9;background:var(--tint);box-shadow:var(--inset)}
-.video-preview img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover}
+.video-preview,.article-preview{position:relative;display:grid;place-items:center;flex:none;width:112px;aspect-ratio:16/9;background:var(--tint);box-shadow:var(--inset);color:var(--accent)}
+.video-preview img,.article-preview img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;background:var(--tint)}
 .video-preview .sprite{width:28px;height:28px}
 .video-preview img+.sprite{position:absolute;bottom:4px;left:4px;width:23px;height:20px;padding:1px;background:#11101bde}
 .story p{color:var(--muted);margin-top:4px}
@@ -669,7 +669,7 @@ thead th{text-align:center;vertical-align:bottom}
  .highlights>.highlight{grid-column:1/-1}
 }
 @container (max-width:875px){
- .highlight .video-preview{width:88px}
+ .highlight :is(.video-preview,.article-preview){width:88px}
  .highlight h3{font-size:16px}
 }
 .device-tools,.change-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}
@@ -755,7 +755,7 @@ thead th{text-align:center;vertical-align:bottom}
  .source .status{margin:0}
  .story .tag,.story-icon{display:none}
  .story-thumb{width:52px;height:48px}
- .video-preview{width:80px}
+ .video-preview,.article-preview{width:80px}
  .directory-tools select{flex:auto}
  .story h3{font-size:15px}
  .pad{padding:15px}
@@ -850,7 +850,7 @@ thead th{text-align:center;vertical-align:bottom}
  .add-device span{display:none}
 }
 @container desktop-window (max-width:700px){
- .video-preview{width:80px}
+ .video-preview,.article-preview{width:80px}
  .story .tag{display:none}
  .layout{display:block}
  .mobile{display:inline-flex!important}

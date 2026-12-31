@@ -3,6 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {withAutomaticReviews,usesFeed,defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList,retailerList} from '../lib.js'
 import {parseFeed,offers,readScore,discover} from './parse.js'
 import {download} from './download.js'
+import {fillThumbnails} from './community-thumbnails.js'
 import {accessoryMakers,defaultStores,makers} from '../shopping.js'
 import {loadStore,storeSnapshot} from './shopping.js'
 import {accessories} from './accessories.js'
@@ -81,6 +82,9 @@ for(let i=0;i<articles.length;i+=3)await Promise.all(articles.slice(i,i+3).map(a
   }catch{console.warn('No rating available for',url)}
 }))
 for(let i=0;i<feedsToRefresh.length;i+=4)await Promise.all(feedsToRefresh.slice(i,i+4).map(refreshPublisher))
+const thumbnails=fillThumbnails(news,feedsToRefresh,{
+  previous:prev.news,cache:await read('data/community-thumbnails.json').catch(()=>({}))
+}).catch(error=>console.warn('Community thumbnail lookup failed:',error.message))
 const stores=retailerList(shared.retailers??defaultStores).filter(s=>s.url!==steamStore.url)
 const feeds=new Map()
 async function inventory({url:root}){
@@ -138,6 +142,7 @@ try{
   benchmarks=await refreshBenchmarks([...catalog,...systems],benchmarks)
   console.log('Benchmark cache:',Object.keys(benchmarks).length,'entries')
 }catch{console.warn('Benchmark refresh failed. Keeping previous results.')}
+console.log('Community article thumbnail lookups:',await thumbnails)
 await writeFile('latest.json',JSON.stringify({news,stock,shopping,ratings,reviewChecks,checks,addresses,extra:[...extra.values()].map(withAutomaticReviews),benchmarks,chipHints,updated:now})+'\n')
 console.log('Refreshed',Object.values(checks).filter(t=>t===now).length,'feeds and',Object.keys(stock).length,'offers.',extra.size,'new handhelds tracked.')
 

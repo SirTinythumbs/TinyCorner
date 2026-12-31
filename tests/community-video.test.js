@@ -32,13 +32,13 @@ test('other video hosts and direct video files get a play icon even without a us
   }
 })
 
-test('feed imports keep safe media thumbnails for video links without storing article or redundant YouTube images',()=>{
+test('feed imports keep safe article and video thumbnails without storing redundant YouTube images',()=>{
   const parse=(url,image='https://img.example.org/video.jpg?w=320&amp;h=180')=>parseFeed(
     `<item><title>First look</title><link>${url}</link><pubDate>2026-01-01</pubDate>
       <media:thumbnail width="320" url="${image}"/></item>`,'https://example.org/feed')[0]
   const video=parse('https://vimeo.com/123')
   assert.equal(videoPreview(video.url,video.thumbnail).thumbnail,'https://img.example.org/video.jpg?w=320&h=180')
   assert.equal(parse(video.url,'http://img.example.org/video.jpg').thumbnail,undefined)
-  assert.equal(parse('https://example.org/post').thumbnail,undefined)
+  assert.equal(parse('https://example.org/post').thumbnail,video.thumbnail)
   assert.equal(parse('https://youtu.be/aB3_Cd-Ef01').thumbnail,undefined)
 })

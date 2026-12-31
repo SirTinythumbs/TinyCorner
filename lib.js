@@ -68,6 +68,22 @@ export const safeUrl = str => {
   } catch {}
   return ''
 }
+// Publisher images are loaded by visitors' browsers. Only use public HTTPS
+// domain names, and ignore the common RSS tracking pixels and site graphics.
+export function storyImageUrl(raw){
+  if(typeof raw!=='string'||!raw)return ''
+  const href=safeUrl(raw)
+  if(!href)return ''
+  const {hostname,pathname,searchParams}=new URL(href)
+  if([...searchParams.keys()].some(key=>/^(?:jwt|token|access_token|signature|x-amz-signature|x-goog-signature|api_key|apikey)$/i.test(key)))return ''
+  if(hostname==='camo.githubusercontent.com'||hostname==='img.shields.io')return ''
+  if(!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(hostname)||
+     /(?:^|\.)(?:internal|localhost|local|lan|home|invalid|test|arpa|gravatar\.com|doubleclick\.net|google-analytics\.com|avatars\.githubusercontent\.com|pixel\.wp\.com|stats\.wp\.com)$/i.test(hostname))return ''
+  if(/(?:^|[\/_.-])(?:avatar|favicon|logo|emoji|smilies|sprite|spacer|tracking|1x1|placeholder|transparent|blank|gravatar)(?:[\/_.-]|$)|\/pixel(?:\.|$)|\.(?:svg|ico|mp4|mp3|webm|mov|pdf)$/i.test(pathname))return ''
+  // Future's feeds specify desktop-width images even for media:thumbnail.
+  if(hostname==='cdn.mos.cms.futurecdn.net')return href.replace(/-\d{4}-80\.(jpe?g|png|webp)$/i,'-320-80.$1')
+  return href
+}
 // Derive previews from the destination so older cached stories work too.
 export function youtubeId(url){
   const href=safeUrl(url)

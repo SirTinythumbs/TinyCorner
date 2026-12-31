@@ -21,7 +21,7 @@ import {createFinder,catalogFilter,catalogSettings} from './assets/find.js?v=8'
 import {frontViews} from './assets/front-views.js?v=photos9home3'
 import {readLive,preferredFeed,catalogView,visibleBookmarks} from './live.js?v=3'
 import {benchmarks,withChip} from './benchmarks.js?v=auto1'
-import { discoverDevices, deviceKey, combine, planRevert, defaults, safeUrl, videoPreview, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community18'
+import { discoverDevices, deviceKey, combine, planRevert, defaults, safeUrl, videoPreview, storyImageUrl, normalize, category, aggregate, isGuide, usesFeed, reviewMatch, sourceList, isNewListing, retailerList } from './lib.js?v=community19'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -484,7 +484,7 @@ function modelPhoto(d){
 }
 document.addEventListener('error',e=>{
   const img=e.target
-  if(img.matches?.('.video-preview img'))return img.remove()
+  if(img.matches?.('.video-preview img,.article-preview img'))return img.remove()
   if(img.matches?.('.accessory-photo')){
     img.outerHTML=`<div class="device placeholder" role="img" aria-label="${esc(img.alt)}">${sprite('Gamepad2')}</div>`
     return
@@ -1179,11 +1179,24 @@ function dual(main){
   main.querySelector('#app-source').onchange=e=>{appSource=e.target.value;draw()}
   draw()
 }
-function storyVideo(item){
-  const video=videoPreview(item.url,item.thumbnail)
-  if(!video)return ''
-  const image=video.thumbnail?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(video.thumbnail)}">`:''
-  return `<div class="video-preview"><span class="sr-only">Video · </span>${image}${sprite('Play')}</div>`
+// Older saved feeds predate image discovery. Load their URL index only when
+// Community opens, keeping it out of the catalog and browser storage.
+let storyImages
+function loadStoryImages(){
+  if(storyImages)return
+  storyImages={}
+  fetch(asset('data/community-thumbnails.json')).then(r=>r.ok?r.json():{}).then(images=>{
+    storyImages=images
+    desktop.app('community')?.render()
+  }).catch(()=>{})
+}
+function storyMedia(item,symbol='Newspaper'){
+  const poster=storyImageUrl(item.thumbnail)||storyImageUrl(storyImages[item.url])
+  const video=videoPreview(item.url,poster)
+  const src=video?video.thumbnail:poster
+  const image=src?`<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(src)}">`:''
+  if(video)return `<div class="video-preview"><span class="sr-only">Video · </span>${image}${sprite('Play')}</div>`
+  return image?`<div class="article-preview">${icon(symbol,22)}${image}</div>`:''
 }
 function feedEntry(item,body,cl){
   const kind=videoPreview(item.url)?'video':item.app?'project':'article'
@@ -1200,10 +1213,11 @@ function storyHighlight({label,icon:symbol,item,coverage}){
     coverage>1?coverage+' sources on this topic':item.comments?item.comments+(item.comments===1?' comment':' comments'):''
   return feedEntry(item,`
     ${heading}
-    <div class="highlight-title">${storyVideo(item)}<h3>${esc(item.title)}</h3></div>
+    <div class="highlight-title">${storyMedia(item,symbol)}<h3>${esc(item.title)}</h3></div>
     <small>${esc(sourcesById(item.source).name)} · ${date(item.date)}${metric?`<strong>${esc(metric)}</strong>`:''}</small>`,'panel highlight')
 }
 function community(main){
+  loadStoryImages()
   const dualOnly=topic==='Dual Screen'
   if(dualOnly)loadAppMedia()
   const stories=articles()
@@ -1224,8 +1238,8 @@ function community(main){
     main.querySelector('[role=status]').textContent=results.length+(results.length===1?' result':' results')
     main.querySelector('.news').innerHTML=results.map(item=>{
       const src=item.app&&appImage(item.app)
-      const preview=item.app?(src?`<img class="story-thumb" loading="lazy" alt="" src="${src}">`:''):storyVideo(item)
       const symbol=item.app?appSymbols[item.category]:({Announcements:'Radio',Features:'Cpu',Reviews:'Star',Guides:'BookOpen'})[item.category]||'Newspaper'
+      const preview=item.app?(src?`<img class="story-thumb" loading="lazy" alt="" src="${src}">`:''):storyMedia(item,symbol)
       return feedEntry(item,`${preview||`<div class="story-icon">${icon(symbol,22)}</div>`}
         <div><small>${esc(source(item))} · ${item.app?(item.app.date?'Listed '+esc(item.app.date):'Directory'):date(item.date)}</small><h3>${esc(item.title)}</h3>${item.app?`<p>${esc(item.app.desc)}</p>`:''}</div>
         <span class="tag">${esc(item.category)}</span>`,'story')
@@ -1344,8 +1358,14 @@ async function syncSource(s){
     // Keep the configured address stable across automatic discoveries.
     const seen=new Map()
     const bundled=defaults.find(def=>def.id===s.id)?.feed===s.feed?seed[s.id]:[]
-    for(const a of [...items,...((feeds[s.id]?.address===address?feeds[s.id].items:null)||bundled||[])]){
-      if(!seen.has(a.url))seen.set(a.url,a)
+    const previous=feeds[s.id]?.address===address?feeds[s.id].items:null
+    const scheduled=current.addresses?.[s.id]===address?current.news?.[s.id]:null
+    const posters=new Map()
+    for(const a of [...(previous||[]),...(scheduled||[])])if(a.thumbnail)posters.set(a.url,a.thumbnail)
+    for(const a of [...items,...(previous||bundled||[])]){
+      if(seen.has(a.url))continue
+      const savedImage=posters.get(a.url)
+      seen.set(a.url,!a.thumbnail&&savedImage?{...a,thumbnail:savedImage}:a)
     }
     feeds[s.id]={address,checked:checked||new Date().toISOString(),status:'ok',items:[...seen.values()].slice(0,90)}
 
