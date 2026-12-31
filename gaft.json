@@ -1,7 +1,18 @@
 {
-  "checked": "2026-12-30T23:42:11.137Z",
-  "gaftChecked": "2026-12-30T23:42:11.137Z",
+  "checked": "2026-12-31T04:28:16.654Z",
+  "gaftChecked": "2026-12-31T04:28:16.654Z",
   "entries": [
+    {
+      "slug": "ico-dual-screen",
+      "name": "ICO Dual Screen",
+      "type": "Games",
+      "repo": "SirTobyGirl/ICO-Dual-Screen",
+      "date": "2026-12-31",
+      "desc": "ps2 · action adventure · port · online",
+      "tags": "ps2 action adventure port online",
+      "preview": "https://andreyvelsk.github.io/GAFT/content/ico-dual-screen/preview.webp",
+      "verified": "2026-12-31T04:28:16.654Z"
+    },
     {
       "slug": "elden-ds",
       "name": "Elden DS",
@@ -1571,7 +1582,7 @@
   ],
   "feeds": {
     "codm": {
-      "checked": "2026-12-30T23:42:11.137Z",
+      "checked": "2026-12-31T04:28:16.654Z",
       "entries": [
         {
           "name": "eden duo companions",
@@ -2767,7 +2778,7 @@
       ]
     },
     "thor": {
-      "checked": "2026-12-30T23:42:11.137Z",
+      "checked": "2026-12-31T04:28:16.654Z",
       "entries": [
         {
           "name": "Azahar",
@@ -2937,7 +2948,7 @@
       ]
     },
     "recomps": {
-      "checked": "2026-12-30T23:42:11.137Z",
+      "checked": "2026-12-31T04:28:16.654Z",
       "entries": [
         {
           "name": "The Legend of Zelda: The Minish Cap",
