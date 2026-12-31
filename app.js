@@ -12,7 +12,7 @@ import {mountGallery,variantListings,renderVariants,selectedOffer,bookmarkVarian
 import {cardArtwork} from './assets/backdrops.js?v=photos6'
 import {icon,sprite} from './assets/icons.js?v=split1-star1'
 import {communityHighlights} from './assets/community-highlights.js?v=2'
-import {mountDesktop} from './assets/desktop.js?v=fun9-split1-star1-wrap1'
+import {mountDesktop} from './assets/desktop.js?v=fun9-split1-star1-wrap1-modes1-clock2'
 import {createViewer,viewerId} from './assets/reader.js?v=6'
 import {createFunZone,createGamePlayer} from './assets/fun-zone.js?v=38-display'
 import {createFinder,catalogFilter,catalogSettings} from './assets/find.js?v=7'

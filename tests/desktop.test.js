@@ -51,6 +51,22 @@ test('reload preserves taskbar order, focused app, minimized windows and full sc
   assert.equal(saved.full,true)
 })
 
+test('desktop maximization stays per window, independent of tabbed full screen',()=>{
+  const consoles={id:'consoles',maximized:true,minimized:true}
+  const community={id:'community'}
+  const order=[consoles,community]
+  const windows=new Map(order.map(win=>[win.id,win]))
+  for(const full of [true,false]){
+    const state=desktopState(windows,order,full)
+    const saved=restoreDesktop(state,apps)
+    assert.deepEqual([...saved.maximized],['consoles'])
+    assert.equal(saved.active,'community')
+    assert.equal(saved.full,full)
+    delete state.maximized
+    assert.equal(restoreDesktop(state,apps).maximized.size,0)
+  }
+})
+
 test('an empty desktop stays empty and minimized apps remain inactive',()=>{
   const empty=restoreDesktop(desktopState(new Map(),[],false),apps)
   assert.deepEqual(empty.tasks,[])

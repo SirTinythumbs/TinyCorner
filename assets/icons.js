@@ -57,6 +57,7 @@ sheet.StockUnavailable=sheet.X
 // Window controls use the frame and marks from the PIXX close button.
 sheet.Close=sheet.X.split(' ').slice(3,10).map(row=>(parseInt(row,16)&0xff8).toString(16)).join(' ')
 sheet.Maximize=sheet.X.split(' ').map((row,i)=>i<2||i===12?'1fff':'1001').join(' ')
+sheet.Restore='3ff 3ff 201 201 1ff9 1ff9 1009 1009 100f 1008 1008 1008 1ff8'
 sheet.Minimize='0 0 0 0 0 0 0 0 0 0 0 1ff8 1ff8'
 // Separate the PIXX window frame into four corners, reversed for restore.
 sheet.Expand='3e1f 3e1f 3003 3003 3003 0 0 0 0 3003 3003 3003 3e1f 3e1f'

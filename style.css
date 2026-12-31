@@ -65,6 +65,7 @@ select option{background:var(--soft);color:var(--fg)}
 ::-webkit-scrollbar-thumb{background:var(--bg);box-shadow:var(--raised);min-height:28px}
 ::-webkit-scrollbar-corner{background:var(--bg)}
 #workspace{height:calc(100dvh - var(--task));position:relative;overflow:hidden;background:var(--purple)}
+#workspace.fullscreen{--task:0px}
 .shortcuts{
  position:absolute;inset:0 auto 0 0;width:max-content;padding-block:clamp(14px,3.3vh,38px);
  display:grid;grid-auto-flow:column;grid-auto-columns:var(--gutter);
@@ -136,6 +137,7 @@ select option{background:var(--soft);color:var(--fg)}
 .resize-edge:is(.e,.ne,.se){right:0}
 .titlebar{display:flex;align-items:center;gap:9px;flex:none;background:var(--caption);color:#fff;min-height:35px;padding:4px 5px 4px 9px;user-select:none}
 .window>.titlebar{cursor:move;touch-action:none}
+.window.maximized>.titlebar{cursor:default}
 .titlebar .sprite{width:25px;height:25px}
 .titlebar strong{font:700 15px/1.35 var(--pixel);margin-right:auto}
 .caption-buttons{display:flex;gap:2px}
@@ -152,7 +154,7 @@ select option{background:var(--soft);color:var(--fg)}
 .saved b{font-weight:500;font-size:12px}
 .saved b:before{content:'('}.saved b:after{content:')'}
 .pane{flex:1;min-height:0;overflow:auto;margin:-2px 6px 0;padding:var(--pad);background:var(--panel);box-shadow:var(--raised);overscroll-behavior:contain;scroll-padding:14px}
-.window:not(.maximized) .pane{margin-top:6px}
+.window:not(.tabbed) .pane{margin-top:6px}
 .pane:focus-visible{outline-offset:-4px}
 .statusbar{display:flex;gap:4px;margin:6px 3px 0;font-size:12px;flex:none;color:var(--sub)}
 .statusbar>*{min-height:25px;box-shadow:var(--etched);display:flex;align-items:center;gap:6px;padding:3px 10px}
@@ -166,8 +168,12 @@ select option{background:var(--soft);color:var(--fg)}
 .taskbar .sprite{width:24px;height:24px}
 .taskbar #start{font:700 17px Tahoma,'DM Sans',sans-serif;gap:6px;padding-left:8px}
 .taskbar :is(#find,#fullscreen){width:38px;padding:0;flex:none}
-.taskbar #fullscreen{display:grid;place-items:center}
-.taskbar #fullscreen .icon{width:18px;height:18px;display:block}
+#fullscreen{display:grid;place-items:center}
+#fullscreen .icon{width:18px;height:18px;display:block}
+.statusbar #fullscreen{width:32px;flex:none;padding:0;background:var(--bg);box-shadow:var(--raised)}
+.statusbar #fullscreen:hover{background:var(--hover)}
+.statusbar #fullscreen:active{box-shadow:var(--inset)}
+.fullscreen #mobile-find{display:flex;flex:none;background:var(--bg);box-shadow:var(--raised);width:38px;height:36px;margin-right:3px}
 .taskbar #find .icon{width:22px;height:22px}
 .divider{width:2px;background:var(--lo);border-right:1px solid var(--hi);margin:1px 4px}
 .tasks{display:flex;gap:4px;flex:1;min-width:0}
@@ -182,10 +188,11 @@ select option{background:var(--soft);color:var(--fg)}
  .tasks .task{padding:0 4px;font-size:11px;gap:3px}
  .tasks .sprite{width:16px;height:16px}
  .tasks{gap:2px}
- .system-tray time{display:none}
 }
 .task[aria-pressed=true]{color:var(--fg);background:repeating-conic-gradient(var(--panel) 0 25%,var(--bright) 0 50%) 0 0/3px 3px}
 .system-tray{display:flex;align-items:center;margin-left:auto;padding-inline:5px 11px;gap:8px;box-shadow:var(--etched);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.system-tray time{display:grid;text-align:center;line-height:15px;min-width:66px}
+.system-tray .clock-date{font-size:12px}
 .system-tray .square{box-shadow:none;background:none}
 :root[data-theme=light] .system-tray .tools .icon{color:#626271}
 #start-menu{position:fixed;bottom:calc(var(--task) - 2px);left:5px;z-index:16;display:flex;width:min(350px,calc(100% - 10px));max-height:calc(100dvh - var(--task) - 6px)}
@@ -982,7 +989,7 @@ thead th{text-align:center;vertical-align:bottom}
 .viewer-popout{display:flex;align-items:center;justify-content:center}
 .caption-buttons .viewer-popout{width:24px;height:23px;cursor:pointer}
 .viewer-popout:hover{background:var(--hover)}
-.window:not(.maximized) :is(.viewer-bar,.statusbar) .viewer-popout{display:none}
+.window:not(.tabbed) :is(.viewer-bar,.statusbar) .viewer-popout{display:none}
 .statusbar .viewer-popout{margin-left:auto;height:26px;padding:0}
 .viewer-content{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;box-shadow:var(--inset);background:var(--soft);scrollbar-gutter:stable}
 .viewer-content:focus-visible{outline-offset:-4px}
@@ -1057,11 +1064,11 @@ thead th{text-align:center;vertical-align:bottom}
 .window[data-app=game]:not(.maximized){width:min(940px,calc(100% - var(--gutter) - 36px));height:min(760px,calc(100% - 65px))}
 .window[data-app=game] .pane{padding:7px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
 .window[data-app=game]>.titlebar{container:game-title / inline-size}
-.window[data-app=game].maximized>.titlebar{cursor:default;margin:3px 4px 5px;touch-action:auto}
-.window[data-app=game].maximized .caption-buttons,.game-actions:empty{display:none}
-.window[data-app=game].maximized:has(.snes-playing,.game-display) .caption-buttons{display:flex}
-.window[data-app=game].maximized .caption-buttons button:not(.exit){display:none}
-.window[data-app=game].maximized .exit{width:32px;height:32px;margin:0}
+.window[data-app=game].tabbed>.titlebar{cursor:default;margin:3px 4px 5px;touch-action:auto}
+.window[data-app=game].tabbed .caption-buttons,.game-actions:empty{display:none}
+.window[data-app=game].tabbed:has(.snes-playing,.game-display) .caption-buttons{display:flex}
+.window[data-app=game].tabbed .caption-buttons button:not(.exit){display:none}
+.window[data-app=game].tabbed .exit{width:32px;height:32px;margin:0}
 .window[data-app=game] .titlebar strong{min-width:0;overflow-wrap:anywhere}
 .window[data-app=game] .titlebar small{font:400 13px/1.3 Tahoma,'DM Sans',sans-serif}
 .game-actions{display:flex;gap:4px;flex:none}
