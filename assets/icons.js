@@ -8,6 +8,7 @@
  * controls without an exact match. Colors inherit from the interface.
  */
 const sheet={
+  BarChart:'7 7 7 e7 e7 e7 1ce7 1ce7 1ce7 1ce7 1ce7 0 7fff',
   // PIXX split controllers, with the two buttons on opposite ends.
   SplitControllers:'e1c 1122 2121 2129 2121 2121 2121 2121 2121 2121 2121 2921 2121 1122 e1c',
   DualScreen:'3fff 2001 2001 2001 2001 2001 3fff 0 0 3fff 2001 2001 2001 2001 2001 3fff',
@@ -57,6 +58,7 @@ sheet.StockUnavailable=sheet.X
 // Window controls use the frame and marks from the PIXX close button.
 sheet.Close=sheet.X.split(' ').slice(3,10).map(row=>(parseInt(row,16)&0xff8).toString(16)).join(' ')
 sheet.Maximize=sheet.X.split(' ').map((row,i)=>i<2||i===12?'1fff':'1001').join(' ')
+sheet.Restore='3ff 3ff 201 201 1ff9 1ff9 1009 1009 100f 1008 1008 1008 1ff8'
 sheet.Minimize='0 0 0 0 0 0 0 0 0 0 0 1ff8 1ff8'
 // Separate the PIXX window frame into four corners, reversed for restore.
 sheet.Expand='3e1f 3e1f 3003 3003 3003 0 0 0 0 3003 3003 3003 3e1f 3e1f'

@@ -1,4 +1,4 @@
-import {icon,sprite} from './icons.js?v=split1-star1'
+import {icon,sprite} from './icons.js?v=split1-star1-restore1'
 
 const windowKey=id=>'window.'+id
 const minWidth=400,minHeight=235
@@ -27,6 +27,7 @@ export function desktopState(windows,order,full){
     tasks:[...windows.keys()],
     stack:order.map(win=>win.id),
     minimized:order.filter(win=>win.minimized).map(win=>win.id),
+    maximized:order.filter(win=>win.maximized).map(win=>win.id),
     full
   }
 }
@@ -38,8 +39,9 @@ export function restoreDesktop(state,apps){
   const stack=[...new Set(state.stack.filter(id=>tasks.includes(id)))]
   if(stack.length!==tasks.length||(!tasks.length&&state.tasks.length))return
   const minimized=new Set(state.minimized)
+  const maximized=new Set(Array.isArray(state.maximized)?state.maximized.filter(id=>tasks.includes(id)):[])
   const active=stack.findLast(id=>!minimized.has(id))
-  return {tasks,stack,minimized,active,full:Boolean(active&&state.full===true)}
+  return {tasks,stack,minimized,maximized,active,full:Boolean(active&&state.full===true)}
 }
 
 const viewsKey='tt.windowViews'
@@ -76,7 +78,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   const windows=new Map()
   let order=[],current=null,full=false
   const launchers=[...items,['info','Info','Info'],['search','Search','Search']]
-  const viewers=[['reader','Newspaper','Reader'],['player','Play','TinyMediaPlayer'],['game','Gamepad2','TinyGamePlayer']]
+  const viewers=[['reader','Newspaper','Reader'],['player','Play','TinyMediaPlayer'],['game','Gamepad2','TinyGamePlayer'],['bamweb','Gamepad2','Bust-A-Move \u00b7 Launch']]
   const apps=[...launchers,...viewers]
   root.style.setProperty('--last-step',launchers.length-2)
   const link=([id,g,label])=>
@@ -96,7 +98,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       ${control('find','Search','Search Tinythumbs')}
       <div class="divider"></div>
       <div class="tasks"></div>
-      <div class="system-tray"><span class="tools"></span><time></time></div>
+      <div class="system-tray"><span class="tools"></span><time><span class="clock-time"></span><span class="clock-date"></span></time></div>
       ${control('fullscreen','Expand','Full screen')}
     </div>
     <section id="start-menu" aria-label="Start menu" hidden>
@@ -113,7 +115,8 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   const tabs=find('.window-tabs'),row=find('.tab-row'),parking=find('.parking')
   const start=find('#start'),menu=find('#start-menu'),tasks=find('.tasks')
   const input=find('#desktop-search input'),matches=find('.matches')
-  const shortcuts=find('.shortcuts'),clock=find('time'),tools=find('.tools')
+  const shortcuts=find('.shortcuts'),clock=find('.system-tray time'),tools=find('.tools')
+  const clockTime=find('.clock-time'),clockDate=find('.clock-date')
   // Reserve the actual shortcut columns without changing saved window geometry.
   let gutter=0
   function fitShortcuts(){
@@ -123,7 +126,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   }
   fitShortcuts()
   new ResizeObserver(fitShortcuts).observe(shortcuts)
-  const fullButton=find('#fullscreen'),mobileFind=find('#mobile-find')
+  const taskbar=find('.taskbar'),fullButton=find('#fullscreen'),mobileFind=find('#mobile-find')
   const savedTab=tabs.querySelector('[href="#saved"]')
   savedTab.classList.add('saved')
   savedTab.insertAdjacentHTML('beforeend','<b>0</b>')
@@ -172,7 +175,8 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   }
   function tick(){
     const now=new Date()
-    clock.textContent=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
+    clockTime.textContent=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
+    clockDate.textContent=now.toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'2-digit'})
     clock.title=now.toLocaleDateString(undefined,{dateStyle:'full'})
     clock.dateTime=now.toISOString()
     setTimeout(tick,60000-now.getTime()%60000)
@@ -184,6 +188,9 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
   }
   function layout(){
     const single=mobile.matches||full
+    const fullscreen=full&&!mobile.matches
+    root.classList.toggle('fullscreen',fullscreen)
+    taskbar.hidden=single
     shortcuts.inert=single
     // Cascade in opening order, independent of which task has focus.
     let step=0
@@ -193,7 +200,8 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       const hidden=win.minimized||(single&&!front)
       if(hidden&&!win.frame.hidden)win.pendingScroll=scrollPosition(win)
       win.frame.classList.toggle('active',front)
-      win.frame.classList.toggle('maximized',single&&front)
+      win.frame.classList.toggle('maximized',single||Boolean(win.maximized))
+      win.frame.classList.toggle('tabbed',single)
       win.frame.style.zIndex=order.indexOf(win)+1
       win.frame.hidden=hidden
       // Game actions live in the title bar even in the tabbed layout.
@@ -226,9 +234,11 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     const selected=tabs.querySelector('[aria-current]')
     if(single&&selected&&(selected.offsetLeft<tabs.scrollLeft||selected.offsetLeft+selected.offsetWidth>tabs.scrollLeft+tabs.clientWidth))
       tabs.scrollLeft=selected.offsetLeft
-    fullButton.title=full?'Restore window':'Full screen'
+    if(fullscreen)current.footer.insertBefore(fullButton,current.footer.querySelector('.about'))
+    else taskbar.append(fullButton)
+    fullButton.title=fullscreen?'Exit full screen':'Full screen'
     fullButton.setAttribute('aria-label',fullButton.title)
-    fullButton.innerHTML=icon(full?'Shrink':'Expand')
+    fullButton.innerHTML=icon(fullscreen?'Shrink':'Expand')
     updatePageTitle()
     // The history entry survives refresh without sharing open apps between tabs.
     history.replaceState({...history.state,ttDesktop:desktopState(windows,order,full)},'')
@@ -261,10 +271,10 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     if(win===current&&mobile.matches&&!order.some(other=>!other.minimized))return open('community','replace')
     if(win===current)activate(order.findLast(other=>!other.minimized)??null)
     else layout()
-    const focusTarget=current?.task||start
+    const focusTarget=mobile.matches?mobileFind:full?fullButton:current?.task||start
     focusTarget.focus({preventScroll:true})
   }
-  function changeSize(value){
+  function setFullscreen(value){
     if(mobile.matches)return
     if(!current)open(order.at(-1)?.id||'handhelds')
     full=value
@@ -273,11 +283,18 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     const target=(full&&tabs.querySelector('[aria-current]'))||fullButton
     target.focus({preventScroll:true})
   }
+  function setMaximized(win,value){
+    win.maximized=value
+    const button=win.bar.querySelector('.maximize')
+    button.title=value?'Restore':'Maximize'
+    button.setAttribute('aria-label',button.title+' '+win.name)
+    button.innerHTML=icon(value?'Restore':'Maximize')
+  }
   const bounds=frame=>({left:frame.offsetLeft,top:frame.offsetTop,width:frame.offsetWidth,height:frame.offsetHeight})
   // Untouched windows use the CSS cascade until closed or refreshed. Don't
   // overwrite a saved layout with a mobile, hidden or full-screen rectangle.
   function rememberDefault(win){
-    if(win.rect||full||mobile.matches||win.frame.hidden||!root.clientWidth||!root.clientHeight)return
+    if(win.rect||win.maximized||full||mobile.matches||win.frame.hidden||!root.clientWidth||!root.clientHeight)return
     win.rect=bounds(win.frame)
     if(!readWindow(win.id,read).rect)saveWindow(win,save)
   }
@@ -288,7 +305,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     catch{ /* Browsing still works if session storage is blocked. */ }
   })
   function fit(win){
-    if(full||mobile.matches||!root.clientWidth||win.frame.hidden)return
+    if(win.maximized||full||mobile.matches||!root.clientWidth||win.frame.hidden)return
     if(!win.rect&&win.fitContent)win.rect=bounds(win.frame)
     if(!win.rect)return
     const {left,top,width,height}=fitWindow(win,root.clientWidth,root.clientHeight,gutter)
@@ -319,13 +336,13 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       }
       handle.onpointerdown=e=>{
         moved=false
-        if(drag||e.button!==0||e.target.closest('button,a')||full||mobile.matches)return
+        if(drag||e.button!==0||e.target.closest('button,a')||win.maximized||full||mobile.matches)return
         if(!link)e.preventDefault()
         drag={id:e.pointerId,x:e.clientX,y:e.clientY,...bounds(frame)}
         handle.setPointerCapture(e.pointerId)
       }
       handle.onpointermove=e=>{
-        if(drag?.id!==e.pointerId||full||mobile.matches)return
+        if(drag?.id!==e.pointerId||win.maximized||full||mobile.matches)return
         const dx=e.clientX-drag.x,dy=e.clientY-drag.y
         if(link&&!moved&&Math.max(Math.abs(dx),Math.abs(dy))<5)return
         moved=true
@@ -371,7 +388,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
       frame.append(handle)
       bind(handle,edge)
       if(edge==='n'||edge==='s')handle.ondblclick=()=>{
-        if(full||mobile.matches)return
+        if(win.maximized||full||mobile.matches)return
         win.fitContent=null
         const {top,height,...horizontal}=bounds(frame)
         win.rect={...horizontal,...(win.restoreHeight||{top:0,height:root.clientHeight})}
@@ -424,8 +441,15 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     frame.addEventListener('focusin',raise)
     frame.querySelector('.minimize').onclick=()=>dismiss(win,false)
     frame.querySelector('.exit').onclick=()=>dismiss(win,true)
-    frame.querySelector('.maximize').onclick=()=>{if(current!==win)activate(win);changeSize(true)}
-    bar.ondblclick=e=>{if(!e.target.closest('button,a'))changeSize(true)}
+    function toggleMaximized(){
+      if(full||mobile.matches)return
+      if(current!==win)activate(win)
+      rememberDefault(win)
+      setMaximized(win,!win.maximized)
+      layout()
+    }
+    frame.querySelector('.maximize').onclick=toggleMaximized
+    bar.ondblclick=e=>{if(!e.target.closest('button,a'))toggleMaximized()}
     task.onclick=()=>win===current?dismiss(win,false):activate(win)
     windowControls(win)
     win.pendingScroll=view?.scroll
@@ -479,6 +503,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     for(const id of saved.tasks){
       const win=makeWindow(apps.find(app=>app[0]===id),views?.[id])
       win.minimized=saved.minimized.has(id)
+      if(saved.maximized.has(id))setMaximized(win,true)
     }
     order=saved.stack.map(id=>windows.get(id))
     full=saved.full
@@ -493,7 +518,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     document.querySelector('dialog[open]')?.close()
     open(a.hash.slice(1))
   })
-  fullButton.onclick=()=>changeSize(!full)
+  fullButton.onclick=()=>setFullscreen(!full)
   window.addEventListener('resize',()=>{
     palette.hidden=true
     fitShortcuts()
@@ -527,7 +552,7 @@ export function mountDesktop({items,search,onOpen,createApp,read,save}){
     if(root.hidden||document.querySelector('dialog[open]'))return
     if(e.key==='Escape'){
       if(!menu.hidden){hideMenu();(mobile.matches?mobileFind:start).focus()}
-      else if(full&&!document.body.classList.contains('filter-open'))changeSize(false)
+      else if(full&&!document.body.classList.contains('filter-open'))setFullscreen(false)
       return
     }
     const slash=e.key==='/'&&!e.target.closest('input,textarea,select')
