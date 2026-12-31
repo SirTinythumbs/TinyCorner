@@ -230,7 +230,7 @@ export function renderVariants(panel,d,{esc,price,link,option,stamp,icon,dropLab
   const choices=accessory=>listings.filter(o=>Boolean(o.accessory)===accessory).map(o=>option(o.url,o.name,state.url)).join('')
   const group=(label,items)=>items?`<optgroup label="${label}">${items}</optgroup>`:''
   panel.innerHTML=`<h4>Color &amp; configuration</h4><div class="variant-tools">
-    <select aria-label="Variant listing">${group('Handheld retailers',choices(false))}${group('Accessories',choices(true))}</select>
+    <select aria-label="Variant listing">${group(d.accessory?'Accessory retailers':d.home?'Console retailers':'Handheld retailers',choices(false))}${group('Accessories',choices(true))}</select>
     <label><input type="checkbox" ${state.onlyStock?'checked':''}> In stock only</label>
     </div><div class="variant-results"></div>`
   function draw(){

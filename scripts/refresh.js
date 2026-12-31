@@ -3,9 +3,10 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {withAutomaticReviews,usesFeed,defaults,announced,deviceKey,discoverDevices,reviewMatch,safeUrl,isNewListing,combine,sourceList,retailerList} from '../lib.js'
 import {parseFeed,offers,readScore,discover} from './parse.js'
 import {download} from './download.js'
-import {defaultStores,makers} from '../shopping.js'
+import {accessoryMakers,defaultStores,makers} from '../shopping.js'
 import {loadStore,storeSnapshot} from './shopping.js'
 import {accessories} from './accessories.js'
+import {accessoryReviewMatch} from '../assets/accessory-catalog.js'
 import {saveHistory} from './price-history.js'
 import {steamSnapshot,addHomeOffers} from './home-inventory.js'
 import {steamStore} from '../assets/home-stock.js'
@@ -16,6 +17,7 @@ import {refreshBenchmarks,productChip} from './benchmarks.js'
 const read=async path=>JSON.parse(await readFile(path,'utf8'))
 const shared=await read('data/overrides.json')
 const systems=homeModels(shared)
+const {products:accessoryModels}=await read('data/accessories.json')
 const base=combine(await read('data/devices.json'),[],shared.edits,[])
 const publishers=sourceList(shared.sources??defaults).filter(s=>s.active)
 const feedsToRefresh=publishers.filter(usesFeed)
@@ -56,8 +58,10 @@ async function refreshPublisher(s){
       d.chip=inferChip(fresh.find(a=>a.url===d.url)?.title)||'Unknown'
       extra.set(deviceKey(d),d)
     }
+    const reviewed=[...base,...extra.values(),...systems.filter(d=>!d.launchPrice)]
     for(const a of fresh){
-      if(!reviewMatch(a.title,[...base,...extra.values(),...systems.filter(d=>!d.launchPrice)])||ratings[a.url]||new URL(a.url).hostname!==new URL(s.url).hostname||s.url.includes('youtube.com'))continue
+      if(ratings[a.url]||new URL(a.url).hostname!==new URL(s.url).hostname||s.url.includes('youtube.com'))continue
+      if(!reviewMatch(a.title,reviewed)&&!accessoryReviewMatch(a.title,accessoryModels))continue
       try{
         const score=a.score??readScore((await download(a.url)).body)
         if(score!=null)ratings[a.url]={score,checked:Date.now()}
@@ -67,7 +71,7 @@ async function refreshPublisher(s){
 }
 // Curated hardware articles can be older than their publisher's RSS window.
 const reviewChecks={...prev.reviewChecks}
-const articles=systems.flatMap(d=>d.reviews).filter(r=>!r.url.includes('youtube.com')&&!ratings[r.url]&&
+const articles=[...systems,...accessoryModels].flatMap(d=>d.reviews).filter(r=>!r.url.includes('youtube.com')&&!ratings[r.url]&&
   !(Date.parse(now)-Date.parse(reviewChecks[r.url])<86400000))
 for(let i=0;i<articles.length;i+=3)await Promise.all(articles.slice(i,i+3).map(async({url})=>{
   reviewChecks[url]=now
@@ -95,7 +99,7 @@ async function inventory({url:root}){
         if(accessories.test(p.title))continue
         const model=announced(p.title,true)
         if(!model)continue
-        if(!isNewListing({...model,url},[...base,...systems]))continue
+        if(!isNewListing({...model,url},[...base,...systems,...accessoryModels]))continue
         const previous=extra.get(deviceKey(model))||[...extra.values()].find(d=>d.url===url)
         if(previous)extra.delete(deviceKey(previous))
         const chip=productChip(p)||previous?.chip||'Unknown'
@@ -108,7 +112,7 @@ async function inventory({url:root}){
     const rows=[...base,...extra.values()].filter(d=>new URL(d.url).hostname===host)
     Object.assign(stock,offers(data,rows))
     feeds.set(root,{partial:data.partial,products:data.products.map(({handle,title,variants,body_html,images})=>({
-      handle,title,variants,...(Object.hasOwn(makers,host)?{body_html,images}:{})
+      handle,title,variants,...(Object.hasOwn(makers,host)||Object.hasOwn(accessoryMakers,host)?{body_html,images}:{})
     }))})
   }catch(e){console.warn(host,e.message)}
 }
@@ -122,13 +126,13 @@ const catalog=combine(base,[...extra.values()],shared.edits,shared.removed)
   .map(d=>withChip(d,chipHints))
 const shopping=Object.fromEntries(stores.map(({url})=>{
   const feed=feeds.get(url),previous=prev.shopping?.[url]
-  const snapshot=storeSnapshot(url,feed,catalog,previous,now)
+  const snapshot=storeSnapshot(url,feed,catalog,previous,now,accessoryModels)
   return [url,addHomeOffers(url,feed,snapshot,previous,systems)]
 }))
 const steam=await steamSnapshot(load,prev.shopping?.[steamStore.url],now,systems)
 shopping[steamStore.url]=steam
 if(steam.failed)console.warn('Steam Machine inventory check failed')
-await saveHistory([...catalog,...systems],shopping,await read('data/price-seed.json'))
+await saveHistory([...catalog,...systems,...accessoryModels],shopping,await read('data/price-seed.json'))
 let benchmarks=prev.benchmarks||{}
 try{
   benchmarks=await refreshBenchmarks([...catalog,...systems],benchmarks)

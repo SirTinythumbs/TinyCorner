@@ -14,6 +14,7 @@ import {steamStore} from './assets/home-stock.js'
 import {steamSnapshot,addHomeOffers} from './scripts/home-inventory.js'
 
 const data = JSON.parse(await readFile(new URL('./data/devices.json',import.meta.url)))
+const {products:accessories}=JSON.parse(await readFile(new URL('./data/accessories.json',import.meta.url)))
 const {extra=[],news}=JSON.parse(await readFile(new URL('./latest.json',import.meta.url)).catch(()=>'{}'))
 const {edits,removed,sources}=JSON.parse(await readFile(new URL('./data/overrides.json',import.meta.url)))
 const publishers=sourceList(sources??defaults)
@@ -24,7 +25,7 @@ const catalog=combine(data,extra.filter(d=>isNewListing(d,data)),edits,removed)
 const review=thumbnailReview(catalog.filter(d=>safeUrl(d.image)||data.some(item=>item.id===d.id)),
   new URL('./thumbnail-redo.json',import.meta.url))
 const port=Number(process.env.PORT || (process.argv.includes('--port') ? process.argv[process.argv.indexOf('--port')+1] : 4317))
-const hosts=new Set(data.map(d=>new URL(d.url).hostname))
+const hosts=new Set([...data,...accessories].map(d=>new URL(d.url).hostname))
 const types={'.png':'image/png','.jpg':'image/jpeg','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.ttf':'font/ttf','.svg':'image/svg+xml','.txt':'text/plain'}
 const cartridges=new Set(snesGames.map(game=>'/assets/'+game.rom))
 const cache=new Map()
@@ -37,7 +38,7 @@ async function api(path,params){
   }
   if(path==='/api/market'){
     const source=params.get('source')
-    const available=[...catalog,...systems]
+    const available=[...catalog,...systems,...accessories]
     const device=available.find(d=>d.id===params.get('id')&&deviceKey(d)===params.get('model'))
     if(!device||!market.configured(source))return {status:'unconfigured'}
     return market.lookup(source,device,available)
@@ -59,7 +60,7 @@ async function api(path,params){
     const url='https://'+host+'/'
     const feed=await loadStore(url,load)
     return {stock:offers(feed,data.filter(d=>new URL(d.url).hostname===host)),
-      shopping:addHomeOffers(url,feed,storeSnapshot(url,feed,catalog,null,checked),null,systems)}
+      shopping:addHomeOffers(url,feed,storeSnapshot(url,feed,catalog,null,checked,accessories),null,systems)}
   }
   if(!['/api/feed','/api/rating'].includes(path))throw Error('Unknown request')
   let {body,url}=await download(params.get('url'))

@@ -1,0 +1,572 @@
+{
+  "checked": "2026-12-31T02:21:00Z",
+  "products": [
+    {
+      "id": "accessory-8bitdo-pro3",
+      "brand": "8BitDo",
+      "name": "Pro 3",
+      "form": "Controller",
+      "platforms": ["Android", "iOS", "Windows", "Switch", "Switch 2", "SteamOS", "macOS"],
+      "connections": ["Bluetooth", "2.4 GHz", "USB"],
+      "description": "Swap the magnetic face buttons to match the layout of the system you’re emulating. The included dock charges the controller between sessions.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-pro-3",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/10_acda695f-904b-4eb1-903c-dec78149fb1a.jpg?v=1760433854",
+      "price": 69.99,
+      "thumbnail": "accessory-8bitdo-pro3.jpg",
+      "colors": ["Orange", "Purple", "G Classic", "Gray"],
+      "related": ["accessory-8bitdo-pro-clip"],
+      "reviews": [
+        {
+          "publisher": "TechRadar",
+          "url": "https://www.techradar.com/gaming/8bitdo-pro-3-review",
+          "score": 10
+        },
+        {
+          "publisher": "GamesRadar+",
+          "url": "https://www.gamesradar.com/hardware/gaming-controllers/8bitdo-pro-3-review/",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "id": "accessory-gamesir-g8plus",
+      "brand": "GameSir",
+      "name": "G8 Plus",
+      "form": "Phone clamp controller",
+      "platforms": ["Android", "iOS", "Switch", "Windows"],
+      "connections": ["Bluetooth", "USB"],
+      "description": "This telescopic gamepad fits devices 120–215 mm long. It connects to phones over Bluetooth, leaving the charging port free.",
+      "url": "https://shop.gamesir.com/products/g8plus-bluetooth-mobile-controller",
+      "image": "https://shop.gamesir.com/cdn/shop/files/gamesir-g8-plus-bluetooth-stretchable-mobile-gamepad-3260059.png?v=1782903386",
+      "price": 79.99,
+      "thumbnail": "accessory-gamesir-g8plus.png",
+      "stock": "In stock",
+      "reviews": [
+        {
+          "publisher": "Android Central",
+          "url": "https://www.androidcentral.com/accessories/gamesir-g8-plus-review",
+          "score": 9
+        },
+        {
+          "publisher": "TechRadar",
+          "url": "https://www.techradar.com/gaming/gamesir-g8-plus-bluetooth-review",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-pro-clip",
+      "brand": "8BitDo",
+      "name": "Mobile Clip for Pro 2 & 3",
+      "form": "Phone mount",
+      "platforms": ["8BitDo Pro 2", "8BitDo Pro 3"],
+      "connections": ["Clip-on"],
+      "description": "Snap the mount onto a Pro 2 or Pro 3 to hold your phone above the gamepad. The controller is sold separately.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-mobile-gaming-clip-for-pro-2",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/7_dbb8219b-698f-49ac-a434-a59c15db2714.jpg?v=1759052923",
+      "price": 14.99,
+      "thumbnail": "accessory-8bitdo-pro-clip.jpg",
+      "reviews": [
+        {
+          "publisher": "Neiltendo Power",
+          "url": "https://www.youtube.com/watch?v=5SlYKHS4uP4"
+        }
+      ]
+    },
+    {
+      "id": "accessory-gamesir-pocket-taco",
+      "brand": "GameSir",
+      "name": "Pocket Taco",
+      "form": "Phone clamp controller",
+      "platforms": ["Android"],
+      "connections": ["Bluetooth"],
+      "description": "This hinged controller clips onto the bottom of a phone for portrait play. The Voltage Purple version has a D-pad, face buttons and shoulder controls.",
+      "url": "https://shop.gamesir.com/products/gamesir-pocket-taco-voltage-purple",
+      "image": "https://shop.gamesir.com/cdn/shop/files/gamesir-pocket-taco-voltage-purple-5713649.png?v=1782903313",
+      "price": 34.99,
+      "thumbnail": "accessory-gamesir-pocket-taco.png",
+      "stock": "In stock",
+      "reviews": [
+        {
+          "publisher": "Retro Handhelds",
+          "url": "https://retrohandhelds.gg/gamesir-pocket-taco-review/"
+        },
+        {
+          "publisher": "TechRadar",
+          "url": "https://www.techradar.com/gaming/mobile-gaming/i-fundamentally-dont-understand-who-the-gamesir-pocket-taco-is-for-and-after-testing-the-game-boy-style-clamshell-mobile-controller-im-not-sure-it-does-either",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "accessory-anbernic-p01",
+      "brand": "Anbernic",
+      "name": "RG P01",
+      "form": "Controller",
+      "platforms": ["Android", "iOS", "Windows", "Switch"],
+      "connections": ["Bluetooth", "2.4 GHz", "USB"],
+      "description": "Switch between a phone, a PC and a Switch with one gamepad. It has Hall effect sticks and analog triggers.",
+      "url": "https://anbernic.com/products/rg-p01",
+      "image": "https://anbernic.com/cdn/shop/files/9267a949a49d4c9d7fdbed703d124c33.jpg?v=1759139583",
+      "price": 12.99,
+      "thumbnail": "accessory-anbernic-p01.jpg",
+      "colors": ["Beige White", "Radiant Purple", "Black"],
+      "reviews": [
+        {
+          "publisher": "Retro Handhelds",
+          "url": "https://retrohandhelds.gg/anbernic-rg-p01-review/"
+        }
+      ]
+    },
+    {
+      "id": "accessory-retroid-dual",
+      "brand": "Retroid",
+      "name": "Dual Screen Add-on",
+      "form": "Display",
+      "platforms": ["Retroid Pocket 6", "Retroid Pocket 5", "Retroid Pocket 4 Pro", "Retroid Pocket Mini", "Retroid Pocket Mini V2"],
+      "connections": ["USB-C"],
+      "description": "Add a hinged 5.5-inch AMOLED display for dual-screen games. The included back clip holds the upper screen in place.",
+      "url": "https://www.goretroid.com/products/retroid-dual-screen-add-on",
+      "image": "https://www.goretroid.com/cdn/shop/files/84989edb6a7853d7f20aa3f5b695dec5.jpg?v=1778548033",
+      "price": 69,
+      "thumbnail": "accessory-retroid-dual.jpg",
+      "colors": ["Black", "Translucent White"],
+      "reviews": [
+        {
+          "publisher": "Retro Handhelds",
+          "url": "https://retrohandhelds.gg/retroid-dual-screen-add-on-review/"
+        },
+        {
+          "publisher": "Retro Game Corps",
+          "url": "https://www.youtube.com/watch?v=k1tmGSGN96g",
+          "kind": "Latency test"
+        }
+      ]
+    },
+    {
+      "id": "accessory-gamesir-x5-lite",
+      "brand": "GameSir",
+      "name": "X5 Lite",
+      "form": "Phone clamp controller",
+      "platforms": ["Android"],
+      "connections": ["USB-C"],
+      "description": "A telescopic controller with a built-in USB-C plug and Hall effect sticks. It fits phones 105–213 mm long.",
+      "url": "https://shop.gamesir.com/products/gamesir-x5-lite",
+      "image": "https://shop.gamesir.com/cdn/shop/files/gamesir-x5-lite-type-c-mobile-gaming-controller-5715719.png?v=1782903376",
+      "price": 34.99,
+      "thumbnail": "accessory-gamesir-x5-lite.png",
+      "stock": "In stock",
+      "colors": ["Wasabi", "Black"],
+      "related": ["accessory-gamesir-cooler"],
+      "reviews": [
+        {
+          "publisher": "Retro Handhelds",
+          "url": "https://retrohandhelds.gg/gamesir-x5-lite-review/"
+        },
+        {
+          "publisher": "TechRadar",
+          "url": "https://www.techradar.com/gaming/gaming-accessories/gamesir-x5-lite-review",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-sn30",
+      "brand": "8BitDo",
+      "name": "SN30 Pro",
+      "form": "Controller",
+      "platforms": ["Android", "iOS", "Windows", "Switch", "macOS"],
+      "connections": ["Bluetooth", "USB"],
+      "description": "A compact gamepad with a classic D-pad layout, twin analog sticks and four shoulder buttons. This listing has Hall effect sticks.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-sn30-pro-bluetooth-gamepad",
+      "image": "https://shop.8bitdo.com/cdn/shop/products/2_68e438d6-5ab8-4821-bde8-995e12606abe.jpg?v=1717468828",
+      "price": 44.99,
+      "thumbnail": "accessory-8bitdo-sn30.jpg",
+      "colors": ["Gray", "G Classic", "Crystal Purple", "Jade Green"],
+      "related": ["accessory-8bitdo-sn-clip"],
+      "reviews": [
+        {
+          "publisher": "Computer Games Hardware",
+          "url": "https://www.youtube.com/watch?v=Ygahu1071V8"
+        },
+        {
+          "publisher": "Laboratório do Pardall",
+          "url": "https://www.youtube.com/watch?v=kLEyKT5HK0I"
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-xbox-clip",
+      "brand": "8BitDo",
+      "name": "Mobile Clip for Xbox",
+      "form": "Phone mount",
+      "platforms": ["Xbox Wireless Controller", "Xbox Elite Controller"],
+      "connections": ["Clip-on"],
+      "description": "A folding mount with two adjustable joints. It holds phones 49–86 mm wide above an Xbox wireless controller.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-mobile-gaming-clip-for-xbox-controller",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/11_3a5b66fc-0f55-4d85-8f9b-8b30c249d2a1.jpg?v=1759115765",
+      "price": 14.99,
+      "thumbnail": "accessory-8bitdo-xbox-clip.jpg",
+      "reviews": [
+        {
+          "publisher": "Dadozy Gaming",
+          "url": "https://www.youtube.com/watch?v=p6E6HPxZLdg"
+        },
+        {
+          "publisher": "Budget Boxer",
+          "url": "https://www.youtube.com/watch?v=opNOQeF7Roo",
+          "kind": "Setup guide"
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-flip",
+      "brand": "8BitDo",
+      "name": "FlipPad",
+      "form": "Phone controller",
+      "platforms": ["Android", "iOS"],
+      "connections": ["USB-C"],
+      "description": "Plug the controller into the bottom of a USB-C phone and flip the buttons up over the screen for portrait games.",
+      "url": "https://shop.8bitdo.com/products/flippad",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/85JA-_-__02.jpg?v=1784000493",
+      "price": 29.99,
+      "thumbnail": "accessory-8bitdo-flip.jpg",
+      "colors": ["Black", "G Classic"],
+      "reviews": [
+        {
+          "publisher": "GamesRadar+",
+          "url": "https://www.gamesradar.com/hardware/retro/8bitdo-flippad-review/",
+          "score": 9
+        },
+        {
+          "publisher": "Retro Dodo",
+          "url": "https://retrododo.com/8bitdo-flippad-review/",
+          "score": 9.4
+        }
+      ]
+    },
+    {
+      "id": "accessory-anbernic-g01",
+      "brand": "Anbernic",
+      "name": "RG G01",
+      "form": "Controller",
+      "platforms": ["Android", "iOS", "Windows", "Linux", "Switch", "Switch 2"],
+      "connections": ["Bluetooth", "2.4 GHz", "USB"],
+      "description": "The built-in IPS screen lets you adjust controller settings without leaving your game. It also displays heart rate.",
+      "url": "https://anbernic.com/products/rg-g01",
+      "image": "https://anbernic.com/cdn/shop/files/ANBERNICRGG0101.jpg?v=1770102170",
+      "price": 34.99,
+      "thumbnail": "accessory-anbernic-g01.jpg",
+      "colors": ["White", "Yellow", "Black"],
+      "reviews": [
+        {
+          "publisher": "Retro Handhelds",
+          "url": "https://retrohandhelds.gg/anbernic-rg-g01-review"
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-adapter",
+      "brand": "8BitDo",
+      "name": "USB Wireless Adapter 2",
+      "form": "Adapter",
+      "platforms": ["Windows", "Switch", "macOS", "Steam Deck", "Raspberry Pi"],
+      "connections": ["USB", "Bluetooth"],
+      "description": "Pair a compatible Bluetooth gamepad with a USB host. The adapter supports controllers from Xbox, PlayStation, Nintendo and 8BitDo.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-usb-adapter-2",
+      "image": "https://shop.8bitdo.com/cdn/shop/products/1_ef1aeef6-d1ea-47b4-869e-ba925f8a84c4.webp?v=1705991295",
+      "price": 19.99,
+      "thumbnail": "accessory-8bitdo-adapter.jpg",
+      "colors": ["Black", "Brown"],
+      "reviews": [
+        {
+          "publisher": "Jaime Blake Reviews",
+          "url": "https://www.youtube.com/watch?v=m3Eyi0k8xVY"
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-pro2",
+      "brand": "8BitDo",
+      "name": "Pro 2",
+      "form": "Controller",
+      "platforms": ["Android", "iOS", "Windows", "Switch", "macOS", "Raspberry Pi"],
+      "connections": ["Bluetooth", "USB"],
+      "description": "Use the rear buttons for frequently used shortcuts and switch profiles between games. This model has Hall effect sticks.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-pro-2-bluetooth-controller",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/6_e755c724-8cbf-4990-94b7-170504b85197.jpg?v=1709278451",
+      "price": 49.99,
+      "thumbnail": "accessory-8bitdo-pro2.jpg",
+      "colors": ["Black", "Gray", "G Classic", "Transparent Blue", "Jade Green", "Translucent Purple"],
+      "related": ["accessory-8bitdo-pro-clip"],
+      "reviews": [
+        {
+          "publisher": "Android Central",
+          "url": "https://www.androidcentral.com/8bitdo-pro-2-review",
+          "score": 9
+        },
+        {
+          "publisher": "Computer Games Hardware",
+          "url": "https://www.youtube.com/watch?v=Ygahu1071V8"
+        }
+      ]
+    },
+    {
+      "id": "accessory-gamesir-x5s",
+      "brand": "GameSir",
+      "name": "X5s",
+      "form": "Phone clamp controller",
+      "platforms": ["Android", "iOS", "Switch", "Switch 2", "Windows"],
+      "connections": ["Bluetooth", "USB-C", "2.4 GHz"],
+      "description": "A telescopic wireless controller for devices 105–213 mm long. The optional 2.4 GHz receiver is sold separately.",
+      "url": "https://shop.gamesir.com/products/gamesir-x5s-wireless-mobile-game-controller",
+      "image": "https://shop.gamesir.com/cdn/shop/files/gamesir-x5s-wireless-mobile-game-controller-9030655.png?v=1782903324",
+      "price": 49.99,
+      "thumbnail": "accessory-gamesir-x5s.png",
+      "stock": "In stock",
+      "related": ["accessory-gamesir-cooler"],
+      "reviews": [
+        {
+          "publisher": "GamesRadar+",
+          "url": "https://www.gamesradar.com/hardware/gaming-controllers/gamesir-x5s-review/",
+          "score": 6
+        }
+      ]
+    },
+    {
+      "id": "accessory-gamesir-cooler",
+      "brand": "GameSir",
+      "name": "FX5 Lite Cooler",
+      "form": "Cooling",
+      "platforms": ["GameSir X5 Lite", "GameSir X5s"],
+      "connections": ["Clip-on", "USB power"],
+      "description": "Attach the fan to the sliding rail on an X5 controller. Three cooling speeds are available with a 5V/3A power supply.",
+      "url": "https://shop.gamesir.com/products/gamesir-fx5-lite-cooler",
+      "image": "https://shop.gamesir.com/cdn/shop/files/gamesir-fx5-lite-cooler-for-x5-series-controllers-5934775.png?v=1782903322",
+      "price": 25.99,
+      "thumbnail": "accessory-gamesir-cooler.png",
+      "stock": "In stock",
+      "reviews": [
+        {
+          "publisher": "ChocoAL14",
+          "url": "https://www.youtube.com/watch?v=CjMBNxxzjiE"
+        },
+        {
+          "publisher": "199X Vlog",
+          "url": "https://www.youtube.com/watch?v=-qNjR_PsPrU"
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-micro",
+      "brand": "8BitDo",
+      "name": "Micro",
+      "form": "Controller",
+      "platforms": ["Android", "Switch"],
+      "connections": ["Bluetooth"],
+      "description": "A pocket-size pad for games that use digital controls. The D-pad and face buttons also work as keyboard shortcuts in keyboard mode.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-micro-bluetooth-gamepad",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/11_281e5532-0341-4475-9c32-b7d9699ab223.jpg?v=1692088106",
+      "price": 24.99,
+      "thumbnail": "accessory-8bitdo-micro.jpg",
+      "colors": ["Blue", "Green"],
+      "reviews": [
+        {
+          "publisher": "Ant's Retro Game Armory",
+          "url": "https://www.youtube.com/watch?v=1gRcsVm7Er0"
+        },
+        {
+          "publisher": "Photics TV",
+          "url": "https://www.youtube.com/watch?v=JgRrR5dPVxM"
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-ultimate-mobile",
+      "brand": "8BitDo",
+      "name": "Ultimate Mobile",
+      "form": "Phone clamp controller",
+      "platforms": ["Android", "iOS"],
+      "connections": ["Bluetooth"],
+      "description": "The telescopic grip holds phones 100–170 mm long. It connects over Bluetooth and supports Android 13 or newer and iOS 18.5 or newer.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-ultimate-mobile-gaming-controller",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/10_29ad2c5f-f99c-4d61-a73e-0839e38e9bb5.jpg?v=1729836693",
+      "price": 49.99,
+      "thumbnail": "accessory-8bitdo-ultimate-mobile.jpg",
+      "colors": ["White", "Black"],
+      "reviews": [
+        {
+          "publisher": "Retro Handhelds",
+          "url": "https://retrohandhelds.gg/8bitdo-ultimate-mobile-gaming-controller-review/"
+        },
+        {
+          "publisher": "Pocket Tactics",
+          "url": "https://www.pockettactics.com/8bitdo-ultimate-mobile-gaming-controller-review",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "id": "accessory-retroid-dock",
+      "brand": "Retroid",
+      "name": "Official Dock",
+      "form": "Dock",
+      "platforms": ["Retroid Pocket Nova", "Retroid Pocket 6", "Retroid Pocket 5", "Retroid Pocket 4 Pro"],
+      "connections": ["USB-C", "HDMI"],
+      "description": "Connect a compatible Pocket handheld to a TV, wired network and USB controllers. The dock has four USB ports and supports USB-C power delivery.",
+      "url": "https://www.goretroid.com/products/retroid-official-dock",
+      "image": "https://www.goretroid.com/cdn/shop/files/MC-C1241A71.jpg?v=1721993372",
+      "price": 29.9,
+      "thumbnail": "accessory-retroid-dock.jpg",
+      "reviews": [
+        {
+          "publisher": "Adin Walls",
+          "url": "https://www.youtube.com/watch?v=9URvQdyhPzI"
+        }
+      ]
+    },
+    {
+      "id": "accessory-gamesir-cyclone",
+      "brand": "GameSir",
+      "name": "Cyclone 2",
+      "form": "Controller",
+      "platforms": ["Android", "iOS", "Windows", "Switch"],
+      "connections": ["Bluetooth", "2.4 GHz", "USB"],
+      "description": "A full-size controller with TMR sticks and triggers that switch between analog travel and a short click.",
+      "url": "https://shop.gamesir.com/products/gamesir-cyclone2",
+      "image": "https://shop.gamesir.com/cdn/shop/files/gamesir-cyclone-2-multiplatform-controller-shadow-black-7020093.png?v=1785969188",
+      "price": 55.99,
+      "thumbnail": "accessory-gamesir-cyclone.png",
+      "stock": "In stock",
+      "colors": ["Black", "White"],
+      "reviews": [
+        {
+          "publisher": "TechRadar",
+          "url": "https://www.techradar.com/gaming/gaming-accessories/gamesir-cyclone-2-review",
+          "score": 8
+        },
+        {
+          "publisher": "Tom’s Guide",
+          "url": "https://www.tomsguide.com/gaming/gaming-peripherals/gamesir-cyclone-2-controller-review",
+          "score": 8
+        },
+        {
+          "publisher": "GamesRadar+",
+          "url": "https://www.gamesradar.com/hardware/gaming-controllers/gamesir-cyclone-2-review/",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "id": "accessory-gamesir-g8",
+      "brand": "GameSir",
+      "name": "G8 Galileo",
+      "form": "Phone clamp controller",
+      "platforms": ["Android"],
+      "connections": ["USB-C"],
+      "description": "This telescopic controller plugs directly into the phone. It fits devices 110–185 mm long without a case and has a 3.5 mm audio jack.",
+      "url": "https://shop.gamesir.com/products/gamesir-g8-galileo",
+      "image": "https://shop.gamesir.com/cdn/shop/files/gamesir-g8-galileo-stretchable-mobile-gamepad-5872644.png?v=1782903434",
+      "price": 59.99,
+      "thumbnail": "accessory-gamesir-g8.png",
+      "stock": "Sold out",
+      "reviews": [
+        {
+          "publisher": "TechRadar",
+          "url": "https://www.techradar.com/gaming/gamesir-g8-galileo-review",
+          "score": 9
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-sn-clip",
+      "brand": "8BitDo",
+      "name": "Mobile Clip for SN30 Pro",
+      "form": "Phone mount",
+      "platforms": ["8BitDo SN30 Pro"],
+      "connections": ["Clip-on"],
+      "description": "Clip a phone above the SN30 Pro for a compact handheld setup. This mount fits the original SN30 Pro body.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-mobile-clip-for-sn30-pro",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/3_14ee1099-fff4-4fe8-9f3e-23f0e0d30e32.jpg?v=1759117388",
+      "price": 14.99,
+      "thumbnail": "accessory-8bitdo-sn-clip.jpg",
+      "reviews": [
+        {
+          "publisher": "Louis Houng",
+          "url": "https://www.youtube.com/watch?v=255Nwb2KyGM"
+        }
+      ]
+    },
+    {
+      "id": "accessory-gamesir-nova",
+      "brand": "GameSir",
+      "name": "Nova Lite",
+      "form": "Controller",
+      "platforms": ["Android", "iOS", "Windows", "Switch"],
+      "connections": ["Bluetooth", "2.4 GHz", "USB"],
+      "description": "A wireless controller with Hall effect sticks. Use Bluetooth for mobile gaming or connect to a PC by cable or receiver.",
+      "url": "https://shop.gamesir.com/products/gamesir-nova-lite",
+      "image": "https://shop.gamesir.com/cdn/shop/files/gamesir-nova-lite-multiplatform-controller-8008648.png?v=1784477674",
+      "price": 24.99,
+      "thumbnail": "accessory-gamesir-nova.png",
+      "stock": "In stock",
+      "reviews": [
+        {
+          "publisher": "TechRadar",
+          "url": "https://www.techradar.com/gaming/gamesir-nova-lite-controller-review",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "id": "accessory-retroid-grip",
+      "brand": "Retroid",
+      "name": "Pocket 5 Grip",
+      "form": "Grip",
+      "platforms": ["Retroid Pocket 5"],
+      "connections": ["Clip-on"],
+      "description": "Add rounded handles to the Retroid Pocket 5 for a wider grip. The handheld is sold separately.",
+      "url": "https://www.goretroid.com/products/retroid-official-grip-for-rp5",
+      "image": "https://www.goretroid.com/cdn/shop/files/black1.jpg?v=1747713488",
+      "price": 15,
+      "thumbnail": "accessory-retroid-grip.jpg",
+      "colors": ["Black", "Purple", "Transparent", "Yellow", "Turquoise"],
+      "reviews": [
+        {
+          "publisher": "Retro Game Corps",
+          "url": "https://www.youtube.com/watch?v=tmkzQ6dvY8w"
+        },
+        {
+          "publisher": "Ryan Retro",
+          "url": "https://www.youtube.com/watch?v=kWOO4uU-vNo"
+        }
+      ]
+    },
+    {
+      "id": "accessory-8bitdo-ultimate2",
+      "brand": "8BitDo",
+      "name": "Ultimate 2 Wireless",
+      "form": "Controller",
+      "platforms": ["Android", "iOS", "Windows"],
+      "connections": ["Bluetooth", "2.4 GHz", "USB"],
+      "description": "Use Bluetooth on Android or iOS, or the 2.4 GHz receiver or USB cable on Windows. The charging dock doubles as a receiver stand.",
+      "url": "https://shop.8bitdo.com/products/8bitdo-ultimate-2",
+      "image": "https://shop.8bitdo.com/cdn/shop/files/2_a97c642b-7ecc-41ba-9ea8-56b99cb5c241.jpg?v=1748916337",
+      "price": 59.99,
+      "thumbnail": "accessory-8bitdo-ultimate2.jpg",
+      "colors": ["Green", "Purple", "Black", "White", "Clear Blue"],
+      "reviews": [
+        {
+          "publisher": "TechRadar",
+          "url": "https://www.techradar.com/gaming/8bitdo-ultimate-2-review",
+          "score": 8
+        },
+        {
+          "publisher": "GamesRadar+",
+          "url": "https://www.gamesradar.com/hardware/gaming-controllers/8bitdo-ultimate-2-review/",
+          "score": 7
+        }
+      ]
+    }
+  ]
+}

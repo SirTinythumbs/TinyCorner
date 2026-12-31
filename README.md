@@ -29,6 +29,14 @@ The three-hour inventory job also runs after an admin save on main. New retailer
 
 For rollout, deploy the updated TinyCorner Edge Function with the existing owner authentication settings and refresh the shared script and stylesheet versions in TinyCornerAdmin. No new tables or secrets are needed.
 
+### Accessories
+
+Open **Accessories** from the desktop, Start menu or mobile tabs at `#accessories`. The catalog supports grid and list views, bookmarks, comparison, and filters for type, compatibility and connection. A product opens the shared Shopping panel with reviews below its details. Variants, related accessories and eBay appear when available. Price history starts with the first successful store check.
+
+The catalog lives in `data/accessories.json`. Give each product a stable `accessory-` ID and its exact manufacturer listing. Use `related` for verified add-ons sold by the same manufacturer. An accessory never changes the price of a handheld it fits. Dated store observations expire from catalog prices after seven days and are excluded from automatic price history. Listed colors link to the store until an inventory import supplies SKU prices and photos.
+
+Product photos come directly from the manufacturer's storefront. The included 640-pixel copies in `assets/devices` retain the full source image. To add products, supply their product URLs and run `node scripts/accessory-photos.js` to import missing photos without the handheld thumbnail editor. The original store pages appear in **Info > Asset Sources**. The inventory refresh imports the full gallery and variant selections from supported stores. Deploy the updated market function with the existing eBay settings to enable accessory lookups on the public site.
+
 ### Community Reader and TinyMediaPlayer
 
 Community articles open in Reader. External links in Reader open in a browser tab. TinyMediaPlayer uses the standard YouTube embed so YouTube can recognize a signed-in browser when third-party cookie settings permit. Choosing another video replaces the one playing. Refreshing restores Reader’s tabs and the current video at its last playback position, with autoplay off. TinyMediaPlayer saves each video’s position in browser local storage using its YouTube ID. Switching videos, closing the window, or reopening the site keeps that position. Finished videos start over. If the YouTube IFrame API is blocked, the video can still play but the position cannot be updated.

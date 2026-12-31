@@ -11,12 +11,13 @@ async function read(url){
 }
 async function devices(){
   if(!catalog||validUntil<Date.now()){
-    const [base,shared,latest]=await Promise.all([
+    const [base,shared,latest,accessories]=await Promise.all([
       read('https://tinythumbs.blog/data/devices.json'),
       read('https://tinythumbs.blog/data/overrides.json'),
-      read('https://raw.githubusercontent.com/SirTinythumbs/TinyCorner/updates/latest.json').catch(()=>({}))
+      read('https://raw.githubusercontent.com/SirTinythumbs/TinyCorner/updates/latest.json').catch(()=>({})),
+      read('https://tinythumbs.blog/data/accessories.json').catch(()=>({products:[]}))
     ])
-    catalog=[...combine(base,latest.extra||[],shared.edits,shared.removed),...homeModels(shared)]
+    catalog=[...combine(base,latest.extra||[],shared.edits,shared.removed),...homeModels(shared),...accessories.products]
     validUntil=Date.now()+300000
   }
   return catalog

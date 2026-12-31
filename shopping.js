@@ -5,7 +5,8 @@ export const makers={
   'www.trimuistore.com':'TrimUI','powkiddy.com':'Powkiddy','mangmi.com':'MANGMI',
   'shop.ayaneo.com':'AYANEO','shop.magicx.team':'MagicX','lomiyoo.com':'Miyoo'
 }
-export const defaultStores=Object.entries({...makers,
+export const accessoryMakers={'shop.gamesir.com':'GameSir','shop.8bitdo.com':'8BitDo'}
+export const defaultStores=Object.entries({...makers,...accessoryMakers,
   'www.keepretro.com':'KeepRetro','www.whatgeek.com':'WhatGeek','www.litnxt.com':'LITNXT'
 }).map(([host,name])=>({name,url:'https://'+host+'/'}))
 

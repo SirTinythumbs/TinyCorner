@@ -32,13 +32,16 @@ export function catalogSettings(state,groups,sorts,ceiling,defaultView){
 }
 
 const fields=['Brand','Budget','Operating system','Form factor','Screen layout','Availability']
+const accessoryFields=['Brand','Budget','Accessory type','Compatible with','Connection','Availability']
+const allFields=[...new Set([...fields,...accessoryFields])]
+const sections={handhelds:'Handhelds',consoles:'Home Consoles',accessories:'Accessories'}
 const priceCeiling=scope=>scope==='consoles'?1500:600
 export function budgetValue(scope,range){
   return range?.[0]===0&&range[1]<priceCeiling(scope)?String(range[1]):''
 }
 export function searchCriteria(data){
   const filters={}
-  for(const group of fields){
+  for(const group of allFields){
     if(group!=='Budget'&&data.get(group))filters[group]=[data.get(group)]
   }
   const scope=data.get('scope')||'all',ceiling=priceCeiling(scope)
@@ -47,7 +50,7 @@ export function searchCriteria(data){
 
 export function externalSearch({query,filters,range,scope='all',ceiling=600},sources){
   const words=[query,...Object.values(filters).flat(),range[1]!==ceiling?'up to $'+range[1]:''].filter(Boolean)
-  const terms=words.join(' ')||(scope==='consoles'?'mini PCs and home consoles':scope==='handhelds'?'retro handhelds':'retro gaming devices')
+  const terms=words.join(' ')||(scope==='accessories'?'mobile gaming accessories':scope==='consoles'?'mini PCs and home consoles':scope==='handhelds'?'retro handhelds':'retro gaming devices')
   const web=q=>'https://www.google.com/search?q='+encodeURIComponent(q)
   const results=[['Google',web(terms)],['YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(terms)],
     ['Reddit','https://www.reddit.com/r/SBCGaming/search/?restrict_sr=1&q='+encodeURIComponent(terms)]]
@@ -64,23 +67,23 @@ export function externalSearch({query,filters,range,scope='all',ceiling=600},sou
   return results
 }
 
-export function resultCounts(scope,{handhelds,consoles,catalog,home}){
+export function resultCounts(scope,{handhelds,consoles,catalog,home,accessories=[],allAccessories=[]}){
   const unique=rows=>new Set(rows.map(d=>d.id)).size
   if(scope==='handhelds')return [handhelds.length,catalog.length]
   if(scope==='consoles')return [consoles.length,home.length]
-  return [unique([...handhelds,...consoles]),unique([...catalog,...home])]
+  if(scope==='accessories')return [accessories.length,allAccessories.length]
+  return [unique([...handhelds,...consoles,...accessories]),unique([...catalog,...home,...allAccessories])]
 }
 
-export function createFinder(pane,{groups,home,option,link,esc,count,publishers,show},saved={}){
+export function createFinder(pane,{groups,home,accessoryFilters,option,link,esc,count,publishers,show},saved={}){
   pane.innerHTML=`<form class="finder" role="search" aria-label="Find devices">
     <div class="heading"><h1>${sprite('Search')} Find devices</h1><button type="reset" class="text">Reset all</button></div>
     <input type="search" name="terms" aria-label="Search by device, brand or chipset" placeholder="Device, brand or chipset…" maxlength="180" autocomplete="off">
-    <label class="finder-scope">Search in<select name="scope"><option value="all">All devices</option><option value="handhelds">Handhelds</option><option value="consoles">Home Consoles</option></select></label>
-    <div class="finder-grid">${fields.map(group=>`<label>${group}<select name="${group}"></select></label>`).join('')}</div>
+    <label class="finder-scope">Search in<select name="scope"><option value="all">All devices</option>${Object.entries(sections).map(([id,label])=>option(id,label)).join('')}</select></label>
+    <div class="finder-grid">${allFields.map(group=>`<label>${group}<select name="${group}"></select></label>`).join('')}</div>
     <div class="finder-summary">
       <div><output aria-live="polite" aria-atomic="true"></output><div class="finder-meter"><i></i></div></div>
-      <div class="finder-targets"><button type="submit" class="btn primary" value="handhelds">Handhelds</button>
-        <button type="submit" class="btn primary" value="consoles">Home Consoles</button></div>
+      <div class="finder-targets">${Object.entries(sections).map(([id,label])=>`<button type="submit" class="btn primary" value="${id}">${label}</button>`).join('')}</div>
     </div>
     <section aria-label="External search">
       <h2>${icon('Globe',18)} Search beyond Tinythumbs</h2>
@@ -93,12 +96,12 @@ export function createFinder(pane,{groups,home,option,link,esc,count,publishers,
   const focus=()=>{field('terms').focus();field('terms').select()}
   function update(){
     const state=criteria(),rows=count(state),[found,total]=resultCounts(state.scope,rows)
-    form.querySelector('output').textContent=found+' of '+total+' devices'
+    form.querySelector('output').textContent=found+' of '+total+(state.scope==='accessories'?' accessories':' devices')
     form.querySelector('.finder-meter i').style.width=(total?100*found/total:0)+'%'
     for(const btn of form.querySelectorAll('[type=submit]')){
       btn.hidden=state.scope!=='all'&&state.scope!==btn.value
       btn.disabled=!rows[btn.value].length
-      btn.innerHTML=(btn.value==='handhelds'?'Handhelds':'Home Consoles')+' ('+rows[btn.value].length+') '+icon('ArrowRight',14)
+      btn.innerHTML=sections[btn.value]+' ('+rows[btn.value].length+') '+icon('ArrowRight',14)
     }
     const links=externalSearch(state,publishers()).map(([name,url])=>link(url,esc(name)+icon('ArrowUpRight',14),'btn'))
     form.querySelector('.finder-web').innerHTML=links.slice(0,3).join('')
@@ -107,12 +110,17 @@ export function createFinder(pane,{groups,home,option,link,esc,count,publishers,
   }
   function refresh(){
     const scope=field('scope').value
-    const devices=home()
+    const devices=home(),gear=accessoryFilters()
+    const activeFields=scope==='accessories'?accessoryFields:scope==='all'?allFields:fields
     const homeKey={Brand:'brand',Availability:'stock','Form factor':'form','Screen layout':'layout','Operating system':'os'}
-    for(const group of fields){
+    for(const group of allFields){
       const select=field(group),value=select.value
+      select.parentElement.hidden=select.disabled=!activeFields.includes(group)
+      if(select.disabled){select.value='';continue}
       const values=group==='Budget'?[50,100,150,200,250,300,400,500,...(scope==='consoles'?[600,750,1000,1250]:[])]:
-        [...new Set([...(scope==='consoles'?[]:groups[group]),...(scope==='handhelds'?[]:devices.map(d=>d[homeKey[group]]))])]
+        [...new Set([...(scope==='handhelds'||scope==='all'?groups[group]||[]:[]),
+          ...(homeKey[group]&&(scope==='consoles'||scope==='all')?devices.map(d=>d[homeKey[group]]):[]),
+          ...(scope==='accessories'||scope==='all'?gear[group]||[]:[])])]
       const markup=option('',group==='Budget'?'Any price':'Any',null)+values.map(v=>option(v,group==='Budget'?'Up to $'+v:v,null)).join('')
       if(select.dataset.options!==markup){
         select.dataset.options=markup
@@ -144,7 +152,7 @@ export function createFinder(pane,{groups,home,option,link,esc,count,publishers,
     field('scope').value=scope
     refresh()
     field('terms').value=query
-    for(const group of fields){
+    for(const group of allFields){
       const select=field(group)
       const value=group==='Budget'?budgetValue(scope,range):
         filters[group]?.length===1?filters[group][0]:''
@@ -155,7 +163,7 @@ export function createFinder(pane,{groups,home,option,link,esc,count,publishers,
     if(autoFocus)focus()
   }
   const details=form.querySelector('details')
-  const scope=['consoles','handhelds'].includes(saved.scope)?saved.scope:'all'
+  const scope=Object.hasOwn(sections,saved.scope)?saved.scope:'all'
   start(typeof saved.query==='string'?saved.query:'',saved.filters??{},saved.range,scope,false)
   details.open=saved.expanded===true
   return {render:refresh,refresh,focus,start,
