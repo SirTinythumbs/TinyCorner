@@ -1,6 +1,6 @@
 {
-  "checked": "2027-01-01T17:32:27.552Z",
-  "gaftChecked": "2027-01-01T17:32:27.552Z",
+  "checked": "2027-01-01T23:48:11.340Z",
+  "gaftChecked": "2027-01-01T23:48:11.340Z",
   "entries": [
     {
       "slug": "xenogears-ds",
@@ -1604,7 +1604,7 @@
   ],
   "feeds": {
     "codm": {
-      "checked": "2027-01-01T17:32:27.552Z",
+      "checked": "2027-01-01T23:48:11.340Z",
       "entries": [
         {
           "name": "eden duo companions",
@@ -1696,6 +1696,18 @@
           "type": "Games",
           "desc": "For Banjo-Kazooie.",
           "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "TBOIDroid-Duo",
+          "repo": "espi0207/tboidroid-duo",
+          "games": [
+            "The Binding of Isaac: Repentance+"
+          ],
+          "tags": "TBOIDroid-Duo",
+          "type": "Games",
+          "desc": "For The Binding of Isaac: Repentance+.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
         },
         {
           "name": "Bloodborne-Android",
@@ -1850,11 +1862,12 @@
             "Pokémon Pokopia",
             "Splatoon Raiders",
             "Star Fox Zero",
+            "Yoshi and the Mysterious Book",
             "The Legend of Zelda: Ocarina of Time (Remake)"
           ],
-          "tags": "Bananza-DS FEFortunesWeaveDS MarioKaerWorld-DS Pokopia-DS SplatoonRaiders-DS SF0-DS OOTR-DS",
+          "tags": "Bananza-DS FEFortunesWeaveDS MarioKaerWorld-DS Pokopia-DS SplatoonRaiders-DS SF0-DS MysteriousBook-DS OOTR-DS",
           "type": "Companion",
-          "desc": "Second-screen add-ons for 7 games, including Donkey Kong Bananza and Fire Emblem: Fortune's Weave.",
+          "desc": "Second-screen add-ons for 8 games, including Donkey Kong Bananza and Fire Emblem: Fortune's Weave.",
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
@@ -1888,6 +1901,18 @@
           "tags": "EarthboundDS",
           "type": "Games",
           "desc": "For Earthbound.",
+          "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "Elden-DS",
+          "repo": "Hargels/elden-DS",
+          "games": [
+            "Elden Ring"
+          ],
+          "tags": "Elden-DS",
+          "type": "Games",
+          "desc": "For Elden Ring.",
+          "date": "2027-01-01",
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
@@ -1967,6 +1992,18 @@
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
+          "name": "FFPR-recompiled",
+          "repo": "ElKiro1311/ffpr-recompiled",
+          "games": [
+            "Final Fantasy I–VI Pixel Remaster"
+          ],
+          "tags": "FFPR-recompiled",
+          "type": "Games",
+          "desc": "For Final Fantasy I–VI Pixel Remaster.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
           "name": "OpenFF3-Enhanced",
           "repo": "ausnick2001/OpenFF3-Enhanced",
           "games": [
@@ -2031,6 +2068,18 @@
           "type": "Games",
           "desc": "For Final Fantasy X.",
           "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "Final-Fantasy-X-X-2-HD-Remaster-Recomp",
+          "repo": "RetroWave64/Final-Fantasy-X-X-2-HD-Remaster-Recomp",
+          "games": [
+            "Final Fantasy X / X-2 HD Remaster"
+          ],
+          "tags": "Final-Fantasy-X-X-2-HD-Remaster-Recomp",
+          "type": "Games",
+          "desc": "For Final Fantasy X / X-2 HD Remaster.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
         },
         {
           "name": "FF13-lr-recomp",
@@ -2143,6 +2192,18 @@
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
+          "name": "ICO-Dual-Screen",
+          "repo": "SirTobyGirl/ICO-Dual-Screen",
+          "games": [
+            "ICO"
+          ],
+          "tags": "ICO-Dual-Screen",
+          "type": "Games",
+          "desc": "For ICO.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
           "name": "ISAT-android",
           "repo": "jvdwijk/ISAT-android",
           "games": [
@@ -2232,6 +2293,18 @@
           "type": "Games",
           "desc": "For Super Smash Bros. Ultimate.",
           "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "Metaphor-Android",
+          "repo": "ducvd89/metaphor-android",
+          "games": [
+            "Metaphor: ReFantazio"
+          ],
+          "tags": "Metaphor-Android",
+          "type": "Games",
+          "desc": "For Metaphor: ReFantazio.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
         },
         {
           "name": "Super Metroid Android",
@@ -2333,6 +2406,18 @@
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
+          "name": "Nier-Automata-Duo",
+          "repo": "permanentperegrine/nier-automata-duo",
+          "games": [
+            "NieR:Automata"
+          ],
+          "tags": "Nier-Automata-Duo",
+          "type": "Games",
+          "desc": "For NieR:Automata.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
           "name": "OmoriDS",
           "repo": "Plus-Cloud/OmoriDS",
           "games": [
@@ -2396,6 +2481,30 @@
           "type": "Games",
           "desc": "For Pokémon Emerald.",
           "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "PokePark-Wiicompiled",
+          "repo": "MildRain479/PokePark-Wiicompiled",
+          "games": [
+            "PokéPark Wii: Pikachu's Adventure"
+          ],
+          "tags": "PokePark-Wiicompiled",
+          "type": "Games",
+          "desc": "For PokéPark Wii: Pikachu's Adventure.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
+          "name": "PokePark-2-Wiicompiled",
+          "repo": "MildRain479/PokePark-2-Wiicompiled",
+          "games": [
+            "PokéPark 2: Wonders Beyond"
+          ],
+          "tags": "PokePark-2-Wiicompiled",
+          "type": "Games",
+          "desc": "For PokéPark 2: Wonders Beyond.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
         },
         {
           "name": "Showdown-DS",
@@ -2475,6 +2584,18 @@
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
+          "name": "RimDroidDual",
+          "repo": "TomLucas1996/RimDroidDual",
+          "games": [
+            "RimWorld"
+          ],
+          "tags": "RimDroidDual",
+          "type": "Games",
+          "desc": "For RimWorld.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
           "name": "Road Trip Recomp",
           "repo": "silentsudin/RoadTripAdventure-recomp",
           "games": [
@@ -2484,6 +2605,30 @@
           "type": "Games",
           "desc": "For Road Trip.",
           "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "RuneFactory3special-androidport",
+          "repo": "aziib/runefactory3special-androidport",
+          "games": [
+            "Rune Factory 3 Special"
+          ],
+          "tags": "RuneFactory3special-androidport",
+          "type": "Games",
+          "desc": "For Rune Factory 3 Special.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
+          "name": "RuneFactory4special-androidport",
+          "repo": "aziib/runefactory4special-androidport",
+          "games": [
+            "Rune Factory 4 Special"
+          ],
+          "tags": "RuneFactory4special-androidport",
+          "type": "Games",
+          "desc": "For Rune Factory 4 Special.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
         },
         {
           "name": "SephiriaCompanion",
@@ -2519,6 +2664,18 @@
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
+          "name": "Emerald-Garden",
+          "repo": "TheCDJohnson/emerald-garden",
+          "games": [
+            "Sonic 1, 2, 3 , CD, Advance 1, 2 and 3"
+          ],
+          "tags": "Emerald-Garden",
+          "type": "Games",
+          "desc": "For Sonic 1, 2, 3 , CD, Advance 1, 2 and 3.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
           "name": "Stardew-Thor-DS",
           "repo": "hung-eggie-do-covergo/stardew-thor-dual-screen",
           "games": [
@@ -2540,6 +2697,18 @@
           "desc": "For Stardew Valley."
         },
         {
+          "name": "SoSAWL-androidport",
+          "repo": "aziib/SoSAWL-androidport",
+          "games": [
+            "Story of Seasons: A Wonderful Life"
+          ],
+          "tags": "SoSAWL-androidport",
+          "type": "Games",
+          "desc": "For Story of Seasons: A Wonderful Life.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
           "name": "KnightOfLodisRecomp",
           "repo": "lucdubois/KnightOfLodisRecomp",
           "games": [
@@ -2549,6 +2718,18 @@
           "type": "Games",
           "desc": "For Tactics Ogre: The Knight of Lodis.",
           "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "CompetingWorlds-recomp",
+          "repo": "MolotovMan1263/competingworlds-recomp",
+          "games": [
+            "Tales of Symphonia"
+          ],
+          "tags": "CompetingWorlds-recomp",
+          "type": "Games",
+          "desc": "For Tales of Symphonia.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
         },
         {
           "name": "ThemeHospitalThor",
@@ -2606,6 +2787,18 @@
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
+          "name": "Holmcross",
+          "repo": "basvroegop/holmcross",
+          "games": [
+            "Wild Arms"
+          ],
+          "tags": "Holmcross",
+          "type": "Games",
+          "desc": "For Wild Arms.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
           "name": "Ayn-Thor-WoW-Launcher",
           "repo": "wyattabuntjer/AYN-Thor-WoW-Launcher",
           "games": [
@@ -2626,6 +2819,18 @@
           "type": "Games",
           "desc": "For World of Warcraft: Forever.",
           "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "Xenogears-DS",
+          "repo": "coreyschulz/xenogears-ds",
+          "games": [
+            "Xenogears"
+          ],
+          "tags": "Xenogears-DS",
+          "type": "Games",
+          "desc": "For Xenogears.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T17:32:27.552Z"
         },
         {
           "name": "Zelda 3 Android Dual Screen",
@@ -2683,6 +2888,44 @@
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
+          "name": "ARMSX2",
+          "repo": "ARMSX2/ARMSX2",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T23:48:11.340Z"
+        },
+        {
+          "name": "GBA-DS",
+          "repo": "kyannon/gba-ds",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "RetroDS",
+          "repo": "iosue-iulianus/retro-ds",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "date": "2027-01-01",
+          "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
+          "name": "Game Twin",
+          "repo": "alpha-minus/game-twin",
+          "games": [],
+          "tags": "",
+          "type": "Companion",
+          "desc": "Second-screen companion for Android handhelds.",
+          "verified": "2027-01-01T07:06:24.239Z"
+        },
+        {
           "name": "DualScreenDex",
           "repo": "enrique-paulino/DualScreenDex",
           "games": [],
@@ -2736,15 +2979,6 @@
           "verified": "2027-01-01T07:06:24.239Z"
         },
         {
-          "name": "GBA-DS",
-          "repo": "kyannon/gba-ds",
-          "games": [],
-          "tags": "",
-          "type": "Companion",
-          "desc": "Second-screen companion for Android handhelds.",
-          "verified": "2027-01-01T07:06:24.239Z"
-        },
-        {
           "name": "EmuLnk",
           "repo": "EmuLnk/emulnk",
           "games": [],
@@ -2780,15 +3014,6 @@
           "desc": "Keep a lightweight web app or game guide on the other display."
         },
         {
-          "name": "Game Twin",
-          "repo": "alpha-minus/game-twin",
-          "games": [],
-          "tags": "",
-          "type": "Companion",
-          "desc": "Second-screen companion for Android handhelds.",
-          "verified": "2027-01-01T07:06:24.239Z"
-        },
-        {
           "name": "Thor Wayfinder",
           "repo": "Thor-Wayfinder/thor-wayfinder",
           "games": [],
@@ -2800,7 +3025,7 @@
       ]
     },
     "thor": {
-      "checked": "2027-01-01T17:32:27.552Z",
+      "checked": "2027-01-01T23:48:11.340Z",
       "entries": [
         {
           "name": "Azahar",
@@ -2970,7 +3195,7 @@
       ]
     },
     "recomps": {
-      "checked": "2027-01-01T17:32:27.552Z",
+      "checked": "2027-01-01T23:48:11.340Z",
       "entries": [
         {
           "name": "The Legend of Zelda: The Minish Cap",
